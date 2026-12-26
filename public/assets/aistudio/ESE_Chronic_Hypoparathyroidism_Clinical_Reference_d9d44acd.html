@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chronic Hypoparathyroidism in Adults — ESE 2025 Clinical Reference</title>
+  <!-- Crisp editorial clinical typography: Inter + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            ink: {
+              900: '#0f2942',
+              800: '#163a5c',
+              700: '#1e4e79',
+              50:  '#f0f4f8',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Tabular numerals for clinical precision */
+    body { font-feature-settings: "cv02", "cv03", "cv04", "cv11"; }
+    .num { font-variant-numeric: tabular-nums; }
+
+    /* Minimal hairline scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.45); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.7); }
+
+    /* Subtle hatch pattern for caution / transitional clinical chart bands */
+    .bg-hatch-amber {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(217, 119, 6, 0.16),
+        rgba(217, 119, 6, 0.16) 4px,
+        rgba(245, 158, 11, 0.05) 4px,
+        rgba(245, 158, 11, 0.05) 8px
+      );
+    }
+    .dark .bg-hatch-amber {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(245, 158, 11, 0.24),
+        rgba(245, 158, 11, 0.24) 4px,
+        rgba(245, 158, 11, 0.08) 4px,
+        rgba(245, 158, 11, 0.08) 8px
+      );
+    }
+
+    /* Clean details accordion chevron */
+    details > summary { list-style: none; }
+    details > summary::-webkit-details-marker { display: none; }
+    details[open] .summary-chevron { transform: rotate(90deg); }
+
+    /* Publication-grade print styling (A4 clinic reference sheet) */
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; color: #0f172a !important; font-size: 10px !important; }
+      main { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
+      section { break-inside: avoid; page-break-inside: avoid; margin-bottom: 14px !important; }
+      details { display: block !important; }
+      .border { border-color: #cbd5e1 !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-[#0b1120] dark:text-slate-100 font-sans antialiased">
+
+  <!-- GRADE EVIDENCE & RECOMMENDATION KEY MODAL -->
+  <div id="evidence-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/50 p-4" role="dialog" aria-modal="true" aria-labelledby="ev-title">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-md border border-slate-300 dark:border-slate-700 shadow-lg overflow-hidden">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/70">
+        <h3 id="ev-title" class="text-sm font-semibold text-slate-900 dark:text-white">ESE GRADE &amp; 2025 Revision Key</h3>
+        <button onclick="closeEvidenceModal()" class="p-1 rounded text-slate-500 hover:text-slate-900 dark:hover:text-white" aria-label="Close">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-4 divide-y divide-slate-100 dark:divide-slate-800 text-xs">
+        <div class="pb-3 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[11px] font-semibold bg-emerald-50 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800 rounded shrink-0">Recommend</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>Strong recommendation:</strong> Benefits clearly outweigh harms for most patients in clinical practice.</p>
+        </div>
+        <div class="py-3 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[11px] font-semibold bg-sky-50 dark:bg-sky-950 text-sky-800 dark:text-sky-300 border border-sky-300 dark:border-sky-800 rounded shrink-0">Suggest</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>Conditional/weak recommendation:</strong> Choices depend on individual patient context, values, and availability.</p>
+        </div>
+        <div class="py-3 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-600 rounded shrink-0">⊕⊕○○ / ⊕○○○</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>GRADE Quality:</strong> ⊕⊕○○ = Low (e.g., PTH replacement RCTs); ⊕○○○ = Very low (orphan disease). <strong>GCP</strong> = Good clinical practice (ungraded consensus).</p>
+        </div>
+        <div class="pt-3 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[11px] font-semibold bg-amber-50 dark:bg-amber-950 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-800 rounded shrink-0">2025 Δ</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>Key Shifts vs 2015:</strong> Chronic postsurgical defined as <strong>&gt;12 mo</strong>; <strong>PTH replacement</strong> (palopegteriparatide) formally recommended for uncontrolled HypoPT; native vitamin D increased to <strong>800–2000 IU/d</strong>; annual PTH check added; routine renal US &amp; allotransplantation not recommended.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ULTRA-CLEAN STICKY HEADER (DYNAMED EDITORIAL BAR) -->
+  <header class="no-print sticky top-0 z-40 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-[1440px] mx-auto px-4 h-12 flex items-center justify-between gap-4">
+      <!-- Left: Mobile Drawer Button + Clinical Title -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <button onclick="toggleMobileNav()" class="lg:hidden p-1.5 -ml-1.5 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Contents">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="inline-block w-2 h-5 bg-ink-900 dark:bg-sky-400 rounded-xs shrink-0"></span>
+          <span class="font-semibold text-sm text-ink-900 dark:text-white tracking-tight truncate">ESE Clinical Reference</span>
+          <span class="hidden sm:inline text-slate-300 dark:text-slate-700">|</span>
+          <span class="hidden sm:inline text-xs text-slate-500 dark:text-slate-400 truncate">Chronic Hypoparathyroidism (Rev. 2025)</span>
+        </div>
+      </div>
+
+      <!-- Center: Minimal Jump Search -->
+      <div class="flex-1 max-w-sm hidden md:block relative">
+        <div class="relative">
+          <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <input id="quick-search" type="text" placeholder="Jump to Ca target, palopegteriparatide, ADH, pregnancy... (/)" class="w-full pl-8 pr-8 py-1 text-xs rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-ink-700 focus:bg-white dark:focus:bg-slate-900 transition" />
+        </div>
+        <div id="search-results" class="hidden absolute left-0 right-0 mt-1 bg-white dark:bg-slate-900 rounded border border-slate-300 dark:border-slate-700 shadow-lg max-h-72 overflow-y-auto z-50"></div>
+      </div>
+
+      <!-- Right: Concise Utility Actions -->
+      <div class="flex items-center gap-1 shrink-0">
+        <button onclick="toggleMobileSearch()" class="md:hidden p-1.5 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="Search" aria-label="Toggle search">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </button>
+        <button onclick="openEvidenceModal()" class="px-2 py-1 sm:px-2.5 text-[11px] sm:text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded transition"><span class="hidden sm:inline">GRADE </span>Key</button>
+        <button onclick="window.print()" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded transition" title="Print A4 Sheet">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+          Print
+        </button>
+        <button onclick="toggleTheme()" class="p-1.5 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="Toggle theme" aria-label="Toggle dark mode">
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          <svg class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Mobile Jump Search Bar -->
+    <div id="mobile-search-bar" class="hidden md:hidden px-3 py-2 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 relative">
+      <div class="relative">
+        <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        <input id="quick-search-mobile" type="text" placeholder="Jump to Ca target, PTH, ADH, pregnancy..." class="w-full pl-8 pr-8 py-1.5 text-xs rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-ink-700" />
+        <button onclick="toggleMobileSearch()" class="p-1 absolute right-1.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 dark:hover:text-white" aria-label="Close search">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="search-results-mobile" class="hidden absolute left-3 right-3 mt-1 bg-white dark:bg-slate-900 rounded border border-slate-300 dark:border-slate-700 shadow-lg max-h-64 overflow-y-auto z-50"></div>
+    </div>
+  </header>
+
+  <!-- Mobile Backdrop -->
+  <div id="mobile-backdrop" onclick="toggleMobileNav()" class="no-print fixed inset-0 bg-slate-950/40 z-40 hidden lg:hidden"></div>
+
+  <!-- MAIN EDITORIAL LAYOUT -->
+  <div class="max-w-[1440px] mx-auto flex items-start">
+
+    <!-- LEFT STICKY CONTENTS RAIL (DYNAMED STYLE) -->
+    <aside id="sidebar-nav" class="no-print fixed lg:sticky top-0 lg:top-12 left-0 z-50 lg:z-30 h-screen lg:h-[calc(100vh-3rem)] w-60 shrink-0 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 transform -translate-x-full lg:translate-x-0 transition-transform duration-150 flex flex-col">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-slate-800 lg:hidden">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Contents</span>
+        <button onclick="closeMobileNav()" class="p-1 text-slate-500 hover:text-slate-900 dark:hover:text-white">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <nav class="flex-1 overflow-y-auto py-4 px-2 space-y-0.5 text-[12.5px]" aria-label="Contents">
+        <div class="px-3 pb-2 text-[10px] font-semibold uppercase tracking-widest text-slate-400">On This Page</div>
+        <a href="#targets" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Targets &amp; 2025 Shifts</a>
+        <a href="#calcium-spectrum" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Calcium Spectrum &amp; Labs</a>
+        <a href="#algorithm" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Treatment Algorithm</a>
+        <a href="#vitd-kinetics" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Drug Dosing &amp; Kinetics</a>
+        <a href="#pth-candidacy" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">PTH Therapy &amp; Comps</a>
+        <a href="#special-groups" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Pregnancy, Lactation &amp; ADH</a>
+        <a href="#monitoring" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Monitoring &amp; Acute Care</a>
+        <a href="#referrals" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Escalation &amp; Triage</a>
+
+        <!-- Compact Section Index -->
+        <div class="mt-6 pt-4 mx-3 border-t border-slate-200 dark:border-slate-800">
+          <div class="text-[10px] font-semibold uppercase tracking-widest text-slate-400 mb-2">ESE 2025 Index</div>
+          <div class="grid grid-cols-2 gap-y-1 text-[10.5px] font-mono text-slate-500 dark:text-slate-400">
+            <span>R.1 Dx/Gen</span><span>R.3.5 PTH</span>
+            <span>R.2 Goals</span><span>R.3.6–8 Comp</span>
+            <span>R.3.1–4 Conv</span><span>R.4 Monitor</span>
+            <span>R.3.9 Vit D</span><span>R.5 ADH/Preg</span>
+          </div>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- MAIN CLINICAL DOCUMENT COLUMN -->
+    <main class="flex-1 min-w-0 max-w-5xl px-3 sm:px-7 lg:px-10 py-4 sm:py-6 space-y-5 sm:space-y-8">
+
+      <!-- =================================================================== -->
+      <!-- SECTION 1: TOPIC HEADER + CORE BIOCHEMICAL TARGETS STRIP            -->
+      <!-- =================================================================== -->
+      <section id="targets" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <!-- Editorial Header -->
+        <div class="px-4 sm:px-5 py-3.5 sm:py-4 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <div class="text-[10.5px] sm:text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">European Society of Endocrinology (ESE) · Eur J Endocrinol Nov 2025 (193:G83–G112)</div>
+            <h1 class="text-lg sm:text-2xl font-bold text-ink-900 dark:text-white tracking-tight mt-0.5 leading-snug">Chronic Hypoparathyroidism in Adults — Management Guide</h1>
+          </div>
+          <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400 shrink-0">Bollerslev et al. · lvaf222</span>
+        </div>
+
+        <!-- Mobile-First Core Targets Grid (Zero horizontal scroll) -->
+        <div class="md:hidden print:hidden grid grid-cols-2 text-xs num border-b border-slate-200 dark:border-slate-800 bg-slate-200/70 dark:bg-slate-800 gap-px">
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Adj. Ca²⁺ Target</div>
+            <div class="font-mono font-bold text-sm text-ink-900 dark:text-sky-300 mt-0.5">Low-N / &lt;LLN</div>
+            <div class="text-[10px] text-slate-500">~2.0–2.2 mM (8.0–8.8)</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">24h Urinary Ca</div>
+            <div class="font-mono font-bold text-sm text-ink-900 dark:text-sky-300 mt-0.5">&lt;7.5M / &lt;6.25F</div>
+            <div class="text-[10px] text-slate-500">mmol/24h (≤0.1/kg)</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">PO₄ &amp; Mg²⁺</div>
+            <div class="font-mono font-semibold text-xs text-slate-800 dark:text-slate-200 mt-1">Normal Ref Range</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">25(OH)D &amp; Vit D₃</div>
+            <div class="font-mono font-semibold text-xs text-slate-800 dark:text-slate-200 mt-1">≥75 nM · 800–2000 IU</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Chronic Definition</div>
+            <div class="font-mono font-semibold text-xs text-amber-800 dark:text-amber-300 mt-1">&gt;12 mo post-op</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Dietary Elem. Ca</div>
+            <div class="font-mono font-semibold text-xs text-slate-800 dark:text-slate-200 mt-1">800–1000 mg/d</div>
+          </div>
+        </div>
+
+        <!-- Desktop Core Targets Table -->
+        <div class="hidden md:block print:block overflow-x-auto border-b border-slate-200 dark:border-slate-800">
+          <table class="w-full text-xs text-left border-collapse num">
+            <thead class="bg-slate-50 dark:bg-slate-800/70 text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-700">
+              <tr>
+                <th class="py-2 px-4 font-semibold">Parameter (R.2 / R.3)</th>
+                <th class="py-2 px-3 font-semibold">Adj. Ca²⁺ / iCa²⁺</th>
+                <th class="py-2 px-3 font-semibold">24h Urine Ca</th>
+                <th class="py-2 px-3 font-semibold">PO₄ &amp; Mg²⁺</th>
+                <th class="py-2 px-3 font-semibold">25(OH)D Target</th>
+                <th class="py-2 px-3 font-semibold">Dietary Ca / Vit D</th>
+                <th class="py-2 px-4 font-semibold">Post-Op Chronic</th>
+              </tr>
+            </thead>
+            <tbody class="divide-x divide-slate-100 dark:divide-slate-800 font-mono">
+              <tr class="bg-white dark:bg-slate-900">
+                <td class="py-2.5 px-4 font-sans font-semibold text-slate-600 dark:text-slate-300">Goal / Cutoff</td>
+                <td class="py-2.5 px-3 font-bold text-ink-900 dark:text-sky-300">Low-N / &lt;LLN <span class="font-normal text-[10px] text-slate-500">(~2.0–2.2)</span></td>
+                <td class="py-2.5 px-3 font-bold text-ink-900 dark:text-sky-300">&lt;7.5M / &lt;6.25F <span class="font-normal text-[10px] text-slate-500">mM</span></td>
+                <td class="py-2.5 px-3 text-slate-800 dark:text-slate-200">In Ref Range <span class="text-[10px] text-slate-400">[⊕○○○]</span></td>
+                <td class="py-2.5 px-3 font-bold text-ink-900 dark:text-sky-300">≥ 75 nmol/L <span class="font-normal text-[10px] text-slate-500">(&gt;30 ng)</span></td>
+                <td class="py-2.5 px-3 text-slate-800 dark:text-slate-200">800–1000 mg · 800–2k IU</td>
+                <td class="py-2.5 px-4 font-bold text-amber-800 dark:text-amber-300">&gt; 12 months</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Bottom-Line Clinical Summary (4 concise rows highlighting 2025 updates) -->
+        <div class="px-4 sm:px-5 py-3.5 grid sm:grid-cols-2 gap-x-8 gap-y-2 text-[12.5px] text-slate-700 dark:text-slate-300">
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-emerald-700 dark:text-emerald-400 mt-0.5 shrink-0">[R.3.3]</span>
+            <span><strong>1st-Line Conventional:</strong> Active vitamin D analogue (<strong>alfacalcidol</strong> or <strong>calcitriol</strong>) + adequate dietary Ca (800–1000 mg/d) ± divided Ca supplements + native Vit D 800–2000 IU/d.</span>
+          </div>
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-sky-700 dark:text-sky-400 mt-0.5 shrink-0">[R.3.5]</span>
+            <span><strong>PTH Replacement (2025 Upgrade, ⊕⊕○○):</strong> Recommended when signs/symptoms, fluctuations, ↓QoL, eGFR &lt;60, hypercalciuria, or hyperPO₄ persist despite optimised conventional Rx (e.g., <strong>palopegteriparatide</strong>).</span>
+          </div>
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-amber-700 dark:text-amber-400 mt-0.5 shrink-0">[Q I / R.4.1]</span>
+            <span><strong>Recovery Window:</strong> Postsurgical chronic HypoPT is now <strong>&gt;12 months</strong>; late recovery still occurs — measure <strong>PTH annually</strong> as appropriate. Parathyroid allotransplantation not recommended.</span>
+          </div>
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-red-700 dark:text-red-400 mt-0.5 shrink-0">[R.1.1 / R.2.1]</span>
+            <span><strong>Avoid Over-Treatment:</strong> Always correct hypomagnesaemia first (functional HypoPT). Aim for low-normal Ca (avoid high-normal Ca, which drives hypercalciuria &amp; CKD).</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 2: FIG 1 — CALCIUM SPECTRUM & SECONDARY BIOCHEMICAL GOALS   -->
+      <!-- =================================================================== -->
+      <section id="calcium-spectrum" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 1</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Calcium Treatment Thresholds &amp; Biochemical Goals <span class="font-normal text-slate-500 text-xs">(R.2.1–2.6, R.3.1–3.2)</span></h2>
+          </div>
+          <span class="text-[10.5px] sm:text-[11px] font-mono text-slate-500">Dual Units: mmol/L (mg/dL)</span>
+        </div>
+
+        <div class="p-4 sm:p-5 space-y-5">
+          <!-- Legend -->
+          <div class="flex flex-wrap items-center gap-x-3.5 gap-y-1.5 text-[10.5px] sm:text-[11px] text-slate-600 dark:text-slate-300">
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-2.5 bg-red-700/95 rounded-xs inline-block"></span>Acute / Urgent Rx</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-2.5 bg-orange-600/90 rounded-xs inline-block"></span>Mandatory Oral Rx (R.3.1)</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-2.5 bg-emerald-600/90 rounded-xs inline-block"></span>ESE Target Window (R.2.1)</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-2.5 bg-hatch-amber border border-amber-500 rounded-xs inline-block"></span>Upper Normal (↑uCa Risk)</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-2.5 bg-red-800/90 rounded-xs inline-block"></span>Hypercalcaemia</span>
+          </div>
+
+          <!-- Calcium Spectrum Bars (Fits 100% phone width) -->
+          <div class="space-y-4 text-xs num">
+            <!-- Bar 1: Albumin-Adjusted Total Calcium (Scale 1.60 to 2.80 = 1.20 mmol/L) -->
+            <!-- 1.80 = 16.7%, 2.00 = 33.3%, 2.25 = 54.2%, 2.55 = 79.2%, 2.80 = 100% -->
+            <div class="flex flex-col sm:grid sm:grid-cols-12 gap-1 sm:gap-3 sm:items-center">
+              <div class="sm:col-span-3 flex items-baseline justify-between sm:block gap-2">
+                <div>
+                  <div class="font-semibold text-slate-900 dark:text-white leading-tight">Albumin-Adjusted Ca²⁺</div>
+                  <div class="text-[10px] sm:text-[10.5px] text-slate-500 font-mono">mmol/L (×4 = mg/dL)</div>
+                </div>
+                <span class="sm:hidden font-mono text-[9.5px] font-bold px-1.5 py-0.5 rounded-xs bg-red-100 dark:bg-red-950/70 text-red-800 dark:text-red-300 border border-red-200 dark:border-red-900 shrink-0">&lt;1.8 / Symp → IV</span>
+              </div>
+              <div class="sm:col-span-9">
+                <div class="relative h-7 flex rounded-xs overflow-hidden border border-slate-300 dark:border-slate-700">
+                  <div class="h-full bg-red-700/95 text-white flex items-center justify-center font-mono text-[9px] sm:text-[10px] font-semibold" style="width: 16.7%">&lt;1.8</div>
+                  <div class="h-full bg-orange-600/90 border-l border-white/50 text-white flex items-center justify-center font-mono text-[9px] sm:text-[10px] font-semibold" style="width: 16.6%">1.8–2.0</div>
+                  <div class="h-full bg-emerald-600/90 border-l-2 border-white text-white flex items-center justify-center font-mono text-[9.5px] sm:text-[10.5px] font-bold" style="width: 20.9%">TARGET</div>
+                  <div class="h-full bg-hatch-amber border-l border-amber-600/60 text-amber-950 dark:text-amber-200 flex items-center justify-center font-mono text-[9px] sm:text-[10px] font-semibold" style="width: 25%">Upper-N <span class="hidden sm:inline ml-1">(Avoid)</span></div>
+                  <div class="h-full bg-red-800/90 border-l-2 border-white text-white flex items-center justify-center font-mono text-[9px] sm:text-[10px] font-semibold" style="width: 20.8%">&gt;2.55</div>
+                </div>
+                <div class="relative h-4 mt-0.5 text-[9.5px] sm:text-[10px] font-mono text-slate-500">
+                  <span class="absolute left-0">1.6</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-red-700 dark:text-red-400" style="left: 33.3%">2.0 (8.0)</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-emerald-700 dark:text-emerald-400" style="left: 54.2%">2.25</span>
+                  <span class="absolute -translate-x-1/2" style="left: 79.2%">2.55</span>
+                  <span class="absolute right-0">2.8+</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bar 2: Ionised Calcium (iCa2+) (Scale 0.80 to 1.45 = 0.65 mmol/L) -->
+            <!-- 0.90 = 15.4%, 1.00 = 30.8%, 1.15 = 53.8%, 1.32 = 80.0%, 1.45 = 100% -->
+            <div class="flex flex-col sm:grid sm:grid-cols-12 gap-1 sm:gap-3 sm:items-center">
+              <div class="sm:col-span-3">
+                <div class="font-semibold text-slate-900 dark:text-white leading-tight">Ionised Calcium (iCa²⁺)</div>
+                <div class="text-[10px] sm:text-[10.5px] text-slate-500 font-mono">mmol/L (preferred in preg.)</div>
+              </div>
+              <div class="sm:col-span-9">
+                <div class="relative h-7 flex rounded-xs overflow-hidden border border-slate-300 dark:border-slate-700">
+                  <div class="h-full bg-red-700/95 text-white flex items-center justify-center font-mono text-[9px] sm:text-[10px] font-semibold" style="width: 15.4%">&lt;0.9</div>
+                  <div class="h-full bg-orange-600/90 border-l border-white/50 text-white flex items-center justify-center font-mono text-[9px] sm:text-[10px] font-semibold" style="width: 15.4%">&lt;1.0</div>
+                  <div class="h-full bg-emerald-600/90 border-l-2 border-white text-white flex items-center justify-center font-mono text-[9.5px] sm:text-[10.5px] font-bold" style="width: 23.0%">1.00–1.15</div>
+                  <div class="h-full bg-hatch-amber border-l border-amber-600/60 text-amber-950 dark:text-amber-200 flex items-center justify-center font-mono text-[9px] sm:text-[10px] font-semibold" style="width: 26.2%">Upper-N</div>
+                  <div class="h-full bg-red-800/90 border-l-2 border-white text-white flex items-center justify-center font-mono text-[9px] sm:text-[10px] font-semibold" style="width: 20.0%">&gt;1.32</div>
+                </div>
+                <div class="relative h-4 mt-0.5 text-[9.5px] sm:text-[10px] font-mono text-slate-500">
+                  <span class="absolute left-0">0.80</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-red-700 dark:text-red-400" style="left: 30.8%">1.00</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-emerald-700 dark:text-emerald-400" style="left: 53.8%">1.15</span>
+                  <span class="absolute -translate-x-1/2" style="left: 80%">1.32</span>
+                  <span class="absolute right-0">1.45+</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Secondary Biochemical Targets Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 pt-3 border-t border-slate-200 dark:border-slate-800 text-xs num">
+            <div class="p-2.5 rounded-xs border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/50">
+              <div class="text-[10px] font-mono uppercase text-slate-500">24h Urine Calcium [R.2.3]</div>
+              <div class="font-mono font-bold text-ink-900 dark:text-sky-300 mt-0.5">&lt;7.5M / &lt;6.25F mmol</div>
+              <div class="text-[10px] text-slate-500 mt-0.5">&lt;300M / &lt;250F mg or ≤0.1 mmol/kg</div>
+            </div>
+            <div class="p-2.5 rounded-xs border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/50">
+              <div class="text-[10px] font-mono uppercase text-slate-500">Serum Phosphate [R.2.4]</div>
+              <div class="font-mono font-bold text-ink-900 dark:text-sky-300 mt-0.5">Within Ref Range</div>
+              <div class="text-[10px] text-slate-500 mt-0.5">Keep Ca×PO₄ &lt;4.4 mM² (&lt;55 mg²/dL²)</div>
+            </div>
+            <div class="p-2.5 rounded-xs border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/50">
+              <div class="text-[10px] font-mono uppercase text-slate-500">Serum Magnesium [R.2.5]</div>
+              <div class="font-mono font-bold text-ink-900 dark:text-sky-300 mt-0.5">Within Ref Range</div>
+              <div class="text-[10px] text-slate-500 mt-0.5">Correct ↓Mg²⁺ before diagnosing HypoPT</div>
+            </div>
+            <div class="p-2.5 rounded-xs border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/50">
+              <div class="text-[10px] font-mono uppercase text-slate-500">25(OH) Vitamin D [R.2.6]</div>
+              <div class="font-mono font-bold text-ink-900 dark:text-sky-300 mt-0.5">≥ 75 nmol/L (&gt;30 ng)</div>
+              <div class="text-[10px] text-slate-500 mt-0.5">Supplement 800–2000 IU/d [R.3.9]</div>
+            </div>
+          </div>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">
+            <strong>Asymptomatic Trial (R.3.2, GCP):</strong> Even if apparently asymptomatic with adjusted Ca between <strong>2.00 mmol/L and LLN</strong>, offer a treatment trial (reassess at 6–12 mo) as subtle fatigue, brain fog, or mood symptoms often improve.
+          </p>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 3: FIG 2 — CHRONIC HYPOPT TREATMENT FLOWCHART (R.3)         -->
+      <!-- =================================================================== -->
+      <section id="algorithm" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 2</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Chronic Hypoparathyroidism Treatment Algorithm <span class="font-normal text-slate-500 text-xs">(R.1–R.3)</span></h2>
+          </div>
+          <!-- Touch-friendly Highlight Tabs -->
+          <div class="no-print flex flex-wrap items-center gap-1 text-[11px]">
+            <span class="text-slate-400 mr-1 hidden sm:inline">Highlight:</span>
+            <button onclick="highlightPath('all')" data-path="all" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-ink-900 bg-ink-900 text-white font-medium">All</button>
+            <button onclick="highlightPath('conv')" data-path="conv" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">1st-Line</button>
+            <button onclick="highlightPath('uca')" data-path="uca" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">↑Urine Ca</button>
+            <button onclick="highlightPath('po4')" data-path="po4" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">↑PO₄ / ↓Mg</button>
+            <button onclick="highlightPath('pth')" data-path="pth" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">PTH Rx</button>
+          </div>
+        </div>
+
+        <div class="p-4 sm:p-5">
+          <div class="flex flex-col items-center gap-0">
+            <!-- Step 1: Root Box -->
+            <div class="w-full md:max-w-2xl bg-ink-900 text-white rounded-xs px-4 sm:px-5 py-2.5 text-center">
+              <div class="text-[10px] font-mono uppercase tracking-wider text-sky-200">Foundation — Confirmed Chronic HypoPT (R.1.1, R.2.1–2.2)</div>
+              <div class="text-xs font-semibold mt-0.5 leading-snug">Low Ca²⁺ + Low/Normal PTH (&gt;12 mo post-op, or nonsurgical + Genetic Screen) · Exclude ↓Mg²⁺ · Patient Education Card</div>
+            </div>
+
+            <!-- Acute Emergency Side Note Connector -->
+            <div class="w-full md:max-w-2xl flex flex-col md:flex-row items-center justify-center relative py-2 gap-1.5">
+              <div class="w-px h-4 md:h-5 bg-slate-400 dark:bg-slate-600"></div>
+              <div class="w-full md:w-auto md:absolute md:right-0 md:top-1/2 md:-translate-y-1/2 bg-red-50 dark:bg-red-950/60 border border-red-300 dark:border-red-800 px-2.5 py-1.5 md:py-1 rounded-xs text-[10.5px] text-center md:text-left text-red-900 dark:text-red-200">
+                <strong>Tetany / Seizures / ↑QTc / Ca &lt;1.8?</strong> → IV Ca Gluconate + ECG
+              </div>
+              <div class="md:hidden text-[10px] font-mono uppercase tracking-wider text-slate-400 pt-1">Select active management pathway ↓</div>
+            </div>
+
+            <!-- Horizontal Distribution Bracket (Desktop only) -->
+            <div class="hidden md:block print:block w-[88%] h-3 border-t border-l border-r border-slate-400 dark:border-slate-600"></div>
+
+            <!-- 4 Parallel Branch Nodes -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 print:grid-cols-4 gap-2.5 md:gap-3 w-full">
+              <!-- Branch 1: Conventional First-Line -->
+              <div id="branch-conv" class="algo-branch border border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-emerald-800 dark:text-emerald-300 pb-1.5 mb-2 border-b border-emerald-200 dark:border-emerald-900">1. Conventional 1st-Line</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">Active Vit D + Dietary Ca</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• <strong>Alfacalcidol</strong> (0.5–4 µg OD) or <strong>Calcitriol</strong> (0.25–2 µg OD–BD)</li>
+                    <li>• Diet Ca <strong>800–1000 mg/d</strong> + split Ca supp if &gt;500 mg</li>
+                    <li>• Native <strong>Vit D 800–2000 IU/d</strong></li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-emerald-200/70 dark:border-emerald-900/60 text-[10px] font-mono text-slate-500">Check labs q1–2w post Δ</div>
+              </div>
+
+              <!-- Branch 2: Hypercalciuria -->
+              <div id="branch-uca" class="algo-branch border border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-amber-800 dark:text-amber-300 pb-1.5 mb-2 border-b border-amber-200 dark:border-amber-900">2. Hypercalciuria (R.3.6)</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">Reduce Filtered Ca Load</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• ↓ Ca supp &amp;/or active Vit D (aim low-normal serum Ca)</li>
+                    <li>• Low salt: <strong>&lt;6 g NaCl</strong> (&lt;2.4 g Na/d)</li>
+                    <li>• Add <strong>Thiazide diuretic</strong> (watch K⁺/Mg²⁺/BP)</li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-amber-200/70 dark:border-amber-900/60 text-[10px] font-mono text-amber-800 dark:text-amber-300">Persistent → PTH Replacement</div>
+              </div>
+
+              <!-- Branch 3: Hyperphosphataemia & Hypomagnesaemia -->
+              <div id="branch-po4" class="algo-branch border border-slate-300 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/40 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-slate-600 dark:text-slate-300 pb-1.5 mb-2 border-b border-slate-200 dark:border-slate-700">3. ↑PO₄ &amp; ↓Mg²⁺ (R.3.7–8)</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">Diet, Binders &amp; Repletion</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• <strong>↑PO₄:</strong> Low-PO₄ diet (cut colas/processed food); give Ca <em>with meals</em> as binder; adjust active Vit D</li>
+                    <li>• <strong>↓Mg²⁺:</strong> Oral Mg salts; review PPIs &amp; diuretics</li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-slate-200 dark:border-slate-700 text-[10px] font-mono text-slate-500">Refractory ↑PO₄ → PTH Rx</div>
+              </div>
+
+              <!-- Branch 4: PTH Replacement Therapy -->
+              <div id="branch-pth" class="algo-branch border border-sky-300 dark:border-sky-800 bg-sky-50/40 dark:bg-sky-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-sky-800 dark:text-sky-300 pb-1.5 mb-2 border-b border-sky-200 dark:border-sky-900">4. PTH Replacement (R.3.5)</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">Palopegteriparatide [⊕⊕○○]</div>
+                  <p class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">If optimised conventional Rx fails: Ca swings/symptoms, ↓QoL, eGFR &lt;60, hypercalciuria, or hyperPO₄.</p>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-sky-200/70 dark:border-sky-900/60 text-[10px] font-mono text-sky-800 dark:text-sky-300">Wean active Vit D &amp; Ca supp</div>
+              </div>
+            </div>
+
+            <!-- Converging Bracket -->
+            <div class="hidden md:block print:block w-[88%] h-3 border-b border-l border-r border-slate-400 dark:border-slate-600"></div>
+            <div class="w-px h-4 md:h-3 bg-slate-400 dark:bg-slate-600"></div>
+
+            <!-- Step 2: Re-evaluation & Maintenance Bar -->
+            <div class="w-full md:max-w-3xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 rounded-xs px-4 py-2.5 flex flex-col md:flex-row md:items-center justify-between gap-1 md:gap-2 text-[11.5px]">
+              <div>
+                <span class="font-mono text-[10px] font-bold uppercase text-ink-700 dark:text-sky-400 mr-1.5">Follow-Up Gate</span>
+                <strong class="text-slate-900 dark:text-white">Stable conventional:</strong> Labs q3–6m, 24h uCa q1–2y, PTH q1y. <strong class="text-slate-900 dark:text-white">PTH therapy:</strong> Evaluate clinical/biochemical effect at <strong>6–12 months</strong> (R.3.5.3).
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 4: FIG 3 — PHARMACOKINETICS & DOSING MATRIX (ESE TABLE 3)   -->
+      <!-- =================================================================== -->
+      <section id="vitd-kinetics" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 3</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Therapeutic Agents: Dosing, Onset &amp; Toxicity Offset <span class="font-normal text-slate-500 text-xs">(ESE Table 3 &amp; R.3)</span></h2>
+          </div>
+          <div class="flex items-center gap-3 text-[10.5px] text-slate-600 dark:text-slate-300">
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 bg-ink-700 dark:bg-sky-500 rounded-xs"></span>Onset</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 bg-amber-500 rounded-xs"></span>Offset (Washout)</span>
+          </div>
+        </div>
+
+        <!-- Mobile-First Stacked Agent Cards (Zero horizontal scroll) -->
+        <div id="kinetics-mobile" class="md:hidden print:hidden divide-y divide-slate-200 dark:divide-slate-800"></div>
+
+        <!-- Desktop Editorial Kinetics Table -->
+        <div class="hidden md:block print:block overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse num min-w-[780px]">
+            <thead class="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-700 text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <tr>
+                <th class="py-2.5 px-4 font-semibold w-48">Agent / Class</th>
+                <th class="py-2.5 px-3 font-semibold w-40">Typical Adult Dose</th>
+                <th class="py-2.5 px-3 font-semibold w-44">
+                  <div>Onset vs Offset (Days, log-feel)</div>
+                  <div class="flex justify-between font-mono text-[9px] text-slate-400 font-normal mt-0.5"><span>1d</span><span>3d</span><span>7d</span><span>21d</span><span>75d</span></div>
+                </th>
+                <th class="py-2.5 px-3 font-semibold">Clinical Role &amp; Prescribing Pearls</th>
+              </tr>
+            </thead>
+            <tbody id="kinetics-body" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 5: FIG 4 — PTH CANDIDACY & COMPLICATION MANAGEMENT          -->
+      <!-- =================================================================== -->
+      <section id="pth-candidacy" class="scroll-mt-16 grid lg:grid-cols-2 gap-5">
+        <!-- Fig 4A: 5 ESE Criteria for PTH Replacement Therapy (R.3.5.2) -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 4A</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white">PTH Replacement Criteria <span class="text-xs font-normal text-slate-500">(R.3.5.2)</span></h2>
+            </div>
+            <span class="font-mono text-[10.5px] font-bold text-sky-800 dark:text-sky-300">≥1 Criterion [⊕⊕○○]</span>
+          </div>
+          <div class="p-4 space-y-2.5 text-xs flex-1 flex flex-col justify-between">
+            <div class="space-y-2">
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">Consider PTH replacement (e.g., <strong>palopegteriparatide</strong>) if ANY of the following persist despite optimised active vitamin D &amp; calcium:</p>
+              <div class="p-2.5 rounded-xs border border-sky-200 dark:border-sky-900 bg-sky-50/40 dark:bg-sky-950/25 flex items-start gap-2.5">
+                <span class="font-mono text-[10px] font-bold text-sky-800 dark:text-sky-300 mt-0.5 shrink-0">01</span>
+                <div><strong class="text-slate-900 dark:text-white">Unstable Calcium / Symptoms:</strong> Frequent fluctuations in serum Ca²⁺ or recurrent symptomatic hypocalcaemia.</div>
+              </div>
+              <div class="p-2.5 rounded-xs border border-sky-200 dark:border-sky-900 bg-sky-50/40 dark:bg-sky-950/25 flex items-start gap-2.5">
+                <span class="font-mono text-[10px] font-bold text-sky-800 dark:text-sky-300 mt-0.5 shrink-0">02</span>
+                <div><strong class="text-slate-900 dark:text-white">Impaired Quality of Life:</strong> Persistent fatigue, neurocognitive ("brain fog"), or mood burden attributable to chronic HypoPT.</div>
+              </div>
+              <div class="p-2.5 rounded-xs border border-sky-200 dark:border-sky-900 bg-sky-50/40 dark:bg-sky-950/25 flex items-start gap-2.5">
+                <span class="font-mono text-[10px] font-bold text-sky-800 dark:text-sky-300 mt-0.5 shrink-0">03</span>
+                <div><strong class="text-slate-900 dark:text-white">Reduced Renal Function:</strong> <span class="font-mono font-bold text-ink-900 dark:text-sky-300">eGFR &lt; 60 mL/min/1.73m²</span> (chronic kidney disease / nephrolithiasis risk).</div>
+              </div>
+              <div class="p-2.5 rounded-xs border border-sky-200 dark:border-sky-900 bg-sky-50/40 dark:bg-sky-950/25 flex items-start gap-2.5">
+                <span class="font-mono text-[10px] font-bold text-sky-800 dark:text-sky-300 mt-0.5 shrink-0">04</span>
+                <div><strong class="text-slate-900 dark:text-white">Hypercalciuria:</strong> <span class="font-mono">&gt;7.5 mmol/24h</span> (300 mg) in men, <span class="font-mono">&gt;6.25 mmol/24h</span> (250 mg) in women, or <span class="font-mono">&gt;0.1 mmol/kg/24h</span> (4 mg/kg).</div>
+              </div>
+              <div class="p-2.5 rounded-xs border border-sky-200 dark:border-sky-900 bg-sky-50/40 dark:bg-sky-950/25 flex items-start gap-2.5">
+                <span class="font-mono text-[10px] font-bold text-sky-800 dark:text-sky-300 mt-0.5 shrink-0">05</span>
+                <div><strong class="text-slate-900 dark:text-white">Hyperphosphataemia:</strong> Serum phosphate persistently above reference range despite dietary &amp; binder adjustments.</div>
+              </div>
+            </div>
+            <div class="px-3 py-2 rounded-xs bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-[10.5px] text-slate-600 dark:text-slate-300">
+              <strong>Titration Goal (R.3.5.1 &amp; R.3.5.3):</strong> Titrate to sustain target Ca <em>without</em> concurrent active vit D or calcium supplements. Reassess clinical &amp; biochemical response at <strong>6–12 months</strong>. <em>Not for pseudohypoparathyroidism (PTH resistance).</em>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fig 4B: Complication Troubleshooting & High-Risk Drug Interactions -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 4B</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white">Complications &amp; Drug Pitfalls <span class="text-xs font-normal text-slate-500">(R.3.6–3.8)</span></h2>
+            </div>
+            <span class="font-mono text-[10.5px] text-amber-700 dark:text-amber-400 font-semibold">Clinical Pitfalls</span>
+          </div>
+          <div class="divide-y divide-slate-100 dark:divide-slate-800 text-xs flex-1">
+            <div class="p-3.5">
+              <div class="font-mono text-[10px] font-bold uppercase text-amber-800 dark:text-amber-300 mb-1">Hypercalciuria Step-Ladder (R.3.6)</div>
+              <p class="text-[11px] text-slate-700 dark:text-slate-300 leading-relaxed">
+                1) Lower Ca supplements &amp;/or active vitamin D to avoid upper-normal serum Ca. 2) Restrict dietary sodium (<strong>&lt;6 g NaCl / &lt;2.4 g Na/day</strong>). 3) Add a <strong>thiazide diuretic</strong> (e.g., HCTZ 25–50 mg or chlorthalidone; monitor K⁺, Mg²⁺, Na⁺, BP). 4) Escalate to <strong>PTH replacement</strong> if refractory.
+              </p>
+            </div>
+            <div class="p-3.5">
+              <div class="font-mono text-[10px] font-bold uppercase text-slate-600 dark:text-slate-300 mb-1">Calcium Salt Choice &amp; Absorption (R.3.4)</div>
+              <p class="text-[11px] text-slate-700 dark:text-slate-300 leading-relaxed">
+                <strong>Calcium carbonate</strong> (40% elemental) is cheaper &amp; binds PO₄ well, but requires gastric acid (take <em>with meals</em>). Switch to <strong>calcium citrate</strong> (21% elemental) in patients on <strong>PPIs</strong>, achlorhydria, or with renal stones (citrate inhibits stone formation). Always split doses <strong>&gt;500 mg/day</strong>.
+              </p>
+            </div>
+            <div class="p-3.5">
+              <div class="font-mono text-[10px] font-bold uppercase text-red-700 dark:text-red-400 mb-1">High-Risk Co-Medication Alerts</div>
+              <ul class="text-[11px] text-slate-700 dark:text-slate-300 space-y-1 leading-snug">
+                <li>• <strong>Loop diuretics (furosemide):</strong> Increase calciuria &amp; precipitate hypocalcaemia — avoid unless essential.</li>
+                <li>• <strong>PPIs:</strong> Cause hypomagnesaemia &amp; ↓ CaCO₃ absorption (switch to citrate or deprescribe PPI).</li>
+                <li>• <strong>Potent antiresorptives (denosumab / IV zoledronate):</strong> High risk of severe, protracted hypocalcaemia — specialist oversight required.</li>
+                <li>• <strong>Glucocorticoids / Levothyroxine:</strong> Steroids blunt intestinal Ca absorption; separate oral Ca from levothyroxine by ≥4 hours.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 6: FIG 5 — PREGNANCY, LACTATION & ADH / GENETICS (R.1, R.5) -->
+      <!-- =================================================================== -->
+      <section id="special-groups" class="scroll-mt-16 grid lg:grid-cols-2 gap-5">
+        <!-- Fig 5A: Pregnancy & Breastfeeding Protocol (R.5.2–R.5.5) -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 5A</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white">Pregnancy &amp; Lactation Protocol <span class="text-xs font-normal text-slate-500">(R.5.2–5.5)</span></h2>
+            </div>
+            <span class="font-mono text-[10.5px] font-bold text-emerald-700 dark:text-emerald-400">Prefer iCa²⁺</span>
+          </div>
+          <div class="p-4 space-y-3 text-xs num flex-1">
+            <!-- 3-Phase Timeline Strip -->
+            <div class="grid grid-cols-3 gap-1.5 text-center">
+              <div class="p-2 rounded-xs bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800">
+                <div class="font-mono text-[10px] font-bold text-sky-800 dark:text-sky-300">Pregnancy</div>
+                <div class="font-mono font-bold text-xs text-slate-900 dark:text-white mt-0.5">iCa²⁺ q2–3w</div>
+                <div class="text-[9.5px] text-slate-500 mt-0.5 leading-tight">Placental 1,25(OH)₂D may alter dose</div>
+              </div>
+              <div class="p-2 rounded-xs bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-800">
+                <div class="font-mono text-[10px] font-bold text-amber-800 dark:text-amber-300">Lactation</div>
+                <div class="font-mono font-bold text-xs text-slate-900 dark:text-white mt-0.5">iCa²⁺ q1–2w</div>
+                <div class="text-[9.5px] text-slate-500 mt-0.5 leading-tight">Mammary PTHrP → ↑Ca toxicity risk!</div>
+              </div>
+              <div class="p-2 rounded-xs bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-300 dark:border-emerald-800">
+                <div class="font-mono text-[10px] font-bold text-emerald-800 dark:text-emerald-300">Neonate</div>
+                <div class="font-mono font-bold text-xs text-slate-900 dark:text-white mt-0.5">Alert Paeds</div>
+                <div class="text-[9.5px] text-slate-500 mt-0.5 leading-tight">Screen fetal/neonatal Ca &amp; PTH</div>
+              </div>
+            </div>
+
+            <ul class="space-y-1.5 text-[11px] text-slate-700 dark:text-slate-300 leading-snug">
+              <li>• <strong>Mainstay Rx (R.5.2):</strong> Activated vitamin D analogues + calcium supplements; keep iCa²⁺ in low-normal reference range. <em>Stop thiazide diuretics in pregnancy.</em></li>
+              <li>• <strong>PTH Replacement in Pregnancy:</strong> Currently <strong>not recommended</strong> due to insufficient human safety data; only consider individually if refractory to conventional therapy.</li>
+              <li>• <strong>Why iCa²⁺?</strong> Physiological haemodilution lowers serum albumin in pregnancy, making unadjusted total Ca misleading.</li>
+              <li>• <strong>Postpartum / Weaning Trap:</strong> Sudden surge in breast-derived PTHrP during lactation can sharply reduce calcitriol/alfacalcidol needs (risk of acute hypercalcaemia), then needs rebound upon weaning.</li>
+              <li>• <strong>Maternal-Fetal Risk:</strong> Maternal ↓Ca → miscarriage, preterm labour, neonatal secondary hyperPTH; maternal ↑Ca → neonatal hypoparathyroidism.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Fig 5B: ADH1/2 & Nonsurgical Genetic Screening (R.1.2, R.5.1) -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 5B</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white">ADH &amp; Nonsurgical Genetics <span class="text-xs font-normal text-slate-500">(R.1.2, R.5.1)</span></h2>
+            </div>
+            <span class="font-mono text-[10.5px] font-bold text-amber-700 dark:text-amber-400">High Stone Risk</span>
+          </div>
+          <div class="p-4 space-y-3 text-xs flex-1 flex flex-col justify-between">
+            <div class="p-3 rounded-xs border border-amber-300 dark:border-amber-800 bg-amber-50/50 dark:bg-amber-950/30">
+              <div class="font-mono text-[10px] font-bold uppercase text-amber-800 dark:text-amber-300">Autosomal Dominant Hypocalcaemia (ADH1/2 · R.5.1)</div>
+              <p class="text-[11px] text-slate-700 dark:text-slate-300 mt-1 leading-snug">
+                Activating <em>CASR</em> (ADH1) or <em>GNA11</em> (ADH2) mutations lower the renal Ca-sensing set point → <strong>marked hypercalciuria &amp; nephrocalcinosis</strong> even at low-normal serum Ca. Treat <strong>only if symptomatic</strong>, aim for the lowest symptom-free serum Ca (often just below LLN), and monitor urinary Ca closely.
+              </p>
+            </div>
+
+            <div class="border border-slate-200 dark:border-slate-700 rounded-xs overflow-hidden text-[11px]">
+              <div class="px-3 py-1.5 bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-700 font-semibold text-[10px] uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                Genetic Testing Clues in Nonsurgical HypoPT (R.1.2)
+              </div>
+              <div class="divide-y divide-slate-100 dark:divide-slate-800">
+                <div class="px-3 py-1.5 flex justify-between gap-2"><span><strong>APS-1 (<em>AIRE</em>):</strong> Candidiasis, Addison's, autoimmune</span><span class="font-mono text-[10px] text-ink-800 dark:text-sky-300 shrink-0">AR</span></div>
+                <div class="px-3 py-1.5 flex justify-between gap-2"><span><strong>22q11.2 / DiGeorge:</strong> Cardiac, palate, thymic, psych</span><span class="font-mono text-[10px] text-ink-800 dark:text-sky-300 shrink-0">AD/de novo</span></div>
+                <div class="px-3 py-1.5 flex justify-between gap-2"><span><strong>HDR (<em>GATA3</em>):</strong> Sensorineural deafness + renal dysplasia</span><span class="font-mono text-[10px] text-ink-800 dark:text-sky-300 shrink-0">AD</span></div>
+                <div class="px-3 py-1.5 flex justify-between gap-2"><span><strong>Isolated (<em>CASR, GNA11, GCM2, PTH</em>):</strong> Family Hx / &lt;40y</span><span class="font-mono text-[10px] text-ink-800 dark:text-sky-300 shrink-0">Panel</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 7: TABLE 1 — MONITORING SCHEDULE & ACUTE HYPOCALCAEMIA      -->
+      <!-- =================================================================== -->
+      <section id="monitoring" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Tbl 1</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Biochemical &amp; Comorbidity Surveillance Matrix <span class="font-normal text-slate-500 text-xs">(R.4.1–R.4.7)</span></h2>
+          </div>
+        </div>
+
+        <!-- Mobile-First Monitoring List -->
+        <div class="md:hidden print:hidden divide-y divide-slate-100 dark:divide-slate-800 text-xs">
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Post-Dose / Therapy Change (R.4.3)</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-ink-900 text-white shrink-0">q1–2 Wks</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">iCa²⁺ or albumin-adjusted Ca, PO₄, Mg²⁺, Cr/eGFR until stable.</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Stable Routine Biochemistry (R.4.2)</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-sky-100 dark:bg-sky-950 text-sky-900 dark:text-sky-200 border border-sky-200 dark:border-sky-800 shrink-0">q3–6 Mo</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Ca²⁺ (ionised or alb-adj), phosphate, magnesium, creatinine/eGFR (+ 25(OH)D annually).</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Serum PTH &amp; Comorbidities (R.4.1, R.4.6)</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 shrink-0">Annual</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Check PTH q1y for late recovery; review QoL, renal risk, cataracts &amp; neuro symptoms.</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">24-Hour Urinary Calcium (R.4.4)</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 shrink-0">q1–2 Yrs</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">On conventional therapy (more often if hypercalciuria, ADH, or stones). Measure 24h Na⁺/Cr too.</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Renal Imaging (R.4.5)</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-amber-100 dark:bg-amber-950 text-amber-900 dark:text-amber-200 border border-amber-200 dark:border-amber-800 shrink-0">If Indicated</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1"><strong>Not routine:</strong> Perform US/CT if symptoms of kidney stones or rising serum creatinine.</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">BMD / DXA Scan (R.4.7)</span>
+              <span class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded-xs bg-red-100 dark:bg-red-950 text-red-800 dark:text-red-300 border border-red-200 dark:border-red-900 shrink-0">Not Routine</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Advise against routine DXA; BMD is usually normal or elevated in low-turnover HypoPT.</p>
+          </div>
+        </div>
+
+        <!-- Desktop Dot Matrix Table -->
+        <div class="hidden md:block print:block overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse min-w-[600px]">
+            <thead class="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-700 text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <tr>
+                <th class="py-2 px-4 font-semibold w-52">Monitoring Parameter</th>
+                <th class="py-2 px-3 font-semibold text-center w-24">Post Δ</th>
+                <th class="py-2 px-3 font-semibold text-center w-24">q3–6 Mo</th>
+                <th class="py-2 px-3 font-semibold text-center w-24">q1–2 Yrs</th>
+                <th class="py-2 px-4 font-semibold">ESE 2025 Clinical Guidance</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800 text-[11.5px]">
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">iCa²⁺ / Adj. Ca, PO₄, Mg²⁺, eGFR</td>
+                <td class="py-2 px-3 text-center font-mono text-[10px] font-bold text-ink-900 dark:text-sky-300">q1–2 wks</td>
+                <td class="py-2 px-3 text-center font-bold text-ink-900 dark:text-sky-300">●</td>
+                <td class="py-2 px-3 text-center text-slate-300">—</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Core routine biochemistry (R.4.2–4.3). Check 25(OH)D annually (goal ≥75 nmol/L).</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Serum PTH (Recovery Check)</td>
+                <td class="py-2 px-3 text-center text-slate-300">—</td>
+                <td class="py-2 px-3 text-center text-slate-300">—</td>
+                <td class="py-2 px-3 text-center font-mono text-[10px] font-bold text-ink-900 dark:text-sky-300">Annual</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">R.4.1 (2025): Assess endogenous parathyroid function yearly as late recovery can occur.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">24-Hour Urinary Calcium</td>
+                <td class="py-2 px-3 text-center text-slate-500 text-[10px]">If ↑uCa</td>
+                <td class="py-2 px-3 text-center text-slate-300">—</td>
+                <td class="py-2 px-3 text-center font-bold text-ink-900 dark:text-sky-300">●</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">R.4.4: Regular interval on conventional Rx; pair with 24h urine Na⁺ &amp; Cr to verify completeness.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Comorbidities &amp; QoL Review</td>
+                <td class="py-2 px-3 text-center text-slate-300">—</td>
+                <td class="py-2 px-3 text-center text-slate-500 text-[10px]">Symptoms</td>
+                <td class="py-2 px-3 text-center font-mono text-[10px] font-bold text-ink-900 dark:text-sky-300">Annual</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">R.4.6: Assess QoL, hypo/hypercalcaemia symptoms, cataracts, neuropsychiatric &amp; renal status.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Renal Imaging (US / CT)</td>
+                <td class="py-2 px-3 text-center text-slate-300">—</td>
+                <td class="py-2 px-3 text-center text-slate-300">—</td>
+                <td class="py-2 px-3 text-center font-mono text-[10px] font-bold text-amber-700 dark:text-amber-400">PRN Only</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">R.4.5: Recommend <strong>against routine</strong> imaging; perform if stone symptoms or rising creatinine.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Bone Mineral Density (DXA)</td>
+                <td class="py-2 px-3 text-center text-slate-300">—</td>
+                <td class="py-2 px-3 text-center text-slate-300">—</td>
+                <td class="py-2 px-3 text-center font-mono text-[10px] font-bold text-red-700 dark:text-red-400">Avoid</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">R.4.7: Advise against routine DXA monitoring unless other independent osteoporosis risk factors exist.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Collapsible Practical Pearls -->
+        <div class="divide-y divide-slate-200 dark:divide-slate-800 border-t border-slate-200 dark:border-slate-800 text-xs">
+          <details class="group px-4 sm:px-5 py-2.5">
+            <summary class="flex items-center justify-between cursor-pointer font-semibold text-slate-800 dark:text-slate-200">
+              <span>Acute Severe Symptomatic Hypocalcaemia Protocol (Emergency IV Calcium)</span>
+              <svg class="summary-chevron w-3.5 h-3.5 text-slate-400 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <p class="pt-2 pb-1 text-slate-600 dark:text-slate-300 leading-relaxed">
+              For tetany, carpopedal spasm, laryngospasm, seizures, QTc prolongation, or acute Ca &lt;1.80–1.90 mmol/L: administer <strong>10–20 mL of 10% Calcium Gluconate</strong> (90–180 mg elemental Ca) diluted in 50–100 mL 5% dextrose/NS IV slowly over <strong>10–20 minutes</strong> with continuous ECG monitoring (avoid rapid bolus — arrhythmia/digoxin toxicity risk). Follow with a slow infusion (e.g., 0.5–1.5 mg/kg/hr elemental Ca) if symptoms recur, while starting/escalating oral calcitriol/alfacalcidol + oral calcium and correcting <strong>hypomagnesaemia</strong> concurrently.
+            </p>
+          </details>
+          <details class="group px-4 sm:px-5 py-2.5">
+            <summary class="flex items-center justify-between cursor-pointer font-semibold text-slate-800 dark:text-slate-200">
+              <span>Patient Education &amp; Emergency Card Checklist (R.2.2)</span>
+              <svg class="summary-chevron w-3.5 h-3.5 text-slate-400 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <p class="pt-2 pb-1 text-slate-600 dark:text-slate-300 leading-relaxed">
+              Equip every patient with an <strong>ESE HypoPT Emergency Card</strong> and teach recognition of: <strong>Hypocalcaemia</strong> (perioral/acral paraesthesias, muscle cramps, twitching, brain fog, anxiety, bronchospasm/stridor) and <strong>Hypercalcaemia</strong> (thirst, polyuria, nausea, constipation, confusion, fatigue). Counsel on triggers for rapid Ca shifts: gastroenteritis/malabsorption, intense exercise, heat/dehydration, pregnancy/breastfeeding, and new medications (PPIs, loop diuretics, steroids).
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 8: TABLE 2 — ESCALATION & SPECIALIST TRIAGE MATRIX          -->
+      <!-- =================================================================== -->
+      <section id="referrals" class="scroll-mt-16 pb-10">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+          <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-red-700 text-white rounded-xs shrink-0">Tbl 2</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Emergency &amp; Specialist Referral Triage Matrix <span class="font-normal text-slate-500 text-xs">(Care Pathway)</span></h2>
+            </div>
+          </div>
+
+          <div class="divide-y divide-slate-200 dark:divide-slate-800 text-xs">
+            <div class="flex flex-col md:flex-row">
+              <div class="md:w-44 shrink-0 px-4 py-2.5 md:py-3 bg-red-50 dark:bg-red-950/50 border-b md:border-b-0 md:border-r border-red-200 dark:border-red-900 flex md:block items-baseline justify-between gap-2">
+                <div class="font-mono text-[10px] font-bold uppercase text-red-700 dark:text-red-400">Priority 1</div>
+                <div class="font-bold text-red-950 dark:text-red-200 md:mt-0.5">Immediate Hospital / A&amp;E</div>
+              </div>
+              <div class="flex-1 px-4 py-3 text-slate-700 dark:text-slate-200">
+                <ul class="grid sm:grid-cols-2 gap-x-6 gap-y-1.5">
+                  <li>• <strong>Acute Symptomatic Hypocalcaemia:</strong> Tetany, carpopedal spasm, laryngospasm, seizures, or cardiac arrhythmia / prolonged QTc</li>
+                  <li>• <strong>Severe Biochemical Hypocalcaemia:</strong> Adjusted Ca &lt;1.80–1.90 mmol/L or rapid acute fall (e.g., gastroenteritis/malabsorption)</li>
+                  <li>• <strong>Severe Hypercalcaemia:</strong> Vitamin D intoxication (Ca &gt;3.0 mmol/L, AKI, dehydration, confusion)</li>
+                  <li>• <strong>Acute Renal Colic</strong> with obstruction, sepsis, or acute kidney injury</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row">
+              <div class="md:w-44 shrink-0 px-4 py-2.5 md:py-3 bg-amber-50 dark:bg-amber-950/40 border-b md:border-b-0 md:border-r border-amber-200 dark:border-amber-900 flex md:block items-baseline justify-between gap-2">
+                <div class="font-mono text-[10px] font-bold uppercase text-amber-700 dark:text-amber-400">Priority 2</div>
+                <div class="font-bold text-amber-950 dark:text-amber-200 md:mt-0.5">Endocrinology / MDT</div>
+              </div>
+              <div class="flex-1 px-4 py-3 text-slate-700 dark:text-slate-200">
+                <ul class="grid sm:grid-cols-2 gap-x-6 gap-y-1.5">
+                  <li>• <strong>PTH Replacement Evaluation:</strong> Any R.3.5.2 criterion despite optimised conventional Rx (initiate &amp; titrate palopegteriparatide)</li>
+                  <li>• <strong>Pregnancy &amp; Lactation:</strong> Joint Endocrinology + Obstetrics + Neonatology pathway (q2–3w / q1–2w iCa²⁺)</li>
+                  <li>• <strong>Nonsurgical / Genetic HypoPT:</strong> Genetic counselling, ADH1/2 management, or syndromic care (APS-1, 22q11.2, HDR)</li>
+                  <li>• <strong>Refractory Complications:</strong> Progressive CKD (eGFR &lt;60), recurrent nephrolithiasis, malabsorption (bariatric/coeliac), or severe QoL impairment</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row">
+              <div class="md:w-44 shrink-0 px-4 py-2.5 md:py-3 bg-slate-50 dark:bg-slate-800/60 border-b md:border-b-0 md:border-r border-slate-200 dark:border-slate-700 flex md:block items-baseline justify-between gap-2">
+                <div class="font-mono text-[10px] font-bold uppercase text-slate-500">Not Recommended</div>
+                <div class="font-bold text-slate-900 dark:text-white md:mt-0.5">Experimental / Avoid</div>
+              </div>
+              <div class="flex-1 px-4 py-3 text-slate-700 dark:text-slate-200">
+                <strong>Parathyroid Allotransplantation (Q III):</strong> Not recommended for routine treatment of chronic HypoPT due to limited graft longevity and immunosuppression risks.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="mt-5 text-[10.5px] text-slate-500 dark:text-slate-400 flex flex-col sm:flex-row justify-between gap-1 px-1">
+          <span>Source: <em>Revised European Society of Endocrinology Clinical Practice Guideline: Treatment of Chronic Hypoparathyroidism in Adults</em> (Bollerslev J et al., <em>Eur J Endocrinol</em> 2025;193(5):G83–G112; doi:10.1093/ejendo/lvaf222).</span>
+          <span>For licensed clinicians — apply independent judgment &amp; local formulary.</span>
+        </footer>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    // =========================================================================
+    // DATA-DRIVEN CLINICAL KINETICS MATRIX (ESE TABLE 3 + PTH / CA SALTS)
+    // =========================================================================
+
+    // Piecewise scale helper (0 to 100%) mapped cleanly across 1d (12%), 3d (32%), 7d (54%), 21d (78%), 75d (100%)
+    function daysToPct(d) {
+      if (d <= 1) return d * 12;
+      if (d <= 3) return 12 + ((d - 1) / 2) * 20;
+      if (d <= 7) return 32 + ((d - 3) / 4) * 22;
+      if (d <= 21) return 54 + ((d - 7) / 14) * 24;
+      return Math.min(100, 78 + ((d - 21) / 54) * 22);
+    }
+
+    const kineticsData = [
+      {
+        name: 'Calcitriol (1,25(OH)₂D)',
+        tag: '1st-Line Active',
+        dose: '0.25–2.0 µg OD–BD',
+        onsetMin: 1, onsetMax: 2, onsetTxt: '1–2 d',
+        offsetMin: 2, offsetMax: 3, offsetTxt: '2–3 d',
+        pearl: 'Active hormone; shortest toxicity washout (2–3 d). Usually divided BD; ~2× potency of alfacalcidol.'
+      },
+      {
+        name: 'Alfacalcidol (1α(OH)D₃)',
+        tag: '1st-Line Active',
+        dose: '0.5–4.0 µg OD',
+        onsetMin: 1, onsetMax: 2, onsetTxt: '1–2 d',
+        offsetMin: 5, offsetMax: 7, offsetTxt: '5–7 d',
+        pearl: 'Rapid hepatic 25-hydroxylation to calcitriol. Convenient once-daily dosing; moderate washout.'
+      },
+      {
+        name: 'Dihydrotachysterol',
+        tag: 'Alt Active',
+        dose: '0.3–1.0 mg OD',
+        onsetMin: 4, onsetMax: 7, onsetTxt: '4–7 d',
+        offsetMin: 7, offsetMax: 21, offsetTxt: '7–21 d',
+        pearl: 'Hepatic activation; slower onset & longer offset than calcitriol/alfacalcidol. Less commonly used.'
+      },
+      {
+        name: 'Cholecalciferol (Vit D₃)*',
+        tag: 'Supraphys / Replete',
+        dose: '25k–200k IU/d (fallback) · 800–2000 IU/d (replete)',
+        onsetMin: 10, onsetMax: 14, onsetTxt: '10–14 d',
+        offsetMin: 14, offsetMax: 75, offsetTxt: '14–75 d',
+        pearl: 'R.3.3.2: Supraphysiological fallback ONLY if active analogues unavailable (prolonged hypercalcaemia risk!). R.3.9: 800–2000 IU/d routinely to keep 25(OH)D ≥75 nM.'
+      },
+      {
+        name: 'Palopegteriparatide',
+        tag: 'PTH Replacement',
+        dose: 'SC OD (start 18 µg/d; titrate 6–60 µg)',
+        onsetMin: 1, onsetMax: 2, onsetTxt: 'Hrs–1 d',
+        offsetMin: 2, offsetMax: 4, offsetTxt: '~60h t½',
+        pearl: 'Sustained-release PTH(1–34) prodrug (EMA/FDA approved). Restores physiological Ca/PO₄/uCa; wean active vit D & Ca supplements (R.3.5.1).'
+      },
+      {
+        name: 'Oral Calcium Salts',
+        tag: 'Adjunct / Binder',
+        dose: 'Split if >500 mg/d elem. Ca',
+        onsetMin: 0.2, onsetMax: 0.5, onsetTxt: '<1 d',
+        offsetMin: 0.5, offsetMax: 1, offsetTxt: '<1 d',
+        pearl: 'Carbonate (40% elem., take w/ meals; also binds PO₄) vs Citrate (21% elem., preferred w/ PPIs, achlorhydria, or kidney stones). Aim 800–1000 mg/d dietary Ca first.'
+      }
+    ];
+
+    function renderKineticsMatrix() {
+      const tbody = document.getElementById('kinetics-body');
+      const mobile = document.getElementById('kinetics-mobile');
+      if (!tbody || !mobile) return;
+
+      const buildBars = item => {
+        const onL = daysToPct(item.onsetMin);
+        const onW = Math.max(daysToPct(item.onsetMax) - onL, 5);
+        const offL = daysToPct(item.offsetMin);
+        const offW = Math.max(daysToPct(item.offsetMax) - offL, 6);
+        return { onL, onW, offL, offW };
+      };
+
+      const tagCls = tag => {
+        if (tag.includes('1st-Line')) return 'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-200 dark:border-emerald-900 text-emerald-700 dark:text-emerald-300';
+        if (tag.includes('PTH')) return 'bg-sky-50 dark:bg-sky-950/60 border-sky-200 dark:border-sky-900 text-sky-700 dark:text-sky-300';
+        if (tag.includes('Supraphys')) return 'bg-amber-50 dark:bg-amber-950/60 border-amber-200 dark:border-amber-900 text-amber-800 dark:text-amber-300';
+        return 'bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300';
+      };
+
+      tbody.innerHTML = kineticsData.map(item => {
+        const { onL, onW, offL, offW } = buildBars(item);
+        return `
+          <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+            <td class="py-2.5 px-4">
+              <div class="font-semibold text-slate-900 dark:text-white leading-tight">${item.name}</div>
+              <span class="inline-block mt-1 px-1.5 py-0.5 rounded-xs border font-mono text-[9.5px] font-semibold ${tagCls(item.tag)}">${item.tag}</span>
+            </td>
+            <td class="py-2.5 px-3 font-mono text-[11px] font-medium text-slate-800 dark:text-slate-200">${item.dose}</td>
+            <td class="py-2.5 px-3">
+              <div class="space-y-1">
+                <div class="relative h-2.5 bg-slate-100 dark:bg-slate-800 rounded-xs border border-slate-200 dark:border-slate-700" title="Onset: ${item.onsetTxt}">
+                  <div class="absolute top-0 bottom-0 bg-ink-700 dark:bg-sky-500 rounded-xs" style="left:${onL}%; width:${onW}%"></div>
+                </div>
+                <div class="relative h-2.5 bg-slate-100 dark:bg-slate-800 rounded-xs border border-slate-200 dark:border-slate-700" title="Offset: ${item.offsetTxt}">
+                  <div class="absolute top-0 bottom-0 bg-amber-500 rounded-xs" style="left:${offL}%; width:${offW}%"></div>
+                </div>
+              </div>
+              <div class="flex justify-between font-mono text-[9.5px] text-slate-500 mt-1">
+                <span>On: ${item.onsetTxt}</span>
+                <span>Off: ${item.offsetTxt}</span>
+              </div>
+            </td>
+            <td class="py-2.5 px-3 text-[11px] text-slate-600 dark:text-slate-300 leading-snug">${item.pearl}</td>
+          </tr>
+        `;
+      }).join('');
+
+      mobile.innerHTML = kineticsData.map(item => {
+        const { onL, onW, offL, offW } = buildBars(item);
+        return `
+          <div class="px-4 py-3 space-y-2 text-xs num">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="font-semibold text-slate-900 dark:text-white leading-tight">${item.name}</div>
+                <div class="text-[10.5px] font-mono text-slate-600 dark:text-slate-300 mt-0.5">${item.dose}</div>
+              </div>
+              <span class="px-1.5 py-0.5 rounded-xs border font-mono text-[9.5px] font-semibold shrink-0 ${tagCls(item.tag)}">${item.tag}</span>
+            </div>
+            <div class="space-y-1 pt-0.5">
+              <div class="flex justify-between font-mono text-[9.5px] text-slate-500">
+                <span>Onset: <strong class="text-ink-900 dark:text-sky-300">${item.onsetTxt}</strong></span>
+                <span>Offset: <strong class="text-amber-700 dark:text-amber-400">${item.offsetTxt}</strong></span>
+              </div>
+              <div class="relative h-2 bg-slate-100 dark:bg-slate-800 rounded-xs border border-slate-200 dark:border-slate-700">
+                <div class="absolute top-0 bottom-0 bg-ink-700 dark:bg-sky-500 rounded-xs" style="left:${onL}%; width:${onW}%"></div>
+              </div>
+              <div class="relative h-2 bg-slate-100 dark:bg-slate-800 rounded-xs border border-slate-200 dark:border-slate-700">
+                <div class="absolute top-0 bottom-0 bg-amber-500 rounded-xs" style="left:${offL}%; width:${offW}%"></div>
+              </div>
+              <div class="flex justify-between font-mono text-[8.5px] text-slate-400"><span>1d</span><span>3d</span><span>7d</span><span>21d</span><span>75d</span></div>
+            </div>
+            <p class="text-[10.5px] text-slate-600 dark:text-slate-300 leading-snug">${item.pearl}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // PATHWAY HIGHLIGHTING, QUICK SEARCH, MODAL, THEME, MOBILE NAV & SCROLLSPY
+    // =========================================================================
+    const searchIndex = [
+      { title: 'Core Biochemical Targets & 2025 Revisions', tag: 'R.2 / R.3', anchor: '#targets', kw: '12 months low normal 7.5 6.25 75 nmol 800 2000 iu palopegteriparatide allotransplantation' },
+      { title: 'Fig 1: Calcium Thresholds & Secondary Labs', tag: 'R.2–R.3', anchor: '#calcium-spectrum', kw: '2.0 8.0 1.00 ionised adjusted asymptomatic trial phosphate magnesium 25ohd' },
+      { title: 'Fig 2: Chronic HypoPT Treatment Algorithm', tag: 'R.1–R.3', anchor: '#algorithm', kw: 'conventional alfacalcidol calcitriol hypercalciuria thiazide hyperphosphataemia pth replacement' },
+      { title: 'Fig 3: Vitamin D Kinetics, Ca Salts & Palopeg', tag: 'Table 3', anchor: '#vitd-kinetics', kw: 'calcitriol alfacalcidol dihydrotachysterol cholecalciferol onset offset washout carbonate citrate ppi palopegteriparatide 18' },
+      { title: 'Fig 4A & 4B: PTH Criteria & Drug Pitfalls', tag: 'R.3.5–8', anchor: '#pth-candidacy', kw: 'egfr 60 qol hypercalciuria 6g salt thiazide loop furosemide denosumab levothyroxine' },
+      { title: 'Fig 5A & 5B: Pregnancy, Lactation & ADH/Genetics', tag: 'R.1.2 / R.5', anchor: '#special-groups', kw: 'pregnancy breastfeeding lactation pthrp neonatologist adh1 casr gna11 aire aps1 digeorge 22q11 gata3 hdr' },
+      { title: 'Table 1: Surveillance Schedule & IV Ca Protocol', tag: 'R.4', anchor: '#monitoring', kw: 'monitoring 1-2 weeks 3-6 months pth annual 24h urine renal ultrasound dxa acute tetany gluconate emergency card' },
+      { title: 'Table 2: Emergency & Specialist Referral Matrix', tag: 'Triage', anchor: '#referrals', kw: 'a&e tetany laryngospasm qtc hypercalcaemia endocrinology allotransplantation' }
+    ];
+
+    function highlightPath(path) {
+      document.querySelectorAll('.path-tab').forEach(btn => {
+        const active = btn.dataset.path === path;
+        btn.classList.toggle('bg-ink-900', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('border-ink-900', active);
+        btn.classList.toggle('font-medium', active);
+        btn.classList.toggle('border-slate-300', !active);
+        btn.classList.toggle('dark:border-slate-700', !active);
+        btn.classList.toggle('text-slate-600', !active);
+        btn.classList.toggle('dark:text-slate-300', !active);
+        btn.classList.toggle('hover:bg-slate-100', !active);
+        btn.classList.toggle('dark:hover:bg-slate-800', !active);
+      });
+
+      document.querySelectorAll('.algo-branch').forEach(card => {
+        const match = path === 'all' || card.id === `branch-${path}`;
+        card.classList.toggle('opacity-25', !match);
+        card.classList.toggle('ring-2', path !== 'all' && match);
+        card.classList.toggle('ring-ink-900', path !== 'all' && match);
+        card.classList.toggle('dark:ring-sky-400', path !== 'all' && match);
+      });
+    }
+
+    function bindSearchInput(inputId, boxId, isMobile) {
+      const input = document.getElementById(inputId);
+      const box = document.getElementById(boxId);
+      if (!input || !box) return;
+
+      input.addEventListener('input', () => {
+        const q = input.value.trim().toLowerCase();
+        if (!q) { box.classList.add('hidden'); return; }
+        const matches = searchIndex.filter(i =>
+          i.title.toLowerCase().includes(q) || i.tag.toLowerCase().includes(q) || i.kw.includes(q)
+        );
+        box.innerHTML = matches.length
+          ? matches.map(m => `
+              <a href="${m.anchor}" onclick="clearAllSearches()" class="flex items-center justify-between px-3 py-2.5 sm:py-2 text-xs hover:bg-slate-50 dark:hover:bg-slate-800 border-b border-slate-100 dark:border-slate-800 last:border-0">
+                <span class="font-medium text-slate-800 dark:text-slate-100">${m.title}</span>
+                <span class="font-mono text-[10px] text-slate-500 ml-2 shrink-0">${m.tag}</span>
+              </a>`).join('')
+          : `<div class="p-3 text-xs text-slate-500">No matches for "${q}"</div>`;
+        box.classList.remove('hidden');
+      });
+
+      document.addEventListener('click', e => {
+        if (!input.contains(e.target) && !box.contains(e.target) && !(isMobile && e.target.closest('[aria-label="Toggle search"]'))) {
+          box.classList.add('hidden');
+        }
+      });
+    }
+
+    function clearAllSearches() {
+      ['search-results', 'search-results-mobile'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
+      });
+      ['quick-search', 'quick-search-mobile'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      const mobileBar = document.getElementById('mobile-search-bar');
+      if (mobileBar) mobileBar.classList.add('hidden');
+    }
+
+    function toggleMobileSearch() {
+      const bar = document.getElementById('mobile-search-bar');
+      const input = document.getElementById('quick-search-mobile');
+      if (bar.classList.contains('hidden')) {
+        bar.classList.remove('hidden');
+        setTimeout(() => input.focus(), 50);
+      } else {
+        bar.classList.add('hidden');
+        document.getElementById('search-results-mobile').classList.add('hidden');
+      }
+    }
+
+    function initQuickSearch() {
+      bindSearchInput('quick-search', 'search-results', false);
+      bindSearchInput('quick-search-mobile', 'search-results-mobile', true);
+
+      document.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement.tagName !== 'INPUT') {
+          e.preventDefault();
+          if (window.innerWidth < 768) {
+            toggleMobileSearch();
+          } else {
+            document.getElementById('quick-search').focus();
+          }
+        }
+        if (e.key === 'Escape') {
+          clearAllSearches();
+          closeEvidenceModal();
+        }
+      });
+    }
+
+    function openEvidenceModal() {
+      const m = document.getElementById('evidence-modal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeEvidenceModal() {
+      const m = document.getElementById('evidence-modal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('ese-hypopt-theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light'); } catch (e) {}
+    }
+    function initTheme() {
+      try {
+        const s = localStorage.getItem('ese-hypopt-theme');
+        if (s === 'dark') document.documentElement.classList.add('dark');
+      } catch (e) {}
+    }
+
+    function toggleMobileNav() {
+      const n = document.getElementById('sidebar-nav');
+      const b = document.getElementById('mobile-backdrop');
+      if (n.classList.contains('-translate-x-full')) {
+        n.classList.remove('-translate-x-full'); b.classList.remove('hidden');
+      } else { closeMobileNav(); }
+    }
+    function closeMobileNav() {
+      document.getElementById('sidebar-nav').classList.add('-translate-x-full');
+      document.getElementById('mobile-backdrop').classList.add('hidden');
+    }
+
+    function initScrollSpy() {
+      const sections = document.querySelectorAll('main section[id]');
+      const links = document.querySelectorAll('.toc-link');
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            const id = e.target.getAttribute('id');
+            links.forEach(l => {
+              const active = l.getAttribute('href') === `#${id}`;
+              l.classList.toggle('border-ink-900', active);
+              l.classList.toggle('dark:border-sky-400', active);
+              l.classList.toggle('text-ink-900', active);
+              l.classList.toggle('dark:text-white', active);
+              l.classList.toggle('font-semibold', active);
+              l.classList.toggle('border-transparent', !active);
+            });
+          }
+        });
+      }, { rootMargin: '-15% 0px -70% 0px' });
+      sections.forEach(s => obs.observe(s));
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      renderKineticsMatrix();
+      initQuickSearch();
+      initScrollSpy();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,1793 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Management of Adults with Chronic Hepatitis B in Primary Care — HK PHCC (Jan 2026) Clinical Reference</title>
+  <!-- Crisp editorial clinical typography: Inter + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            ink: {
+              900: '#0f2942',
+              800: '#163a5c',
+              700: '#1e4e79',
+              50:  '#f0f4f8',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Tabular numerals for clinical precision */
+    body { font-feature-settings: "cv02", "cv03", "cv04", "cv11"; }
+    .num { font-variant-numeric: tabular-nums; }
+
+    /* Minimal hairline scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.45); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.7); }
+
+    /* Subtle hatch pattern for caution / transitional clinical chart bands */
+    .bg-hatch-amber {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(217, 119, 6, 0.16),
+        rgba(217, 119, 6, 0.16) 4px,
+        rgba(245, 158, 11, 0.05) 4px,
+        rgba(245, 158, 11, 0.05) 8px
+      );
+    }
+    .dark .bg-hatch-amber {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(245, 158, 11, 0.24),
+        rgba(245, 158, 11, 0.24) 4px,
+        rgba(245, 158, 11, 0.08) 4px,
+        rgba(245, 158, 11, 0.08) 8px
+      );
+    }
+
+    /* Crisp clinical range slider for interactive tools */
+    input[type="range"].clinical-range {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 5px;
+      border-radius: 2px;
+      outline: none;
+    }
+    input[type="range"].clinical-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 2px;
+      background: #0f2942;
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 1px 2px rgba(15, 41, 66, 0.35);
+      cursor: pointer;
+    }
+    .dark input[type="range"].clinical-range::-webkit-slider-thumb {
+      background: #38bdf8;
+      border-color: #0f172a;
+    }
+    input[type="range"].clinical-range::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 2px;
+      background: #0f2942;
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 1px 2px rgba(15, 41, 66, 0.35);
+      cursor: pointer;
+    }
+
+    /* Clean details accordion chevron */
+    details > summary { list-style: none; }
+    details > summary::-webkit-details-marker { display: none; }
+    details[open] .summary-chevron { transform: rotate(90deg); }
+
+    /* Publication-grade print styling (A4 clinic reference sheet) */
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; color: #0f172a !important; font-size: 10px !important; }
+      main { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
+      section { break-inside: avoid; page-break-inside: avoid; margin-bottom: 14px !important; }
+      details { display: block !important; }
+      .border { border-color: #cbd5e1 !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-[#0b1120] dark:text-slate-100 font-sans antialiased">
+
+  <!-- HK PHCC CHB GUIDELINE & JAN 2026 REVISION KEY MODAL -->
+  <div id="evidence-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/50 p-4" role="dialog" aria-modal="true" aria-labelledby="ev-title">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-md border border-slate-300 dark:border-slate-700 shadow-lg overflow-hidden">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/70">
+        <h3 id="ev-title" class="text-sm font-semibold text-slate-900 dark:text-white">HK PHCC CHB Guideline &amp; Jan 2026 Revision Key</h3>
+        <button type="button" onclick="closeEvidenceModal()" class="p-1 rounded text-slate-500 hover:text-slate-900 dark:hover:text-white" aria-label="Close">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-4 divide-y divide-slate-100 dark:divide-slate-800 text-xs">
+        <div class="pb-3 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[11px] font-semibold bg-amber-50 dark:bg-amber-950 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-800 rounded shrink-0">2026 Δ (Tx)</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>Expanded Fibrosis Treatment Gate:</strong> Treatment now recommended for <strong>significant fibrosis (LSM &gt;7 kPa, or APRI &gt;0.5 if transient elastography unavailable)</strong> with detectable HBV DNA (lowered from LSM &gt;9 kPa in the 2023 guidance), OR <strong>ALT &gt;ULN + HBV DNA &gt;2,000 IU/mL</strong>.</p>
+        </div>
+        <div class="py-3 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[11px] font-semibold bg-emerald-50 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800 rounded shrink-0">HK ALT ULN</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>Sex-Specific ALT Cutoff:</strong> Hong Kong primary care guidance defines ULN for ALT strictly as <strong>35 U/L for males</strong> and <strong>25 U/L for females</strong> — apply these thresholds even if laboratory reference ranges are higher.</p>
+        </div>
+        <div class="py-3 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[11px] font-semibold bg-sky-50 dark:bg-sky-950 text-sky-800 dark:text-sky-300 border border-sky-300 dark:border-sky-800 rounded shrink-0">Co-Care '26</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>Hepatitis B Co-Care Scheme (CDCC Pilot):</strong> Supports risk-based CHB screening (HK residents born in/before 1988, family members/partners of CHB) and subsidised longitudinal care (up to 4 visits/yr) with bidirectional HA hepatology referrals.</p>
+        </div>
+        <div class="pt-3 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[11px] font-semibold bg-red-50 dark:bg-red-950 text-red-800 dark:text-red-300 border border-red-300 dark:border-red-800 rounded shrink-0">HCC &amp; Flare</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>Surveillance &amp; Escalation:</strong> 6-monthly AFP + Liver USG (cirrhosis, FH HCC, men &gt;40y, women &gt;50y). Immediate ED referral for jaundice, encephalopathy, or <strong>INR ≥1.5</strong>; specialist referral for <strong>ALT &gt;5× ULN</strong> or flare on therapy.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ULTRA-CLEAN STICKY HEADER (DYNAMED EDITORIAL BAR) -->
+  <header class="no-print sticky top-0 z-40 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-[1440px] mx-auto px-4 h-12 flex items-center justify-between gap-4">
+      <!-- Left: Mobile Drawer Button + Clinical Title -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <button type="button" onclick="toggleMobileNav()" class="lg:hidden p-1.5 -ml-1.5 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Contents">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="inline-block w-2 h-5 bg-ink-900 dark:bg-sky-400 rounded-xs shrink-0"></span>
+          <span class="font-semibold text-sm text-ink-900 dark:text-white tracking-tight truncate">HK PHCC Reference</span>
+          <span class="hidden sm:inline text-slate-300 dark:text-slate-700">|</span>
+          <span class="hidden sm:inline text-xs text-slate-500 dark:text-slate-400 truncate">Chronic Hepatitis B in Primary Care (Jan 2026)</span>
+        </div>
+      </div>
+
+      <!-- Center: Minimal Jump Search -->
+      <div class="flex-1 max-w-sm hidden md:block relative">
+        <div class="relative">
+          <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <input id="quick-search" type="text" placeholder="Jump to ALT 35/25, APRI, FIB-4, ETV, TDF, TAF, HCC, 200k... (/)" class="w-full pl-8 pr-8 py-1 text-xs rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-ink-700 focus:bg-white dark:focus:bg-slate-900 transition" />
+        </div>
+        <div id="search-results" class="hidden absolute left-0 right-0 mt-1 bg-white dark:bg-slate-900 rounded border border-slate-300 dark:border-slate-700 shadow-lg max-h-72 overflow-y-auto z-50"></div>
+      </div>
+
+      <!-- Right: Concise Utility Actions -->
+      <div class="flex items-center gap-1 shrink-0">
+        <button type="button" onclick="toggleMobileSearch()" class="md:hidden p-1.5 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="Search" aria-label="Toggle search">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </button>
+        <button type="button" onclick="openEvidenceModal()" class="px-2 py-1 sm:px-2.5 text-[11px] sm:text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded transition"><span class="hidden sm:inline">HK </span>Key</button>
+        <button type="button" onclick="window.print()" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded transition" title="Print A4 Sheet">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+          Print
+        </button>
+        <button type="button" onclick="toggleTheme()" class="p-1.5 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="Toggle theme" aria-label="Toggle dark mode">
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          <svg class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Mobile Jump Search Bar -->
+    <div id="mobile-search-bar" class="hidden md:hidden px-3 py-2 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 relative">
+      <div class="relative">
+        <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        <input id="quick-search-mobile" type="text" placeholder="Jump to ALT 35/25, APRI, FIB-4, ETV, TDF, TAF, HCC..." class="w-full pl-8 pr-8 py-1.5 text-xs rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-ink-700" />
+        <button type="button" onclick="toggleMobileSearch()" class="p-1 absolute right-1.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 dark:hover:text-white" aria-label="Close search">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="search-results-mobile" class="hidden absolute left-3 right-3 mt-1 bg-white dark:bg-slate-900 rounded border border-slate-300 dark:border-slate-700 shadow-lg max-h-64 overflow-y-auto z-50"></div>
+    </div>
+  </header>
+
+  <!-- Mobile Backdrop -->
+  <div id="mobile-backdrop" onclick="toggleMobileNav()" class="no-print fixed inset-0 bg-slate-950/40 z-40 hidden lg:hidden"></div>
+
+  <!-- MAIN EDITORIAL LAYOUT -->
+  <div class="max-w-[1440px] mx-auto flex items-start">
+
+    <!-- LEFT STICKY CONTENTS RAIL (DYNAMED STYLE) -->
+    <aside id="sidebar-nav" class="no-print fixed lg:sticky top-0 lg:top-12 left-0 z-50 lg:z-30 h-screen lg:h-[calc(100vh-3rem)] w-60 shrink-0 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 transform -translate-x-full lg:translate-x-0 transition-transform duration-150 flex flex-col">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-slate-800 lg:hidden">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Contents</span>
+        <button type="button" onclick="closeMobileNav()" class="p-1 text-slate-500 hover:text-slate-900 dark:hover:text-white">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <nav class="flex-1 overflow-y-auto py-4 px-2 space-y-0.5 text-[12.5px]" aria-label="Contents">
+        <div class="px-3 pb-2 text-[10px] font-semibold uppercase tracking-widest text-slate-400">On This Page</div>
+        <a href="#overview" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Core Rules &amp; Jan 2026 Shifts</a>
+        <a href="#diagnosis" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Serology, Phases &amp; Fibrosis</a>
+        <a href="#calculators" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">APRI / FIB-4 &amp; Renal Tools</a>
+        <a href="#algorithm" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Primary Care Workflow</a>
+        <a href="#pharmacology" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Antivirals &amp; Renal Dosing</a>
+        <a href="#monitoring-hcc" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Monitoring &amp; HCC Surveillance</a>
+        <a href="#special-subgroups" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Special Groups, Flares &amp; Advice</a>
+        <a href="#cocare-scheme" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Hepatitis B Co-Care Scheme</a>
+        <a href="#referrals" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Bidirectional Referral Triage</a>
+
+        <!-- Compact Chapter Index -->
+        <div class="mt-6 pt-4 mx-3 border-t border-slate-200 dark:border-slate-800">
+          <div class="text-[10px] font-semibold uppercase tracking-widest text-slate-400 mb-2">HK PHCC Chapters</div>
+          <div class="grid grid-cols-2 gap-y-1 text-[10.5px] font-mono text-slate-500 dark:text-slate-400">
+            <span>Ch 1 Natural Hx</span><span>Ch 2 Stratify</span>
+            <span>3.1–3.2 Dx/NIT</span><span>3.3 Counsel</span>
+            <span>3.4 Antivirals</span><span>3.5–3.6 Mon/HCC</span>
+            <span>3.7 Subgroups</span><span>Ch 4 Referrals</span>
+          </div>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- MAIN CLINICAL DOCUMENT COLUMN -->
+    <main class="flex-1 min-w-0 max-w-5xl px-3 sm:px-7 lg:px-10 py-4 sm:py-6 space-y-5 sm:space-y-8">
+
+      <!-- =================================================================== -->
+      <!-- SECTION 1: TOPIC HEADER + CORE PARAMETERS STRIP                     -->
+      <!-- =================================================================== -->
+      <section id="overview" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <!-- Editorial Header -->
+        <div class="px-4 sm:px-5 py-3.5 sm:py-4 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <div class="text-[10.5px] sm:text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">Primary Healthcare Commission (PHCC) &amp; Department of Health, HKSAR · First Published Jan 2026</div>
+            <h1 class="text-lg sm:text-2xl font-bold text-ink-900 dark:text-white tracking-tight mt-0.5 leading-snug">Management of Adults with Chronic Hepatitis B in Primary Care — Clinical Reference Guide</h1>
+          </div>
+          <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400 shrink-0">CDCC Pilot · Hepatitis B Co-Care Scheme</span>
+        </div>
+
+        <!-- Mobile-First Core Numbers Grid (Zero horizontal scroll) -->
+        <div class="md:hidden print:hidden grid grid-cols-2 text-xs num border-b border-slate-200 dark:border-slate-800 bg-slate-200/70 dark:bg-slate-800 gap-px">
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">HK ALT ULN</div>
+            <div class="font-mono font-bold text-sm text-ink-900 dark:text-sky-300 mt-0.5">M 35 / F 25 U/L</div>
+            <div class="text-[10px] text-emerald-700 dark:text-emerald-400">Sex-specific cutoff</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Fibrosis Gate ('26 Δ)</div>
+            <div class="font-mono font-bold text-sm text-amber-800 dark:text-amber-300 mt-0.5">LSM &gt;7 / APRI &gt;0.5</div>
+            <div class="text-[10px] text-slate-500">+ Detectable HBV DNA</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Hepatitis Tx Gate</div>
+            <div class="font-mono font-semibold text-xs text-slate-800 dark:text-slate-200 mt-1">ALT &gt;ULN + DNA &gt;2k</div>
+            <div class="text-[10px] text-slate-500">Or cirrhosis / HCC</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">1st-Line Oral NAs</div>
+            <div class="font-mono font-semibold text-xs text-emerald-700 dark:text-emerald-400 mt-1">ETV / TDF / TAF</div>
+            <div class="text-[10px] text-slate-500">High barrier; lifelong</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">HCC Surveillance</div>
+            <div class="font-mono font-semibold text-xs text-slate-800 dark:text-slate-200 mt-1">AFP + USG q6m</div>
+            <div class="text-[10px] text-slate-500">M &gt;40 / F &gt;50 / Cirr / FH</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">ED / Urgent Gate</div>
+            <div class="font-mono font-semibold text-xs text-red-700 dark:text-red-400 mt-1">INR ≥1.5 / ALT &gt;5×</div>
+            <div class="text-[10px] text-slate-500">ED if ALF / INR ≥1.5</div>
+          </div>
+        </div>
+
+        <!-- Desktop Core Parameters Table -->
+        <div class="hidden md:block print:block overflow-x-auto border-b border-slate-200 dark:border-slate-800">
+          <table class="w-full text-xs text-left border-collapse num">
+            <thead class="bg-slate-50 dark:bg-slate-800/70 text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-700">
+              <tr>
+                <th class="py-2 px-4 font-semibold">HK PHCC Core</th>
+                <th class="py-2 px-3 font-semibold">HK ALT ULN</th>
+                <th class="py-2 px-3 font-semibold">Fibrosis Gate ('26 Δ)</th>
+                <th class="py-2 px-3 font-semibold">Hepatitis Tx Gate</th>
+                <th class="py-2 px-3 font-semibold">1st-Line Oral NAs</th>
+                <th class="py-2 px-3 font-semibold">HCC Surveillance</th>
+                <th class="py-2 px-4 font-semibold">ED / Urgent Gate</th>
+              </tr>
+            </thead>
+            <tbody class="divide-x divide-slate-100 dark:divide-slate-800 font-mono">
+              <tr class="bg-white dark:bg-slate-900">
+                <td class="py-2.5 px-4 font-sans font-semibold text-slate-600 dark:text-slate-300">Primary Care Standard</td>
+                <td class="py-2.5 px-3 font-bold text-ink-900 dark:text-sky-300">M 35 / F 25 U/L</td>
+                <td class="py-2.5 px-3 font-bold text-amber-800 dark:text-amber-300">LSM &gt;7 / APRI &gt;0.5</td>
+                <td class="py-2.5 px-3 text-slate-800 dark:text-slate-200">ALT &gt;ULN + DNA &gt;2k</td>
+                <td class="py-2.5 px-3 font-bold text-emerald-700 dark:text-emerald-400">ETV / TDF / TAF</td>
+                <td class="py-2.5 px-3 text-slate-800 dark:text-slate-200">AFP + USG q6m</td>
+                <td class="py-2.5 px-4 font-bold text-red-700 dark:text-red-400">INR ≥1.5 / ALT &gt;5×</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Bottom-Line Clinical Summary -->
+        <div class="px-4 sm:px-5 py-3.5 grid sm:grid-cols-2 gap-x-8 gap-y-2 text-[12.5px] text-slate-700 dark:text-slate-300">
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-amber-700 dark:text-amber-400 mt-0.5 shrink-0">[26 Δ]</span>
+            <span><strong>Expanded Treatment Threshold:</strong> Initiate potent oral NA for <strong>significant fibrosis (LSM &gt;7 kPa, or APRI &gt;0.5 if TE unavailable)</strong> + detectable HBV DNA, cirrhosis/HCC + detectable DNA, or <strong>ALT &gt;ULN + HBV DNA &gt;2,000 IU/mL</strong>.</span>
+          </div>
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-emerald-700 dark:text-emerald-400 mt-0.5 shrink-0">[ALT ULN]</span>
+            <span><strong>Strict Hong Kong ALT Cutoffs:</strong> Always apply <strong>35 U/L (male)</strong> and <strong>25 U/L (female)</strong> rather than higher general pathology flags; persistent HBsAg &gt;6 months confirms chronic hepatitis B (~5.6% HK prevalence; ~410,000 people).</span>
+          </div>
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-sky-700 dark:text-sky-400 mt-0.5 shrink-0">[MTCT]</span>
+            <span><strong>Pregnancy &amp; HIV Pre-Checks:</strong> Refer pregnant CHB patients with <strong>HBV DNA &gt;200,000 IU/mL</strong> (for 3rd-trimester TDF) or on non-tenofovir NAs. Consider <strong>Anti-HIV testing</strong> before starting antivirals to prevent HIV drug resistance.</span>
+          </div>
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-red-700 dark:text-red-400 mt-0.5 shrink-0">[Co-Care]</span>
+            <span><strong>Lifelong Care &amp; Bidirectional Pathway:</strong> Stable CHB (off or on ETV/TDF/TAF) is safely managed in primary care (up to 4 subsidised visits/yr under Hepatitis B Co-Care Scheme); escalate immediately if ALF, <strong>INR ≥1.5</strong>, <strong>ALT &gt;5× ULN</strong>, or suspected HCC.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 2: FIG 1 — SEROLOGY, NATURAL HISTORY & FIBROSIS CUTOFFS     -->
+      <!-- =================================================================== -->
+      <section id="diagnosis" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 1</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Non-Invasive Fibrosis Cutoffs, HBV Serology &amp; Phases <span class="font-normal text-slate-500 text-xs">(Ch 1 &amp; Sec 3.2 / 3.4)</span></h2>
+          </div>
+          <span class="text-[10.5px] sm:text-[11px] font-mono text-slate-500">HBsAg &gt;6m = CHB · TE if APRI &gt;1.0 or FIB-4 &gt;3.25</span>
+        </div>
+
+        <div class="p-4 sm:p-5 space-y-5">
+          <!-- Visual Diagnostic & Fibrosis Spectrum Bars -->
+          <div class="space-y-4 text-xs num">
+            <!-- Bar 1: APRI & FIB-4 Serum Biomarker Gates -->
+            <div class="flex flex-col sm:grid sm:grid-cols-12 gap-1 sm:gap-3 sm:items-center">
+              <div class="sm:col-span-3 flex items-baseline justify-between sm:block gap-2">
+                <div>
+                  <div class="font-semibold text-slate-900 dark:text-white leading-tight">APRI Fibrosis Gate</div>
+                  <div class="text-[10px] sm:text-[10.5px] text-slate-500 font-mono">AST-to-Platelet Ratio</div>
+                </div>
+                <span class="sm:hidden font-mono text-[9.5px] font-bold px-1.5 py-0.5 rounded-xs bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-900 shrink-0">&gt;0.5 Tx if no TE</span>
+              </div>
+              <div class="sm:col-span-9">
+                <div class="relative h-7 flex rounded-xs overflow-hidden border border-slate-300 dark:border-slate-700 font-mono text-[9.5px] sm:text-[10px] font-bold">
+                  <div class="h-full bg-emerald-600/90 text-white flex items-center justify-center px-1 text-center" style="width: 34%">≤0.5: Low Fibrosis Risk</div>
+                  <div class="h-full bg-hatch-amber border-l-2 border-amber-600 text-amber-950 dark:text-amber-200 flex items-center justify-center px-1 text-center" style="width: 34%">&gt;0.5–1.0: Sig. Fibrosis (Tx if no TE)</div>
+                  <div class="h-full bg-red-700/90 border-l-2 border-white text-white flex items-center justify-center px-1 text-center" style="width: 32%">&gt;1.0: Recommend TE (FibroScan)</div>
+                </div>
+                <div class="relative h-4 mt-0.5 text-[9.5px] sm:text-[10px] font-mono text-slate-500">
+                  <span class="absolute left-0">0.0</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-amber-700 dark:text-amber-400" style="left: 34%">0.5 ('26 Δ)</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-red-700 dark:text-red-400" style="left: 68%">1.0 (TE)</span>
+                  <span class="absolute right-0">FIB-4: 1.45–3.25 indet. · &gt;3.25 TE</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bar 2: Transient Elastography (LSM kPa) -->
+            <div class="flex flex-col sm:grid sm:grid-cols-12 gap-1 sm:gap-3 sm:items-center">
+              <div class="sm:col-span-3">
+                <div class="font-semibold text-slate-900 dark:text-white leading-tight">Liver Stiffness (LSM)</div>
+                <div class="text-[10px] sm:text-[10.5px] text-slate-500 font-mono">Transient Elastography (kPa)</div>
+              </div>
+              <div class="sm:col-span-9">
+                <div class="relative h-7 flex rounded-xs overflow-hidden border border-slate-300 dark:border-slate-700 font-mono text-[9.5px] sm:text-[10px] font-bold">
+                  <div class="h-full bg-emerald-600/90 text-white flex items-center justify-center px-1 text-center" style="width: 38%">≤7.0 kPa: Minimal/Mild</div>
+                  <div class="h-full bg-hatch-amber border-l-2 border-amber-600 text-amber-950 dark:text-amber-200 flex items-center justify-center px-1 text-center" style="width: 30%">&gt;7.0–9.0: Sig. Fibrosis (Tx '26 Δ)</div>
+                  <div class="h-full bg-red-700/90 border-l-2 border-white text-white flex items-center justify-center px-1 text-center" style="width: 32%">&gt;9.0–12+: Adv. Fibrosis / Cirrhosis</div>
+                </div>
+                <div class="relative h-4 mt-0.5 text-[9.5px] sm:text-[10px] font-mono text-slate-500">
+                  <span class="absolute left-0">2.5 kPa</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-amber-700 dark:text-amber-400" style="left: 38%">7.0 kPa</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-red-700 dark:text-red-400" style="left: 68%">9.0–12 kPa</span>
+                  <span class="absolute right-0">Interpret cautiously if ALT flaring</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2-Column Assessment Grid: Serology Table 1 + Natural History Phases Table 2 -->
+          <div class="grid md:grid-cols-2 gap-4 pt-3 border-t border-slate-200 dark:border-slate-800 text-[11px] num">
+            <!-- Box A: HBV Serology Interpretation (Table 1) -->
+            <div class="border border-slate-200 dark:border-slate-700 rounded-xs overflow-hidden flex flex-col">
+              <div class="px-3 py-1.5 bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-700 font-semibold text-[10.5px] uppercase tracking-wider text-slate-600 dark:text-slate-300 flex justify-between">
+                <span>HBV Serology Interpretation (Table 1)</span>
+                <span class="font-mono text-ink-800 dark:text-sky-300">Sec 1.3</span>
+              </div>
+              <div class="overflow-x-auto flex-1">
+                <table class="w-full text-[10.5px] text-left border-collapse">
+                  <thead class="bg-slate-50/70 dark:bg-slate-800/40 font-mono text-[9.5px] text-slate-500 border-b border-slate-200 dark:border-slate-700">
+                    <tr>
+                      <th class="py-1.5 px-2 text-center">HBsAg</th>
+                      <th class="py-1.5 px-1.5 text-center">Anti-HBc</th>
+                      <th class="py-1.5 px-1.5 text-center">Anti-HBs</th>
+                      <th class="py-1.5 px-2">Interpretation &amp; Action</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                    <tr class="bg-red-50/40 dark:bg-red-950/20">
+                      <td class="py-1.5 px-2 text-center font-mono font-bold text-red-700 dark:text-red-400">+</td>
+                      <td class="py-1.5 px-1.5 text-center font-mono font-bold">+</td>
+                      <td class="py-1.5 px-1.5 text-center font-mono">−</td>
+                      <td class="py-1.5 px-2 text-slate-700 dark:text-slate-300"><strong>HBV Infection:</strong> Repeat HBsAg at 6m to confirm CHB (or immediate work-up if clear CHB history).</td>
+                    </tr>
+                    <tr class="bg-amber-50/40 dark:bg-amber-950/20">
+                      <td class="py-1.5 px-2 text-center font-mono">−</td>
+                      <td class="py-1.5 px-1.5 text-center font-mono font-bold">+</td>
+                      <td class="py-1.5 px-1.5 text-center font-mono">+/−</td>
+                      <td class="py-1.5 px-2 text-slate-700 dark:text-slate-300"><strong>Past Resolved:</strong> No routine care <em>unless</em> cirrhotic, immunocompromised, or potent immunosuppression.</td>
+                    </tr>
+                    <tr>
+                      <td class="py-1.5 px-2 text-center font-mono">−</td>
+                      <td class="py-1.5 px-1.5 text-center font-mono">−</td>
+                      <td class="py-1.5 px-1.5 text-center font-mono font-bold text-emerald-700 dark:text-emerald-400">+</td>
+                      <td class="py-1.5 px-2 text-slate-700 dark:text-slate-300"><strong>Not Infected; Immune:</strong> Vaccinated — no further testing.</td>
+                    </tr>
+                    <tr>
+                      <td class="py-1.5 px-2 text-center font-mono">−</td>
+                      <td class="py-1.5 px-1.5 text-center font-mono">−</td>
+                      <td class="py-1.5 px-1.5 text-center font-mono">−</td>
+                      <td class="py-1.5 px-2 text-slate-700 dark:text-slate-300"><strong>Not Infected; Non-Immune:</strong> Offer 3-dose HBV vaccination.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Box B: 4 Phases of Chronic HBV (Table 2) & Initial Work-Up -->
+            <div class="border border-slate-200 dark:border-slate-700 rounded-xs overflow-hidden flex flex-col">
+              <div class="px-3 py-1.5 bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-700 font-semibold text-[10.5px] uppercase tracking-wider text-slate-600 dark:text-slate-300 flex justify-between">
+                <span>4 Phases of CHB (Table 2) &amp; Initial Work-Up</span>
+                <span class="font-mono text-ink-800 dark:text-sky-300">EASL / HK</span>
+              </div>
+              <div class="p-2.5 space-y-2 flex-1 flex flex-col justify-between">
+                <div class="grid grid-cols-2 gap-1.5 text-[10.5px]">
+                  <div class="p-2 rounded-xs bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                    <div class="font-mono font-bold text-ink-900 dark:text-sky-300">HBeAg+ Infection</div>
+                    <div class="text-slate-600 dark:text-slate-300 mt-0.5">DNA ≥10⁷ · Normal ALT · Minimal prog.</div>
+                  </div>
+                  <div class="p-2 rounded-xs bg-red-50/60 dark:bg-red-950/30 border border-red-200 dark:border-red-900">
+                    <div class="font-mono font-bold text-red-800 dark:text-red-300">HBeAg+ Hepatitis</div>
+                    <div class="text-slate-600 dark:text-slate-300 mt-0.5">DNA 10⁴–10⁷ · <strong>↑ALT</strong> · Mod–Sev prog.</div>
+                  </div>
+                  <div class="p-2 rounded-xs bg-emerald-50/50 dark:bg-emerald-950/25 border border-emerald-200 dark:border-emerald-900">
+                    <div class="font-mono font-bold text-emerald-800 dark:text-emerald-300">HBeAg− Infection</div>
+                    <div class="text-slate-600 dark:text-slate-300 mt-0.5">DNA &lt;2,000 · Normal ALT · None/low</div>
+                  </div>
+                  <div class="p-2 rounded-xs bg-amber-50/60 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900">
+                    <div class="font-mono font-bold text-amber-800 dark:text-amber-300">HBeAg− Hepatitis</div>
+                    <div class="text-slate-600 dark:text-slate-300 mt-0.5">DNA &gt;2,000 · <strong>↑ALT</strong> · Mild–Sev prog.</div>
+                  </div>
+                </div>
+                <div class="text-[10.5px] text-slate-700 dark:text-slate-300 pt-1.5 border-t border-slate-100 dark:border-slate-800 leading-snug">
+                  <strong>Initial Assessment (Sec 3.2):</strong> LFT, RFT, CBC, AFP, HBV DNA, HBeAg/Anti-HBe, APRI/FIB-4 (± TE), USG liver; consider Anti-HAV IgG, Anti-HCV, fasting glucose/HbA1c/lipids, and <strong>Anti-HIV before starting antivirals</strong>.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 3: INTERACTIVE CLINICAL TOOLS — TOOL 1A & TOOL 1B           -->
+      <!-- =================================================================== -->
+      <section id="calculators" class="scroll-mt-16 grid lg:grid-cols-2 gap-5">
+        <!-- Tool 1A: APRI / FIB-4 Fibrosis & HK 2026 Antiviral Eligibility Calculator -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Tool 1A</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white truncate">APRI / FIB-4 &amp; HK 2026 Treatment Gate <span class="text-xs font-normal text-slate-500">(Sec 3.2 / 3.4)</span></h2>
+            </div>
+            <button type="button" onclick="resetTxCalc()" class="no-print px-2 py-0.5 text-[10.5px] font-mono text-slate-600 dark:text-slate-300 border border-slate-300 dark:border-slate-700 rounded-xs hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0 transition">Reset</button>
+          </div>
+
+          <div class="p-4 space-y-3 text-xs flex-1 flex flex-col justify-between num">
+            <div class="space-y-2.5">
+              <!-- Row 1: Sex & Age -->
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">1. Sex (HK ALT ULN)</div>
+                  <div id="tx-sex-btns" class="grid grid-cols-2 gap-1"></div>
+                </div>
+                <div class="p-2 rounded-xs border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/40">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[10px] font-mono font-semibold text-slate-600 dark:text-slate-300">Age (yr)</span>
+                    <span id="tx-age-val" class="font-mono font-bold text-ink-900 dark:text-white">48</span>
+                  </div>
+                  <input id="tx-age-slider" type="range" min="18" max="85" value="48" oninput="setTxNum('age', this.value)" class="clinical-range w-full bg-slate-200 dark:bg-slate-700 mt-1" />
+                </div>
+              </div>
+
+              <!-- Row 2: ALT, AST, Platelets (Live APRI / FIB-4 inputs) -->
+              <div class="grid grid-cols-3 gap-2">
+                <div class="p-2 rounded-xs border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/40">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[10px] font-mono font-semibold text-slate-600 dark:text-slate-300">ALT</span>
+                    <span id="tx-alt-val" class="font-mono font-bold text-ink-900 dark:text-white">42</span>
+                  </div>
+                  <input id="tx-alt-slider" type="range" min="10" max="260" value="42" oninput="setTxNum('alt', this.value)" class="clinical-range w-full bg-slate-200 dark:bg-slate-700 mt-1" />
+                  <div id="tx-alt-ratio" class="text-[9.5px] font-mono text-slate-500 mt-0.5">1.2× ULN</div>
+                </div>
+                <div class="p-2 rounded-xs border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/40">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[10px] font-mono font-semibold text-slate-600 dark:text-slate-300">AST</span>
+                    <span id="tx-ast-val" class="font-mono font-bold text-ink-900 dark:text-white">38</span>
+                  </div>
+                  <input id="tx-ast-slider" type="range" min="10" max="240" value="38" oninput="setTxNum('ast', this.value)" class="clinical-range w-full bg-slate-200 dark:bg-slate-700 mt-1" />
+                  <div class="text-[9.5px] font-mono text-slate-500 mt-0.5">ULN 40 U/L</div>
+                </div>
+                <div class="p-2 rounded-xs border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/40">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[10px] font-mono font-semibold text-slate-600 dark:text-slate-300">Plt (×10⁹)</span>
+                    <span id="tx-plt-val" class="font-mono font-bold text-ink-900 dark:text-white">185</span>
+                  </div>
+                  <input id="tx-plt-slider" type="range" min="50" max="400" step="5" value="185" oninput="setTxNum('plt', this.value)" class="clinical-range w-full bg-slate-200 dark:bg-slate-700 mt-1" />
+                  <div class="text-[9.5px] font-mono text-slate-500 mt-0.5">150–400</div>
+                </div>
+              </div>
+
+              <!-- Row 3: HBV DNA Tier -->
+              <div>
+                <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">2. HBV DNA (IU/mL)</div>
+                <div id="tx-dna-btns" class="grid grid-cols-4 gap-1"></div>
+              </div>
+
+              <!-- Row 4: FibroScan LSM & Clinical Modifiers -->
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">3. FibroScan LSM</div>
+                  <div id="tx-lsm-btns" class="grid grid-cols-2 gap-1"></div>
+                </div>
+                <div>
+                  <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">4. Risk Modifiers</div>
+                  <div id="tx-mod-btns" class="grid grid-cols-2 gap-1"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Fibrosis + Treatment Output Box -->
+            <div id="tx-output" class="p-3 rounded-xs border transition-colors"></div>
+          </div>
+        </div>
+
+        <!-- Tool 1B: Antiviral Renal Dosing (Table 4) & HCC Surveillance Checker -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-red-700 text-white rounded-xs shrink-0">Tool 1B</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white truncate">Renal NA Dosing (Tbl 4) &amp; HCC Surveillance <span class="text-xs font-normal text-slate-500">(Sec 3.4 / 3.6)</span></h2>
+            </div>
+            <button type="button" onclick="resetRenalHcc()" class="no-print px-2 py-0.5 text-[10.5px] font-mono text-slate-600 dark:text-slate-300 border border-slate-300 dark:border-slate-700 rounded-xs hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0 transition">Reset</button>
+          </div>
+
+          <div class="p-4 space-y-3 text-xs flex-1 flex flex-col justify-between num">
+            <div class="space-y-3">
+              <!-- Part A: CrCl Selector -->
+              <div>
+                <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">A. Renal Function — Creatinine Clearance (mL/min)</div>
+                <div id="renal-crcl-btns" class="grid grid-cols-5 gap-1"></div>
+              </div>
+
+              <!-- Part A2: Drug Choice Modifiers -->
+              <div id="renal-mod-btns" class="grid grid-cols-3 gap-1.5"></div>
+
+              <!-- Live Renal Dosing Strip -->
+              <div id="renal-dose-output" class="grid grid-cols-3 gap-1.5 text-[10.5px]"></div>
+
+              <!-- Part B: HCC Surveillance Risk Checklist -->
+              <div class="pt-2 border-t border-slate-200 dark:border-slate-800">
+                <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">B. HCC Surveillance Risk Factors (Sec 3.6)</div>
+                <div id="hcc-criteria" class="divide-y divide-slate-100 dark:divide-slate-800 border border-slate-200 dark:border-slate-700 rounded-xs overflow-hidden"></div>
+              </div>
+            </div>
+
+            <!-- Live Combined Renal + HCC Output -->
+            <div id="hcc-output" class="p-3 rounded-xs border transition-colors"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 4: FIG 2 — CHB PRIMARY CARE MANAGEMENT FLOWCHART            -->
+      <!-- =================================================================== -->
+      <section id="algorithm" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 2</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Primary Care Chronic Hepatitis B Management Flowchart <span class="font-normal text-slate-500 text-xs">(Ch 2–4 &amp; Annex II)</span></h2>
+          </div>
+          <!-- Touch-friendly Highlight Tabs -->
+          <div class="no-print flex flex-wrap items-center gap-1 text-[11px]">
+            <span class="text-slate-400 mr-1 hidden sm:inline">Highlight:</span>
+            <button type="button" onclick="highlightPath('all')" data-path="all" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-ink-900 bg-ink-900 text-white font-medium">All</button>
+            <button type="button" onclick="highlightPath('screen')" data-path="screen" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Screen &amp; Dx</button>
+            <button type="button" onclick="highlightPath('monitor')" data-path="monitor" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Off Treatment</button>
+            <button type="button" onclick="highlightPath('treat')" data-path="treat" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Antiviral Rx</button>
+            <button type="button" onclick="highlightPath('refer')" data-path="refer" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Specialist Care</button>
+          </div>
+        </div>
+
+        <div class="p-4 sm:p-5">
+          <div class="flex flex-col items-center gap-0">
+            <!-- Step 1: Root Assessment -->
+            <div class="w-full md:max-w-2xl bg-ink-900 text-white rounded-xs px-4 sm:px-5 py-2.5 text-center">
+              <div class="text-[10px] font-mono uppercase tracking-wider text-sky-200">Risk-Based Screening &amp; Initial Assessment (All HBsAg+ Adults)</div>
+              <div class="text-xs font-semibold mt-0.5 leading-snug">Confirm CHB (HBsAg &gt;6m) · LFT / RFT / CBC / AFP / HBV DNA / HBeAg · APRI / FIB-4 (± TE) · USG Liver · Counsel</div>
+            </div>
+
+            <!-- Side Callout Connector -->
+            <div class="w-full md:max-w-2xl flex flex-col md:flex-row items-center justify-center relative py-2 gap-1.5">
+              <div class="w-px h-4 md:h-5 bg-slate-400 dark:bg-slate-600"></div>
+              <div class="w-full md:w-auto md:absolute md:right-0 md:top-1/2 md:-translate-y-1/2 bg-red-50 dark:bg-red-950/60 border border-red-300 dark:border-red-800 px-2.5 py-1.5 md:py-1 rounded-xs text-[10.5px] text-center md:text-left text-red-900 dark:text-red-200">
+                <strong>Jaundice / Encephalopathy / INR ≥1.5?</strong> → Immediate A&amp;E Referral (ALF / ACLF Risk)
+              </div>
+              <div class="md:hidden text-[10px] font-mono uppercase tracking-wider text-slate-400 pt-1">Stratified Care Pathways ↓</div>
+            </div>
+
+            <!-- Horizontal Distribution Bracket (Desktop only) -->
+            <div class="hidden md:block print:block w-[88%] h-3 border-t border-l border-r border-slate-400 dark:border-slate-600"></div>
+
+            <!-- 4 Parallel Branch Nodes -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 print:grid-cols-4 gap-2.5 md:gap-3 w-full">
+              <!-- Branch 1: Screen & Confirm -->
+              <div id="branch-screen" class="algo-branch border border-sky-300 dark:border-sky-800 bg-sky-50/40 dark:bg-sky-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-sky-800 dark:text-sky-300 pb-1.5 mb-2 border-b border-sky-200 dark:border-sky-900">1. Screen &amp; Confirm (3.1)</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">Target Born ≤1988 &amp; Contacts</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• RDT at DHC/DHCE or HBsAg serology at Family Doctor</li>
+                    <li>• Repeat HBsAg at 6m to confirm CHB (or immediate work-up if clear vertical/chronic Hx)</li>
+                    <li>• Vaccinate non-immune contacts</li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-sky-200/70 dark:border-sky-900/60 text-[10px] font-mono text-sky-800 dark:text-sky-300">Check Anti-HIV before starting NA</div>
+              </div>
+
+              <!-- Branch 2: Monitor Off Treatment -->
+              <div id="branch-monitor" class="algo-branch border border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-emerald-800 dark:text-emerald-300 pb-1.5 mb-2 border-b border-emerald-200 dark:border-emerald-900">2. Off Treatment (3.5)</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">Lifelong Active Monitoring</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• <strong>LFT:</strong> Every 6 months</li>
+                    <li>• <strong>HBV DNA:</strong> Every 6–12 months</li>
+                    <li>• <strong>APRI / FIB-4:</strong> Annually (± TE q3y if elevated APRI)</li>
+                    <li>• <strong>HCC:</strong> AFP + USG q6m if indicated</li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-emerald-200/70 dark:border-emerald-900/60 text-[10px] font-mono text-emerald-800 dark:text-emerald-300">More frequent if ↑ALT or DNA &gt;2k</div>
+              </div>
+
+              <!-- Branch 3: Initiate Antiviral -->
+              <div id="branch-treat" class="algo-branch border border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-amber-800 dark:text-amber-300 pb-1.5 mb-2 border-b border-amber-200 dark:border-amber-900">3. Oral Antiviral (3.4 · '26 Δ)</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">ETV 0.5 / TDF 300 / TAF 25</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• <strong>Gate 1:</strong> LSM &gt;7 kPa (or APRI &gt;0.5 if no TE) / cirrhosis / HCC + detectable DNA</li>
+                    <li>• <strong>Gate 2:</strong> ALT &gt;ULN (35M/25F) + DNA &gt;2,000</li>
+                    <li>• <strong>On Rx:</strong> LFT &amp; RFT q6m; DNA q6m Yr1 then yearly</li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-amber-200/70 dark:border-amber-900/60 text-[10px] font-mono text-amber-800 dark:text-amber-300">Lifelong therapy; counsel adherence</div>
+              </div>
+
+              <!-- Branch 4: Hepatology Specialist Care -->
+              <div id="branch-refer" class="algo-branch border border-red-300 dark:border-red-800 bg-red-50/40 dark:bg-red-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-red-800 dark:text-red-300 pb-1.5 mb-2 border-b border-red-200 dark:border-red-900">4. Specialist Care (3.7 / 4.1)</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">Refer Hepatology / Co-Care</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• Cirrhosis, decompensation, HCC, liver mass, or newly ↑AFP</li>
+                    <li>• ALT &gt;5× ULN, flare &gt;2–5× on Rx, or virological breakthrough</li>
+                    <li>• Pregnancy (DNA &gt;200k or non-TDF), immunosuppression, HIV/HCV/HDV</li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-red-200/70 dark:border-red-900/60 text-[10px] font-mono text-red-700 dark:text-red-400">Step-down to PC once stable (4.2)</div>
+              </div>
+            </div>
+
+            <!-- Converging Bracket -->
+            <div class="hidden md:block print:block w-[88%] h-3 border-b border-l border-r border-slate-400 dark:border-slate-600"></div>
+            <div class="w-px h-4 md:h-3 bg-slate-400 dark:bg-slate-600"></div>
+
+            <!-- Stewardship & Virological Breakthrough Summary Strips -->
+            <div class="w-full md:max-w-3xl space-y-2">
+              <div class="border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 rounded-xs px-4 py-2.5 text-[11.5px]">
+                <span class="font-mono text-[10px] font-bold uppercase text-red-700 dark:text-red-400 mr-1.5">Virological Breakthrough Rule (Sec 3.5)</span>
+                Defined as a <strong>≥1 log₁₀ (10-fold) IU/mL increase in HBV DNA</strong> above nadir on treatment. <strong>First verify medication adherence</strong>; if adherent and confirmed, refer to hepatology and switch to tenofovir (if on entecavir) or switch/add entecavir (if on tenofovir).
+              </div>
+              <div class="border border-emerald-200 dark:border-emerald-900 bg-emerald-50/50 dark:bg-emerald-950/25 rounded-xs px-4 py-2 text-[11px] text-slate-700 dark:text-slate-300">
+                <span class="font-mono text-[10px] font-bold uppercase text-emerald-800 dark:text-emerald-300 mr-1.5">Mandatory Pre-Treatment HIV Screen &amp; Lifelong Adherence</span>
+                Always consider <strong>Anti-HIV testing</strong> before initiating ETV/TDF/TAF monotherapy to avoid selecting HIV resistance. Because NAs do not eliminate nuclear <strong>cccDNA</strong>, abrupt discontinuation risks severe hepatitis flare — never stop without specialist review.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 5: FIG 3 — PREFERRED ORAL ANTIVIRALS & RENAL DOSING MATRIX  -->
+      <!-- =================================================================== -->
+      <section id="pharmacology" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 3</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Preferred Antiviral Agents &amp; Renal Dosing Matrix <span class="font-normal text-slate-500 text-xs">(Tables 3 &amp; 4)</span></h2>
+          </div>
+          <div class="flex items-center gap-2.5 text-[10.5px] text-slate-600 dark:text-slate-300">
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 bg-emerald-600 rounded-xs"></span>1st-Line Oral NA</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 bg-sky-600 rounded-xs"></span>Specialist Option</span>
+          </div>
+        </div>
+
+        <!-- Mobile-First Stacked Drug Cards -->
+        <div id="drug-mobile" class="md:hidden print:hidden divide-y divide-slate-200 dark:divide-slate-800"></div>
+
+        <!-- Desktop Editorial Pharmacology Table -->
+        <div class="hidden md:block print:block overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse num min-w-[760px]">
+            <thead class="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-700 text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <tr>
+                <th class="py-2.5 px-4 font-semibold w-52">Agent / Standard Dose</th>
+                <th class="py-2.5 px-3 font-semibold w-36">Preferred Profile</th>
+                <th class="py-2.5 px-3 font-semibold w-36">Renal / Preg Gate</th>
+                <th class="py-2.5 px-3 font-semibold">Clinical Pearls, Administration &amp; Safety Monitoring</th>
+              </tr>
+            </thead>
+            <tbody id="drug-body" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+          </table>
+        </div>
+
+        <!-- Compact Table 4 Renal Adjustment Matrix Footer -->
+        <div class="px-4 sm:px-5 py-3 bg-slate-50/80 dark:bg-slate-800/40 border-t border-slate-200 dark:border-slate-800 space-y-2.5 text-[11px] num">
+          <div class="font-mono text-[10px] font-bold uppercase text-ink-900 dark:text-sky-300">Table 4 — Oral Antiviral Dosage Adjustments for Renal Impairment (CrCl mL/min)</div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-[10.5px] text-left border-collapse bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+              <thead class="bg-slate-100 dark:bg-slate-800 font-mono text-[9.5px] uppercase text-slate-600 dark:text-slate-300">
+                <tr>
+                  <th class="py-1.5 px-2.5 border border-slate-200 dark:border-slate-700">CrCl (mL/min)</th>
+                  <th class="py-1.5 px-2.5 border border-slate-200 dark:border-slate-700">Entecavir (ETV)*</th>
+                  <th class="py-1.5 px-2.5 border border-slate-200 dark:border-slate-700">Tenofovir DF (TDF)</th>
+                  <th class="py-1.5 px-2.5 border border-slate-200 dark:border-slate-700">Tenofovir AF (TAF)</th>
+                </tr>
+              </thead>
+              <tbody class="font-mono">
+                <tr>
+                  <td class="py-1.5 px-2.5 border border-slate-200 dark:border-slate-700 font-bold">≥50</td>
+                  <td class="py-1.5 px-2.5 border border-slate-200 dark:border-slate-700">0.5 mg daily</td>
+                  <td class="py-1.5 px-2.5 border border-slate-200 dark:border-slate-700">300 mg daily</td>
+                  <td class="py-1.5 px-2.5 border border-slate-200 dark:border-slate-700 text-emerald-700 dark:text-emerald-400">25 mg daily</td>
+                </tr>
+                <tr>
+                  <td class="py-1.5 px-2.5 border border-slate-200 dark:border-slate-700 font-bold">30–49</td>
+                  <td class="py-1.5 px-2.5 border border-slate-200 dark:border-slate-700">0.5 mg Q48H</td>
+                  <td class="py-1.5 px-2.5 border border-slate-200 dark:border-slate-700">300 mg Q48H</td>
+                  <td class="py-1.5 px-2.5 border border-slate-200 dark:border-slate-700 text-emerald-700 dark:text-emerald-400">25 mg daily</td>
+                </tr>
+                <tr>
+                  <td class="py-1.5 px-2.5 border border-slate-200 dark:border-slate-700 font-bold">20–29</td>
+                  <td class="py-1.5 px-2.5 border border-slate-200 dark:border-slate-700">0.5 mg Q72H</td>
+                  <td class="py-1.5 px-2.5 border border-slate-200 dark:border-slate-700">300 mg Q72H</td>
+                  <td class="py-1.5 px-2.5 border border-slate-200 dark:border-slate-700 text-emerald-700 dark:text-emerald-400">25 mg daily</td>
+                </tr>
+                <tr>
+                  <td class="py-1.5 px-2.5 border border-slate-200 dark:border-slate-700 font-bold">10–19</td>
+                  <td class="py-1.5 px-2.5 border border-slate-200 dark:border-slate-700">0.5 mg Q72H</td>
+                  <td class="py-1.5 px-2.5 border border-slate-200 dark:border-slate-700 text-amber-700 dark:text-amber-400">300 mg Q72–96H (pref. avoid)</td>
+                  <td class="py-1.5 px-2.5 border border-slate-200 dark:border-slate-700">25 mg daily if CrCl ≥15; avoid &lt;15 if not on HD</td>
+                </tr>
+                <tr>
+                  <td class="py-1.5 px-2.5 border border-slate-200 dark:border-slate-700 font-bold">&lt;10 or HD/CAPD</td>
+                  <td class="py-1.5 px-2.5 border border-slate-200 dark:border-slate-700">0.5 mg Q5–7d (post-HD)</td>
+                  <td class="py-1.5 px-2.5 border border-slate-200 dark:border-slate-700">300 mg Q7d (post-HD)</td>
+                  <td class="py-1.5 px-2.5 border border-slate-200 dark:border-slate-700">25 mg daily on HD (post-HD); specialist</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="text-[10px] text-slate-500 leading-snug">*Nucleoside-naïve ETV dose shown (0.5 mg); if prior lamivudine resistance, prefer TDF/TAF (or ETV 1 mg adjusted). Refer to hepatology/nephrology for CrCl &lt;30 or dialysis.</p>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 6: FIG 4A & 4B — MONITORING SCHEDULE & HCC SURVEILLANCE     -->
+      <!-- =================================================================== -->
+      <section id="monitoring-hcc" class="scroll-mt-16 grid lg:grid-cols-2 gap-5">
+        <!-- Fig 4A: Primary Care Monitoring Schedule (Sec 3.5 & Annex III) -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 4A</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white">Structured Monitoring Schedule <span class="text-xs font-normal text-slate-500">(Sec 3.5)</span></h2>
+            </div>
+            <span class="font-mono text-[10.5px] font-bold text-ink-800 dark:text-sky-300">Lifelong Follow-Up</span>
+          </div>
+          <div class="p-3 sm:p-4 flex-1 flex flex-col justify-between space-y-2.5">
+            <table class="w-full table-fixed text-[10px] sm:text-[10.5px] border-collapse text-left num">
+              <thead>
+                <tr class="bg-slate-50 dark:bg-slate-800/70 font-mono font-bold text-slate-700 dark:text-slate-200">
+                  <th class="w-[92px] border border-slate-300 dark:border-slate-700 py-1.5 px-1.5">Test</th>
+                  <th class="border border-slate-300 dark:border-slate-700 py-1.5 px-1.5">NOT on Antivirals</th>
+                  <th class="border border-slate-300 dark:border-slate-700 py-1.5 px-1.5">ON Antivirals (ETV/TDF/TAF)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/40 px-1.5 py-1.5 font-semibold">LFT</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-1.5">Every <strong>6 months</strong></td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-1.5">Every <strong>6 months</strong> (sooner at initiation)</td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/40 px-1.5 py-1.5 font-semibold">HBV DNA</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-1.5">Every <strong>6–12 months</strong></td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-1.5"><strong>q6m in Year 1</strong>, then <strong>annually</strong></td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/40 px-1.5 py-1.5 font-semibold">RFT (+PO₄)</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-1.5 text-slate-500">Baseline &amp; as indicated</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-1.5">Every <strong>6 months</strong> (+ serum PO₄ if TDF)</td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/40 px-1.5 py-1.5 font-semibold">APRI / FIB-4</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-1.5"><strong>Annually</strong> (± TE q3y if ↑APRI)</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-1.5"><strong>Annually</strong></td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/40 px-1.5 py-1.5 font-semibold">Serology</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-1.5">e+: HBeAg/Anti-HBe q1y<br />e−: HBsAg q1y</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-1.5">e+: HBeAg/Anti-HBe q1y<br />e−: HBsAg q1y once DNA &lt;20</td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-red-50/40 dark:bg-red-950/25 px-1.5 py-1.5 font-semibold">AFP + USG</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-1.5" colspan="2">Every <strong>6 months</strong> if high-risk HCC surveillance criteria met (see Fig 4B)</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="text-[10px] text-slate-500 leading-snug">
+              Increase monitoring frequency if abnormal ALT, HBV DNA &gt;2,000 IU/mL off treatment, initiating antivirals, or adherence concerns.
+            </p>
+          </div>
+        </div>
+
+        <!-- Fig 4B: HCC Surveillance Criteria & Action Protocol (Sec 3.6) -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-red-700 text-white rounded-xs shrink-0">Fig 4B</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white">HCC Surveillance Protocol <span class="text-xs font-normal text-slate-500">(Sec 3.6)</span></h2>
+            </div>
+            <span class="font-mono text-[10.5px] font-bold text-red-700 dark:text-red-400">AFP + USG q6m</span>
+          </div>
+          <div class="p-4 space-y-2.5 text-xs flex-1 flex flex-col justify-between">
+            <div class="space-y-2">
+              <div class="p-2.5 rounded-xs border border-red-200 dark:border-red-900 bg-red-50/40 dark:bg-red-950/25 flex items-start gap-2.5">
+                <span class="font-mono text-[10px] font-bold text-red-700 dark:text-red-400 mt-0.5 shrink-0">01</span>
+                <div><strong class="text-slate-900 dark:text-white">Cirrhosis (Any Age):</strong> Mandatory lifelong 6-monthly AFP + liver USG — <strong>continue even after viral suppression or HBsAg loss</strong>.</div>
+              </div>
+              <div class="p-2.5 rounded-xs border border-amber-200 dark:border-amber-900 bg-amber-50/40 dark:bg-amber-950/25 flex items-start gap-2.5">
+                <span class="font-mono text-[10px] font-bold text-amber-800 dark:text-amber-300 mt-0.5 shrink-0">02</span>
+                <div><strong class="text-slate-900 dark:text-white">Family History of HCC:</strong> Surveillance regardless of age or cirrhosis status (first-degree relatives with HCC carry elevated risk).</div>
+              </div>
+              <div class="p-2.5 rounded-xs border border-sky-200 dark:border-sky-900 bg-sky-50/40 dark:bg-sky-950/25 flex items-start gap-2.5">
+                <span class="font-mono text-[10px] font-bold text-sky-800 dark:text-sky-300 mt-0.5 shrink-0">03</span>
+                <div><strong class="text-slate-900 dark:text-white">Age-Based Surveillance (Asian CHB):</strong> All <strong>Males &gt;40 years</strong> and all <strong>Females &gt;50 years</strong> — AFP + liver ultrasound every 6 months.</div>
+              </div>
+              <div class="p-2.5 rounded-xs border border-slate-200 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/40 flex items-start gap-2.5">
+                <span class="font-mono text-[10px] font-bold text-ink-800 dark:text-sky-300 mt-0.5 shrink-0">04</span>
+                <div><strong class="text-slate-900 dark:text-white">Validated HCC Risk Scores &amp; Abnormal Results:</strong> Risk scores (e.g. CU-HCC, PAGE-B) may refine risk. <strong>Newly elevated AFP</strong> or <strong>focal liver lesion on USG</strong> → urgent hepatology referral &amp; multiphasic CT/MRI.</div>
+              </div>
+            </div>
+            <div class="px-3 py-2 rounded-xs bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900 text-[10.5px] text-amber-900 dark:text-amber-200">
+              <strong>Pitfall:</strong> Normal AFP does <em>not</em> exclude HCC (up to 30–40% of early HCCs are AFP-negative) — ultrasound every 6 months is indispensable.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 7: FIG 5 — SPECIAL SUBGROUPS, FLARES & COUNSELLING          -->
+      <!-- =================================================================== -->
+      <section id="special-subgroups" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-red-700 text-white rounded-xs shrink-0">Fig 5</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Specialist Subgroups, Acute Flares &amp; Patient Counselling <span class="font-normal text-slate-500 text-xs">(Sec 3.3 &amp; 3.7)</span></h2>
+          </div>
+          <span class="font-mono text-[10.5px] font-bold text-amber-800 dark:text-amber-300">Pregnancy · Immunosuppression · Coinfection · ALF</span>
+        </div>
+
+        <div class="p-4 sm:p-5 space-y-4">
+          <!-- 3-Tier Special Subgroup Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs num">
+            <!-- Card 1: Pregnancy & MTCT -->
+            <div class="border border-sky-300 dark:border-sky-800 bg-sky-50/40 dark:bg-sky-950/25 rounded-xs p-3 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between border-b border-sky-200 dark:border-sky-900 pb-1.5 mb-2">
+                  <span class="font-mono text-[10px] font-bold uppercase text-sky-800 dark:text-sky-300">Pregnancy &amp; MTCT</span>
+                  <span class="font-mono text-[10px] font-bold text-slate-700 dark:text-slate-200">DNA &gt;200k</span>
+                </div>
+                <p class="text-[11px] text-slate-600 dark:text-slate-300 mb-2">Refer to hepatologist / obstetrician if high viral load or non-tenofovir antiviral.</p>
+                <ul class="text-[11px] text-slate-800 dark:text-slate-200 space-y-1 leading-snug">
+                  <li>• <strong>HBV DNA &gt;200,000 IU/mL:</strong> Refer for 3rd-trimester <strong>TDF</strong> prophylaxis (wk 28–32) to prevent vertical transmission.</li>
+                  <li>• <strong>On Entecavir / Non-TDF:</strong> Refer to switch to <strong>TDF</strong>.</li>
+                  <li>• <strong>Newborn:</strong> HBIG + Hep B vaccine within 12–24h; breastfeeding is safe (including on TDF).</li>
+                </ul>
+              </div>
+              <div class="mt-2.5 pt-2 border-t border-sky-200/70 dark:border-sky-900/60 text-[10px] font-mono text-sky-800 dark:text-sky-300">Monitor postpartum ALT flares</div>
+            </div>
+
+            <!-- Card 2: Immunosuppression & Coinfection -->
+            <div class="border border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/25 rounded-xs p-3 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between border-b border-amber-200 dark:border-amber-900 pb-1.5 mb-2">
+                  <span class="font-mono text-[10px] font-bold uppercase text-amber-800 dark:text-amber-300">Immunosupp &amp; Coinfection</span>
+                  <span class="font-mono text-[10px] font-bold text-amber-800 dark:text-amber-300">Reactivation</span>
+                </div>
+                <p class="text-[11px] text-slate-600 dark:text-slate-300 mb-2">Potent immunosuppression can trigger fatal HBV reactivation even in resolved infection.</p>
+                <ul class="text-[11px] text-slate-800 dark:text-slate-200 space-y-1 leading-snug">
+                  <li>• <strong>Screen HBsAg &amp; Anti-HBc</strong> before chemo, anti-CD20 (rituximab), biologics, or prolonged high-dose steroids.</li>
+                  <li>• <strong>Refer Specialist:</strong> Prophylactic NA needed for HBsAg+ (and selected HBsAg−/Anti-HBc+).</li>
+                  <li>• <strong>Coinfection:</strong> Refer HIV, HCV, or HDV coinfection; vaccinate HAV if Anti-HAV IgG−.</li>
+                </ul>
+              </div>
+              <div class="mt-2.5 pt-2 border-t border-amber-200/70 dark:border-amber-900/60 text-[10px] font-mono text-amber-800 dark:text-amber-300">Warn patient to declare CHB before Rx</div>
+            </div>
+
+            <!-- Card 3: Acute Hepatitis Flare & ALF -->
+            <div class="border border-red-300 dark:border-red-800 bg-red-50/50 dark:bg-red-950/35 rounded-xs p-3 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between border-b border-red-200 dark:border-red-900 pb-1.5 mb-2">
+                  <span class="font-mono text-[10px] font-bold uppercase text-red-800 dark:text-red-300">Acute Flare / ALF</span>
+                  <span class="font-mono text-[10px] font-bold text-red-700 dark:text-red-400">ED / Urgent</span>
+                </div>
+                <p class="text-[11px] text-red-950 dark:text-red-200 mb-2">Flares can rapidly progress to acute-on-chronic liver failure (ACLF).</p>
+                <ul class="text-[11px] text-slate-800 dark:text-slate-200 space-y-1 leading-snug">
+                  <li>• <strong>Immediate A&amp;E:</strong> Jaundice, hepatic encephalopathy, ascites, or <strong>INR ≥1.5</strong>.</li>
+                  <li>• <strong>Urgent Hepatology:</strong> <strong>ALT &gt;5× ULN</strong> (regardless of cause) or flare <strong>&gt;2–5× ULN</strong> while on antivirals.</li>
+                  <li>• <strong>Work-Up:</strong> Check INR, bilirubin, adherence, HBV DNA, herbal/DILI, alcohol, HAV/HEV.</li>
+                </ul>
+              </div>
+              <div class="mt-2.5 pt-2 border-t border-red-200/70 dark:border-red-900/60 text-[10px] font-mono text-red-800 dark:text-red-300">Never delay ED transfer if INR ≥1.5</div>
+            </div>
+          </div>
+
+          <!-- Section 3.3 Counselling & Transmission Prevention Bundle -->
+          <div class="border border-ink-700/30 dark:border-sky-800 bg-ink-50/70 dark:bg-slate-800/60 rounded-xs p-3.5 text-xs">
+            <div class="font-mono text-[10px] font-bold uppercase text-ink-900 dark:text-sky-300 mb-1.5">Essential Patient Counselling Bundle (Section 3.3)</div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-[11px] text-slate-700 dark:text-slate-300">
+              <div><strong>1. Lifelong Follow-Up:</strong> Attend regular labs &amp; HCC surveillance even when asymptomatic; inform all clinicians of CHB status before starting new drugs/herbs.</div>
+              <div><strong>2. Liver-Safe Lifestyle:</strong> Avoid alcohol completely, quit smoking, maintain balanced diet, regular exercise &amp; healthy body weight (prevent MASLD co-injury).</div>
+              <div><strong>3. Contacts &amp; Partners:</strong> Advise household members &amp; sexual partners to test for HBV and vaccinate if non-immune; use barrier protection until immune.</div>
+              <div><strong>4. Blood Spill Hygiene:</strong> Never share razors, toothbrushes, needles, or glucometers; cover open cuts; clean blood spills with <strong>1:4 diluted 5.25% household bleach</strong>.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 8: TABLE 1 — HEPATITIS B CO-CARE SCHEME (CDCC PILOT 2026)   -->
+      <!-- =================================================================== -->
+      <section id="cocare-scheme" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Tbl 1</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Hepatitis B Co-Care Scheme (CDCC Pilot 2026) <span class="font-normal text-slate-500 text-xs">(Annex I–III)</span></h2>
+          </div>
+        </div>
+
+        <!-- Mobile-First List -->
+        <div class="md:hidden print:hidden divide-y divide-slate-100 dark:divide-slate-800 text-xs">
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Risk-Based Screening Eligibility</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-ink-900 text-white shrink-0">Born ≤1988</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">HK residents born in/before 1988 (pre-universal newborn vaccine) plus family members &amp; sexual partners of people with CHB.</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">2-Step Screening Workflow</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-sky-100 dark:bg-sky-950 text-sky-900 dark:text-sky-200 border border-sky-200 dark:border-sky-800 shrink-0">DHC → FD</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">HBsAg Rapid Diagnostic Test (RDT) at DHC/DHCE → 1st &amp; 2nd HBsAg serology (6m apart if needed) via Family Doctor.</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Subsidised Annual Primary Care</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-emerald-100 dark:bg-emerald-950 text-emerald-900 dark:text-emerald-200 border border-emerald-200 dark:border-emerald-800 shrink-0">Max 4 Visits/Yr</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Up to 4 subsidised Family Doctor consultations/yr, subsidised blood panels (LFT, RFT, CBC, AFP, HBV DNA, serology) &amp; liver USG.</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Non-Subsidised / Co-Care Add-Ons</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-amber-100 dark:bg-amber-950 text-amber-900 dark:text-amber-200 border border-amber-200 dark:border-amber-800 shrink-0">Optional</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Transient elastography (FibroScan), serum phosphate (on TDF), and contact vaccination are non-subsidised items offered where clinically indicated.</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">HA Bidirectional Specialist Link</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 shrink-0">M&amp;G Referral</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Designated Hospital Authority M&amp;G hepatology consultation for complex cases, with step-back to Family Doctor once stable.</p>
+          </div>
+        </div>
+
+        <!-- Desktop Matrix Table -->
+        <div class="hidden md:block print:block overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse min-w-[600px]">
+            <thead class="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-700 text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <tr>
+                <th class="py-2 px-4 font-semibold w-52">Co-Care Component</th>
+                <th class="py-2 px-3 font-semibold w-32">Setting / Lead</th>
+                <th class="py-2 px-4 font-semibold">Operational Standard (CDCC Pilot — Hepatitis B Co-Care Scheme)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800 text-[11.5px]">
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Risk-Based Screening</td>
+                <td class="py-2 px-3 font-mono text-[10.5px] text-ink-800 dark:text-sky-300">DHC / DHCE + FD</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">HK residents born in or before <strong>1988</strong> (pre-universal infant vaccination), family members/sexual partners of CHB, and high-risk groups.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Diagnostic Confirmation</td>
+                <td class="py-2 px-3 font-mono text-[10.5px] text-ink-800 dark:text-sky-300">Family Doctor</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">RDT at DHC/DHCE → 1st HBsAg serology → 2nd HBsAg at 6 months (or immediate assessment if clear chronic/vertical history).</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Subsidised Consultations</td>
+                <td class="py-2 px-3 font-mono text-[10.5px] text-emerald-700 dark:text-emerald-400">Up to 4 / Year</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Covers initial work-up, antiviral initiation/titration, adherence counselling, and longitudinal monitoring of stable CHB.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Investigations &amp; Add-Ons</td>
+                <td class="py-2 px-3 font-mono text-[10.5px] text-amber-800 dark:text-amber-300">Co-Care Lab / USG</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Subsidised LFT, RFT, CBC, AFP, HBV DNA, HBeAg/Anti-HBe, HBsAg &amp; liver USG. FibroScan (TE), serum PO₄ (on TDF), and vaccination are non-subsidised add-ons.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Bidirectional HA Link</td>
+                <td class="py-2 px-3 font-mono text-[10.5px] text-ink-800 dark:text-sky-300">HA Designated M&amp;G</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Structured referral to HA Medicine &amp; Geriatrics / Hepatology for complex disease, with seamless return to primary care once stabilised.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Collapsible Practical Pearls -->
+        <div class="divide-y divide-slate-200 dark:divide-slate-800 border-t border-slate-200 dark:border-slate-800 text-xs">
+          <details class="group px-4 sm:px-5 py-2.5">
+            <summary class="flex items-center justify-between cursor-pointer font-semibold text-slate-800 dark:text-slate-200">
+              <span>Virology Pearl: Why Oral Antivirals Require Lifelong Adherence (cccDNA &amp; Functional Cure)</span>
+              <svg class="summary-chevron w-3.5 h-3.5 text-slate-400 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <p class="pt-2 pb-1 text-slate-600 dark:text-slate-300 leading-relaxed">
+              HBV enters hepatocytes via the NTCP receptor and forms nuclear <strong>covalently closed circular DNA (cccDNA)</strong> as well as integrated viral DNA. Oral nucleos(t)ide analogues (ETV, TDF, TAF) potently inhibit reverse transcription and suppress serum HBV DNA to undetectable levels—dramatically lowering cirrhosis and HCC risk—but do <em>not</em> eradicate cccDNA. Stopping therapy prematurely frequently causes viral rebound and severe hepatitis flares; functional cure (sustained HBsAg loss) occurs slowly (&lt;1–2%/yr) and requires specialist oversight before considering cessation.
+            </p>
+          </details>
+          <details class="group px-4 sm:px-5 py-2.5">
+            <summary class="flex items-center justify-between cursor-pointer font-semibold text-slate-800 dark:text-slate-200">
+              <span>Non-Invasive Fibrosis Pitfalls: Interpreting APRI, FIB-4 &amp; FibroScan During Active Hepatitis</span>
+              <svg class="summary-chevron w-3.5 h-3.5 text-slate-400 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <p class="pt-2 pb-1 text-slate-600 dark:text-slate-300 leading-relaxed">
+              Marked hepatic necroinflammation (<strong>ALT flare &gt;5× ULN</strong>), recent meals (non-fasting), hepatic congestion, cholestasis, or severe steatosis can falsely elevate <strong>Liver Stiffness Measurement (LSM)</strong> on transient elastography, as well as AST-based APRI/FIB-4 scores. Always perform FibroScan fasting (≥3 hours) and reassess fibrosis once an acute ALT flare has settled.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 9: TABLE 2 — BIDIRECTIONAL REFERRAL TRIAGE MATRIX           -->
+      <!-- =================================================================== -->
+      <section id="referrals" class="scroll-mt-16 pb-10">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+          <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-red-700 text-white rounded-xs shrink-0">Tbl 2</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Bidirectional Referral Triage Matrix <span class="font-normal text-slate-500 text-xs">(Ch 4 · Sec 4.1 &amp; 4.2)</span></h2>
+            </div>
+          </div>
+
+          <div class="divide-y divide-slate-200 dark:divide-slate-800 text-xs">
+            <div class="flex flex-col md:flex-row">
+              <div class="md:w-44 shrink-0 px-4 py-2.5 md:py-3 bg-red-50 dark:bg-red-950/50 border-b md:border-b-0 md:border-r border-red-200 dark:border-red-900 flex md:block items-baseline justify-between gap-2">
+                <div class="font-mono text-[10px] font-bold uppercase text-red-700 dark:text-red-400">Priority 1</div>
+                <div class="font-bold text-red-950 dark:text-red-200 md:mt-0.5">Immediate A&amp;E (ED)</div>
+              </div>
+              <div class="flex-1 px-4 py-3 text-slate-700 dark:text-slate-200">
+                <ul class="grid sm:grid-cols-2 gap-x-6 gap-y-1.5">
+                  <li>• <strong>Acute Liver Failure (ALF):</strong> Hepatic encephalopathy, acute jaundice, or clinical coagulopathy</li>
+                  <li>• <strong>INR ≥1.5:</strong> Urgent Accident &amp; Emergency referral regardless of symptoms</li>
+                  <li>• <strong>Acute Decompensation:</strong> New/worsening ascites, variceal haemorrhage, or spontaneous bacterial peritonitis</li>
+                  <li>• <strong>Severe Symptomatic Flare:</strong> Marked systemic illness, vomiting, or bilirubin surge during hepatitis flare</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row">
+              <div class="md:w-44 shrink-0 px-4 py-2.5 md:py-3 bg-amber-50 dark:bg-amber-950/40 border-b md:border-b-0 md:border-r border-amber-200 dark:border-amber-900 flex md:block items-baseline justify-between gap-2">
+                <div class="font-mono text-[10px] font-bold uppercase text-amber-700 dark:text-amber-400">Priority 2 (4.1)</div>
+                <div class="font-bold text-amber-950 dark:text-amber-200 md:mt-0.5">Primary → Hepatology</div>
+              </div>
+              <div class="flex-1 px-4 py-3 text-slate-700 dark:text-slate-200">
+                <ul class="grid sm:grid-cols-2 gap-x-6 gap-y-1.5">
+                  <li>• <strong>Suspected HCC:</strong> Focal liver lesion on USG or newly elevated AFP</li>
+                  <li>• <strong>Significant ALT Flare:</strong> <strong>ALT &gt;5× ULN</strong> (any cause) or flare <strong>&gt;2–5× ULN</strong> while on antivirals</li>
+                  <li>• <strong>Advanced Liver Disease:</strong> Cirrhosis, decompensation, portal hypertension, or indeterminate fibrosis needing specialist work-up</li>
+                  <li>• <strong>Treatment Failure / Resistance:</strong> Virological breakthrough (≥1 log₁₀ ↑ HBV DNA) despite adherence, or drug toxicity/CKD &lt;30</li>
+                  <li>• <strong>High-Risk Subgroups:</strong> Pregnancy (<strong>DNA &gt;200,000</strong> or non-TDF NA), immunosuppression/chemo, HIV/HCV/HDV coinfection</li>
+                  <li>• <strong>Interferon Request:</strong> Patients requesting Peg-IFN therapy or consideration of antiviral withdrawal</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row">
+              <div class="md:w-44 shrink-0 px-4 py-2.5 md:py-3 bg-emerald-50/50 dark:bg-emerald-950/30 border-b md:border-b-0 md:border-r border-emerald-200 dark:border-emerald-900 flex md:block items-baseline justify-between gap-2">
+                <div class="font-mono text-[10px] font-bold uppercase text-emerald-700 dark:text-emerald-400">Step-Down (4.2)</div>
+                <div class="font-bold text-emerald-950 dark:text-emerald-200 md:mt-0.5">Hepatology → Primary Care</div>
+              </div>
+              <div class="flex-1 px-4 py-3 text-slate-700 dark:text-slate-200">
+                <strong>Eligible for Community Co-Care:</strong> Stable CHB adults (treatment-naïve or on stable oral ETV/TDF/TAF) with <strong>no cirrhosis, decompensation, or HCC</strong>, suppressed/stable HBV DNA &amp; ALT, no complex coinfections or immunosuppression, and a documented follow-up &amp; HCC surveillance plan.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="mt-5 text-[10.5px] text-slate-500 dark:text-slate-400 flex flex-col sm:flex-row justify-between gap-1 px-1">
+          <span>Source: <em>Primary Healthcare Commission (PHCC) &amp; Department of Health, HKSAR — Management of Adults with Chronic Hepatitis B in Primary Care (Jan 2026)</em>, hepatitis.gov.hk.</span>
+          <span>For licensed clinicians — apply independent judgment &amp; local formulary.</span>
+        </footer>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CLIPBOARD FALLBACK (IFRAME-SAFE)
+    // =========================================================================
+    function copyTextFallback(text, btnId) {
+      const btn = document.getElementById(btnId);
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        if (btn) {
+          const orig = btn.textContent;
+          btn.textContent = 'Copied';
+          setTimeout(() => { btn.textContent = orig; }, 1500);
+        }
+      } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    // =========================================================================
+    // TOOL 1A: APRI / FIB-4 & HK 2026 TREATMENT ELIGIBILITY CALCULATOR
+    // =========================================================================
+    const txState = {
+      sex: 'male',       // 'male' (ULN 35) | 'female' (ULN 25)
+      age: 48,
+      alt: 42,
+      ast: 38,
+      plt: 185,
+      dna: '2k_200k',    // 'undet' | 'lt2k' | '2k_200k' | 'gt200k'
+      lsm: 'none',       // 'none' | 'le7' | '7to9' | 'gt9'
+      cirrhosis: false,
+      fhHcc: false,
+      preg: false,
+      flareOnRx: false
+    };
+    let lastTxSummary = '';
+
+    function setTxSex(val) {
+      txState.sex = val;
+      if (val === 'male') txState.preg = false;
+      renderTxCalc();
+    }
+    function setTxNum(key, val) {
+      txState[key] = parseInt(val, 10) || 0;
+      renderTxCalc();
+    }
+    function setTxDna(val) { txState.dna = val; renderTxCalc(); }
+    function setTxLsm(val) { txState.lsm = val; renderTxCalc(); }
+    function toggleTxMod(key) {
+      if (key === 'preg' && !txState.preg) txState.sex = 'female';
+      txState[key] = !txState[key];
+      renderTxCalc();
+    }
+    function resetTxCalc() {
+      txState.sex = 'male'; txState.age = 48; txState.alt = 42; txState.ast = 38; txState.plt = 185;
+      txState.dna = '2k_200k'; txState.lsm = 'none';
+      txState.cirrhosis = false; txState.fhHcc = false; txState.preg = false; txState.flareOnRx = false;
+      renderTxCalc();
+    }
+
+    function renderTxCalc() {
+      const sexBox = document.getElementById('tx-sex-btns');
+      const dnaBox = document.getElementById('tx-dna-btns');
+      const lsmBox = document.getElementById('tx-lsm-btns');
+      const modBox = document.getElementById('tx-mod-btns');
+      const outBox = document.getElementById('tx-output');
+      if (!sexBox || !dnaBox || !lsmBox || !modBox || !outBox) return;
+
+      const altUln = txState.sex === 'male' ? 35 : 25;
+      const altRatio = txState.alt / altUln;
+      const astUln = 40;
+      const apri = ((txState.ast / astUln) / txState.plt) * 100;
+      const fib4 = (txState.age * txState.ast) / (txState.plt * Math.sqrt(txState.alt));
+
+      document.getElementById('tx-age-val').textContent = txState.age;
+      document.getElementById('tx-age-slider').value = txState.age;
+      document.getElementById('tx-alt-val').textContent = txState.alt;
+      document.getElementById('tx-alt-slider').value = txState.alt;
+      const altRatioEl = document.getElementById('tx-alt-ratio');
+      altRatioEl.textContent = `${altRatio.toFixed(1)}× ULN (${altUln})`;
+      altRatioEl.className = `text-[9.5px] font-mono mt-0.5 ${altRatio > 5 ? 'font-bold text-red-700 dark:text-red-400' : altRatio > 1 ? 'font-semibold text-amber-700 dark:text-amber-400' : 'text-emerald-700 dark:text-emerald-400'}`;
+      document.getElementById('tx-ast-val').textContent = txState.ast;
+      document.getElementById('tx-ast-slider').value = txState.ast;
+      document.getElementById('tx-plt-val').textContent = txState.plt;
+      document.getElementById('tx-plt-slider').value = txState.plt;
+
+      sexBox.innerHTML = [
+        { id: 'male', label: 'M (35)' },
+        { id: 'female', label: 'F (25)' }
+      ].map(s => {
+        const act = txState.sex === s.id;
+        return `<button type="button" onclick="setTxSex('${s.id}')" class="py-1.5 rounded-xs border font-mono text-[10px] font-bold transition ${act ? 'bg-ink-900 text-white border-ink-900 dark:bg-sky-700 dark:border-sky-700' : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">${s.label}</button>`;
+      }).join('');
+
+      dnaBox.innerHTML = [
+        { id: 'undet', label: 'Undetect' },
+        { id: 'lt2k', label: '≤2,000' },
+        { id: '2k_200k', label: '>2k–200k' },
+        { id: 'gt200k', label: '>200k' }
+      ].map(d => {
+        const act = txState.dna === d.id;
+        return `<button type="button" onclick="setTxDna('${d.id}')" class="py-1.5 px-1 rounded-xs border font-mono text-[9.5px] font-bold transition ${act ? 'bg-ink-900 text-white border-ink-900 dark:bg-sky-700 dark:border-sky-700' : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">${d.label}</button>`;
+      }).join('');
+
+      lsmBox.innerHTML = [
+        { id: 'none', label: 'No TE' },
+        { id: 'le7', label: '≤7 kPa' },
+        { id: '7to9', label: '>7–9' },
+        { id: 'gt9', label: '>9 kPa' }
+      ].map(l => {
+        const act = txState.lsm === l.id;
+        return `<button type="button" onclick="setTxLsm('${l.id}')" class="py-1 px-1 rounded-xs border font-mono text-[9.5px] font-bold transition ${act ? 'bg-ink-900 text-white border-ink-900 dark:bg-sky-700 dark:border-sky-700' : 'bg-slate-50/70 dark:bg-slate-800/50 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">${l.label}</button>`;
+      }).join('');
+
+      modBox.innerHTML = [
+        { id: 'cirrhosis', label: 'Cirrhosis/HCC' },
+        { id: 'fhHcc', label: 'FH Cirr/HCC' },
+        { id: 'preg', label: 'Pregnant' },
+        { id: 'flareOnRx', label: 'On NA Rx' }
+      ].map(m => {
+        const act = txState[m.id];
+        return `<button type="button" onclick="toggleTxMod('${m.id}')" class="py-1 px-1 rounded-xs border text-[9.5px] font-semibold transition ${act ? 'bg-amber-600 text-white border-amber-600' : 'bg-slate-50/70 dark:bg-slate-800/50 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">${act ? '✓ ' : ''}${m.label}</button>`;
+      }).join('');
+
+      // Evaluate HK PHCC Jan 2026 Rules
+      const detectableDna = txState.dna !== 'undet';
+      const dnaGt2k = txState.dna === '2k_200k' || txState.dna === 'gt200k';
+      const sigFibrosis = (txState.lsm === '7to9' || txState.lsm === 'gt9') || (txState.lsm === 'none' && apri > 0.5);
+      const needsTe = txState.lsm === 'none' && (apri > 1.0 || fib4 > 3.25 || (fib4 >= 1.45 && fib4 <= 3.25));
+
+      let badge = 'MONITOR OFF TREATMENT';
+      let badgeCls = 'bg-emerald-700 text-white';
+      let boxCls = 'bg-emerald-50/60 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800';
+      let headline = 'No immediate antiviral indication — continue lifelong primary care monitoring';
+      let details = 'LFT q6m, HBV DNA q6–12m, APRI/FIB-4 annually; reassess if ALT exceeds HK ULN or DNA rises.';
+      let alerts = [];
+
+      if (altRatio > 5) {
+        badge = 'URGENT HEPATOLOGY (ALT >5× ULN)';
+        badgeCls = 'bg-red-700 text-white';
+        boxCls = 'bg-red-50/80 dark:bg-red-950/40 border-red-400 dark:border-red-700';
+        headline = 'Severe ALT Flare (>5× HK ULN) — Urgent Hepatology Referral (Check INR/Bilirubin Now)';
+        details = 'Send urgent INR, bilirubin, HBV DNA & exclude DILI/alcohol/HAV/HEV. Refer immediately to A&E if jaundice, encephalopathy, or INR ≥1.5.';
+      } else if (txState.flareOnRx && altRatio > 2) {
+        badge = 'REFER HEPATOLOGY (ON-RX FLARE)';
+        badgeCls = 'bg-red-700 text-white';
+        boxCls = 'bg-red-50/75 dark:bg-red-950/40 border-red-400 dark:border-red-700';
+        headline = 'On-Treatment Flare (ALT >2–5× ULN) — Check Adherence & Refer Hepatology';
+        details = 'Verify daily NA adherence, check HBV DNA for virological breakthrough (≥1 log₁₀ rise), and exclude secondary hepatotoxins.';
+      } else if (txState.preg && txState.dna === 'gt200k') {
+        badge = 'REFER PREGNANCY MTCT (TDF)';
+        badgeCls = 'bg-sky-700 text-white';
+        boxCls = 'bg-sky-50/70 dark:bg-sky-950/30 border-sky-300 dark:border-sky-800';
+        headline = 'Pregnancy with HBV DNA >200,000 IU/mL — Refer Hepatology/Obstetrics for 3rd-Trim TDF';
+        details = 'Start TDF 300 mg OD at 28–32 weeks to prevent vertical transmission; ensure infant receives HBIG + vaccine within 12–24h.';
+      } else if ((txState.cirrhosis || txState.lsm === 'gt9') && detectableDna) {
+        badge = 'TREAT + REFER HEPATOLOGY';
+        badgeCls = 'bg-red-700 text-white';
+        boxCls = 'bg-red-50/75 dark:bg-red-950/35 border-red-300 dark:border-red-800';
+        headline = 'Cirrhosis / Advanced Fibrosis + Detectable DNA — Initiate NA & Refer Hepatology';
+        details = 'Start high-barrier NA (ETV 0.5 / TDF 300 / TAF 25; check Anti-HIV first). Mandatory 6-monthly AFP + USG HCC surveillance.';
+      } else if (sigFibrosis && detectableDna) {
+        badge = "ANTIVIRAL INDICATED ('26 Δ)";
+        badgeCls = 'bg-amber-600 text-white';
+        boxCls = 'bg-amber-50/75 dark:bg-amber-950/35 border-amber-300 dark:border-amber-800';
+        headline = 'Significant Fibrosis (LSM >7 kPa or APRI >0.5) + Detectable DNA — Start ETV / TDF / TAF';
+        details = 'Check Anti-HIV & baseline RFT before initiation; counsel lifelong adherence. Monitor LFT/RFT q6m & HBV DNA q6m (Yr 1) then yearly.';
+      } else if (altRatio > 1 && dnaGt2k) {
+        badge = 'ANTIVIRAL INDICATED (CHRONIC HEP)';
+        badgeCls = 'bg-amber-600 text-white';
+        boxCls = 'bg-amber-50/75 dark:bg-amber-950/35 border-amber-300 dark:border-amber-800';
+        headline = `Elevated ALT (>ULN ${altUln} U/L) + HBV DNA >2,000 IU/mL — Start ETV / TDF / TAF`;
+        details = 'Confirm non-HBV causes of ↑ALT (MASLD/alcohol/drugs) excluded; check Anti-HIV & RFT before starting lifelong oral NA.';
+      } else if (txState.fhHcc && detectableDna) {
+        badge = 'CONSIDER TREATMENT (HIGH RISK)';
+        badgeCls = 'bg-sky-700 text-white';
+        boxCls = 'bg-sky-50/70 dark:bg-sky-950/30 border-sky-300 dark:border-sky-800';
+        headline = 'Family History of Cirrhosis/HCC — Consider Antiviral Therapy & Mandatory HCC Surveillance';
+        details = 'Discuss shared decision-making / specialist input for early NA therapy; enrol in 6-monthly AFP + USG surveillance.';
+      }
+
+      if (needsTe) {
+        alerts.push(apri > 1.0 || fib4 > 3.25
+          ? 'APRI >1.0 or FIB-4 >3.25: Transient Elastography (FibroScan) strongly recommended.'
+          : 'FIB-4 indeterminate (1.45–3.25): Consider Transient Elastography to stage fibrosis.');
+      }
+      if (txState.preg && txState.dna !== 'gt200k') {
+        alerts.push('Pregnant: Refer if on any antiviral other than TDF; check HBV DNA in 2nd trimester.');
+      }
+
+      lastTxSummary = `HK PHCC CHB Gate (${txState.sex === 'male' ? 'M' : 'F'} ${txState.age}y, ALT ${txState.alt} [${altRatio.toFixed(1)}× ULN], AST ${txState.ast}, Plt ${txState.plt}): APRI ${apri.toFixed(2)}, FIB-4 ${fib4.toFixed(2)} → ${badge}. ${headline}`;
+
+      outBox.className = `p-3 rounded-xs border space-y-1.5 transition-colors ${boxCls}`;
+      outBox.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <span class="px-1.5 py-0.5 rounded-xs font-mono text-[10px] font-bold uppercase ${badgeCls}">${badge}</span>
+            <span class="px-1.5 py-0.5 rounded-xs bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono text-[10px] font-bold text-ink-900 dark:text-sky-300">APRI ${apri.toFixed(2)}</span>
+            <span class="px-1.5 py-0.5 rounded-xs bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono text-[10px] font-bold text-ink-900 dark:text-sky-300">FIB-4 ${fib4.toFixed(2)}</span>
+          </div>
+          <button id="tx-copy-btn" type="button" onclick="copyTextFallback(lastTxSummary, 'tx-copy-btn')"
+            class="no-print px-2 py-0.5 rounded-xs bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono text-[10px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            Copy Note
+          </button>
+        </div>
+        <div class="font-semibold text-[11.5px] text-slate-900 dark:text-white leading-snug">${headline}</div>
+        <p class="text-[10.5px] text-slate-700 dark:text-slate-200 leading-snug">${details}</p>
+        ${alerts.length ? `<div class="pt-1 border-t border-slate-200/70 dark:border-slate-700/70 text-[10px] font-mono text-amber-800 dark:text-amber-300 leading-snug">${alerts.join(' · ')}</div>` : ''}
+      `;
+    }
+
+    // =========================================================================
+    // TOOL 1B: RENAL NA DOSING (TABLE 4) & HCC SURVEILLANCE CHECKER
+    // =========================================================================
+    const renalState = {
+      crcl: 'ge50',      // 'ge50' | '30_49' | '20_29' | '10_19' | 'hd'
+      boneRenal: false,
+      lamRes: false,
+      preg: false
+    };
+
+    const hccItems = [
+      { id: 'cirr', label: 'Cirrhosis (compensated or decompensated)', sub: 'Lifelong surveillance even if DNA undetectable' },
+      { id: 'fh', label: 'Family history of HCC', sub: 'First-degree relative with liver cancer' },
+      { id: 'ageSex', label: 'Asian Male >40y OR Asian Female >50y', sub: 'HK PHCC standard age-based threshold' },
+      { id: 'abnormal', label: 'Newly elevated AFP OR Focal Liver Lesion', sub: 'Requires urgent multiphasic CT/MRI & referral' }
+    ];
+    const hccState = { cirr: false, fh: false, ageSex: true, abnormal: false };
+    let lastRenalHccSummary = '';
+
+    function setCrcl(val) { renalState.crcl = val; renderRenalHcc(); }
+    function toggleRenalMod(key) { renalState[key] = !renalState[key]; renderRenalHcc(); }
+    function toggleHccItem(id, val) { hccState[id] = val; renderRenalHcc(); }
+    function resetRenalHcc() {
+      renalState.crcl = 'ge50'; renalState.boneRenal = false; renalState.lamRes = false; renalState.preg = false;
+      hccState.cirr = false; hccState.fh = false; hccState.ageSex = true; hccState.abnormal = false;
+      renderRenalHcc();
+    }
+
+    const renalDoseTable = {
+      ge50:  { etv: '0.5 mg OD', tdf: '300 mg OD', taf: '25 mg OD', note: 'Standard full dosing' },
+      '30_49': { etv: '0.5 mg Q48H', tdf: '300 mg Q48H', taf: '25 mg OD', note: 'TAF requires no dose adjustment' },
+      '20_29': { etv: '0.5 mg Q72H', tdf: '300 mg Q72H', taf: '25 mg OD', note: 'Prefer TAF or adjusted ETV; refer <30' },
+      '10_19': { etv: '0.5 mg Q72H', tdf: '300 mg Q72–96H (avoid)', taf: '25 mg OD (≥15); avoid <15', note: 'Specialist co-management advised' },
+      hd:    { etv: '0.5 mg Q5–7d (post-HD)', tdf: '300 mg Q7d (post-HD)', taf: '25 mg OD (post-HD)', note: 'Administer after dialysis; specialist care' }
+    };
+
+    function renderRenalHcc() {
+      const crclBox = document.getElementById('renal-crcl-btns');
+      const rModBox = document.getElementById('renal-mod-btns');
+      const doseBox = document.getElementById('renal-dose-output');
+      const hccBox = document.getElementById('hcc-criteria');
+      const outBox = document.getElementById('hcc-output');
+      if (!crclBox || !rModBox || !doseBox || !hccBox || !outBox) return;
+
+      crclBox.innerHTML = [
+        { id: 'ge50', label: '≥50' },
+        { id: '30_49', label: '30–49' },
+        { id: '20_29', label: '20–29' },
+        { id: '10_19', label: '10–19' },
+        { id: 'hd', label: '<10/HD' }
+      ].map(c => {
+        const act = renalState.crcl === c.id;
+        return `<button type="button" onclick="setCrcl('${c.id}')" class="py-1.5 px-1 rounded-xs border font-mono text-[10px] font-bold transition ${act ? 'bg-ink-900 text-white border-ink-900 dark:bg-sky-700 dark:border-sky-700' : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">${c.label}</button>`;
+      }).join('');
+
+      rModBox.innerHTML = [
+        { id: 'boneRenal', label: 'Renal / Bone Risk' },
+        { id: 'lamRes', label: 'Prior LAM Res.' },
+        { id: 'preg', label: 'Pregnant' }
+      ].map(m => {
+        const act = renalState[m.id];
+        return `<button type="button" onclick="toggleRenalMod('${m.id}')" class="py-1 px-1.5 rounded-xs border text-[10px] font-semibold transition ${act ? 'bg-amber-600 text-white border-amber-600' : 'bg-slate-50/70 dark:bg-slate-800/50 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">${act ? '✓ ' : ''}${m.label}</button>`;
+      }).join('');
+
+      const d = renalDoseTable[renalState.crcl];
+      // Highlight preferred agent based on clinical modifiers
+      let pref = 'all';
+      let prefReason = d.note;
+      if (renalState.preg) {
+        pref = 'tdf'; prefReason = 'Pregnancy: TDF is preferred (avoid ETV; refer hepatology).';
+      } else if (renalState.lamRes) {
+        pref = renalState.boneRenal || renalState.crcl !== 'ge50' ? 'taf' : 'tdf_taf';
+        prefReason = 'Prior lamivudine resistance: prefer TDF or TAF (avoid ETV 0.5 mg).';
+      } else if (renalState.boneRenal || renalState.crcl !== 'ge50') {
+        pref = 'etv_taf'; prefReason = 'Renal/bone risk: prefer TAF or renal-adjusted ETV over TDF.';
+      }
+
+      const cardCls = agent => {
+        const isPref = pref === 'all' || pref.includes(agent);
+        return isPref
+          ? 'p-2 rounded-xs border border-emerald-300 dark:border-emerald-800 bg-emerald-50/50 dark:bg-emerald-950/25'
+          : 'p-2 rounded-xs border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30 opacity-65';
+      };
+
+      doseBox.innerHTML = `
+        <div class="${cardCls('etv')}">
+          <div class="font-mono text-[9.5px] font-bold uppercase text-ink-900 dark:text-sky-300">ETV</div>
+          <div class="font-mono font-bold text-slate-900 dark:text-white mt-0.5 leading-tight">${d.etv}</div>
+        </div>
+        <div class="${cardCls('tdf')}">
+          <div class="font-mono text-[9.5px] font-bold uppercase text-ink-900 dark:text-sky-300">TDF</div>
+          <div class="font-mono font-bold text-slate-900 dark:text-white mt-0.5 leading-tight">${d.tdf}</div>
+        </div>
+        <div class="${cardCls('taf')}">
+          <div class="font-mono text-[9.5px] font-bold uppercase text-ink-900 dark:text-sky-300">TAF</div>
+          <div class="font-mono font-bold text-slate-900 dark:text-white mt-0.5 leading-tight">${d.taf}</div>
+        </div>
+      `;
+
+      hccBox.innerHTML = hccItems.map((item, i) => {
+        const isYes = hccState[item.id];
+        return `
+          <div class="px-2.5 py-1.5 flex items-center justify-between gap-2 bg-white dark:bg-slate-900">
+            <div class="min-w-0">
+              <div class="font-semibold text-[11px] text-slate-900 dark:text-white leading-snug">${item.label}</div>
+              <div class="text-[9.5px] text-slate-500 dark:text-slate-400 leading-tight">${item.sub}</div>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" onclick="toggleHccItem('${item.id}', false)"
+                class="px-2 py-1 rounded-xs font-mono text-[10px] font-semibold border transition ${!isYes ? 'bg-emerald-700 text-white border-emerald-700' : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-300 dark:border-slate-700'}">No</button>
+              <button type="button" onclick="toggleHccItem('${item.id}', true)"
+                class="px-2 py-1 rounded-xs font-mono text-[10px] font-semibold border transition ${isYes ? 'bg-red-700 text-white border-red-700' : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-300 dark:border-slate-700'}">Yes</button>
+            </div>
+          </div>`;
+      }).join('');
+
+      let hccBadge = 'NO ROUTINE HCC SURVEILLANCE YET';
+      let hccBadgeCls = 'bg-emerald-700 text-white';
+      let boxCls = 'bg-emerald-50/60 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800';
+      let hccAction = 'Reassess HCC risk factors at each annual review; initiate 6-monthly surveillance once age >40 (M) / >50 (F) or fibrosis progresses.';
+
+      if (hccState.abnormal) {
+        hccBadge = 'URGENT HEPATOLOGY + CT/MRI';
+        hccBadgeCls = 'bg-red-700 text-white';
+        boxCls = 'bg-red-50/80 dark:bg-red-950/40 border-red-400 dark:border-red-700';
+        hccAction = 'Newly elevated AFP or focal liver nodule: refer urgently to Hepatology for multiphasic contrast CT/MRI to rule out HCC.';
+      } else if (hccState.cirr || hccState.fh || hccState.ageSex) {
+        hccBadge = 'HCC SURVEILLANCE INDICATED (q6m)';
+        hccBadgeCls = 'bg-amber-600 text-white';
+        boxCls = 'bg-amber-50/75 dark:bg-amber-950/35 border-amber-300 dark:border-amber-800';
+        hccAction = 'Perform Serum AFP + Liver Ultrasound every 6 months. Continue lifelong even if HBV DNA is undetectable on antiviral therapy.';
+      }
+
+      lastRenalHccSummary = `HK PHCC Renal & HCC Check (CrCl ${renalState.crcl}): ETV ${d.etv} | TDF ${d.tdf} | TAF ${d.taf} (${prefReason}). HCC: ${hccBadge} — ${hccAction}`;
+
+      outBox.className = `p-3 rounded-xs border space-y-1.5 transition-colors ${boxCls}`;
+      outBox.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="px-1.5 py-0.5 rounded-xs font-mono text-[10px] font-bold uppercase ${hccBadgeCls}">${hccBadge}</span>
+          <button id="hcc-copy-btn" type="button" onclick="copyTextFallback(lastRenalHccSummary, 'hcc-copy-btn')"
+            class="no-print px-2 py-0.5 rounded-xs bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono text-[10px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            Copy Note
+          </button>
+        </div>
+        <p class="text-[11px] text-slate-800 dark:text-slate-100 leading-snug">${hccAction}</p>
+        <div class="pt-1 border-t border-slate-200/70 dark:border-slate-700/70 text-[10px] font-mono text-ink-800 dark:text-sky-300 leading-snug">NA Selection Note: ${prefReason}</div>
+      `;
+    }
+
+    // =========================================================================
+    // DATA-DRIVEN HK PHCC ANTIVIRAL MATRIX (TABLE 3)
+    // =========================================================================
+    const drugData = [
+      {
+        name: 'Entecavir (ETV)',
+        examples: '0.5 mg PO daily (naïve) · 1 mg if LAM-resistant',
+        tag: '1st-Line Oral NA',
+        role: 'Renal/Bone-Friendly 1st-Line',
+        target: 'Adjust CrCl <50 · Avoid Preg',
+        note: 'Take on an EMPTY stomach (≥2h before or after meals). High barrier to resistance in nucleoside-naïve patients; avoid in prior lamivudine resistance or pregnancy.'
+      },
+      {
+        name: 'Tenofovir Disoproxil Fumarate (TDF)',
+        examples: '300 mg PO daily',
+        tag: '1st-Line Oral NA',
+        role: 'Pregnancy & LAM-Res Preferred',
+        target: 'Adjust CrCl <50 · Safe Preg',
+        note: 'Take with food. Virtually zero resistance. Monitor RFT & serum phosphate q6m; avoid/caution in CKD or osteoporosis/fracture risk (consider baseline DEXA if bone risk).'
+      },
+      {
+        name: 'Tenofovir Alafenamide (TAF)',
+        examples: '25 mg PO daily',
+        tag: '1st-Line Oral NA',
+        role: 'Renal & Bone-Sparing Tenofovir',
+        target: 'No Adjust ≥15 · High Potency',
+        note: 'Take with food. Same high potency & resistance barrier as TDF with significantly lower renal tubular & bone mineral density toxicity. Monitor fasting lipids periodically.'
+      },
+      {
+        name: 'Pegylated Interferon (Peg-IFN)',
+        examples: 'Weekly SC Injection (48 weeks)',
+        tag: 'Specialist Option',
+        role: 'Finite-Duration Alternative',
+        target: 'Refer Hepatologist',
+        note: 'Higher chance of HBeAg/HBsAg seroconversion with finite course, but requires regular injections and carries substantial flu-like, haematologic & psychiatric side effects; contraindicated in decompensated cirrhosis or pregnancy.'
+      }
+    ];
+
+    function renderDrugMatrix() {
+      const tbody = document.getElementById('drug-body');
+      const mobile = document.getElementById('drug-mobile');
+      if (!tbody || !mobile) return;
+
+      const tagCls = tag => tag.includes('1st-Line')
+        ? 'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-200 dark:border-emerald-900 text-emerald-700 dark:text-emerald-300'
+        : 'bg-sky-50 dark:bg-sky-950/60 border-sky-200 dark:border-sky-900 text-sky-800 dark:text-sky-300';
+
+      tbody.innerHTML = drugData.map(item => `
+        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+          <td class="py-2.5 px-4 align-top">
+            <div class="font-semibold text-slate-900 dark:text-white leading-tight">${item.name}</div>
+            <div class="text-[10px] font-mono text-slate-500 dark:text-slate-400 mt-0.5">${item.examples}</div>
+            <span class="inline-block mt-1 px-1.5 py-0.5 rounded-xs border font-mono text-[9.5px] font-semibold ${tagCls(item.tag)}">${item.tag}</span>
+          </td>
+          <td class="py-2.5 px-3 font-semibold text-slate-800 dark:text-slate-200 align-top">${item.role}</td>
+          <td class="py-2.5 px-3 font-mono text-[10.5px] text-ink-800 dark:text-sky-300 align-top">${item.target}</td>
+          <td class="py-2.5 px-3 text-[11px] text-slate-600 dark:text-slate-300 leading-snug align-top">${item.note}</td>
+        </tr>
+      `).join('');
+
+      mobile.innerHTML = drugData.map(item => `
+        <div class="px-4 py-3 space-y-1.5 text-xs num">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="font-semibold text-slate-900 dark:text-white leading-tight">${item.name}</div>
+              <div class="text-[10px] font-mono text-slate-500 dark:text-slate-400">${item.examples}</div>
+            </div>
+            <span class="px-1.5 py-0.5 rounded-xs border font-mono text-[9.5px] font-semibold shrink-0 ${tagCls(item.tag)}">${item.tag}</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5 font-mono text-[10px]">
+            <span class="px-1.5 py-0.5 rounded-xs bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200"><strong>Role:</strong> ${item.role}</span>
+            <span class="px-1.5 py-0.5 rounded-xs bg-sky-50 dark:bg-sky-950/50 text-sky-800 dark:text-sky-300"><strong>Gate:</strong> ${item.target}</span>
+          </div>
+          <p class="text-[10.5px] text-slate-600 dark:text-slate-300 leading-snug">${item.note}</p>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // PATHWAY HIGHLIGHTING, QUICK SEARCH, MODAL, THEME, MOBILE NAV & SCROLLSPY
+    // =========================================================================
+    const searchIndex = [
+      { title: 'Core HK PHCC Rules & Jan 2026 Shifts', tag: 'Overview', anchor: '#overview', kw: 'hk phcc 2026 alt 35 25 uln lsm 7 apri 0.5 hbv dna 2000 etv tdf taf hcc inr 1.5' },
+      { title: 'Fig 1: Serology, Phases & Fibrosis Cutoffs', tag: 'Diagnosis', anchor: '#diagnosis', kw: 'apri 0.5 1.0 fib-4 1.45 3.25 lsm 7 9 kpa transient elastography fibroscan hbsag anti-hbc anti-hbs hbeag' },
+      { title: 'Tool 1A & 1B: APRI/FIB-4, Renal Dosing & HCC', tag: 'Tools', anchor: '#calculators', kw: 'calculator tool 1a 1b apri fib-4 treatment eligibility renal crcl 50 30 20 10 dialysis hcc surveillance' },
+      { title: 'Fig 2: Primary Care CHB Management Flowchart', tag: 'Workflow', anchor: '#algorithm', kw: 'screen 1988 monitor antiviral etv tdf taf virological breakthrough 1 log10 hiv test adherence' },
+      { title: 'Fig 3: Preferred Antivirals & Renal Dosing (Tbl 3–4)', tag: 'Antivirals', anchor: '#pharmacology', kw: 'entecavir etv tenofovir tdf taf pegylated interferon peg-ifn crcl q48h q72h bone phosphate empty stomach' },
+      { title: 'Fig 4A & 4B: Monitoring Schedule & HCC Surveillance', tag: 'Monitoring', anchor: '#monitoring-hcc', kw: 'lft rft hbv dna afp ultrasound usg 6 months men 40 women 50 cirrhosis family history cu-hcc page-b' },
+      { title: 'Fig 5: Pregnancy, Immunosuppression, Flares & Advice', tag: 'Subgroups', anchor: '#special-subgroups', kw: 'pregnancy 200000 200k mtct hbig breastfeeding immunosuppression rituximab steroid coinfection hiv hcv flare 5x inr 1.5 bleach 1:4' },
+      { title: 'Table 1: Hepatitis B Co-Care Scheme (CDCC Pilot)', tag: 'Co-Care', anchor: '#cocare-scheme', kw: 'cdcc co-care scheme 1988 dhc rdt 4 visits subsidised ha m&g cccdna functional cure' },
+      { title: 'Table 2: Bidirectional Referral Triage (Ch 4)', tag: 'Referrals', anchor: '#referrals', kw: 'referral a&e ed hospital acute liver failure inr 1.5 hepatology step-down primary care stable' }
+    ];
+
+    function highlightPath(path) {
+      document.querySelectorAll('.path-tab').forEach(btn => {
+        const active = btn.dataset.path === path;
+        btn.classList.toggle('bg-ink-900', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('border-ink-900', active);
+        btn.classList.toggle('font-medium', active);
+        btn.classList.toggle('border-slate-300', !active);
+        btn.classList.toggle('dark:border-slate-700', !active);
+        btn.classList.toggle('text-slate-600', !active);
+        btn.classList.toggle('dark:text-slate-300', !active);
+        btn.classList.toggle('hover:bg-slate-100', !active);
+        btn.classList.toggle('dark:hover:bg-slate-800', !active);
+      });
+
+      document.querySelectorAll('.algo-branch').forEach(card => {
+        const match = path === 'all' || card.id === `branch-${path}`;
+        card.classList.toggle('opacity-25', !match);
+        card.classList.toggle('ring-2', path !== 'all' && match);
+        card.classList.toggle('ring-ink-900', path !== 'all' && match);
+        card.classList.toggle('dark:ring-sky-400', path !== 'all' && match);
+      });
+    }
+
+    function bindSearchInput(inputId, boxId, isMobile) {
+      const input = document.getElementById(inputId);
+      const box = document.getElementById(boxId);
+      if (!input || !box) return;
+
+      input.addEventListener('input', () => {
+        const q = input.value.trim().toLowerCase();
+        if (!q) { box.classList.add('hidden'); return; }
+        const matches = searchIndex.filter(i =>
+          i.title.toLowerCase().includes(q) || i.tag.toLowerCase().includes(q) || i.kw.includes(q)
+        );
+        box.innerHTML = matches.length
+          ? matches.map(m => `
+              <a href="${m.anchor}" onclick="clearAllSearches()" class="flex items-center justify-between px-3 py-2.5 sm:py-2 text-xs hover:bg-slate-50 dark:hover:bg-slate-800 border-b border-slate-100 dark:border-slate-800 last:border-0">
+                <span class="font-medium text-slate-800 dark:text-slate-100">${m.title}</span>
+                <span class="font-mono text-[10px] text-slate-500 ml-2 shrink-0">${m.tag}</span>
+              </a>`).join('')
+          : `<div class="p-3 text-xs text-slate-500">No matches for "${q}"</div>`;
+        box.classList.remove('hidden');
+      });
+
+      document.addEventListener('click', e => {
+        if (!input.contains(e.target) && !box.contains(e.target) && !(isMobile && e.target.closest('[aria-label="Toggle search"]'))) {
+          box.classList.add('hidden');
+        }
+      });
+    }
+
+    function clearAllSearches() {
+      ['search-results', 'search-results-mobile'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
+      });
+      ['quick-search', 'quick-search-mobile'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      const mobileBar = document.getElementById('mobile-search-bar');
+      if (mobileBar) mobileBar.classList.add('hidden');
+    }
+
+    function toggleMobileSearch() {
+      const bar = document.getElementById('mobile-search-bar');
+      const input = document.getElementById('quick-search-mobile');
+      if (!bar) return;
+      if (bar.classList.contains('hidden')) {
+        bar.classList.remove('hidden');
+        if (input) setTimeout(() => input.focus(), 50);
+      } else {
+        bar.classList.add('hidden');
+        const res = document.getElementById('search-results-mobile');
+        if (res) res.classList.add('hidden');
+      }
+    }
+
+    function initQuickSearch() {
+      bindSearchInput('quick-search', 'search-results', false);
+      bindSearchInput('quick-search-mobile', 'search-results-mobile', true);
+
+      document.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement.tagName !== 'INPUT') {
+          e.preventDefault();
+          if (window.innerWidth < 768) {
+            toggleMobileSearch();
+          } else {
+            const el = document.getElementById('quick-search');
+            if (el) el.focus();
+          }
+        }
+        if (e.key === 'Escape') {
+          clearAllSearches();
+          closeEvidenceModal();
+        }
+      });
+    }
+
+    function openEvidenceModal() {
+      const m = document.getElementById('evidence-modal');
+      if (!m) return;
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeEvidenceModal() {
+      const m = document.getElementById('evidence-modal');
+      if (!m) return;
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('hk-chb-theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light'); } catch (e) {}
+    }
+    function initTheme() {
+      try {
+        const s = localStorage.getItem('hk-chb-theme');
+        if (s === 'dark') document.documentElement.classList.add('dark');
+      } catch (e) {}
+    }
+
+    function toggleMobileNav() {
+      const n = document.getElementById('sidebar-nav');
+      const b = document.getElementById('mobile-backdrop');
+      if (!n || !b) return;
+      if (n.classList.contains('-translate-x-full')) {
+        n.classList.remove('-translate-x-full'); b.classList.remove('hidden');
+      } else { closeMobileNav(); }
+    }
+    function closeMobileNav() {
+      const n = document.getElementById('sidebar-nav');
+      const b = document.getElementById('mobile-backdrop');
+      if (n) n.classList.add('-translate-x-full');
+      if (b) b.classList.add('hidden');
+    }
+
+    function initScrollSpy() {
+      const sections = document.querySelectorAll('main section[id]');
+      const links = document.querySelectorAll('.toc-link');
+      if (!sections.length || !('IntersectionObserver' in window)) return;
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            const id = e.target.getAttribute('id');
+            links.forEach(l => {
+              const active = l.getAttribute('href') === `#${id}`;
+              l.classList.toggle('border-ink-900', active);
+              l.classList.toggle('dark:border-sky-400', active);
+              l.classList.toggle('text-ink-900', active);
+              l.classList.toggle('dark:text-white', active);
+              l.classList.toggle('font-semibold', active);
+              l.classList.toggle('border-transparent', !active);
+            });
+          }
+        });
+      }, { rootMargin: '-15% 0px -70% 0px' });
+      sections.forEach(s => obs.observe(s));
+    }
+
+    function initApp() {
+      try { initTheme(); } catch (e) {}
+      try { renderTxCalc(); } catch (e) {}
+      try { renderRenalHcc(); } catch (e) {}
+      try { renderDrugMatrix(); } catch (e) {}
+      try { initQuickSearch(); } catch (e) {}
+      try { initScrollSpy(); } catch (e) {}
+    }
+
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>

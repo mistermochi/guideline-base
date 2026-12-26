@@ -1,0 +1,1610 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Acute Otitis Media: Antimicrobial Prescribing — NICE NG91 Clinical Reference</title>
+  <!-- Crisp editorial clinical typography: Inter + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            ink: {
+              900: '#0f2942',
+              800: '#163a5c',
+              700: '#1e4e79',
+              50:  '#f0f4f8',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Tabular numerals for clinical precision */
+    body { font-feature-settings: "cv02", "cv03", "cv04", "cv11"; }
+    .num { font-variant-numeric: tabular-nums; }
+
+    /* Minimal hairline scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.45); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.7); }
+
+    /* Subtle hatch pattern for caution / transitional clinical chart bands */
+    .bg-hatch-amber {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(217, 119, 6, 0.16),
+        rgba(217, 119, 6, 0.16) 4px,
+        rgba(245, 158, 11, 0.05) 4px,
+        rgba(245, 158, 11, 0.05) 8px
+      );
+    }
+    .dark .bg-hatch-amber {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(245, 158, 11, 0.24),
+        rgba(245, 158, 11, 0.24) 4px,
+        rgba(245, 158, 11, 0.08) 4px,
+        rgba(245, 158, 11, 0.08) 8px
+      );
+    }
+
+    /* Crisp clinical range slider for interactive tools */
+    input[type="range"].clinical-range {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 5px;
+      border-radius: 2px;
+      outline: none;
+    }
+    input[type="range"].clinical-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 2px;
+      background: #0f2942;
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 1px 2px rgba(15, 41, 66, 0.35);
+      cursor: pointer;
+    }
+    .dark input[type="range"].clinical-range::-webkit-slider-thumb {
+      background: #38bdf8;
+      border-color: #0f172a;
+    }
+    input[type="range"].clinical-range::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 2px;
+      background: #0f2942;
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 1px 2px rgba(15, 41, 66, 0.35);
+      cursor: pointer;
+    }
+
+    /* Clean details accordion chevron */
+    details > summary { list-style: none; }
+    details > summary::-webkit-details-marker { display: none; }
+    details[open] .summary-chevron { transform: rotate(90deg); }
+
+    /* Publication-grade print styling (A4 clinic reference sheet) */
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; color: #0f172a !important; font-size: 10px !important; }
+      main { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
+      section { break-inside: avoid; page-break-inside: avoid; margin-bottom: 14px !important; }
+      details { display: block !important; }
+      .border { border-color: #cbd5e1 !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-[#0b1120] dark:text-slate-100 font-sans antialiased">
+
+  <!-- NICE NG91 EVIDENCE & 2022–2025 REVISION KEY MODAL -->
+  <div id="evidence-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/50 p-4" role="dialog" aria-modal="true" aria-labelledby="ev-title">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-md border border-slate-300 dark:border-slate-700 shadow-lg overflow-hidden">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/70">
+        <h3 id="ev-title" class="text-sm font-semibold text-slate-900 dark:text-white">NICE NG91 Evidence &amp; 2022–2025 Revision Key</h3>
+        <button type="button" onclick="closeEvidenceModal()" class="p-1 rounded text-slate-500 hover:text-slate-900 dark:hover:text-white" aria-label="Close">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-4 divide-y divide-slate-100 dark:divide-slate-800 text-xs">
+        <div class="pb-3 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[11px] font-semibold bg-emerald-50 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800 rounded shrink-0">Offer</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>Strong Recommendation — Clear Net Benefit:</strong> Regular paracetamol or ibuprofen for pain; immediate oral antibiotic if systemically very unwell, red flags, or high-risk comorbidity; immediate hospital referral for sepsis, mastoiditis, or meningitis.</p>
+        </div>
+        <div class="py-3 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[11px] font-semibold bg-sky-50 dark:bg-sky-950 text-sky-800 dark:text-sky-300 border border-sky-300 dark:border-sky-800 rounded shrink-0">Consider</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>Balanced Clinical Judgement — Shared Decision:</strong> No Abx or back-up Abx in most uncomplicated AOM; phenazone + lidocaine ear drops if intact TM &amp; no immediate oral Abx; immediate, back-up, or no Abx if otorrhoea or bilateral AOM in &lt;2y.</p>
+        </div>
+        <div class="py-3 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700 rounded shrink-0">Do Not / Caution</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>No Benefit or Harm:</strong> Avoid decongestants &amp; antihistamines (no benefit); avoid anaesthetic ear drops if eardrum perforation or otorrhoea; avoid clarithromycin in pregnancy (prefer erythromycin).</p>
+        </div>
+        <div class="pt-3 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[11px] font-semibold bg-amber-50 dark:bg-amber-950 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-800 rounded shrink-0">22–25 Δ</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>Key NG91 Updates:</strong> <strong>Mar 2022</strong> added <strong>phenazone 40 mg/g + lidocaine 10 mg/g</strong> ear drops (Rec 1.1.5) &amp; updated macrolide-in-pregnancy wording; <strong>May 2021</strong> clarified immediate Abx for high-risk children; <strong>Nov 2025</strong> updated sepsis referral links to <strong>NICE NG253 / NG254 / NG255</strong> (under 16s &amp; ≥16s).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ULTRA-CLEAN STICKY HEADER (EDITORIAL BAR) -->
+  <header class="no-print sticky top-0 z-40 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-[1440px] mx-auto px-4 h-12 flex items-center justify-between gap-4">
+      <!-- Left: Mobile Drawer Button + Clinical Title -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <button type="button" onclick="toggleMobileNav()" class="lg:hidden p-1.5 -ml-1.5 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Contents">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="inline-block w-2 h-5 bg-ink-900 dark:bg-sky-400 rounded-xs shrink-0"></span>
+          <span class="font-semibold text-sm text-ink-900 dark:text-white tracking-tight truncate">NICE Clinical Reference</span>
+          <span class="hidden sm:inline text-slate-300 dark:text-slate-700">|</span>
+          <span class="hidden sm:inline text-xs text-slate-500 dark:text-slate-400 truncate">Acute Otitis Media (NG91 · 2022–25)</span>
+        </div>
+      </div>
+
+      <!-- Center: Minimal Jump Search -->
+      <div class="flex-1 max-w-sm hidden md:block relative">
+        <div class="relative">
+          <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <input id="quick-search" type="text" placeholder="Jump to amoxicillin, phenazone, otorrhoea, bilateral, mastoiditis, co-amoxiclav... (/)" class="w-full pl-8 pr-8 py-1 text-xs rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-ink-700 focus:bg-white dark:focus:bg-slate-900 transition" />
+        </div>
+        <div id="search-results" class="hidden absolute left-0 right-0 mt-1 bg-white dark:bg-slate-900 rounded border border-slate-300 dark:border-slate-700 shadow-lg max-h-72 overflow-y-auto z-50"></div>
+      </div>
+
+      <!-- Right: Concise Utility Actions -->
+      <div class="flex items-center gap-1 shrink-0">
+        <button type="button" onclick="toggleMobileSearch()" class="md:hidden p-1.5 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="Search" aria-label="Toggle search">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </button>
+        <button type="button" onclick="openEvidenceModal()" class="px-2 py-1 sm:px-2.5 text-[11px] sm:text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded transition"><span class="hidden sm:inline">NICE </span>Key</button>
+        <button type="button" onclick="window.print()" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded transition" title="Print A4 Sheet">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+          Print
+        </button>
+        <button type="button" onclick="toggleTheme()" class="p-1.5 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="Toggle theme" aria-label="Toggle dark mode">
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          <svg class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Mobile Jump Search Bar -->
+    <div id="mobile-search-bar" class="hidden md:hidden px-3 py-2 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 relative">
+      <div class="relative">
+        <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        <input id="quick-search-mobile" type="text" placeholder="Jump to amoxicillin, phenazone, otorrhoea, mastoiditis..." class="w-full pl-8 pr-8 py-1.5 text-xs rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-ink-700" />
+        <button type="button" onclick="toggleMobileSearch()" class="p-1 absolute right-1.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 dark:hover:text-white" aria-label="Close search">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="search-results-mobile" class="hidden absolute left-3 right-3 mt-1 bg-white dark:bg-slate-900 rounded border border-slate-300 dark:border-slate-700 shadow-lg max-h-64 overflow-y-auto z-50"></div>
+    </div>
+  </header>
+
+  <!-- Mobile Backdrop -->
+  <div id="mobile-backdrop" onclick="toggleMobileNav()" class="no-print fixed inset-0 bg-slate-950/40 z-40 hidden lg:hidden"></div>
+
+  <!-- MAIN EDITORIAL LAYOUT -->
+  <div class="max-w-[1440px] mx-auto flex items-start">
+
+    <!-- LEFT STICKY CONTENTS RAIL -->
+    <aside id="sidebar-nav" class="no-print fixed lg:sticky top-0 lg:top-12 left-0 z-50 lg:z-30 h-screen lg:h-[calc(100vh-3rem)] w-60 shrink-0 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 transform -translate-x-full lg:translate-x-0 transition-transform duration-150 flex flex-col">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-slate-800 lg:hidden">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Contents</span>
+        <button type="button" onclick="closeMobileNav()" class="p-1 text-slate-500 hover:text-slate-900 dark:hover:text-white">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <nav class="flex-1 overflow-y-auto py-4 px-2 space-y-0.5 text-[12.5px]" aria-label="Contents">
+        <div class="px-3 pb-2 text-[10px] font-semibold uppercase tracking-widest text-slate-400">On This Page</div>
+        <a href="#overview" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Core Rules &amp; 2022–25 Shifts</a>
+        <a href="#course-triage" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Natural Course &amp; Benefit Tiers</a>
+        <a href="#calculators" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Prescribing &amp; Dose Calculators</a>
+        <a href="#algorithm" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Prescribing &amp; Ear-Drop Steps</a>
+        <a href="#pharmacology" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Antibiotics, Ear Drops &amp; Doses</a>
+        <a href="#analgesia-mimics" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Pain Relief, Drops &amp; Mimics</a>
+        <a href="#complications" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Otorrhoea, &lt;2y &amp; Red Flags</a>
+        <a href="#stewardship" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Safety-Netting, Follow-Up &amp; Pearls</a>
+        <a href="#referrals" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Hospital, Sepsis &amp; ENT Triage</a>
+
+        <!-- Compact NG91 Reference Index -->
+        <div class="mt-6 pt-4 mx-3 border-t border-slate-200 dark:border-slate-800">
+          <div class="text-[10px] font-semibold uppercase tracking-widest text-slate-400 mb-2">NG91 Reference Index</div>
+          <div class="grid grid-cols-2 gap-y-1 text-[10.5px] font-mono text-slate-500 dark:text-slate-400">
+            <span>1.1.1–3 Course</span><span>1.1.4–6 Pain/Drops</span>
+            <span>1.1.8–13 Prescribing</span><span>1.1.14 Sepsis/Ref</span>
+            <span>1.2.1 Dosing</span><span>NG143 &lt;5y Fever</span>
+            <span>NG253–5 Sepsis</span><span>CKS Adults</span>
+          </div>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- MAIN CLINICAL DOCUMENT COLUMN -->
+    <main class="flex-1 min-w-0 max-w-5xl px-3 sm:px-7 lg:px-10 py-4 sm:py-6 space-y-5 sm:space-y-8">
+
+      <!-- =================================================================== -->
+      <!-- SECTION 1: TOPIC HEADER + CORE PARAMETERS STRIP                     -->
+      <!-- =================================================================== -->
+      <section id="overview" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <!-- Editorial Header -->
+        <div class="px-4 sm:px-5 py-3.5 sm:py-4 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <div class="text-[10.5px] sm:text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">NICE Guideline NG91 · Published Mar 2018 · Updated Mar 2022 &amp; Nov 2025</div>
+            <h1 class="text-lg sm:text-2xl font-bold text-ink-900 dark:text-white tracking-tight mt-0.5 leading-snug">Otitis Media (Acute): Antimicrobial Prescribing — Clinical Reference Guide</h1>
+          </div>
+          <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400 shrink-0">Children &amp; Young People &lt;18y (CKS Adult Ref)</span>
+        </div>
+
+        <!-- Mobile-First Core Numbers Grid -->
+        <div class="md:hidden print:hidden grid grid-cols-2 text-xs num border-b border-slate-200 dark:border-slate-800 bg-slate-200/70 dark:bg-slate-800 gap-px">
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Usual Course</div>
+            <div class="font-mono font-bold text-sm text-ink-900 dark:text-sky-300 mt-0.5">~3d (up to 7d)</div>
+            <div class="text-[10px] text-slate-500">Self-limiting</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Default Strategy</div>
+            <div class="font-mono font-bold text-sm text-emerald-700 dark:text-emerald-400 mt-0.5">No / Back-Up Abx</div>
+            <div class="text-[10px] text-slate-500">Use at 3d if no impr.</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Analgesic Drops ('22 Δ)</div>
+            <div class="font-mono font-semibold text-xs text-sky-700 dark:text-sky-300 mt-1">Phenazone/Lidocaine</div>
+            <div class="text-[10px] text-slate-500">Intact TM + No Imm Abx</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">1st-Choice Oral</div>
+            <div class="font-mono font-semibold text-xs text-emerald-700 dark:text-emerald-400 mt-1">Amoxicillin</div>
+            <div class="text-[10px] text-slate-500">TDS × 5–7 days</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Pen Allergy / Preg</div>
+            <div class="font-mono font-semibold text-xs text-sky-700 dark:text-sky-300 mt-1">Clarithro / Erythro</div>
+            <div class="text-[10px] text-slate-500">5–7 days</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">2nd-Choice (2–3d Fail)</div>
+            <div class="font-mono font-semibold text-xs text-amber-800 dark:text-amber-300 mt-1">Co-amoxiclav</div>
+            <div class="text-[10px] text-slate-500">TDS × 5–7 days</div>
+          </div>
+        </div>
+
+        <!-- Desktop Core Parameters Table -->
+        <div class="hidden md:block print:block overflow-x-auto border-b border-slate-200 dark:border-slate-800">
+          <table class="w-full text-xs text-left border-collapse num">
+            <thead class="bg-slate-50 dark:bg-slate-800/70 text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-700">
+              <tr>
+                <th class="py-2 px-4 font-semibold">NG91 Core</th>
+                <th class="py-2 px-3 font-semibold">Usual Course</th>
+                <th class="py-2 px-3 font-semibold">Default Strategy</th>
+                <th class="py-2 px-3 font-semibold">Analgesic Drops ('22 Δ)</th>
+                <th class="py-2 px-3 font-semibold">1st-Choice Oral</th>
+                <th class="py-2 px-3 font-semibold">Pen Allergy / Preg</th>
+                <th class="py-2 px-4 font-semibold">2nd-Choice (2–3d Fail)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-x divide-slate-100 dark:divide-slate-800 font-mono">
+              <tr class="bg-white dark:bg-slate-900">
+                <td class="py-2.5 px-4 font-sans font-semibold text-slate-600 dark:text-slate-300">Standard Rule</td>
+                <td class="py-2.5 px-3 font-bold text-ink-900 dark:text-sky-300">~3d (up to 7d)</td>
+                <td class="py-2.5 px-3 font-bold text-emerald-700 dark:text-emerald-400">No / Back-Up Abx</td>
+                <td class="py-2.5 px-3 font-bold text-sky-700 dark:text-sky-300">Phenazone/Lidocaine</td>
+                <td class="py-2.5 px-3 font-bold text-emerald-700 dark:text-emerald-400">Amoxicillin 5–7d</td>
+                <td class="py-2.5 px-3 font-bold text-sky-700 dark:text-sky-300">Clarithro / Erythro</td>
+                <td class="py-2.5 px-4 font-bold text-amber-800 dark:text-amber-300">Co-amoxiclav 5–7d</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Bottom-Line Clinical Summary -->
+        <div class="px-4 sm:px-5 py-3.5 grid sm:grid-cols-2 gap-x-8 gap-y-2 text-[12.5px] text-slate-700 dark:text-slate-300">
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-emerald-700 dark:text-emerald-400 mt-0.5 shrink-0">[Self-Limit]</span>
+            <span>Most children get better within <strong>3 days without antibiotics</strong> (~60% pain-free by 24h); antibiotics do NOT reduce pain at 24h and serious complications (mastoiditis) are rare with or without antibiotics.</span>
+          </div>
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-sky-700 dark:text-sky-400 mt-0.5 shrink-0">[2022 Δ]</span>
+            <span><strong>Phenazone 40 mg/g + Lidocaine 10 mg/g ear drops:</strong> 4 drops BD–TDS up to 7d — ONLY if no immediate oral antibiotic is given AND <strong>no eardrum perforation or otorrhoea</strong>.</span>
+          </div>
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-amber-700 dark:text-amber-400 mt-0.5 shrink-0">[Benefit]</span>
+            <span><strong>Higher-Benefit Subgroups (1.1.11):</strong> <strong>Otorrhoea</strong> (any age) OR <strong>bilateral AOM in &lt;2 years</strong> — consider no Abx, back-up Abx, OR immediate Abx. Offer <strong>immediate Abx</strong> if systemically very unwell, red flags, or high-risk comorbidity.</span>
+          </div>
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-red-700 dark:text-red-400 mt-0.5 shrink-0">[Nov 2025]</span>
+            <span><strong>Red Flags &amp; Sepsis:</strong> Refer immediately to hospital for suspected sepsis (<strong>NICE NG253–255</strong>), <strong>mastoiditis</strong>, <strong>meningitis</strong>, <strong>intracranial abscess</strong>, <strong>sinus thrombosis</strong>, or <strong>facial nerve palsy</strong>. Assess fever in &lt;5y per <strong>NG143</strong>.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 2: FIG 1 — NATURAL COURSE, EAR-DROP GATE & BENEFIT TIERS    -->
+      <!-- =================================================================== -->
+      <section id="course-triage" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 1</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Natural History Timeline, Ear-Drop Gate &amp; Benefit Tiers <span class="font-normal text-slate-500 text-xs">(NG91 1.1.1–1.1.13)</span></h2>
+          </div>
+          <span class="text-[10.5px] sm:text-[11px] font-mono text-slate-500">Most Improve ≤3d · Resolve ≤7d</span>
+        </div>
+
+        <div class="p-4 sm:p-5 space-y-5">
+          <!-- Proportional Horizontal Spectrum Bars -->
+          <div class="space-y-4 text-xs num">
+            <!-- Bar 1: Expected Symptom Course & Back-Up Window -->
+            <div class="flex flex-col sm:grid sm:grid-cols-12 gap-1 sm:gap-3 sm:items-center">
+              <div class="sm:col-span-3">
+                <div class="font-semibold text-slate-900 dark:text-white leading-tight">Expected Symptom Course &amp; Back-Up Window</div>
+                <div class="text-[10px] sm:text-[10.5px] text-slate-500 font-mono">Days 0–7 (Rec 1.1.1–1.1.9)</div>
+              </div>
+              <div class="sm:col-span-9">
+                <div class="relative h-7 flex rounded-xs overflow-hidden border border-slate-300 dark:border-slate-700 font-mono text-[9.5px] sm:text-[10px] font-bold">
+                  <div class="h-full bg-amber-600/90 text-white flex items-center justify-center px-1 text-center" style="width: 25%">Day 0–1: Pain Peak (Analgesia; Abx ≠ ↓24h pain)</div>
+                  <div class="h-full bg-hatch-amber border-l-2 border-amber-600 text-amber-950 dark:text-amber-200 flex items-center justify-center px-1 text-center" style="width: 35%">Day 2–3: Most Improve (Back-up trigger at 3d)</div>
+                  <div class="h-full bg-emerald-600/90 border-l-2 border-white text-white flex items-center justify-center px-1 text-center" style="width: 40%">Day 4–7: Resolution (≤7d; review ear drops at 7d)</div>
+                </div>
+                <div class="relative h-4 mt-0.5 text-[9.5px] sm:text-[10px] font-mono text-slate-500">
+                  <span class="absolute left-0">0d</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-amber-700 dark:text-amber-400" style="left: 25%">24h</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-amber-800 dark:text-amber-300" style="left: 60%">3d (Back-up)</span>
+                  <span class="absolute right-0 font-bold text-emerald-700 dark:text-emerald-400">7d (Review)</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bar 2: NG91 Prescribing Tier Spectrum -->
+            <div class="flex flex-col sm:grid sm:grid-cols-12 gap-1 sm:gap-3 sm:items-center">
+              <div class="sm:col-span-3">
+                <div class="font-semibold text-slate-900 dark:text-white leading-tight">NG91 Prescribing Tier Spectrum</div>
+                <div class="text-[10px] sm:text-[10.5px] text-slate-500 font-mono">Risk &amp; Benefit Stratification</div>
+              </div>
+              <div class="sm:col-span-9">
+                <div class="relative h-7 flex rounded-xs overflow-hidden border border-slate-300 dark:border-slate-700 font-mono text-[9.5px] sm:text-[10px] font-bold">
+                  <div class="h-full bg-emerald-600/90 text-white flex items-center justify-center px-1 text-center" style="width: 36%">Tier 1: Unilateral / ≥2y Bilat (No/Back-Up + Drops)</div>
+                  <div class="h-full bg-hatch-amber border-l-2 border-amber-600 text-amber-950 dark:text-amber-200 flex items-center justify-center px-1 text-center" style="width: 32%">Tier 2: Otorrhoea OR &lt;2y Bilat (No/Back-Up/Imm)</div>
+                  <div class="h-full bg-red-700/90 border-l-2 border-white text-white flex items-center justify-center px-1 text-center" style="width: 32%">Tier 3: Very Unwell / High-Risk / Red Flags</div>
+                </div>
+                <div class="relative h-4 mt-0.5 text-[9.5px] sm:text-[10px] font-mono text-slate-500">
+                  <span class="absolute left-0">Lowest Abx Need</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-amber-700 dark:text-amber-400" style="left: 52%">Higher Abx Benefit</span>
+                  <span class="absolute right-0 font-bold text-red-700 dark:text-red-400">Immediate Abx / Hospital</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2-Column Assessment Boxes -->
+          <div class="grid md:grid-cols-2 gap-4 pt-3 border-t border-slate-200 dark:border-slate-800 text-[11px] num">
+            <!-- Box A: Otoscopy & Clinical Diagnosis -->
+            <div class="border border-slate-200 dark:border-slate-700 rounded-xs overflow-hidden">
+              <div class="px-3 py-1.5 bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-700 font-semibold text-[10.5px] uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                Otoscopy &amp; Clinical Diagnosis (CKS / NG91)
+              </div>
+              <ul class="p-3 space-y-1.5 text-slate-700 dark:text-slate-300 leading-snug">
+                <li>• <strong>Acute Symptoms:</strong> Rapid-onset earache (or ear-tugging, irritability, fever, poor feeding/sleep in infants &amp; young children).</li>
+                <li>• <strong>Otoscopy Findings:</strong> Bulging, opaque/cloudy, erythematous, or immobile tympanic membrane (loss of light reflex), air-fluid level, or acute perforation with discharge (otorrhoea).</li>
+                <li>• <strong>Diagnostic Pitfall:</strong> A mildly erythematous TM alone in a crying or febrile child is <strong>NOT</strong> sufficient for AOM — look for bulging/effusion.</li>
+              </ul>
+            </div>
+
+            <!-- Box B: High-Risk Comorbidity & Under-5 Fever Rules -->
+            <div class="border border-slate-200 dark:border-slate-700 rounded-xs overflow-hidden">
+              <div class="px-3 py-1.5 bg-amber-50/70 dark:bg-amber-950/40 border-b border-slate-200 dark:border-slate-700 font-semibold text-[10.5px] uppercase tracking-wider text-amber-900 dark:text-amber-300">
+                High-Risk Comorbidity &amp; Under-5 Fever Rules (NG91 / NG143)
+              </div>
+              <ul class="p-3 space-y-1.5 text-slate-700 dark:text-slate-300 leading-snug">
+                <li>• <strong>High-Risk Comorbidity (1.1.13):</strong> Significant heart, lung, renal, liver, or neuromuscular disease; immunosuppression; cystic fibrosis; or young children born prematurely → <strong>Offer immediate Abx</strong>.</li>
+                <li>• <strong>Infants &lt;3 Months (NG143):</strong> Any infant &lt;3 months with fever ≥38°C requires <strong>urgent paediatric / hospital assessment</strong> (high risk of serious bacterial infection).</li>
+                <li>• <strong>Children &lt;5 Years with Fever:</strong> Assess systematically using the <strong>NICE NG143 Traffic Light system</strong> alongside NG91.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 3: INTERACTIVE CLINICAL TOOLS — TOOL 1A & TOOL 1B           -->
+      <!-- =================================================================== -->
+      <section id="calculators" class="scroll-mt-16 grid lg:grid-cols-2 gap-5">
+        <!-- Tool 1A: NG91 Prescribing Strategy & Ear-Drop Eligibility Triage -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Tool 1A</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white truncate">NG91 Strategy &amp; Ear-Drop Eligibility <span class="text-xs font-normal text-slate-500">(1.1.5–1.1.14)</span></h2>
+            </div>
+            <button type="button" onclick="resetTriage()" class="no-print px-2 py-0.5 text-[10.5px] font-mono text-slate-600 dark:text-slate-300 border border-slate-300 dark:border-slate-700 rounded-xs hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0 transition">Reset</button>
+          </div>
+
+          <div class="p-4 space-y-3 text-xs flex-1 flex flex-col justify-between num">
+            <div class="space-y-2.5">
+              <!-- 1. Age Band -->
+              <div>
+                <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">1. Patient Age Band</div>
+                <div id="tr-age-btns" class="grid grid-cols-4 gap-1"></div>
+              </div>
+
+              <!-- 2. Ear Presentation -->
+              <div>
+                <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">2. Ear Presentation (Otoscopy)</div>
+                <div id="tr-ear-btns" class="grid grid-cols-3 gap-1"></div>
+              </div>
+
+              <!-- 3. Clinical Status / Comorbidity Toggles -->
+              <div>
+                <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">3. Clinical Status &amp; Modifiers</div>
+                <div id="tr-mod-btns" class="space-y-1"></div>
+              </div>
+            </div>
+
+            <!-- Live Triage Output -->
+            <div id="tr-output" class="p-3 rounded-xs border transition-colors"></div>
+          </div>
+        </div>
+
+        <!-- Tool 1B: NG91 Paediatric & Adolescent Antibiotic Dose Calculator -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-red-700 text-white rounded-xs shrink-0">Tool 1B</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white truncate">NG91 Paediatric &amp; Adolescent Dose Calc <span class="text-xs font-normal text-slate-500">(1.2.1)</span></h2>
+            </div>
+            <button type="button" onclick="resetDoseCalc()" class="no-print px-2 py-0.5 text-[10.5px] font-mono text-slate-600 dark:text-slate-300 border border-slate-300 dark:border-slate-700 rounded-xs hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0 transition">Reset</button>
+          </div>
+
+          <div class="p-4 space-y-3 text-xs flex-1 flex flex-col justify-between num">
+            <div class="space-y-3">
+              <!-- 1. Age Group (3x2 grid for exact Amox & Co-amox boundaries) -->
+              <div>
+                <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">1. Patient Age Band (Exact NG91 Cutoffs)</div>
+                <div id="dc-age-btns" class="grid grid-cols-3 gap-1"></div>
+              </div>
+
+              <!-- 2. Child Weight Slider (Clarithromycin & Co-amoxiclav mL/kg) -->
+              <div id="dc-weight-wrap" class="p-2.5 rounded-xs border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/40 space-y-1.5 transition-opacity">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-semibold text-[11px] text-slate-900 dark:text-white">2. Child Weight <span class="font-normal text-slate-500">(Clarithro / Co-amox mL)</span></span>
+                  <div class="flex items-center gap-1">
+                    <button type="button" onclick="stepWeight(-1)" class="w-5 h-5 flex items-center justify-center rounded-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 font-mono font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100">−</button>
+                    <span id="dc-weight-val" class="font-mono font-bold text-xs text-ink-900 dark:text-sky-300 w-12 text-center">14 kg</span>
+                    <button type="button" onclick="stepWeight(1)" class="w-5 h-5 flex items-center justify-center rounded-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 font-mono font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100">+</button>
+                  </div>
+                </div>
+                <input id="dc-weight-slider" type="range" min="4" max="45" step="1" value="14" oninput="setWeight(this.value)" class="clinical-range w-full bg-slate-200 dark:bg-slate-700" />
+                <div class="flex justify-between text-[9.5px] font-mono text-slate-400">
+                  <span>4 kg</span><span>8 kg</span><span>12 kg</span><span>20 kg</span><span>30 kg</span><span>45 kg</span>
+                </div>
+              </div>
+
+              <!-- 3. Modifiers Row -->
+              <div>
+                <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">3. Allergy, Pregnancy &amp; Treatment Line</div>
+                <div id="dc-mod-btns" class="grid grid-cols-3 gap-1.5"></div>
+              </div>
+            </div>
+
+            <!-- Live Dose Output -->
+            <div id="dc-output" class="p-3 rounded-xs border transition-colors"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 4: FIG 2 — NG91 PRESCRIBING & EAR-DROP ALGORITHM            -->
+      <!-- =================================================================== -->
+      <section id="algorithm" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 2</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">NG91 Prescribing &amp; Ear-Drop Algorithm <span class="font-normal text-slate-500 text-xs">(Recs 1.1.4–1.1.14)</span></h2>
+          </div>
+          <!-- Touch-friendly Highlight Tabs -->
+          <div class="no-print flex flex-wrap items-center gap-1 text-[11px]">
+            <span class="text-slate-400 mr-1 hidden sm:inline">Highlight:</span>
+            <button type="button" onclick="highlightPath('all')" data-path="all" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-ink-900 bg-ink-900 text-white font-medium">All</button>
+            <button type="button" onclick="highlightPath('std')" data-path="std" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Standard (No/Back-Up)</button>
+            <button type="button" onclick="highlightPath('highben')" data-path="highben" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Otorrhoea / &lt;2y Bilat</button>
+            <button type="button" onclick="highlightPath('unwell')" data-path="unwell" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Very Unwell / High-Risk</button>
+            <button type="button" onclick="highlightPath('escalate')" data-path="escalate" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">2nd-Line / Hospital</button>
+          </div>
+        </div>
+
+        <div class="p-4 sm:p-5">
+          <div class="flex flex-col items-center gap-0">
+            <!-- Root Node -->
+            <div class="w-full md:max-w-2xl bg-ink-900 text-white rounded-xs px-4 sm:px-5 py-2.5 text-center">
+              <div class="text-[10px] font-mono uppercase tracking-wider text-sky-200">First-Line Symptomatic Care (All Patients)</div>
+              <div class="text-xs font-semibold mt-0.5 leading-snug">Acute Otitis Media Confirmed — Offer Regular Paracetamol or Ibuprofen for Pain (Max Dose if Severe)</div>
+            </div>
+
+            <!-- Side Callout Connector -->
+            <div class="w-full md:max-w-2xl flex flex-col md:flex-row items-center justify-center relative py-2 gap-1.5">
+              <div class="w-px h-4 md:h-5 bg-slate-400 dark:bg-slate-600"></div>
+              <div class="w-full md:w-auto md:absolute md:right-0 md:top-1/2 md:-translate-y-1/2 bg-red-50 dark:bg-red-950/60 border border-red-300 dark:border-red-800 px-2.5 py-1.5 md:py-1 rounded-xs text-[10.5px] text-center md:text-left text-red-900 dark:text-red-200">
+                <strong>Decongestants &amp; Antihistamines?</strong> → Do NOT Offer (No Evidence)
+              </div>
+              <div class="md:hidden text-[10px] font-mono uppercase tracking-wider text-slate-400 pt-1">Stratified Prescribing Pathways ↓</div>
+            </div>
+
+            <!-- Horizontal Distribution Bracket (Desktop only) -->
+            <div class="hidden md:block print:block w-[88%] h-3 border-t border-l border-r border-slate-400 dark:border-slate-600"></div>
+
+            <!-- 4 Parallel Branch Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 print:grid-cols-4 gap-2.5 md:gap-3 w-full">
+              <!-- Branch 1: Standard -->
+              <div id="branch-std" class="algo-branch border border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-emerald-800 dark:text-emerald-300 pb-1.5 mb-2 border-b border-emerald-200 dark:border-emerald-900">Standard AOM (1.1.8–9)</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">No Abx OR Back-Up Rx</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• Unilateral (any age) or bilateral ≥2y</li>
+                    <li>• <strong>Ear Drops [2022 Δ]:</strong> Consider phenazone + lidocaine (4 drops BD–TDS ≤7d) if intact TM</li>
+                    <li>• Back-up trigger: no improvement at 3d</li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-emerald-200/70 dark:border-emerald-900/60 text-[10px] font-mono text-emerald-800 dark:text-emerald-300">✓ Ear drops eligible (intact TM)</div>
+              </div>
+
+              <!-- Branch 2: Otorrhoea / <2y Bilat -->
+              <div id="branch-highben" class="algo-branch border border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-amber-800 dark:text-amber-300 pb-1.5 mb-2 border-b border-amber-200 dark:border-amber-900">Higher Benefit (1.1.11)</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">No, Back-Up, OR Immediate Abx</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• Otorrhoea (any age) OR bilateral &lt;2y</li>
+                    <li>• <strong>NO ear drops</strong> if otorrhoea/perforation or if immediate oral Abx given</li>
+                    <li>• 1st-line: Amoxicillin TDS × 5–7d</li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-amber-200/70 dark:border-amber-900/60 text-[10px] font-mono text-amber-800 dark:text-amber-300">NNT ~3–4 for pain/fever</div>
+              </div>
+
+              <!-- Branch 3: Very Unwell / High-Risk -->
+              <div id="branch-unwell" class="algo-branch border border-sky-300 dark:border-sky-800 bg-sky-50/40 dark:bg-sky-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-sky-800 dark:text-sky-300 pb-1.5 mb-2 border-b border-sky-200 dark:border-sky-900">Very Unwell / High-Risk (1.1.13)</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">Offer Immediate Oral Abx</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• Systemically very unwell or significant comorbidity / prematurity</li>
+                    <li>• Omit anaesthetic ear drops</li>
+                    <li>• Amoxicillin (or Clarithro / Erythro in preg)</li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-sky-200/70 dark:border-sky-900/60 text-[10px] font-mono text-sky-800 dark:text-sky-300">Low review threshold</div>
+              </div>
+
+              <!-- Branch 4: 2nd-Line / Hospital -->
+              <div id="branch-escalate" class="algo-branch border border-red-300 dark:border-red-800 bg-red-50/40 dark:bg-red-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-red-800 dark:text-red-300 pb-1.5 mb-2 border-b border-red-200 dark:border-red-900">Failure / Red Flags (1.1.14 / 1.2.1)</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">Co-amoxiclav OR Hospital</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• Worsening ≥2–3d on 1st-line → <strong>Co-amoxiclav</strong> 5–7d (pen allergy: micro)</li>
+                    <li>• Sepsis, mastoiditis, meningitis, CN VII palsy → <strong>Immediate Hospital</strong></li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-red-200/70 dark:border-red-900/60 text-[10px] font-mono text-red-700 dark:text-red-400">Immediate ED / ENT / NG253–5</div>
+              </div>
+            </div>
+
+            <!-- Converging Bracket -->
+            <div class="hidden md:block print:block w-[88%] h-3 border-b border-l border-r border-slate-400 dark:border-slate-600"></div>
+            <div class="w-px h-4 md:h-3 bg-slate-400 dark:bg-slate-600"></div>
+
+            <!-- Bottom Convergence Boxes -->
+            <div class="w-full md:max-w-3xl space-y-2">
+              <div class="border border-amber-300 dark:border-amber-800 bg-amber-50/60 dark:bg-amber-950/30 rounded-xs px-4 py-2.5 text-[11.5px]">
+                <span class="font-mono text-[10px] font-bold uppercase text-amber-800 dark:text-amber-300 mr-1.5">Back-Up Prescription &amp; Safety-Netting Rule</span>
+                Use back-up prescription ONLY if symptoms do not start to improve within <strong>3 days</strong> or worsen rapidly/significantly at any time; review ear drops if symptoms persist at <strong>7 days</strong>.
+              </div>
+              <div class="border border-red-200 dark:border-red-900 bg-red-50/50 dark:bg-red-950/25 rounded-xs px-4 py-2 text-[11px] text-slate-700 dark:text-slate-300">
+                <span class="font-mono text-[10px] font-bold uppercase text-red-700 dark:text-red-400 mr-1.5">Hospital Referral Trigger (Nov 2025 Δ)</span>
+                Refer immediately for suspected sepsis (<strong>NICE NG253 / NG254 / NG255</strong>), mastoiditis, meningitis, intracranial abscess, sinus thrombosis, or facial nerve palsy.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 5: FIG 3 — ANTIBIOTICS, EAR DROPS & DOSING MATRIX           -->
+      <!-- =================================================================== -->
+      <section id="pharmacology" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 3</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">NG91 Antibiotics, Analgesic Ear Drops &amp; Dosing Matrix <span class="font-normal text-slate-500 text-xs">(Recs 1.1.4–5, 1.2.1)</span></h2>
+          </div>
+          <div class="flex items-center gap-2.5 text-[10.5px] text-slate-600 dark:text-slate-300">
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 bg-emerald-600 rounded-xs"></span>1st-Line</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 bg-sky-600 rounded-xs"></span>Alt / Drops</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 bg-amber-500 rounded-xs"></span>2nd-Line</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 bg-red-600 rounded-xs"></span>Avoid / Micro</span>
+          </div>
+        </div>
+
+        <!-- Mobile-First Stacked Drug Cards -->
+        <div id="drug-mobile" class="md:hidden print:hidden divide-y divide-slate-200 dark:divide-slate-800"></div>
+
+        <!-- Desktop Editorial Pharmacology Table -->
+        <div class="hidden md:block print:block overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse num min-w-[760px]">
+            <thead class="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-700 text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <tr>
+                <th class="py-2.5 px-4 font-semibold w-52">Therapy / Agent</th>
+                <th class="py-2.5 px-3 font-semibold w-64">NG91 Dose &amp; Course Length</th>
+                <th class="py-2.5 px-3 font-semibold">Clinical Pearls &amp; Safety</th>
+              </tr>
+            </thead>
+            <tbody id="drug-body" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+          </table>
+        </div>
+
+        <!-- Footer Dual Callout Cards -->
+        <div class="px-4 sm:px-5 py-3 bg-slate-50/80 dark:bg-slate-800/40 border-t border-slate-200 dark:border-slate-800 grid sm:grid-cols-2 gap-3 text-[11px] num">
+          <div class="p-2.5 rounded-xs bg-white dark:bg-slate-900 border border-sky-200 dark:border-sky-900">
+            <div class="font-mono text-[10px] font-bold uppercase text-sky-800 dark:text-sky-300">Course Length &amp; Dosing Pragmatism</div>
+            <p class="text-slate-700 dark:text-slate-300 mt-0.5 leading-snug">Standard course is <strong>5 to 7 days</strong>; use age bands alongside illness severity &amp; child's size relative to peers, and check BNFc for renal or hepatic impairment.</p>
+          </div>
+          <div class="p-2.5 rounded-xs bg-white dark:bg-slate-900 border border-amber-200 dark:border-amber-900">
+            <div class="font-mono text-[10px] font-bold uppercase text-amber-800 dark:text-amber-300">MHRA Macrolide &amp; Topical Safety Notes</div>
+            <p class="text-slate-700 dark:text-slate-300 mt-0.5 leading-snug"><strong>Erythromycin</strong> is preferred over clarithromycin in pregnancy (avoid QT prolongation / CYP3A4 drug interactions); avoid ototoxic aminoglycoside drops if perforated TM.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 6: FIG 4A & 4B — PAIN RELIEF, EAR DROPS & MIMICS            -->
+      <!-- =================================================================== -->
+      <section id="analgesia-mimics" class="scroll-mt-16 grid lg:grid-cols-2 gap-5">
+        <!-- Fig 4A: Pain Relief, Ear Drops & Non-Antimicrobial Evidence -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 4A</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white">Pain Relief, Ear Drops &amp; Evidence <span class="text-xs font-normal text-slate-500">(1.1.4–1.1.6)</span></h2>
+            </div>
+            <span class="font-mono text-[10.5px] font-bold text-emerald-700 dark:text-emerald-400">Analgesia First</span>
+          </div>
+          <div class="p-4 space-y-2.5 text-xs flex-1 flex flex-col justify-between">
+            <div class="space-y-2">
+              <div class="p-2.5 rounded-xs border border-emerald-200 dark:border-emerald-900 bg-emerald-50/40 dark:bg-emerald-950/25 flex items-start gap-2.5">
+                <span class="font-mono text-[10px] font-bold text-emerald-800 dark:text-emerald-300 mt-0.5 shrink-0">01</span>
+                <div><strong class="text-slate-900 dark:text-white">Regular Oral Analgesia [1.1.4]:</strong> Offer regular age/weight-adjusted <strong>paracetamol or ibuprofen</strong> (max doses if severe pain). Avoid ibuprofen in dehydration, varicella, or &lt;3m (&lt;5 kg).</div>
+              </div>
+              <div class="p-2.5 rounded-xs border border-sky-200 dark:border-sky-900 bg-sky-50/40 dark:bg-sky-950/25 flex items-start gap-2.5">
+                <span class="font-mono text-[10px] font-bold text-sky-800 dark:text-sky-300 mt-0.5 shrink-0">02</span>
+                <div><strong class="text-slate-900 dark:text-white">Phenazone + Lidocaine Ear Drops [2022 Δ · 1.1.5]:</strong> 4 drops BD–TDS up to 7d. <strong>ONLY</strong> if intact TM (no perforation/otorrhoea) AND no immediate oral antibiotic is given. Review at 7 days.</div>
+              </div>
+              <div class="p-2.5 rounded-xs border border-red-200 dark:border-red-900 bg-red-50/40 dark:bg-red-950/25 flex items-start gap-2.5">
+                <span class="font-mono text-[10px] font-bold text-red-700 dark:text-red-400 mt-0.5 shrink-0">03</span>
+                <div><strong class="text-slate-900 dark:text-white">Decongestants &amp; Antihistamines [1.1.6]:</strong> Do <strong>NOT</strong> offer oral decongestants or antihistamines — evidence shows no symptom benefit and increased adverse effects.</div>
+              </div>
+              <div class="p-2.5 rounded-xs border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 flex items-start gap-2.5">
+                <span class="font-mono text-[10px] font-bold text-slate-600 dark:text-slate-400 mt-0.5 shrink-0">04</span>
+                <div><strong class="text-slate-900 dark:text-white">Antibiotic NNT vs NNH:</strong> In uncomplicated AOM, antibiotics have an <strong>NNT ~20</strong> for pain reduction at 2–3 days versus an <strong>NNH ~14</strong> for vomiting, diarrhoea, or rash (and zero pain benefit at 24h).</div>
+              </div>
+            </div>
+            <div class="px-3 py-2 rounded-xs bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900 text-[10.5px] text-amber-900 dark:text-amber-200">
+              <strong>Ear-Drop Clinical Pearl:</strong> Warm the bottle in hands before instilling; lie child on side for a few minutes. Stop immediately if ear discharge develops!
+            </div>
+          </div>
+        </div>
+
+        <!-- Fig 4B: Differential Diagnosis & Otoscopy Mimics Matrix -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 4B</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white">Differential Diagnosis &amp; Otoscopy Mimics</h2>
+            </div>
+            <span class="font-mono text-[10.5px] font-bold text-ink-800 dark:text-sky-300">Otoscopy Key</span>
+          </div>
+          <div class="p-3 sm:p-4 flex-1 flex flex-col justify-between space-y-2.5">
+            <table class="w-full table-fixed text-[10px] sm:text-[10.5px] border-collapse text-left num">
+              <thead>
+                <tr class="bg-slate-50 dark:bg-slate-800/70 font-mono font-bold text-slate-700 dark:text-slate-200">
+                  <th class="w-[92px] sm:w-[106px] border border-slate-300 dark:border-slate-700 py-1.5 px-1.5">Condition</th>
+                  <th class="border border-slate-300 dark:border-slate-700 py-1.5 px-1.5">Otoscopy &amp; Clinical Clues</th>
+                  <th class="border border-slate-300 dark:border-slate-700 py-1.5 px-1.5">Management</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-emerald-50/40 dark:bg-emerald-950/25 px-1.5 py-2 align-top font-bold text-slate-900 dark:text-white">Acute Otitis Media (AOM)</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-700 dark:text-slate-300">Acute pain, bulging opaque/immobile TM, ± perforation/otorrhoea</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-600 dark:text-slate-300">NG91 analgesia + risk-stratified Abx / ear drops</td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-sky-50/40 dark:bg-sky-950/25 px-1.5 py-2 align-top font-bold text-slate-900 dark:text-white">OME / Glue Ear (NG233)</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-700 dark:text-slate-300">Fluid/bubbles behind intact TM, hearing loss, NO acute pain/inflammation</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-600 dark:text-slate-300"><strong>No antibiotics</strong>; active observation / audiology if &gt;3m</td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-amber-50/40 dark:bg-amber-950/25 px-1.5 py-2 align-top font-bold text-slate-900 dark:text-white">Acute Otitis Externa</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-700 dark:text-slate-300">Itch/pain, tragal tenderness, oedematous canal with debris</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-600 dark:text-slate-300">Topical Abx/steroid ear drops, <strong>NOT</strong> oral amoxicillin</td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-red-50/50 dark:bg-red-950/30 px-1.5 py-2 align-top font-bold text-slate-900 dark:text-white">CSOM / Cholesteatoma</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-700 dark:text-slate-300">Persistent discharge &gt;2 wks, painless perforation, attic crust / foul smell</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-600 dark:text-slate-300"><strong>ENT referral</strong>; avoid ototoxic aminoglycoside drops</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 7: FIG 5 — HIGH-BENEFIT & COMPLICATION RECOGNITION          -->
+      <!-- =================================================================== -->
+      <section id="complications" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-red-700 text-white rounded-xs shrink-0">Fig 5</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">High-Benefit Presentations &amp; Acute Complication Recognition <span class="font-normal text-slate-500 text-xs">(NG91 1.1.11–1.1.14)</span></h2>
+          </div>
+          <span class="font-mono text-[10.5px] font-bold text-red-700 dark:text-red-400">Mastoiditis / Sepsis = Immediate Transfer</span>
+        </div>
+
+        <div class="p-4 sm:p-5 space-y-4">
+          <!-- 3-Tier Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs num">
+            <!-- Card 1: Otorrhoea & Bilateral <2y -->
+            <div class="border border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/25 rounded-xs p-3 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between border-b border-amber-200 dark:border-amber-900 pb-1.5 mb-2">
+                  <span class="font-mono text-[10px] font-bold uppercase text-amber-800 dark:text-amber-300">Otorrhoea &amp; Bilat &lt;2y</span>
+                  <span class="font-mono text-[10px] font-bold text-amber-800 dark:text-amber-300">NNT ~3–4</span>
+                </div>
+                <p class="text-[11px] text-slate-800 dark:text-slate-200 leading-snug">
+                  Higher bacterial yield &amp; greater benefit from antibiotics. Options: No, Back-Up, or Immediate Abx (1.1.11). <strong>NO anaesthetic ear drops</strong> if otorrhoea/perforation. Swab discharge only if recurrent, non-resolving, or immunosuppressed.
+                </p>
+              </div>
+              <div class="mt-2.5 pt-2 border-t border-amber-200/70 dark:border-amber-900/60 text-[10px] font-mono text-amber-800 dark:text-amber-300">Shared decision-making (1.1.11)</div>
+            </div>
+
+            <!-- Card 2: Mastoiditis & CN VII Palsy -->
+            <div class="border border-orange-300 dark:border-orange-800 bg-orange-50/40 dark:bg-orange-950/25 rounded-xs p-3 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between border-b border-orange-200 dark:border-orange-900 pb-1.5 mb-2">
+                  <span class="font-mono text-[10px] font-bold uppercase text-orange-800 dark:text-orange-300">Mastoiditis &amp; CN VII</span>
+                  <span class="font-mono text-[10px] font-bold text-red-700 dark:text-red-400">Same-Day ENT</span>
+                </div>
+                <p class="text-[11px] text-slate-800 dark:text-slate-200 leading-snug">
+                  Post-auricular erythema, swelling, or tenderness, <strong>protruding pinna (down &amp; out)</strong>, persistent high fever/pain despite Abx, or acute facial asymmetry (CN VII palsy) → <strong>Immediate hospital / ENT admission</strong> for IV antibiotics &amp; imaging.
+                </p>
+              </div>
+              <div class="mt-2.5 pt-2 border-t border-orange-200/70 dark:border-orange-900/60 text-[10px] font-mono text-red-700 dark:text-red-400">Urgent IV Abx &amp; ENT surgical review</div>
+            </div>
+
+            <!-- Card 3: Intracranial & Sepsis Red Flags -->
+            <div class="border border-red-400 dark:border-red-700 bg-red-50/60 dark:bg-red-950/40 rounded-xs p-3 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between border-b border-red-200 dark:border-red-900 pb-1.5 mb-2">
+                  <span class="font-mono text-[10px] font-bold uppercase text-red-800 dark:text-red-300">Intracranial &amp; Sepsis</span>
+                  <span class="font-mono text-[10px] font-bold text-red-700 dark:text-red-400">Nov 2025 Δ</span>
+                </div>
+                <p class="text-[11px] text-slate-800 dark:text-slate-200 leading-snug">
+                  <strong>Meningitis</strong> (neck stiffness, photophobia, non-blanching rash, altered mental state), <strong>intracranial abscess / lateral sinus thrombosis</strong> (severe headache, papilloedema, focal neurology, seizures), or <strong>sepsis (NG253–255)</strong> → <strong>999 / Immediate Emergency Transfer</strong>.
+                </p>
+              </div>
+              <div class="mt-2.5 pt-2 border-t border-red-200/70 dark:border-red-900/60 text-[10px] font-mono text-red-800 dark:text-red-300">Emergency 999 + Sepsis Six bundle</div>
+            </div>
+          </div>
+
+          <!-- Mandatory Consultation & Safety-Netting Bundle -->
+          <div class="border border-ink-700/30 dark:border-sky-800 bg-ink-50/70 dark:bg-slate-800/60 rounded-xs p-3.5 text-xs">
+            <div class="font-mono text-[10px] font-bold uppercase text-ink-900 dark:text-sky-300 mb-1.5">NG91 Mandatory Consultation &amp; Safety-Netting Bundle</div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-[11px] text-slate-700 dark:text-slate-300">
+              <div><strong>1. Expected 3–7d Course:</strong> Reassure most children improve within 3 days and resolve within 7 days without antibiotics.</div>
+              <div><strong>2. Analgesia &amp; Ear-Drop Rules:</strong> Regular paracetamol/ibuprofen; phenazone + lidocaine ONLY if intact TM &amp; no immediate oral Abx.</div>
+              <div><strong>3. Exact 3-Day Back-Up Trigger:</strong> Dispense back-up prescription ONLY if no improvement at 3 days or rapid/significant worsening.</div>
+              <div><strong>4. Red-Flag Return Criteria:</strong> Seek urgent help for post-auricular swelling, protruding ear, drowsiness, neck stiffness, rash, or systemic deterioration.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 8: TABLE 1 — SAFETY-NETTING, FOLLOW-UP & PEARLS             -->
+      <!-- =================================================================== -->
+      <section id="stewardship" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Tbl 1</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Follow-Up, Safety-Netting &amp; Prescribing Strategy Matrix <span class="font-normal text-slate-500 text-xs">(NG91 1.1.7–1.1.12)</span></h2>
+          </div>
+        </div>
+
+        <!-- Mobile-First Stacked Cards -->
+        <div class="md:hidden print:hidden divide-y divide-slate-100 dark:divide-slate-800 text-xs">
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">No Antibiotic Prescription</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-emerald-100 dark:bg-emerald-950 text-emerald-900 dark:text-emerald-200 shrink-0">Review &gt;3d</span>
+            </div>
+            <div class="text-[10px] font-mono text-slate-500 mt-0.5">When: Standard AOM / low risk</div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Explain self-limiting course (~3d); regular analgesia ± ear drops; seek help if no improvement after 3d or rapid worsening.</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Back-Up (Delayed) Prescription</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-amber-100 dark:bg-amber-950 text-amber-900 dark:text-amber-200 shrink-0">Use at 3d</span>
+            </div>
+            <div class="text-[10px] font-mono text-slate-500 mt-0.5">When: Standard or Higher-Benefit AOM</div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Not needed immediately; fill ONLY if no improvement within 3 days or rapid/significant worsening; warn about GI side effects.</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Immediate Oral Antibiotic</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-sky-100 dark:bg-sky-950 text-sky-900 dark:text-sky-200 shrink-0">Fail 2–3d</span>
+            </div>
+            <div class="text-[10px] font-mono text-slate-500 mt-0.5">When: Very unwell, high-risk, or selected otorrhoea/&lt;2y bilat</div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Complete 5–7d course; omit anaesthetic ear drops; reassess for 2nd-line Co-amoxiclav if worsening after 2–3 days.</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Anaesthetic/Analgesic Ear Drops [2022]</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-sky-100 dark:bg-sky-950 text-sky-900 dark:text-sky-200 shrink-0">Review 7d</span>
+            </div>
+            <div class="text-[10px] font-mono text-slate-500 mt-0.5">When: Intact TM + No immediate oral Abx</div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Phenazone + lidocaine 4 drops BD–TDS ≤7d; stop immediately if discharge develops; review if symptoms persist at 7 days.</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Fever in Under 5s (NG143)</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-red-100 dark:bg-red-950 text-red-900 dark:text-red-200 shrink-0">Traffic Light</span>
+            </div>
+            <div class="text-[10px] font-mono text-slate-500 mt-0.5">When: Any febrile child &lt;5y</div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Assess systematically via NG143; infants &lt;3m with fever ≥38°C require urgent paediatric/hospital assessment.</p>
+          </div>
+        </div>
+
+        <!-- Desktop Matrix Table -->
+        <div class="hidden md:block print:block overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse min-w-[680px]">
+            <thead class="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-700 text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <tr>
+                <th class="py-2 px-4 font-semibold w-48">Strategy</th>
+                <th class="py-2 px-3 font-semibold w-44">When to Use / Start</th>
+                <th class="py-2 px-3 font-semibold w-28">Review Trigger</th>
+                <th class="py-2 px-4 font-semibold">Mandatory NG91 Advice</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800 text-[11.5px]">
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">No Antibiotic Prescription</td>
+                <td class="py-2 px-3 text-slate-600 dark:text-slate-300">Standard AOM / low risk</td>
+                <td class="py-2 px-3 font-mono text-[10.5px] font-semibold text-emerald-700 dark:text-emerald-400">No impr. &gt;3d</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Explain self-limiting course (~3d); regular analgesia ± ear drops; seek help if no improvement after 3d or rapid worsening.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Back-Up (Delayed) Prescription</td>
+                <td class="py-2 px-3 text-slate-600 dark:text-slate-300">Standard or higher-benefit AOM</td>
+                <td class="py-2 px-3 font-mono text-[10.5px] font-semibold text-amber-800 dark:text-amber-300">Use at 3 days</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Not needed immediately; fill ONLY if no improvement within 3 days or rapid/significant worsening; warn about GI side effects.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Immediate Oral Antibiotic</td>
+                <td class="py-2 px-3 text-slate-600 dark:text-slate-300">Very unwell, high-risk, or selected otorrhoea/&lt;2y bilat</td>
+                <td class="py-2 px-3 font-mono text-[10.5px] font-semibold text-sky-700 dark:text-sky-400">Worsen 2–3d</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Complete 5–7d course; omit anaesthetic ear drops; reassess for 2nd-line Co-amoxiclav if worsening after 2–3 days.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Anaesthetic/Analgesic Ear Drops [2022]</td>
+                <td class="py-2 px-3 text-slate-600 dark:text-slate-300">Intact TM + No immediate oral Abx</td>
+                <td class="py-2 px-3 font-mono text-[10.5px] font-semibold text-sky-700 dark:text-sky-400">Review at 7d</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Phenazone + lidocaine 4 drops BD–TDS ≤7d; stop immediately if ear discharge develops; review if symptoms persist at 7 days.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Fever in Under 5s (NG143)</td>
+                <td class="py-2 px-3 text-slate-600 dark:text-slate-300">Any febrile child &lt;5y</td>
+                <td class="py-2 px-3 font-mono text-[10.5px] font-semibold text-red-700 dark:text-red-400">Traffic Light</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Assess systematically via NG143; infants &lt;3m with fever ≥38°C require urgent paediatric/hospital assessment.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Collapsible Clinical Pearls -->
+        <div class="divide-y divide-slate-200 dark:divide-slate-800 border-t border-slate-200 dark:border-slate-800 text-xs">
+          <details class="group px-4 sm:px-5 py-2.5">
+            <summary class="flex items-center justify-between cursor-pointer font-semibold text-slate-800 dark:text-slate-200">
+              <span>Adults with Acute Otitis Media (NICE CKS Alignment) &amp; Unilateral Effusion Red Flag</span>
+              <svg class="summary-chevron w-3.5 h-3.5 text-slate-400 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <p class="pt-2 pb-1 text-slate-600 dark:text-slate-300 leading-relaxed">
+              NG91 formally covers children and young people &lt;18y; <strong>NICE CKS</strong> applies analogous principles to adults (5–7d <strong>amoxicillin 500 mg TDS</strong>; <strong>clarithromycin 250–500 mg BD</strong> or <strong>erythromycin</strong> in pregnancy; <strong>co-amoxiclav 500/125 mg TDS</strong> 2nd-line). Always maintain a low threshold for urgent 2WW / ENT exclusion of <strong>nasopharyngeal carcinoma</strong> in adults with persistent unilateral OME/AOM, cervical lymphadenopathy, or unilateral epistaxis.
+            </p>
+          </details>
+          <details class="group px-4 sm:px-5 py-2.5">
+            <summary class="flex items-center justify-between cursor-pointer font-semibold text-slate-800 dark:text-slate-200">
+              <span>Recurrent AOM, Grommets (Ventilation Tubes) &amp; Pharmacy First England Context</span>
+              <svg class="summary-chevron w-3.5 h-3.5 text-slate-400 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <p class="pt-2 pb-1 text-slate-600 dark:text-slate-300 leading-relaxed">
+              For <strong>recurrent AOM</strong> (≥3 episodes in 6 months or ≥4 in 12 months), check modifiable risk factors (passive smoke exposure, dummy/pacifier use, craniofacial anomalies) and consider ENT referral. <strong>Acute discharge with grommets in situ</strong> is typically managed with non-ototoxic topical <strong>ciprofloxacin ear drops</strong> (per ENT/local guidance) rather than oral amoxicillin unless systemically unwell. <strong>NHS Pharmacy First England</strong> aligns with NG91 for ages <strong>1–17 years</strong> (excluding infants &lt;1y, recurrent AOM, and red flags).
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 9: TABLE 2 — HOSPITAL, SEPSIS & ENT REFERRAL TRIAGE         -->
+      <!-- =================================================================== -->
+      <section id="referrals" class="scroll-mt-16 pb-10">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+          <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-red-700 text-white rounded-xs shrink-0">Tbl 2</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Hospital Admission, Sepsis &amp; ENT Specialist Referral Triage <span class="font-normal text-slate-500 text-xs">(NG91 1.1.14 / NG143 / CKS)</span></h2>
+            </div>
+          </div>
+
+          <div class="divide-y divide-slate-200 dark:divide-slate-800 text-xs">
+            <div class="flex flex-col md:flex-row">
+              <div class="md:w-44 shrink-0 px-4 py-2.5 md:py-3 bg-red-50 dark:bg-red-950/50 border-b md:border-b-0 md:border-r border-red-200 dark:border-red-900 flex md:block items-baseline justify-between gap-2">
+                <div class="font-mono text-[10px] font-bold uppercase text-red-700 dark:text-red-400">Priority 1</div>
+                <div class="font-bold text-red-950 dark:text-red-200 md:mt-0.5">Immediate Hospital / ED</div>
+              </div>
+              <div class="flex-1 px-4 py-3 text-slate-700 dark:text-slate-200">
+                <ul class="grid sm:grid-cols-2 gap-x-6 gap-y-1.5">
+                  <li>• <strong>Suspected Sepsis:</strong> High-risk criteria per NICE <strong>NG253 / NG254 / NG255</strong></li>
+                  <li>• <strong>Acute Mastoiditis:</strong> Post-auricular swelling/erythema, protruding pinna, severe pain/fever</li>
+                  <li>• <strong>Intracranial / Neurological:</strong> Meningitis, intracranial abscess, sinus thrombosis, or acute CN VII facial palsy</li>
+                  <li>• <strong>Febrile Infants &lt;3 Months:</strong> Temperature ≥38°C or systemically unwell (<strong>NG143</strong>)</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row">
+              <div class="md:w-44 shrink-0 px-4 py-2.5 md:py-3 bg-amber-50 dark:bg-amber-950/40 border-b md:border-b-0 md:border-r border-amber-200 dark:border-amber-900 flex md:block items-baseline justify-between gap-2">
+                <div class="font-mono text-[10px] font-bold uppercase text-amber-700 dark:text-amber-400">Priority 2</div>
+                <div class="font-bold text-amber-950 dark:text-amber-200 md:mt-0.5">Urgent Paediatric / ENT</div>
+              </div>
+              <div class="flex-1 px-4 py-3 text-slate-700 dark:text-slate-200">
+                <ul class="grid sm:grid-cols-2 gap-x-6 gap-y-1.5">
+                  <li>• <strong>2nd-Line Failure:</strong> Failure to improve on Co-amoxiclav or pen-allergic 2nd-line (consult local microbiologist)</li>
+                  <li>• <strong>Suspected Cholesteatoma:</strong> Foul-smelling persistent discharge, attic crust/retraction pocket</li>
+                  <li>• <strong>Adult Unilateral Effusion:</strong> Persistent unilateral OME/AOM, cervical nodes, or epistaxis (2WW NPC exclusion)</li>
+                  <li>• <strong>High-Risk Deterioration:</strong> Immunosuppressed or premature infant failing to respond</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row">
+              <div class="md:w-44 shrink-0 px-4 py-2.5 md:py-3 bg-slate-50 dark:bg-slate-800/60 border-b md:border-b-0 md:border-r border-slate-200 dark:border-slate-700 flex md:block items-baseline justify-between gap-2">
+                <div class="font-mono text-[10px] font-bold uppercase text-slate-500">Routine / Follow-Up</div>
+                <div class="font-bold text-slate-900 dark:text-white md:mt-0.5">Primary Care / ENT</div>
+              </div>
+              <div class="flex-1 px-4 py-3 text-slate-700 dark:text-slate-200">
+                Persistent tympanic membrane perforation (&gt;6 weeks); Persistent OME / glue ear &gt;3 months with hearing loss or speech delay (<strong>NICE NG233</strong>); Recurrent AOM (≥3 episodes in 6 months or ≥4 in 12 months) for ENT assessment.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="mt-5 text-[10.5px] text-slate-500 dark:text-slate-400 flex flex-col sm:flex-row justify-between gap-1 px-1">
+          <span>Source: <em>NICE Guideline NG91 — Otitis media (acute): antimicrobial prescribing (Published 28 Mar 2018; Updated 11 Mar 2022; Sepsis links updated Nov 2025), nice.org.uk/guidance/ng91.</em></span>
+          <span>For licensed clinicians — apply independent judgment, BNFc &amp; local formulary.</span>
+        </footer>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CLIPBOARD FALLBACK (IFRAME-SAFE)
+    // =========================================================================
+    function copyTextFallback(text, btnId) {
+      const btn = document.getElementById(btnId);
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        if (btn) {
+          const orig = btn.textContent;
+          btn.textContent = 'Copied';
+          setTimeout(() => { btn.textContent = orig; }, 1500);
+        }
+      } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    // =========================================================================
+    // TOOL 1A: NG91 PRESCRIBING STRATEGY & EAR-DROP ELIGIBILITY (1.1.5–1.1.14)
+    // =========================================================================
+    const trState = {
+      age: '2-17y',        // '<3m' | '3-23m' | '2-17y' | 'adult'
+      ear: 'unilateral',   // 'unilateral' | 'bilateral' | 'otorrhoea'
+      sepsis: false,
+      veryUnwell: false,
+      highRisk: false,
+      failFirst: false
+    };
+    let lastTrSummary = '';
+
+    function setTrAge(v) { trState.age = v; renderTriage(); }
+    function setTrEar(v) { trState.ear = v; renderTriage(); }
+    function toggleTrMod(k) { trState[k] = !trState[k]; renderTriage(); }
+    function resetTriage() {
+      trState.age = '2-17y'; trState.ear = 'unilateral';
+      trState.sepsis = false; trState.veryUnwell = false; trState.highRisk = false; trState.failFirst = false;
+      renderTriage();
+    }
+
+    function renderTriage() {
+      const ageBox = document.getElementById('tr-age-btns');
+      const earBox = document.getElementById('tr-ear-btns');
+      const modBox = document.getElementById('tr-mod-btns');
+      const outBox = document.getElementById('tr-output');
+      if (!ageBox || !outBox) return;
+
+      const ages = [
+        { id: '<3m', label: '<3 mo' },
+        { id: '3-23m', label: '3–23 mo (<2y)' },
+        { id: '2-17y', label: '2–17 yrs' },
+        { id: 'adult', label: 'Adult ≥18y (CKS)' }
+      ];
+      ageBox.innerHTML = ages.map(a => {
+        const act = trState.age === a.id;
+        return `<button type="button" onclick="setTrAge('${a.id}')" class="py-1.5 px-1 rounded-xs border font-mono text-[9.5px] font-semibold transition text-center leading-tight ${act ? 'bg-ink-900 dark:bg-sky-700 text-white border-ink-900 dark:border-sky-700' : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">${a.label}</button>`;
+      }).join('');
+
+      const ears = [
+        { id: 'unilateral', label: 'Unilateral (Intact TM)' },
+        { id: 'bilateral', label: 'Bilateral (Intact TM)' },
+        { id: 'otorrhoea', label: 'Otorrhoea / Perf TM' }
+      ];
+      earBox.innerHTML = ears.map(e => {
+        const act = trState.ear === e.id;
+        return `<button type="button" onclick="setTrEar('${e.id}')" class="py-1.5 px-1 rounded-xs border text-[10px] font-semibold transition text-center leading-tight ${act ? 'bg-ink-900 dark:bg-sky-700 text-white border-ink-900 dark:border-sky-700' : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">${e.label}</button>`;
+      }).join('');
+
+      const mods = [
+        { id: 'sepsis', label: 'Acute Complication / Sepsis (Mastoiditis, meningitis, CN VII palsy, sepsis)', activeCls: 'bg-red-700 text-white border-red-700' },
+        { id: 'veryUnwell', label: 'Systemically Very Unwell (Not requiring immediate admission)', activeCls: 'bg-amber-600 text-white border-amber-600' },
+        { id: 'highRisk', label: 'High-Risk Comorbidity (Heart/lung/renal/liver/neuro, CF, immunosuppressed, premature)', activeCls: 'bg-amber-600 text-white border-amber-600' },
+        { id: 'failFirst', label: 'Worsening on 1st-Line Abx ≥2–3d (Triggers 2nd-line Co-amoxiclav)', activeCls: 'bg-sky-700 text-white border-sky-700' }
+      ];
+      modBox.innerHTML = mods.map(m => {
+        const act = trState[m.id];
+        return `<button type="button" onclick="toggleTrMod('${m.id}')" class="w-full text-left px-2.5 py-1.5 rounded-xs border text-[10px] font-semibold transition flex items-center justify-between gap-2 ${act ? m.activeCls : 'bg-slate-50/70 dark:bg-slate-800/50 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}"><span>${m.label}</span><span class="font-mono text-[9.5px] shrink-0">${act ? 'YES' : 'No'}</span></button>`;
+      }).join('');
+
+      const isUnder2 = (trState.age === '<3m' || trState.age === '3-23m');
+      const isOtorrhoea = (trState.ear === 'otorrhoea');
+      const isHigherBenefit = isOtorrhoea || (trState.ear === 'bilateral' && isUnder2);
+
+      let badge = '';
+      let badgeCls = 'bg-emerald-700 text-white';
+      let boxCls = 'bg-emerald-50/60 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800';
+      let action = '';
+      let dropsPill = '';
+      let dropsCls = '';
+
+      if (trState.sepsis) {
+        badge = 'HOSPITAL REFERRAL';
+        badgeCls = 'bg-red-700 text-white';
+        boxCls = 'bg-red-50/80 dark:bg-red-950/40 border-red-400 dark:border-red-700';
+        action = 'Immediate hospital / 999 referral (1.1.14) for suspected sepsis (NICE NG253–255), mastoiditis, meningitis, intracranial abscess, sinus thrombosis, or facial nerve palsy.';
+      } else if (trState.failFirst) {
+        badge = '2ND-LINE CO-AMOXICLAV';
+        badgeCls = 'bg-sky-700 text-white';
+        boxCls = 'bg-sky-50/70 dark:bg-sky-950/30 border-sky-300 dark:border-sky-800';
+        action = 'Reassess for complications/alternative diagnoses. Offer 2nd-choice oral Co-amoxiclav TDS × 5–7 days (if penicillin-allergic, consult local microbiologist). Offer regular paracetamol/ibuprofen.';
+      } else if (trState.veryUnwell || trState.highRisk) {
+        badge = 'OFFER IMMEDIATE ABX';
+        badgeCls = 'bg-red-700 text-white';
+        boxCls = 'bg-red-50/75 dark:bg-red-950/35 border-red-300 dark:border-red-800';
+        action = 'Offer immediate oral antibiotic (Amoxicillin 5–7d 1st-line; Clarithromycin or Erythromycin if pen-allergic/pregnant) + regular paracetamol/ibuprofen. Low threshold for hospital review.';
+      } else if (isHigherBenefit) {
+        badge = 'CONSIDER NO / BACK-UP / IMM ABX';
+        badgeCls = 'bg-amber-600 text-white';
+        boxCls = 'bg-amber-50/75 dark:bg-amber-950/35 border-amber-300 dark:border-amber-800';
+        action = 'Higher-benefit subgroup (1.1.11: otorrhoea or bilateral AOM <2y; NNT ~3–4). Consider no Abx, back-up Abx (use if no improvement at 3d or rapid worsening), OR immediate Abx. Offer regular paracetamol/ibuprofen.';
+      } else {
+        badge = 'CONSIDER NO / BACK-UP ABX';
+        badgeCls = 'bg-emerald-700 text-white';
+        boxCls = 'bg-emerald-50/60 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800';
+        action = 'Standard uncomplicated AOM (1.1.8–9). Consider NO antibiotic or back-up prescription (use ONLY if no improvement at 3 days or rapid/significant worsening). Offer regular paracetamol/ibuprofen.';
+      }
+
+      if (trState.age === '<3m') {
+        action += ' INFANT <3 MONTHS (NG143): If fever ≥38°C or systemically unwell, refer urgently for paediatric/hospital assessment.';
+      } else if (trState.age === 'adult') {
+        action += ' (Adult CKS alignment; exclude persistent unilateral effusion / NPC if prolonged.)';
+      }
+
+      // Ear drops eligibility logic
+      if (isOtorrhoea) {
+        dropsPill = '✕ Ear Drops Contraindicated (Perforation/Otorrhoea)';
+        dropsCls = 'bg-red-100 dark:bg-red-950/80 text-red-800 dark:text-red-300 border-red-300 dark:border-red-800';
+      } else if (trState.sepsis || trState.veryUnwell || trState.highRisk || trState.failFirst) {
+        dropsPill = '✕ Omit Drops if Immediate Oral Abx Given';
+        dropsCls = 'bg-amber-100 dark:bg-amber-950/80 text-amber-900 dark:text-amber-200 border-amber-300 dark:border-amber-800';
+      } else {
+        dropsPill = '✓ Phenazone+Lidocaine Eligible (4 drops BD–TDS ≤7d if no imm Abx)';
+        dropsCls = 'bg-emerald-100 dark:bg-emerald-950/80 text-emerald-900 dark:text-emerald-200 border-emerald-300 dark:border-emerald-800';
+      }
+
+      lastTrSummary = `NICE NG91 AOM Triage (${trState.age}, ${trState.ear}): ${badge}. ${dropsPill}. Plan: ${action}`;
+
+      outBox.className = `p-3 rounded-xs border space-y-1.5 transition-colors ${boxCls}`;
+      outBox.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="px-1.5 py-0.5 rounded-xs font-mono text-[10px] font-bold uppercase ${badgeCls}">${badge}</span>
+          <button id="aom-triage-copy-btn" type="button" onclick="copyTextFallback(lastTrSummary, 'aom-triage-copy-btn')"
+            class="no-print px-2 py-0.5 rounded-xs bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono text-[10px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            Copy Note
+          </button>
+        </div>
+        <div class="inline-block px-2 py-0.5 rounded-xs border font-mono text-[10px] font-semibold ${dropsCls}">${dropsPill}</div>
+        <p class="text-[10.5px] text-slate-800 dark:text-slate-200 leading-snug">${action}</p>
+      `;
+    }
+
+    // =========================================================================
+    // TOOL 1B: NG91 PAEDIATRIC & ADOLESCENT DOSE CALCULATOR (1.2.1)
+    // =========================================================================
+    const dcState = {
+      age: '1-4y',         // '1-11m' | '1-4y' | '5y' | '6-11y' | '12-17y' | 'adult'
+      weight: 14,
+      penAllergy: false,
+      pregnant: false,
+      secondLine: false
+    };
+    let lastDcSummary = '';
+
+    function setDcAge(v) {
+      dcState.age = v;
+      if (v === '1-11m' || v === '1-4y' || v === '5y') dcState.pregnant = false;
+      renderDoseCalc();
+    }
+    function setWeight(v) { dcState.weight = Math.max(4, Math.min(45, parseInt(v, 10) || 14)); renderDoseCalc(); }
+    function stepWeight(d) { setWeight(dcState.weight + d); }
+    function toggleDcMod(k) { dcState[k] = !dcState[k]; renderDoseCalc(); }
+    function resetDoseCalc() {
+      dcState.age = '1-4y'; dcState.weight = 14;
+      dcState.penAllergy = false; dcState.pregnant = false; dcState.secondLine = false;
+      renderDoseCalc();
+    }
+
+    function getClarithroDose(w) {
+      if (w < 8) {
+        const mg = Math.round(w * 7.5 * 2) / 2;
+        return `7.5 mg/kg BD (= ${mg} mg BD)`;
+      }
+      if (w <= 11) return '62.5 mg BD (8–11 kg band)';
+      if (w <= 19) return '125 mg BD (12–19 kg band)';
+      if (w <= 29) return '187.5 mg BD (20–29 kg band)';
+      if (w <= 40) return '250 mg BD (30–40 kg band)';
+      return '250–500 mg BD (>40 kg)';
+    }
+
+    function renderDoseCalc() {
+      const ageBox = document.getElementById('dc-age-btns');
+      const wtWrap = document.getElementById('dc-weight-wrap');
+      const wtVal = document.getElementById('dc-weight-val');
+      const wtSlider = document.getElementById('dc-weight-slider');
+      const modBox = document.getElementById('dc-mod-btns');
+      const outBox = document.getElementById('dc-output');
+      if (!ageBox || !outBox) return;
+
+      const ages = [
+        { id: '1-11m', label: '1–11 mo' },
+        { id: '1-4y', label: '1–4 yrs' },
+        { id: '5y', label: '5 yrs' },
+        { id: '6-11y', label: '6–11 yrs' },
+        { id: '12-17y', label: '12–17 yrs' },
+        { id: 'adult', label: 'Adult ≥18y*' }
+      ];
+      ageBox.innerHTML = ages.map(a => {
+        const act = dcState.age === a.id;
+        return `<button type="button" onclick="setDcAge('${a.id}')" class="py-1.5 px-1 rounded-xs border font-mono text-[10px] font-semibold transition text-center ${act ? 'bg-ink-900 dark:bg-sky-700 text-white border-ink-900 dark:border-sky-700' : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">${a.label}</button>`;
+      }).join('');
+
+      const isUnder12 = (dcState.age === '1-11m' || dcState.age === '1-4y' || dcState.age === '5y' || dcState.age === '6-11y');
+      const pregDisabled = (dcState.age === '1-11m' || dcState.age === '1-4y' || dcState.age === '5y');
+      const weightRelevant = isUnder12 && (dcState.penAllergy || dcState.secondLine);
+
+      if (wtVal) wtVal.textContent = `${dcState.weight} kg`;
+      if (wtSlider) wtSlider.value = dcState.weight;
+      if (wtWrap) {
+        wtWrap.classList.toggle('opacity-50', !weightRelevant);
+        wtWrap.classList.toggle('ring-1', weightRelevant);
+        wtWrap.classList.toggle('ring-sky-500', weightRelevant);
+      }
+
+      modBox.innerHTML = `
+        <button type="button" onclick="toggleDcMod('penAllergy')" class="py-1.5 px-1.5 rounded-xs border text-[10px] font-semibold transition leading-tight ${dcState.penAllergy ? 'bg-sky-700 text-white border-sky-700' : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700'}">Pen Allergy: ${dcState.penAllergy ? 'YES' : 'No'}</button>
+        <button type="button" ${pregDisabled ? 'disabled' : ''} onclick="toggleDcMod('pregnant')" class="py-1.5 px-1.5 rounded-xs border text-[10px] font-semibold transition leading-tight ${pregDisabled ? 'opacity-40 cursor-not-allowed bg-slate-100 dark:bg-slate-800 text-slate-400 border-slate-200 dark:border-slate-700' : (dcState.pregnant ? 'bg-amber-600 text-white border-amber-600' : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700')}">Pregnant: ${dcState.pregnant ? 'YES' : 'No'}</button>
+        <button type="button" onclick="toggleDcMod('secondLine')" class="py-1.5 px-1.5 rounded-xs border text-[10px] font-semibold transition leading-tight ${dcState.secondLine ? 'bg-amber-600 text-white border-amber-600' : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700'}">2nd-Line: ${dcState.secondLine ? 'YES' : 'No'}</button>
+      `;
+
+      let drug = '';
+      let dose = '';
+      let note = '';
+      let badgeCls = 'bg-emerald-700 text-white';
+      let boxCls = 'bg-emerald-50/60 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800';
+
+      if (dcState.secondLine && dcState.penAllergy) {
+        drug = 'Consult Local Microbiologist';
+        dose = 'Penicillin-allergic 2nd-line failure (≥2–3d)';
+        badgeCls = 'bg-red-700 text-white';
+        boxCls = 'bg-red-50/80 dark:bg-red-950/40 border-red-400 dark:border-red-700';
+        note = 'NG91 does not specify a routine 2nd-line oral agent for penicillin allergy — discuss with local microbiology & exclude complications (mastoiditis).';
+      } else if (dcState.secondLine) {
+        drug = 'Co-amoxiclav (2nd-Choice)';
+        badgeCls = 'bg-amber-600 text-white';
+        boxCls = 'bg-amber-50/75 dark:bg-amber-950/35 border-amber-300 dark:border-amber-800';
+        const w = dcState.weight;
+        if (dcState.age === '1-11m') {
+          const ml = (w * 0.25).toFixed(1);
+          dose = `0.25 mL/kg (= ${ml} mL) of 125/31 susp TDS × 5–7 days`;
+        } else if (dcState.age === '1-4y' || dcState.age === '5y') {
+          const ml = (w * 0.25).toFixed(1);
+          dose = `5 mL (or 0.25 mL/kg = ${ml} mL) of 125/31 susp TDS × 5–7 days`;
+        } else if (dcState.age === '6-11y') {
+          const ml = (w * 0.15).toFixed(1);
+          dose = `5 mL (or 0.15 mL/kg = ${ml} mL) of 250/62 susp TDS × 5–7 days`;
+        } else if (dcState.age === '12-17y') {
+          dose = '250/125 mg or 500/125 mg TDS × 5–7 days';
+        } else {
+          dose = '500/125 mg TDS × 5–7 days (Adult CKS)';
+        }
+        note = 'For symptoms worsening after ≥2–3 days of 1st-line antibiotic. Reassess for complications.';
+      } else if (dcState.penAllergy && dcState.pregnant) {
+        drug = 'Erythromycin (Pregnancy Allergy)';
+        badgeCls = 'bg-amber-600 text-white';
+        boxCls = 'bg-amber-50/75 dark:bg-amber-950/35 border-amber-300 dark:border-amber-800';
+        dose = '250–500 mg QDS or 500–1,000 mg BD × 5–7 days';
+        note = 'Preferred macrolide in pregnancy (Mar 2022 NG91 / MHRA update) when penicillin is unsuitable. Watch GI upset & QTc prolongation.';
+      } else if (dcState.penAllergy) {
+        drug = 'Clarithromycin (Penicillin Allergy)';
+        badgeCls = 'bg-sky-700 text-white';
+        boxCls = 'bg-sky-50/70 dark:bg-sky-950/30 border-sky-300 dark:border-sky-800';
+        if (isUnder12) {
+          dose = `${getClarithroDose(dcState.weight)} × 5–7 days`;
+        } else {
+          dose = '250–500 mg BD × 5–7 days';
+        }
+        note = 'Alternative 1st choice for penicillin allergy (non-pregnant). Check CYP3A4 interactions & QTc risk.';
+      } else {
+        drug = 'Amoxicillin (1st-Choice Oral)';
+        if (dcState.age === '1-11m') dose = '125 mg TDS × 5–7 days';
+        else if (dcState.age === '1-4y') dose = '250 mg TDS × 5–7 days';
+        else dose = '500 mg TDS × 5–7 days';
+        note = '1st-choice oral antibiotic (safe in pregnancy). Use age bands alongside severity & child size; check BNFc if renal/hepatic impairment.';
+      }
+
+      if (dcState.age === 'adult') {
+        note += ' *NG91 formally covers <18y; adult dosing reflects NICE CKS alignment.';
+      }
+
+      lastDcSummary = `NICE NG91 Dose (${dcState.age}${weightRelevant ? ', ' + dcState.weight + 'kg' : ''}): ${drug} — ${dose}. ${note}`;
+
+      outBox.className = `p-3 rounded-xs border space-y-1.5 transition-colors ${boxCls}`;
+      outBox.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="px-1.5 py-0.5 rounded-xs font-mono text-[10px] font-bold uppercase ${badgeCls}">${drug}</span>
+          <button id="aom-dose-copy-btn" type="button" onclick="copyTextFallback(lastDcSummary, 'aom-dose-copy-btn')"
+            class="no-print px-2 py-0.5 rounded-xs bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono text-[10px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            Copy Note
+          </button>
+        </div>
+        <div class="font-mono text-xs font-bold text-slate-900 dark:text-white leading-snug">${dose}</div>
+        <p class="text-[10.5px] text-slate-700 dark:text-slate-200 leading-snug">${note}</p>
+      `;
+    }
+
+    // =========================================================================
+    // DATA-DRIVEN PHARMACOLOGY MATRIX (7 THERAPIES)
+    // =========================================================================
+    const drugData = [
+      {
+        name: 'Phenazone 40 mg/g + Lidocaine 10 mg/g Ear Drops',
+        tag: 'Analgesic Drop [2022 Δ]',
+        tagType: 'sky',
+        dose: '4 drops BD–TDS for up to 7 days',
+        note: 'ONLY if intact tympanic membrane (NO perforation or otorrhoea) AND no immediate oral antibiotic is given. Review at 7 days.'
+      },
+      {
+        name: 'Paracetamol / Ibuprofen (Oral Analgesia)',
+        tag: '1st-Line Pain [Offer]',
+        tagType: 'emerald',
+        dose: 'Regular age/weight-adjusted doses; max doses for severe pain',
+        note: 'Offer to all patients for pain/fever. Avoid ibuprofen in dehydration, varicella, or infants <3 months (<5 kg).'
+      },
+      {
+        name: 'Amoxicillin (1st-Choice Oral Abx)',
+        tag: '1st-Line Abx',
+        tagType: 'emerald',
+        dose: '1–11m: 125 mg TDS · 1–4y: 250 mg TDS · 5–17y (& Adult CKS): 500 mg TDS × 5–7 days',
+        note: '1st-choice oral antibiotic for AOM; safe in pregnancy. Warn about diarrhoea, nausea, and rash.'
+      },
+      {
+        name: 'Clarithromycin (Pen Allergy — Non-Pregnant)',
+        tag: '1st-Line Alt',
+        tagType: 'sky',
+        dose: '1m–11y: <8kg 7.5mg/kg · 8–11kg 62.5mg · 12–19kg 125mg · 20–29kg 187.5mg · 30–40kg 250mg BD · 12–17y: 250–500mg BD × 5–7d',
+        note: 'Alternative 1st choice for penicillin allergy (non-pregnant). Check CYP3A4 interactions & QT prolongation risk.'
+      },
+      {
+        name: 'Erythromycin (Pen Allergy — Pregnancy)',
+        tag: '1st-Line Preg [22 Δ]',
+        tagType: 'sky',
+        dose: '8–17y (& Adults CKS): 250–500 mg QDS or 500–1,000 mg BD × 5–7 days',
+        note: 'Preferred macrolide in pregnancy (Mar 2022 update) if penicillin-allergic. Check QT prolongation & GI tolerance.'
+      },
+      {
+        name: 'Co-amoxiclav (2nd-Choice — Worsening ≥2–3d)',
+        tag: '2nd-Line Abx',
+        tagType: 'amber',
+        dose: '1–11m: 0.25mL/kg (125/31) · 1–5y: 5mL or 0.25mL/kg (125/31) · 6–11y: 5mL or 0.15mL/kg (250/62) · 12–17y: 250/125 or 500/125mg TDS × 5–7d',
+        note: 'For symptoms worsening after ≥2–3 days of 1st-line antibiotic. Reassess for complications before prescribing.'
+      },
+      {
+        name: 'Pen Allergy 2nd-Choice / Avoided Agents',
+        tag: 'Micro / Avoid',
+        tagType: 'red',
+        dose: 'Pen-allergic 2nd-line failure → Consult local microbiologist',
+        note: 'Do NOT offer oral decongestants, antihistamines, or routine corticosteroids (no clinical benefit).'
+      }
+    ];
+
+    function renderDrugMatrix() {
+      const tbody = document.getElementById('drug-body');
+      const mobile = document.getElementById('drug-mobile');
+      if (!tbody || !mobile) return;
+
+      const tagCls = t => {
+        if (t === 'emerald') return 'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-200 dark:border-emerald-900 text-emerald-700 dark:text-emerald-300';
+        if (t === 'sky') return 'bg-sky-50 dark:bg-sky-950/60 border-sky-200 dark:border-sky-900 text-sky-800 dark:text-sky-300';
+        if (t === 'amber') return 'bg-amber-50 dark:bg-amber-950/60 border-amber-200 dark:border-amber-900 text-amber-800 dark:text-amber-300';
+        return 'bg-red-50 dark:bg-red-950/60 border-red-200 dark:border-red-900 text-red-700 dark:text-red-300';
+      };
+
+      tbody.innerHTML = drugData.map(item => `
+        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+          <td class="py-2.5 px-4 align-top">
+            <div class="font-semibold text-slate-900 dark:text-white leading-tight">${item.name}</div>
+            <span class="inline-block mt-1 px-1.5 py-0.5 rounded-xs border font-mono text-[9.5px] font-semibold ${tagCls(item.tagType)}">${item.tag}</span>
+          </td>
+          <td class="py-2.5 px-3 font-mono text-[10.5px] font-semibold text-ink-800 dark:text-sky-300 align-top leading-snug">${item.dose}</td>
+          <td class="py-2.5 px-3 text-[11px] text-slate-600 dark:text-slate-300 leading-snug align-top">${item.note}</td>
+        </tr>
+      `).join('');
+
+      mobile.innerHTML = drugData.map(item => `
+        <div class="px-4 py-3 space-y-1.5 text-xs num">
+          <div class="flex items-start justify-between gap-2">
+            <div class="font-semibold text-slate-900 dark:text-white leading-tight">${item.name}</div>
+            <span class="px-1.5 py-0.5 rounded-xs border font-mono text-[9.5px] font-semibold shrink-0 ${tagCls(item.tagType)}">${item.tag}</span>
+          </div>
+          <div class="font-mono text-[10.5px] font-semibold text-ink-800 dark:text-sky-300 bg-slate-50 dark:bg-slate-800/60 px-2 py-1 rounded-xs">${item.dose}</div>
+          <p class="text-[10.5px] text-slate-600 dark:text-slate-300 leading-snug">${item.note}</p>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // PATHWAY HIGHLIGHTING, QUICK SEARCH, MODAL, THEME, MOBILE NAV & SCROLLSPY
+    // =========================================================================
+    const searchIndex = [
+      { title: 'Core NG91 Rules & 2022–25 Shifts', tag: 'Overview', anchor: '#overview', kw: 'ng91 otitis media aom 3 days 7 days phenazone lidocaine amoxicillin clarithromycin erythromycin co-amoxiclav ng253' },
+      { title: 'Fig 1: Natural Course & Benefit Tiers', tag: '1.1.1–13', anchor: '#course-triage', kw: 'timeline back up 3d otoscopy bulging tm high risk comorbidity premature <3 months ng143' },
+      { title: 'Tool 1A & 1B: Strategy & Dose Calculators', tag: 'Tools', anchor: '#calculators', kw: 'calculator tool 1a 1b ear drops eligibility otorrhoea bilateral weight clarithromycin co-amoxiclav ml/kg pregnancy' },
+      { title: 'Fig 2: Prescribing & Ear-Drop Algorithm', tag: '1.1.4–14', anchor: '#algorithm', kw: 'algorithm paracetamol ibuprofen decongestants antihistamines standard otorrhoea bilateral very unwell co-amoxiclav hospital' },
+      { title: 'Fig 3: Antibiotics, Ear Drops & Dosing Matrix', tag: '1.2.1', anchor: '#pharmacology', kw: 'phenazone lidocaine paracetamol ibuprofen amoxicillin clarithromycin erythromycin co-amoxiclav microbiologist mhra' },
+      { title: 'Fig 4A & 4B: Pain Relief, Drops & Mimics', tag: '1.1.4–6', anchor: '#analgesia-mimics', kw: 'pain relief nnt 20 nnh 14 ome glue ear ng233 otitis externa csom cholesteatoma' },
+      { title: 'Fig 5: Otorrhoea, <2y & Complication Red Flags', tag: '1.1.11–14', anchor: '#complications', kw: 'otorrhoea bilateral mastoiditis protruding pinna facial palsy cn vii meningitis intracranial abscess sinus thrombosis sepsis' },
+      { title: 'Table 1: Safety-Netting, Follow-Up & Pearls', tag: '1.1.7–12', anchor: '#stewardship', kw: 'safety netting back up 3 days 7 days cks adults nasopharyngeal carcinoma grommets ciprofloxacin pharmacy first' },
+      { title: 'Table 2: Hospital, Sepsis & ENT Triage', tag: 'Referrals', anchor: '#referrals', kw: 'referral 999 ed sepsis ng253 mastoiditis <3 months ng143 cholesteatoma perforation recurrent aom ent' }
+    ];
+
+    function highlightPath(path) {
+      document.querySelectorAll('.path-tab').forEach(btn => {
+        const active = btn.dataset.path === path;
+        btn.classList.toggle('bg-ink-900', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('border-ink-900', active);
+        btn.classList.toggle('font-medium', active);
+        btn.classList.toggle('border-slate-300', !active);
+        btn.classList.toggle('dark:border-slate-700', !active);
+        btn.classList.toggle('text-slate-600', !active);
+        btn.classList.toggle('dark:text-slate-300', !active);
+        btn.classList.toggle('hover:bg-slate-100', !active);
+        btn.classList.toggle('dark:hover:bg-slate-800', !active);
+      });
+
+      document.querySelectorAll('.algo-branch').forEach(card => {
+        const match = path === 'all' || card.id === `branch-${path}`;
+        card.classList.toggle('opacity-25', !match);
+        card.classList.toggle('ring-2', path !== 'all' && match);
+        card.classList.toggle('ring-ink-900', path !== 'all' && match);
+        card.classList.toggle('dark:ring-sky-400', path !== 'all' && match);
+      });
+    }
+
+    function bindSearchInput(inputId, boxId, isMobile) {
+      const input = document.getElementById(inputId);
+      const box = document.getElementById(boxId);
+      if (!input || !box) return;
+
+      input.addEventListener('input', () => {
+        const q = input.value.trim().toLowerCase();
+        if (!q) { box.classList.add('hidden'); return; }
+        const matches = searchIndex.filter(i =>
+          i.title.toLowerCase().includes(q) || i.tag.toLowerCase().includes(q) || i.kw.includes(q)
+        );
+        box.innerHTML = matches.length
+          ? matches.map(m => `
+              <a href="${m.anchor}" onclick="clearAllSearches()" class="flex items-center justify-between px-3 py-2.5 sm:py-2 text-xs hover:bg-slate-50 dark:hover:bg-slate-800 border-b border-slate-100 dark:border-slate-800 last:border-0">
+                <span class="font-medium text-slate-800 dark:text-slate-100">${m.title}</span>
+                <span class="font-mono text-[10px] text-slate-500 ml-2 shrink-0">${m.tag}</span>
+              </a>`).join('')
+          : `<div class="p-3 text-xs text-slate-500">No matches for "${q}"</div>`;
+        box.classList.remove('hidden');
+      });
+
+      document.addEventListener('click', e => {
+        if (!input.contains(e.target) && !box.contains(e.target) && !(isMobile && e.target.closest('[aria-label="Toggle search"]'))) {
+          box.classList.add('hidden');
+        }
+      });
+    }
+
+    function clearAllSearches() {
+      ['search-results', 'search-results-mobile'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
+      });
+      ['quick-search', 'quick-search-mobile'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      const mobileBar = document.getElementById('mobile-search-bar');
+      if (mobileBar) mobileBar.classList.add('hidden');
+    }
+
+    function toggleMobileSearch() {
+      const bar = document.getElementById('mobile-search-bar');
+      const input = document.getElementById('quick-search-mobile');
+      if (!bar) return;
+      if (bar.classList.contains('hidden')) {
+        bar.classList.remove('hidden');
+        if (input) setTimeout(() => input.focus(), 50);
+      } else {
+        bar.classList.add('hidden');
+        const res = document.getElementById('search-results-mobile');
+        if (res) res.classList.add('hidden');
+      }
+    }
+
+    function initQuickSearch() {
+      bindSearchInput('quick-search', 'search-results', false);
+      bindSearchInput('quick-search-mobile', 'search-results-mobile', true);
+
+      document.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement.tagName !== 'INPUT') {
+          e.preventDefault();
+          if (window.innerWidth < 768) {
+            toggleMobileSearch();
+          } else {
+            const el = document.getElementById('quick-search');
+            if (el) el.focus();
+          }
+        }
+        if (e.key === 'Escape') {
+          clearAllSearches();
+          closeEvidenceModal();
+        }
+      });
+    }
+
+    function openEvidenceModal() {
+      const m = document.getElementById('evidence-modal');
+      if (!m) return;
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeEvidenceModal() {
+      const m = document.getElementById('evidence-modal');
+      if (!m) return;
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('nice-ng91-theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light'); } catch (e) {}
+    }
+    function initTheme() {
+      try {
+        const s = localStorage.getItem('nice-ng91-theme');
+        if (s === 'dark') document.documentElement.classList.add('dark');
+      } catch (e) {}
+    }
+
+    function toggleMobileNav() {
+      const n = document.getElementById('sidebar-nav');
+      const b = document.getElementById('mobile-backdrop');
+      if (!n || !b) return;
+      if (n.classList.contains('-translate-x-full')) {
+        n.classList.remove('-translate-x-full'); b.classList.remove('hidden');
+      } else { closeMobileNav(); }
+    }
+    function closeMobileNav() {
+      const n = document.getElementById('sidebar-nav');
+      const b = document.getElementById('mobile-backdrop');
+      if (n) n.classList.add('-translate-x-full');
+      if (b) b.classList.add('hidden');
+    }
+
+    function initScrollSpy() {
+      const sections = document.querySelectorAll('main section[id]');
+      const links = document.querySelectorAll('.toc-link');
+      if (!sections.length || !('IntersectionObserver' in window)) return;
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            const id = e.target.getAttribute('id');
+            links.forEach(l => {
+              const active = l.getAttribute('href') === `#${id}`;
+              l.classList.toggle('border-ink-900', active);
+              l.classList.toggle('dark:border-sky-400', active);
+              l.classList.toggle('text-ink-900', active);
+              l.classList.toggle('dark:text-white', active);
+              l.classList.toggle('font-semibold', active);
+              l.classList.toggle('border-transparent', !active);
+            });
+          }
+        });
+      }, { rootMargin: '-15% 0px -70% 0px' });
+      sections.forEach(s => obs.observe(s));
+    }
+
+    function initApp() {
+      try { initTheme(); } catch (e) {}
+      try { renderTriage(); } catch (e) {}
+      try { renderDoseCalc(); } catch (e) {}
+      try { renderDrugMatrix(); } catch (e) {}
+      try { initQuickSearch(); } catch (e) {}
+      try { initScrollSpy(); } catch (e) {}
+    }
+
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>

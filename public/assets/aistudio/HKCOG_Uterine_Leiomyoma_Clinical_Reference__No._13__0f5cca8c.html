@@ -1,0 +1,1703 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Management of Uterine Leiomyoma (Fibroids) — HKCOG Guideline No. 13 Clinical Reference</title>
+  <!-- Crisp editorial clinical typography: Inter + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            ink: {
+              900: '#0f2942',
+              800: '#163a5c',
+              700: '#1e4e79',
+              50:  '#f0f4f8',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Tabular numerals for clinical precision */
+    body { font-feature-settings: "cv02", "cv03", "cv04", "cv11"; }
+    .num { font-variant-numeric: tabular-nums; }
+
+    /* Minimal hairline scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.45); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.7); }
+
+    /* Subtle hatch pattern for caution / transitional clinical chart bands */
+    .bg-hatch-amber {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(217, 119, 6, 0.16),
+        rgba(217, 119, 6, 0.16) 4px,
+        rgba(245, 158, 11, 0.05) 4px,
+        rgba(245, 158, 11, 0.05) 8px
+      );
+    }
+    .dark .bg-hatch-amber {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(245, 158, 11, 0.24),
+        rgba(245, 158, 11, 0.24) 4px,
+        rgba(245, 158, 11, 0.08) 4px,
+        rgba(245, 158, 11, 0.08) 8px
+      );
+    }
+
+    /* Crisp clinical range slider for interactive tools */
+    input[type="range"].clinical-range {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 5px;
+      border-radius: 2px;
+      outline: none;
+    }
+    input[type="range"].clinical-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 2px;
+      background: #0f2942;
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 1px 2px rgba(15, 41, 66, 0.35);
+      cursor: pointer;
+    }
+    .dark input[type="range"].clinical-range::-webkit-slider-thumb {
+      background: #38bdf8;
+      border-color: #0f172a;
+    }
+    input[type="range"].clinical-range::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 2px;
+      background: #0f2942;
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 1px 2px rgba(15, 41, 66, 0.35);
+      cursor: pointer;
+    }
+
+    /* Clean details accordion chevron */
+    details > summary { list-style: none; }
+    details > summary::-webkit-details-marker { display: none; }
+    details[open] .summary-chevron { transform: rotate(90deg); }
+
+    /* Publication-grade print styling (A4 clinic reference sheet) */
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; color: #0f172a !important; font-size: 10px !important; }
+      main { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
+      section { break-inside: avoid; page-break-inside: avoid; margin-bottom: 14px !important; }
+      details { display: block !important; }
+      .border { border-color: #cbd5e1 !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-[#0b1120] dark:text-slate-100 font-sans antialiased">
+
+  <!-- HKCOG / RCOG EVIDENCE GRADING KEY MODAL -->
+  <div id="evidence-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/50 p-4" role="dialog" aria-modal="true" aria-labelledby="ev-title">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-md border border-slate-300 dark:border-slate-700 shadow-lg overflow-hidden">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/70">
+        <h3 id="ev-title" class="text-sm font-semibold text-slate-900 dark:text-white">HKCOG Guideline No. 13 — RCOG Evidence Grading Scheme</h3>
+        <button type="button" onclick="closeEvidenceModal()" class="p-1 rounded text-slate-500 hover:text-slate-900 dark:hover:text-white" aria-label="Close">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-4 divide-y divide-slate-100 dark:divide-slate-800 text-xs">
+        <div class="pb-3 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[11px] font-semibold bg-emerald-50 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800 rounded shrink-0">Grade A (Ia / Ib)</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>Meta-analysis of RCTs (Ia) or ≥1 RCT (Ib):</strong> Highest-level randomised evidence (e.g., short-term pre-operative GnRH agonist prior to hysterectomy or myomectomy).</p>
+        </div>
+        <div class="py-3 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[11px] font-semibold bg-sky-50 dark:bg-sky-950 text-sky-800 dark:text-sky-300 border border-sky-300 dark:border-sky-800 rounded shrink-0">Grade B (IIa–III)</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>Well-designed controlled / quasi-experimental / non-experimental studies:</strong> Consistent observational or cohort evidence directly applicable to target population.</p>
+        </div>
+        <div class="py-3 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[11px] font-semibold bg-amber-50 dark:bg-amber-950 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-800 rounded shrink-0">Grade C (IV)</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>Expert committee reports, clinical experience &amp; consensus:</strong> Used where RCTs are lacking (e.g., expectant management in asymptomatic women, avoiding prophylactic hysterectomy, surgical route counselling, experimental status of myolysis).</p>
+        </div>
+        <div class="pt-3 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-600 rounded shrink-0">HKCOG No. 13</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>Published November 2009:</strong> Hong Kong College of Obstetricians and Gynaecologists (Foundation College, HKAM). Reflects Hong Kong territory-wide audit data (&gt;3,000 hysterectomies &amp; 1,800 myomectomies/year).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ULTRA-CLEAN STICKY HEADER (DYNAMED EDITORIAL BAR) -->
+  <header class="no-print sticky top-0 z-40 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-[1440px] mx-auto px-4 h-12 flex items-center justify-between gap-4">
+      <!-- Left: Mobile Drawer Button + Clinical Title -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <button type="button" onclick="toggleMobileNav()" class="lg:hidden p-1.5 -ml-1.5 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Contents">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="inline-block w-2 h-5 bg-ink-900 dark:bg-sky-400 rounded-xs shrink-0"></span>
+          <span class="font-semibold text-sm text-ink-900 dark:text-white tracking-tight truncate">HKCOG Clinical Reference</span>
+          <span class="hidden sm:inline text-slate-300 dark:text-slate-700">|</span>
+          <span class="hidden sm:inline text-xs text-slate-500 dark:text-slate-400 truncate">Uterine Leiomyoma (No. 13 · Nov 2009)</span>
+        </div>
+      </div>
+
+      <!-- Center: Minimal Jump Search -->
+      <div class="flex-1 max-w-sm hidden md:block relative">
+        <div class="relative">
+          <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <input id="quick-search" type="text" placeholder="Jump to GnRH, Myomectomy, UAE, MRI, Sarcoma, Fertility... (/)" class="w-full pl-8 pr-8 py-1 text-xs rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-ink-700 focus:bg-white dark:focus:bg-slate-900 transition" />
+        </div>
+        <div id="search-results" class="hidden absolute left-0 right-0 mt-1 bg-white dark:bg-slate-900 rounded border border-slate-300 dark:border-slate-700 shadow-lg max-h-72 overflow-y-auto z-50"></div>
+      </div>
+
+      <!-- Right: Concise Utility Actions -->
+      <div class="flex items-center gap-1 shrink-0">
+        <button type="button" onclick="toggleMobileSearch()" class="md:hidden p-1.5 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="Search" aria-label="Toggle search">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </button>
+        <button type="button" onclick="openEvidenceModal()" class="px-2 py-1 sm:px-2.5 text-[11px] sm:text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded transition"><span class="hidden sm:inline">RCOG </span>Key</button>
+        <button type="button" onclick="window.print()" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded transition" title="Print A4 Sheet">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+          Print
+        </button>
+        <button type="button" onclick="toggleTheme()" class="p-1.5 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="Toggle theme" aria-label="Toggle dark mode">
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          <svg class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Mobile Jump Search Bar -->
+    <div id="mobile-search-bar" class="hidden md:hidden px-3 py-2 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 relative">
+      <div class="relative">
+        <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        <input id="quick-search-mobile" type="text" placeholder="Jump to GnRH, Myomectomy, UAE, MRI, Sarcoma..." class="w-full pl-8 pr-8 py-1.5 text-xs rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-ink-700" />
+        <button type="button" onclick="toggleMobileSearch()" class="p-1 absolute right-1.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 dark:hover:text-white" aria-label="Close search">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="search-results-mobile" class="hidden absolute left-3 right-3 mt-1 bg-white dark:bg-slate-900 rounded border border-slate-300 dark:border-slate-700 shadow-lg max-h-64 overflow-y-auto z-50"></div>
+    </div>
+  </header>
+
+  <!-- Mobile Backdrop -->
+  <div id="mobile-backdrop" onclick="toggleMobileNav()" class="no-print fixed inset-0 bg-slate-950/40 z-40 hidden lg:hidden"></div>
+
+  <!-- MAIN EDITORIAL LAYOUT -->
+  <div class="max-w-[1440px] mx-auto flex items-start">
+
+    <!-- LEFT STICKY CONTENTS RAIL (DYNAMED STYLE) -->
+    <aside id="sidebar-nav" class="no-print fixed lg:sticky top-0 lg:top-12 left-0 z-50 lg:z-30 h-screen lg:h-[calc(100vh-3rem)] w-60 shrink-0 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 transform -translate-x-full lg:translate-x-0 transition-transform duration-150 flex flex-col">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-slate-800 lg:hidden">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Contents</span>
+        <button type="button" onclick="closeMobileNav()" class="p-1 text-slate-500 hover:text-slate-900 dark:hover:text-white">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <nav class="flex-1 overflow-y-auto py-4 px-2 space-y-0.5 text-[12.5px]" aria-label="Contents">
+        <div class="px-3 pb-2 text-[10px] font-semibold uppercase tracking-widest text-slate-400">On This Page</div>
+        <a href="#overview" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Core Rules &amp; HK Burden</a>
+        <a href="#diagnosis" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Sites, Imaging &amp; Sarcoma</a>
+        <a href="#calculators" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Route &amp; Consent Tools</a>
+        <a href="#algorithm" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Management Flowchart</a>
+        <a href="#treatments" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Modality Comparison Matrix</a>
+        <a href="#surgical-outcomes" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Hysterectomy &amp; Myomectomy</a>
+        <a href="#fertility-pregnancy" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Subfertility, Pregnancy &amp; Acute</a>
+        <a href="#alternatives" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">UAE, GnRH &amp; Non-Surgical</a>
+        <a href="#referrals" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Escalation &amp; Surveillance</a>
+
+        <!-- Compact Section Index -->
+        <div class="mt-6 pt-4 mx-3 border-t border-slate-200 dark:border-slate-800">
+          <div class="text-[10px] font-semibold uppercase tracking-widest text-slate-400 mb-2">HKCOG No. 13 Sections</div>
+          <div class="grid grid-cols-2 gap-y-1 text-[10.5px] font-mono text-slate-500 dark:text-slate-400">
+            <span>§1–3 Epi/Sx</span><span>§4 Imaging</span>
+            <span>§5 Expectant</span><span>§6 Medical</span>
+            <span>§7.1 Hyst</span><span>§7.2 Myo</span>
+            <span>§8 UAE</span><span>§13 Myolysis</span>
+          </div>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- MAIN CLINICAL DOCUMENT COLUMN -->
+    <main class="flex-1 min-w-0 max-w-5xl px-3 sm:px-7 lg:px-10 py-4 sm:py-6 space-y-5 sm:space-y-8">
+
+      <!-- =================================================================== -->
+      <!-- SECTION 1: TOPIC HEADER + CORE PARAMETERS STRIP                     -->
+      <!-- =================================================================== -->
+      <section id="overview" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <!-- Editorial Header -->
+        <div class="px-4 sm:px-5 py-3.5 sm:py-4 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <div class="text-[10.5px] sm:text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">The Hong Kong College of Obstetricians and Gynaecologists (HKCOG) · Guideline No. 13 (Nov 2009)</div>
+            <h1 class="text-lg sm:text-2xl font-bold text-ink-900 dark:text-white tracking-tight mt-0.5 leading-snug">Management of Uterine Leiomyoma (Fibroids) — Clinical Reference Guide</h1>
+          </div>
+          <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400 shrink-0">HKAM Foundation College · RCOG Grades</span>
+        </div>
+
+        <!-- Mobile-First Core Numbers Grid (Zero horizontal scroll) -->
+        <div class="md:hidden print:hidden grid grid-cols-2 text-xs num border-b border-slate-200 dark:border-slate-800 bg-slate-200/70 dark:bg-slate-800 gap-px">
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Prevalence / Asx</div>
+            <div class="font-mono font-bold text-sm text-ink-900 dark:text-sky-300 mt-0.5">20–40% / &gt;50% Asx</div>
+            <div class="text-[10px] text-emerald-700 dark:text-emerald-400">Expectant if Asx (C IV)</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">HK Annual Volume</div>
+            <div class="font-mono font-bold text-sm text-slate-800 dark:text-slate-200 mt-0.5">&gt;3k Hyst / 1.8k Myo</div>
+            <div class="text-[10px] text-slate-500">Territory-wide data</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Pre-Op GnRH</div>
+            <div class="font-mono font-semibold text-xs text-emerald-700 dark:text-emerald-400 mt-1">Short-Term (A Ia)</div>
+            <div class="text-[10px] text-slate-500">↑Hb, ↓vol; no long-term</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Sarcoma Risk</div>
+            <div class="font-mono font-semibold text-xs text-red-700 dark:text-red-400 mt-1">0.27% (Very Rare)</div>
+            <div class="text-[10px] text-slate-500">Rapid post-menop growth</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Myo Recurrence</div>
+            <div class="font-mono font-semibold text-xs text-amber-800 dark:text-amber-300 mt-1">27% (1) / 59% (Mult)</div>
+            <div class="text-[10px] text-slate-500">Hyst conversion &lt;1%</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">UAE Syndrome</div>
+            <div class="font-mono font-semibold text-xs text-slate-800 dark:text-slate-200 mt-1">PES ~40%</div>
+            <div class="text-[10px] text-slate-500">Avoid 1st-line subfertility</div>
+          </div>
+        </div>
+
+        <!-- Desktop Core Parameters Table -->
+        <div class="hidden md:block print:block overflow-x-auto border-b border-slate-200 dark:border-slate-800">
+          <table class="w-full text-xs text-left border-collapse num">
+            <thead class="bg-slate-50 dark:bg-slate-800/70 text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-700">
+              <tr>
+                <th class="py-2 px-4 font-semibold">HKCOG Core</th>
+                <th class="py-2 px-3 font-semibold">Prevalence / Asx</th>
+                <th class="py-2 px-3 font-semibold">HK Annual Volume</th>
+                <th class="py-2 px-3 font-semibold">Pre-Op GnRH</th>
+                <th class="py-2 px-3 font-semibold">Sarcoma Risk</th>
+                <th class="py-2 px-3 font-semibold">Myo Recurrence</th>
+                <th class="py-2 px-4 font-semibold">UAE Caution</th>
+              </tr>
+            </thead>
+            <tbody class="divide-x divide-slate-100 dark:divide-slate-800 font-mono">
+              <tr class="bg-white dark:bg-slate-900">
+                <td class="py-2.5 px-4 font-sans font-semibold text-slate-600 dark:text-slate-300">No. 13 Standard</td>
+                <td class="py-2.5 px-3 font-bold text-ink-900 dark:text-sky-300">20–40% / &gt;50% Asx</td>
+                <td class="py-2.5 px-3 text-slate-800 dark:text-slate-200">&gt;3k Hyst · 1.8k Myo</td>
+                <td class="py-2.5 px-3 font-bold text-emerald-700 dark:text-emerald-400">Short-Term (A Ia)</td>
+                <td class="py-2.5 px-3 font-bold text-red-700 dark:text-red-400">0.27% (Post-Menop)</td>
+                <td class="py-2.5 px-3 font-bold text-amber-800 dark:text-amber-300">27% (1) / 59% (Mult)</td>
+                <td class="py-2.5 px-4 text-slate-800 dark:text-slate-200">PES 40% · Not 1st Subfert</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Bottom-Line Clinical Summary -->
+        <div class="px-4 sm:px-5 py-3.5 grid sm:grid-cols-2 gap-x-8 gap-y-2 text-[12.5px] text-slate-700 dark:text-slate-300">
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-emerald-700 dark:text-emerald-400 mt-0.5 shrink-0">[C IV]</span>
+            <span><strong>Expectant Management First if Asymptomatic:</strong> Majority (&gt;50%) are asymptomatic and shrink after menopause; <strong>do NOT offer prophylactic hysterectomy</strong> purely to prevent future growth-related morbidity (C).</span>
+          </div>
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-sky-700 dark:text-sky-400 mt-0.5 shrink-0">[A Ia]</span>
+            <span><strong>Medical Therapy Boundaries:</strong> Insufficient data for long-term medical management (C). Short-term <strong>pre-operative GnRH agonist</strong> improves Hb, shrinks volume &amp; eases surgery (A Ia), though it blurs myomectomy planes.</span>
+          </div>
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-amber-700 dark:text-amber-400 mt-0.5 shrink-0">[Grade C]</span>
+            <span><strong>Mainstay Surgery &amp; UAE Alternative:</strong> Hysterectomy (definitive) and myomectomy (uterus/fertility preserving) remain primary treatments; <strong>UAE</strong> is acceptable for uterus preservation when not pursuing pregnancy.</span>
+          </div>
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-red-700 dark:text-red-400 mt-0.5 shrink-0">[§4 / §13]</span>
+            <span><strong>Targeted Imaging &amp; Experimental Limits:</strong> Pelvic US (TA/TV) is primary; reserve MRI for uncertain masses, adenomyoma exclusion, or MRgFUS. <strong>No routine CT</strong>; <strong>myolysis is experimental</strong> (not routine service, C).</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 2: FIG 1 — ANATOMY, RECURRENCE SPECTRUM & IMAGING MATRIX    -->
+      <!-- =================================================================== -->
+      <section id="diagnosis" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 1</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Site-Symptom Correlation, Recurrence Spectrum &amp; Diagnostic Imaging <span class="font-normal text-slate-500 text-xs">(§3–§4 / §7.2)</span></h2>
+          </div>
+          <span class="text-[10.5px] sm:text-[11px] font-mono text-slate-500">Match Site &amp; Size to Symptoms · Ultrasound Primary</span>
+        </div>
+
+        <div class="p-4 sm:p-5 space-y-5">
+          <!-- Visual Clinical Spectrum Bars -->
+          <div class="space-y-4 text-xs num">
+            <!-- Bar 1: Anatomical Depth vs Dominant Clinical Symptom -->
+            <div class="flex flex-col sm:grid sm:grid-cols-12 gap-1 sm:gap-3 sm:items-center">
+              <div class="sm:col-span-3 flex items-baseline justify-between sm:block gap-2">
+                <div>
+                  <div class="font-semibold text-slate-900 dark:text-white leading-tight">Fibroid Depth &amp; Symptoms</div>
+                  <div class="text-[10px] sm:text-[10.5px] text-slate-500 font-mono">Endometrium → Serosa</div>
+                </div>
+                <span class="sm:hidden font-mono text-[9.5px] font-bold px-1.5 py-0.5 rounded-xs bg-red-100 dark:bg-red-950/70 text-red-800 dark:text-red-300 border border-red-200 dark:border-red-900 shrink-0">Deeper = HMB</span>
+              </div>
+              <div class="sm:col-span-9">
+                <div class="relative h-7 flex rounded-xs overflow-hidden border border-slate-300 dark:border-slate-700 font-mono text-[9.5px] sm:text-[10px] font-bold">
+                  <div class="h-full bg-red-700/90 text-white flex items-center justify-center px-1 text-center" style="width: 34%">Submucosal: HMB + Subfertility</div>
+                  <div class="h-full bg-hatch-amber border-l-2 border-amber-600 text-amber-950 dark:text-amber-200 flex items-center justify-center px-1 text-center" style="width: 33%">Intramural: HMB + Pelvic Pain</div>
+                  <div class="h-full bg-emerald-600/90 border-l-2 border-white text-white flex items-center justify-center px-1 text-center" style="width: 33%">Subserosal: Pressure / Mass / Torsion</div>
+                </div>
+                <div class="relative h-4 mt-0.5 text-[9.5px] sm:text-[10px] font-mono text-slate-500">
+                  <span class="absolute left-0">TV US / Hysteroscopy</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-amber-700 dark:text-amber-400" style="left: 50%">TV + TA US / MRI</span>
+                  <span class="absolute right-0">TA US · Ant: Bladder / Post: Bowel</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bar 2: Post-Myomectomy Recurrence & Re-Operation Risk -->
+            <div class="flex flex-col sm:grid sm:grid-cols-12 gap-1 sm:gap-3 sm:items-center">
+              <div class="sm:col-span-3">
+                <div class="font-semibold text-slate-900 dark:text-white leading-tight">Myomectomy Recurrence</div>
+                <div class="text-[10px] sm:text-[10.5px] text-slate-500 font-mono">HKCOG §7.2 Counselling</div>
+              </div>
+              <div class="sm:col-span-9">
+                <div class="relative h-7 flex rounded-xs overflow-hidden border border-slate-300 dark:border-slate-700 font-mono text-[9.5px] sm:text-[10px] font-bold">
+                  <div class="h-full bg-emerald-600/90 text-white flex items-center justify-center px-1 text-center" style="width: 27%">Single: 27% Recur</div>
+                  <div class="h-full bg-hatch-amber border-l-2 border-amber-600 text-amber-950 dark:text-amber-200 flex items-center justify-center px-1 text-center" style="width: 32%">Multiple: 59% Recur</div>
+                  <div class="h-full bg-slate-200 dark:bg-slate-800 border-l-2 border-slate-400 dark:border-slate-600 text-slate-700 dark:text-slate-300 flex items-center justify-center px-1 text-center" style="width: 41%">41% Recurrence-Free (Mult)</div>
+                </div>
+                <div class="relative h-4 mt-0.5 text-[9.5px] sm:text-[10px] font-mono text-slate-500">
+                  <span class="absolute left-0">0%</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-emerald-700 dark:text-emerald-400" style="left: 27%">27% (11% Hyst)</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-amber-700 dark:text-amber-400" style="left: 59%">59% (26% Re-Op)</span>
+                  <span class="absolute right-0">Intra-op Hyst &lt;1%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2-Column Assessment Grid: Imaging Matrix + Clinical Pearls -->
+          <div class="grid md:grid-cols-2 gap-4 pt-3 border-t border-slate-200 dark:border-slate-800 text-[11px] num">
+            <!-- Box A: Diagnostic Modality Selection Matrix (§4.1–§4.5) -->
+            <div class="border border-slate-200 dark:border-slate-700 rounded-xs overflow-hidden flex flex-col">
+              <div class="px-3 py-1.5 bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-700 font-semibold text-[10.5px] uppercase tracking-wider text-slate-600 dark:text-slate-300 flex justify-between">
+                <span>Diagnostic Evaluation Matrix (HKCOG §4)</span>
+                <span class="font-mono text-red-700 dark:text-red-400">No Routine CT</span>
+              </div>
+              <div class="p-2.5 space-y-2 flex-1 flex flex-col justify-between">
+                <div class="p-2.5 rounded-xs bg-emerald-50/70 dark:bg-emerald-950/35 border border-emerald-300 dark:border-emerald-800">
+                  <div class="font-mono font-bold text-xs text-emerald-800 dark:text-emerald-300">1st-Line: Pelvic Ultrasound (TA + TV) + SIS</div>
+                  <div class="text-[10.5px] text-slate-700 dark:text-slate-300 mt-1"><strong>TA US</strong> best for large abdominal/subserosal fibroids; <strong>TV US</strong> best for submucosal fibroids. <strong>TV sonohysterography (saline)</strong> boosts submucosal accuracy.</div>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <div class="p-2.5 rounded-xs bg-sky-50/60 dark:bg-sky-950/25 border border-sky-300 dark:border-sky-800">
+                    <div class="font-mono font-bold text-xs text-sky-800 dark:text-sky-300">Hysteroscopy (§4.3)</div>
+                    <div class="text-[10.5px] text-slate-700 dark:text-slate-300 mt-1">Local/no anaesthesia; separates submucosal fibroid from polyp &amp; plans resection.</div>
+                  </div>
+                  <div class="p-2.5 rounded-xs bg-amber-50/60 dark:bg-amber-950/25 border border-amber-300 dark:border-amber-800">
+                    <div class="font-mono font-bold text-xs text-amber-800 dark:text-amber-300">Selective MRI (§4.4)</div>
+                    <div class="text-[10.5px] text-slate-700 dark:text-slate-300 mt-1">Uncertain pelvic mass, adenomyoma vs fibroid before myomectomy, or MRgFUS planning.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Box B: Clinical & Pathophysiology Pearls (§2–§4, §7.1) -->
+            <div class="border border-slate-200 dark:border-slate-700 rounded-xs overflow-hidden">
+              <div class="px-3 py-1.5 bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-700 font-semibold text-[10.5px] uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                Clinical Pearls, Exam Limits &amp; Sarcoma Red Flags
+              </div>
+              <ul class="p-3 space-y-1.5 text-slate-700 dark:text-slate-300 leading-snug">
+                <li>• <strong>Bimanual Exam Limits (§4.1):</strong> Basis of initial detection, but misses small fibroids, limited in obesity/guarding, and <strong>cannot detect submucosal fibroids</strong>.</li>
+                <li>• <strong>Mechanism of Menorrhagia (§3):</strong> Driven by ↑ endometrial surface area, ↑ local prostaglandin synthesis, and preferential compression of endometrial venous return.</li>
+                <li>• <strong>Risk Profile (§2):</strong> Higher/earlier incidence in pigmented races (African, Caribbean, Filipino), family history, low parity, subfertility, and obesity.</li>
+                <li>• <strong>Leiomyosarcoma Risk (§7.1):</strong> Rare (<strong>0.27%</strong>). <strong>Rapid enlargement — especially post-menopause</strong> — is the sole indication for hysterectomy in an asymptomatic fibroid.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 3: INTERACTIVE CLINICAL TOOLS — TOOL 1A & TOOL 1B           -->
+      <!-- =================================================================== -->
+      <section id="calculators" class="scroll-mt-16 grid lg:grid-cols-2 gap-5">
+        <!-- Tool 1A: HKCOG Leiomyoma Management & Route Selector -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Tool 1A</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white truncate">Management &amp; Surgical Route Selector <span class="text-xs font-normal text-slate-500">(HKCOG No. 13)</span></h2>
+            </div>
+            <button type="button" onclick="resetRouteCalc()" class="no-print px-2 py-0.5 text-[10.5px] font-mono text-slate-600 dark:text-slate-300 border border-slate-300 dark:border-slate-700 rounded-xs hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0 transition">Reset</button>
+          </div>
+
+          <div class="p-4 space-y-3 text-xs flex-1 flex flex-col justify-between num">
+            <div class="space-y-2.5">
+              <!-- 1. Primary Presentation -->
+              <div>
+                <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">1. Primary Clinical Presentation</div>
+                <div id="route-sx-btns" class="grid grid-cols-2 sm:grid-cols-4 gap-1.5"></div>
+              </div>
+
+              <!-- 2. Fertility & Uterus Preference -->
+              <div>
+                <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">2. Fertility &amp; Uterus Preference</div>
+                <div id="route-goal-btns" class="grid grid-cols-3 gap-1.5"></div>
+              </div>
+
+              <!-- 3. Dominant Site & Uterine Size Slider -->
+              <div class="grid sm:grid-cols-2 gap-2">
+                <div>
+                  <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">3. Dominant Site</div>
+                  <div id="route-site-btns" class="grid grid-cols-3 gap-1"></div>
+                </div>
+                <div class="p-2 rounded-xs border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/40 space-y-1">
+                  <div class="flex items-center justify-between gap-1">
+                    <span class="font-semibold text-[10.5px] text-slate-900 dark:text-white">Uterine Size</span>
+                    <span id="route-size-val" class="font-mono font-bold text-xs text-ink-900 dark:text-sky-300">12 wks</span>
+                  </div>
+                  <input id="route-size-slider" type="range" min="8" max="24" step="2" value="12" oninput="setRouteSize(this.value)" class="clinical-range w-full bg-slate-200 dark:bg-slate-700" />
+                  <div id="route-size-hint" class="text-[9.5px] font-mono text-slate-500 dark:text-slate-400 leading-tight">≤12 wks: Vaginal / Lap feasible</div>
+                </div>
+              </div>
+
+              <!-- 4. Clinical Modifiers -->
+              <div>
+                <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">4. Clinical Modifiers</div>
+                <div id="route-mod-btns" class="grid grid-cols-2 gap-1.5"></div>
+              </div>
+            </div>
+
+            <!-- Live Management Recommendation Output -->
+            <div id="route-output" class="p-3 rounded-xs border transition-colors"></div>
+          </div>
+        </div>
+
+        <!-- Tool 1B: Informed Consent & Outcome Estimator (HKCOG Benchmarks) -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-red-700 text-white rounded-xs shrink-0">Tool 1B</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white truncate">Pre-Procedure Consent &amp; Risk Estimator <span class="text-xs font-normal text-slate-500">(§7–§8)</span></h2>
+            </div>
+            <button type="button" onclick="resetConsentCalc()" class="no-print px-2 py-0.5 text-[10.5px] font-mono text-slate-600 dark:text-slate-300 border border-slate-300 dark:border-slate-700 rounded-xs hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0 transition">Reset</button>
+          </div>
+
+          <div class="p-4 space-y-3 text-xs flex-1 flex flex-col justify-between num">
+            <div class="space-y-2.5">
+              <!-- Procedure Selector -->
+              <div>
+                <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Planned Intervention</div>
+                <div id="consent-proc-btns" class="grid grid-cols-3 gap-1.5"></div>
+              </div>
+
+              <!-- 5 Yes/No Counselling Factor Toggles -->
+              <div id="consent-criteria" class="divide-y divide-slate-100 dark:divide-slate-800 border border-slate-200 dark:border-slate-700 rounded-xs overflow-hidden"></div>
+            </div>
+
+            <!-- Live Consent & Quantitative Benchmark Output -->
+            <div id="consent-output" class="p-3 rounded-xs border transition-colors"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 4: FIG 2 — HKCOG LEIOMYOMA MANAGEMENT FLOWCHART             -->
+      <!-- =================================================================== -->
+      <section id="algorithm" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 2</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">HKCOG Uterine Leiomyoma Management Flowchart <span class="font-normal text-slate-500 text-xs">(§5–§8)</span></h2>
+          </div>
+          <!-- Touch-friendly Highlight Tabs -->
+          <div class="no-print flex flex-wrap items-center gap-1 text-[11px]">
+            <span class="text-slate-400 mr-1 hidden sm:inline">Highlight:</span>
+            <button type="button" onclick="highlightPath('all')" data-path="all" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-ink-900 bg-ink-900 text-white font-medium">All</button>
+            <button type="button" onclick="highlightPath('expectant')" data-path="expectant" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Expectant</button>
+            <button type="button" onclick="highlightPath('myo')" data-path="myo" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Myomectomy</button>
+            <button type="button" onclick="highlightPath('hyst')" data-path="hyst" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Hysterectomy</button>
+            <button type="button" onclick="highlightPath('uae')" data-path="uae" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">UAE / Other</button>
+          </div>
+        </div>
+
+        <div class="p-4 sm:p-5">
+          <div class="flex flex-col items-center gap-0">
+            <!-- Step 1: Root Evaluation Node -->
+            <div class="w-full md:max-w-2xl bg-ink-900 text-white rounded-xs px-4 sm:px-5 py-2.5 text-center">
+              <div class="text-[10px] font-mono uppercase tracking-wider text-sky-200">Initial Evaluation &amp; Shared Decision Cycle (§4)</div>
+              <div class="text-xs font-semibold mt-0.5 leading-snug">Bimanual Exam + Pelvic US (TA / TV) · Map Site, Size &amp; Number · Hysteroscopy (Submucosal) / Selective MRI · Assess Symptoms &amp; Fertility Desire</div>
+            </div>
+
+            <!-- Side Callout Connector -->
+            <div class="w-full md:max-w-2xl flex flex-col md:flex-row items-center justify-center relative py-2 gap-1.5">
+              <div class="w-px h-4 md:h-5 bg-slate-400 dark:bg-slate-600"></div>
+              <div class="w-full md:w-auto md:absolute md:right-0 md:top-1/2 md:-translate-y-1/2 bg-red-50 dark:bg-red-950/60 border border-red-300 dark:border-red-800 px-2.5 py-1.5 md:py-1 rounded-xs text-[10.5px] text-center md:text-left text-red-900 dark:text-red-200">
+                <strong>Rapid Post-Menopausal Growth / Retention / Torsion?</strong> → Urgent Gynae Review &amp; Exclude Sarcoma (0.27%)
+              </div>
+              <div class="md:hidden text-[10px] font-mono uppercase tracking-wider text-slate-400 pt-1">Goal-Directed Management Pathways ↓</div>
+            </div>
+
+            <!-- Horizontal Distribution Bracket (Desktop only) -->
+            <div class="hidden md:block print:block w-[88%] h-3 border-t border-l border-r border-slate-400 dark:border-slate-600"></div>
+
+            <!-- 4 Parallel Branch Nodes -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 print:grid-cols-4 gap-2.5 md:gap-3 w-full">
+              <!-- Branch 1: Expectant Management -->
+              <div id="branch-expectant" class="algo-branch border border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-emerald-800 dark:text-emerald-300 pb-1.5 mb-2 border-b border-emerald-200 dark:border-emerald-900">Expectant (§5 · C IV)</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">Asymptomatic Leiomyoma</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• Norm for &gt;50% asymptomatic women</li>
+                    <li>• Slow premenopausal growth; regresses post-menopause</li>
+                    <li>• Avoid prophylactic surgery for future growth (C)</li>
+                    <li>• Re-assess only if new symptoms or rapid growth</li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-emerald-200/70 dark:border-emerald-900/60 text-[10px] font-mono text-emerald-800 dark:text-emerald-300">Avoids surgical morbidity</div>
+              </div>
+
+              <!-- Branch 2: Myomectomy -->
+              <div id="branch-myo" class="algo-branch border border-sky-300 dark:border-sky-800 bg-sky-50/40 dark:bg-sky-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-sky-800 dark:text-sky-300 pb-1.5 mb-2 border-b border-sky-200 dark:border-sky-900">Myomectomy (§7.2 · C)</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">Preserve Fertility / Uterus</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• <strong>Submucosal:</strong> Hysteroscopic resection</li>
+                    <li>• <strong>Intramural / Subserosal:</strong> Laparoscopic or abdominal (per expertise)</li>
+                    <li>• Resolves ~90% HMB, 67% pain; &lt;1% intra-op hyst</li>
+                    <li>• Recurrence: 27% (single) / 59% (mult)</li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-sky-200/70 dark:border-sky-900/60 text-[10px] font-mono text-sky-800 dark:text-sky-300">Consider elective CS if cavity entered</div>
+              </div>
+
+              <!-- Branch 3: Hysterectomy -->
+              <div id="branch-hyst" class="algo-branch border border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-amber-800 dark:text-amber-300 pb-1.5 mb-2 border-b border-amber-200 dark:border-amber-900">Hysterectomy (§7.1 · C)</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">Definitive · Family Complete</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• Eliminates HMB &amp; recurrence permanently; high QoL</li>
+                    <li>• Route priority: <strong>Vaginal → Lap → Abdominal</strong> (per expertise)</li>
+                    <li>• Transfusion risk ↑ when uterus &gt;500 g</li>
+                    <li>• Menopause 3.7–4.4 yrs earlier</li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-amber-200/70 dark:border-amber-900/60 text-[10px] font-mono text-amber-800 dark:text-amber-300">Total preferred over supracervical</div>
+              </div>
+
+              <!-- Branch 4: UAE & Non-Surgical Alternatives -->
+              <div id="branch-uae" class="algo-branch border border-red-300 dark:border-red-800 bg-red-50/40 dark:bg-red-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-red-800 dark:text-red-300 pb-1.5 mb-2 border-b border-red-200 dark:border-red-900">UAE &amp; Alternatives (§8–13)</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">Uterus-Sparing Non-Surgical</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• <strong>UAE:</strong> Acceptable if avoiding surgery; ~40% PES; ovarian failure risk</li>
+                    <li>• <strong>Avoid UAE</strong> as 1st-line for subfertility (C)</li>
+                    <li>• <strong>MRgFUS / HIFU:</strong> Requires MRI mapping</li>
+                    <li>• <strong>Myolysis:</strong> Experimental only (C)</li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-red-200/70 dark:border-red-900/60 text-[10px] font-mono text-red-700 dark:text-red-400">Counsel re-intervention &amp; expulsion</div>
+              </div>
+            </div>
+
+            <!-- Converging Bracket -->
+            <div class="hidden md:block print:block w-[88%] h-3 border-b border-l border-r border-slate-400 dark:border-slate-600"></div>
+            <div class="w-px h-4 md:h-3 bg-slate-400 dark:bg-slate-600"></div>
+
+            <!-- Pre-Op & Long-Term Medical Summary Strips -->
+            <div class="w-full md:max-w-3xl space-y-2">
+              <div class="border border-emerald-200 dark:border-emerald-900 bg-emerald-50/50 dark:bg-emerald-950/25 rounded-xs px-4 py-2.5 text-[11.5px]">
+                <span class="font-mono text-[10px] font-bold uppercase text-emerald-800 dark:text-emerald-300 mr-1.5">Pre-Operative GnRH Agonist (Grade A · Level Ia)</span>
+                Short-term pre-op GnRH agonist improves pre/post-op Hb, reduces uterine/fibroid volume, blood loss, vertical incisions, and hospital stay, and increases vaginal hysterectomy feasibility. <strong>Caveat:</strong> blurs myomectomy tissue planes (↑ laparoscopic operating time &amp; conversion risk).
+              </div>
+              <div class="border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 rounded-xs px-4 py-2 text-[11px] text-slate-700 dark:text-slate-300">
+                <span class="font-mono text-[10px] font-bold uppercase text-red-700 dark:text-red-400 mr-1.5">Long-Term Medical Therapy &amp; Myolysis Restriction (Grade C)</span>
+                HKCOG No. 13 states there is <strong>insufficient evidence to recommend any medical therapy for long-term leiomyoma management</strong> (trials ≤2 years), and <strong>myolysis should not be offered as a routine clinical service</strong>.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 5: FIG 3 — COMPARATIVE TREATMENT & PROCEDURAL MATRIX        -->
+      <!-- =================================================================== -->
+      <section id="treatments" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 3</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">HKCOG Leiomyoma Treatment &amp; Procedural Matrix <span class="font-normal text-slate-500 text-xs">(§5–§13)</span></h2>
+          </div>
+          <div class="flex items-center gap-2.5 text-[10.5px] text-slate-600 dark:text-slate-300">
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 bg-emerald-600 rounded-xs"></span>Standard</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 bg-sky-600 rounded-xs"></span>Selective / Adjunct</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 bg-amber-500 rounded-xs"></span>Restricted / Expt</span>
+          </div>
+        </div>
+
+        <!-- Mobile-First Stacked Modality Cards -->
+        <div id="modality-mobile" class="md:hidden print:hidden divide-y divide-slate-200 dark:divide-slate-800"></div>
+
+        <!-- Desktop Editorial Modality Table -->
+        <div class="hidden md:block print:block overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse num min-w-[760px]">
+            <thead class="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-700 text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <tr>
+                <th class="py-2.5 px-4 font-semibold w-52">Modality / HKCOG Section</th>
+                <th class="py-2.5 px-3 font-semibold w-32">Evidence &amp; Role</th>
+                <th class="py-2.5 px-3 font-semibold w-36">Fertility / Uterus</th>
+                <th class="py-2.5 px-3 font-semibold">Key Outcomes, Risks &amp; Clinical Pearls</th>
+              </tr>
+            </thead>
+            <tbody id="modality-body" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+          </table>
+        </div>
+
+        <!-- Footer Clinical Stewardship Strip -->
+        <div class="px-4 sm:px-5 py-3 bg-slate-50/80 dark:bg-slate-800/40 border-t border-slate-200 dark:border-slate-800 grid sm:grid-cols-2 gap-3 text-[11px] num">
+          <div class="p-2.5 rounded-xs bg-white dark:bg-slate-900 border border-sky-200 dark:border-sky-900">
+            <div class="font-mono text-[10px] font-bold uppercase text-sky-800 dark:text-sky-300">Individualised Decision Factors (§7)</div>
+            <p class="text-slate-700 dark:text-slate-300 mt-0.5 leading-snug">Base choice on <strong>age</strong>, <strong>reproductive potential</strong>, <strong>desire to retain the uterus</strong>, <strong>fibroid position/number</strong>, and <strong>local surgical expertise</strong> — no single approach fits all women.</p>
+          </div>
+          <div class="p-2.5 rounded-xs bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-900">
+            <div class="font-mono text-[10px] font-bold uppercase text-emerald-800 dark:text-emerald-300">Myomectomy vs Hysterectomy Morbidity (§7)</div>
+            <p class="text-slate-700 dark:text-slate-300 mt-0.5 leading-snug">No RCT compares myomectomy vs hysterectomy directly; abdominal myomectomy takes longer than abdominal hysterectomy, though overall morbidity rates are comparable in observational series.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 6: FIG 4A & 4B — HYSTERECTOMY & MYOMECTOMY ROUTE DETAILS    -->
+      <!-- =================================================================== -->
+      <section id="surgical-outcomes" class="scroll-mt-16 grid lg:grid-cols-2 gap-5">
+        <!-- Fig 4A: Hysterectomy Outcomes & Hong Kong Audit Context (§7.1) -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 4A</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white">Hysterectomy Routes &amp; HK Audit Data <span class="text-xs font-normal text-slate-500">(§7.1)</span></h2>
+            </div>
+            <span class="font-mono text-[10.5px] font-bold text-ink-800 dark:text-sky-300">Definitive Tx</span>
+          </div>
+          <div class="p-4 space-y-2.5 text-xs flex-1 flex flex-col justify-between num">
+            <div class="space-y-2">
+              <div class="p-2.5 rounded-xs border border-sky-200 dark:border-sky-900 bg-sky-50/40 dark:bg-sky-950/25 flex items-start gap-2.5">
+                <span class="font-mono text-[10px] font-bold text-sky-800 dark:text-sky-300 mt-0.5 shrink-0">01</span>
+                <div><strong class="text-slate-900 dark:text-white">Route Hierarchy (Grade C):</strong> Vaginal preferred over abdominal where possible; laparoscopic avoids laparotomy if vaginal unfeasible. Longer laparoscopic op time when dividing uterine arteries.</div>
+              </div>
+              <div class="p-2.5 rounded-xs border border-amber-200 dark:border-amber-900 bg-amber-50/40 dark:bg-amber-950/25 flex items-start gap-2.5">
+                <span class="font-mono text-[10px] font-bold text-amber-800 dark:text-amber-300 mt-0.5 shrink-0">02</span>
+                <div><strong class="text-slate-900 dark:text-white">HK Vaginal Hysterectomy Context:</strong> <strong>92.3%</strong> of VH in HK are for prolapse. VH for fibroids <em>without</em> prolapse showed <strong>2%</strong> conversion, <strong>3%</strong> re-op, <strong>9.6%</strong> transfusion, &amp; <strong>11.7%</strong> vault haematoma — requires high expertise.</div>
+              </div>
+              <div class="p-2.5 rounded-xs border border-slate-200 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/40 flex items-start gap-2.5">
+                <span class="font-mono text-[10px] font-bold text-ink-800 dark:text-sky-300 mt-0.5 shrink-0">03</span>
+                <div><strong class="text-slate-900 dark:text-white">Uterine Size &amp; Ovarian Impact:</strong> &gt;12 wks does not raise overall complications vs smaller uterus, but transfusion ↑ significantly if <strong>&gt;500 g</strong>. Menopause occurs <strong>3.7y earlier</strong> (both ovaries kept) or <strong>4.4y earlier</strong> (1 ovary removed).</div>
+              </div>
+              <div class="p-2.5 rounded-xs border border-slate-200 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/40 flex items-start gap-2.5">
+                <span class="font-mono text-[10px] font-bold text-ink-800 dark:text-sky-300 mt-0.5 shrink-0">04</span>
+                <div><strong class="text-slate-900 dark:text-white">Total vs Supracervical &amp; Sexual Function:</strong> Sexual function is unchanged or improved at 1–2y. Supracervical laparotomy offers <em>no</em> sexual/bowel/bladder advantage and carries higher cyclical bleeding up to 1y.</div>
+              </div>
+            </div>
+            <div class="px-3 py-2 rounded-xs bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900 text-[10.5px] text-red-900 dark:text-red-200">
+              <strong>Prophylaxis Rule (Grade C):</strong> Never perform hysterectomy solely to prevent future growth morbidity in an asymptomatic fibroid.
+            </div>
+          </div>
+        </div>
+
+        <!-- Fig 4B: Myomectomy Route & Technical Comparison (§7.2) -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 4B</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white">Myomectomy Route &amp; Outcomes Matrix <span class="text-xs font-normal text-slate-500">(§7.2)</span></h2>
+            </div>
+            <span class="font-mono text-[10.5px] font-bold text-ink-800 dark:text-sky-300">Uterus-Sparing</span>
+          </div>
+          <div class="p-3 sm:p-4 flex-1 flex flex-col justify-between space-y-2.5">
+            <table class="w-full table-fixed text-[10px] sm:text-[10.5px] border-collapse text-left num">
+              <thead>
+                <tr class="bg-slate-50 dark:bg-slate-800/70 font-mono font-bold text-slate-700 dark:text-slate-200">
+                  <th class="w-[84px] sm:w-[98px] border border-slate-300 dark:border-slate-700 py-1.5 px-1.5">Approach</th>
+                  <th class="border border-slate-300 dark:border-slate-700 py-1.5 px-1.5">Target Fibroid &amp; Strengths</th>
+                  <th class="border border-slate-300 dark:border-slate-700 py-1.5 px-1.5">Key Caveats &amp; Pearls</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-emerald-50/40 dark:bg-emerald-950/25 px-1.5 py-2 align-top">
+                    <div class="font-bold text-slate-900 dark:text-white">Hysteroscopic</div>
+                    <div class="font-mono text-[9.5px] text-emerald-800 dark:text-emerald-300">Submucosal</div>
+                  </td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-700 dark:text-slate-300">Day-case minimally invasive resection of intracavitary / submucosal fibroids causing HMB or subfertility.</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-600 dark:text-slate-300"><strong>Complete resection</strong> of the intramural component boosts success &amp; reduces recurrence.</td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-sky-50/40 dark:bg-sky-950/25 px-1.5 py-2 align-top">
+                    <div class="font-bold text-slate-900 dark:text-white">Laparoscopic</div>
+                    <div class="font-mono text-[9.5px] text-sky-800 dark:text-sky-300">Selected</div>
+                  </td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-700 dark:text-slate-300">Lower post-op pain, shorter hospital stay &amp; faster recovery vs laparotomy in experienced hands.</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-600 dark:text-slate-300">Requires advanced suturing expertise; pre-op GnRH ↑ op time &amp; conversion risk.</td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-amber-50/40 dark:bg-amber-950/25 px-1.5 py-2 align-top">
+                    <div class="font-bold text-slate-900 dark:text-white">Abdominal</div>
+                    <div class="font-mono text-[9.5px] text-amber-800 dark:text-amber-300">Laparotomy</div>
+                  </td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-700 dark:text-slate-300">Suitable for very large, deep intramural, or numerous fibroids requiring tactile palpation &amp; layered closure.</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-600 dark:text-slate-300">Longer recovery; adhesions common (but pregnancy rate appears unaffected).</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="text-[10px] text-slate-500 leading-snug">
+              <strong>Symptom &amp; Pregnancy Benchmarks (§7.2):</strong> Menorrhagia resolves in <strong>~90%</strong>; pelvic pain resolves in only <strong>67%</strong>. Intra-op hysterectomy risk <strong>&lt;1%</strong>. No evidence proving superiority of open vs laparoscopic myomectomy for subsequent pregnancy uterine rupture risk.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 7: FIG 5 — SUBFERTILITY, PREGNANCY & ACUTE PRESENTATIONS    -->
+      <!-- =================================================================== -->
+      <section id="fertility-pregnancy" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-red-700 text-white rounded-xs shrink-0">Fig 5</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Subfertility, Pregnancy Complications &amp; Acute Presentations <span class="font-normal text-slate-500 text-xs">(§3, §7.2, §8, §14)</span></h2>
+          </div>
+          <span class="font-mono text-[10.5px] font-bold text-amber-800 dark:text-amber-300">Cavity Distortion · Obstetric Risk · Acute Retention</span>
+        </div>
+
+        <div class="p-4 sm:p-5 space-y-4">
+          <!-- 3-Tier Clinical Scenario Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs num">
+            <!-- Card 1: Subfertility & Conception -->
+            <div class="border border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/25 rounded-xs p-3 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between border-b border-emerald-200 dark:border-emerald-900 pb-1.5 mb-2">
+                  <span class="font-mono text-[10px] font-bold uppercase text-emerald-800 dark:text-emerald-300">Subfertility</span>
+                  <span class="font-mono text-[10px] font-bold text-slate-700 dark:text-slate-200">§7.2 / §8</span>
+                </div>
+                <p class="text-[11px] text-slate-600 dark:text-slate-300 mb-2">Evaluate cavity distortion (TV US / SIS / hysteroscopy) and exclude other fertility factors first.</p>
+                <ul class="text-[11px] text-slate-800 dark:text-slate-200 space-y-1 leading-snug">
+                  <li>• <strong>Post-Myomectomy Conception:</strong> ~<strong>50%</strong> overall (up to <strong>61%</strong> if no other subfertility factors).</li>
+                  <li>• <strong>Miscarriage Reduction:</strong> Significant drop in early &amp; mid-trimester miscarriage post-myomectomy.</li>
+                  <li>• <strong>Avoid UAE:</strong> Not recommended when primary complaint is subfertility (C).</li>
+                </ul>
+              </div>
+              <div class="mt-2.5 pt-2 border-t border-emerald-200/70 dark:border-emerald-900/60 text-[10px] font-mono text-emerald-800 dark:text-emerald-300">Adhesions common; pregnancy rate preserved</div>
+            </div>
+
+            <!-- Card 2: Pregnancy & Mode of Delivery -->
+            <div class="border border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/25 rounded-xs p-3 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between border-b border-amber-200 dark:border-amber-900 pb-1.5 mb-2">
+                  <span class="font-mono text-[10px] font-bold uppercase text-amber-800 dark:text-amber-300">Pregnancy &amp; Delivery</span>
+                  <span class="font-mono text-[10px] font-bold text-amber-800 dark:text-amber-300">Obstetric Care</span>
+                </div>
+                <p class="text-[11px] text-slate-600 dark:text-slate-300 mb-2">Most pregnancies proceed smoothly, but monitor for site- and surgery-related risks.</p>
+                <ul class="text-[11px] text-slate-800 dark:text-slate-200 space-y-1 leading-snug">
+                  <li>• <strong>Complications:</strong> Preterm delivery, spontaneous miscarriage, red degeneration pain, malpresentation, PPH.</li>
+                  <li>• <strong>Post-Myomectomy Delivery:</strong> Elective Caesarean generally recommended — especially if <strong>uterine cavity entered</strong> (limited data).</li>
+                  <li>• <strong>Post-UAE Pregnancy:</strong> Higher preterm delivery &amp; miscarriage vs myomectomy.</li>
+                </ul>
+              </div>
+              <div class="mt-2.5 pt-2 border-t border-amber-200/70 dark:border-amber-900/60 text-[10px] font-mono text-amber-800 dark:text-amber-300">Document cavity entry in operative note</div>
+            </div>
+
+            <!-- Card 3: Acute Presentations & Red Flags -->
+            <div class="border border-red-300 dark:border-red-800 bg-red-50/50 dark:bg-red-950/35 rounded-xs p-3 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between border-b border-red-200 dark:border-red-900 pb-1.5 mb-2">
+                  <span class="font-mono text-[10px] font-bold uppercase text-red-800 dark:text-red-300">Acute / Red Flags</span>
+                  <span class="font-mono text-[10px] font-bold text-red-700 dark:text-red-400">Urgent Review</span>
+                </div>
+                <p class="text-[11px] text-red-950 dark:text-red-200 mb-2">Recognise acute mechanical, ischaemic, or malignant complications promptly.</p>
+                <ul class="text-[11px] text-slate-800 dark:text-slate-200 space-y-1 leading-snug">
+                  <li>• <strong>Acute Urinary Retention:</strong> Urethral compression by impacted fibroid uterus → catheterise &amp; gynae review.</li>
+                  <li>• <strong>Acute Pelvic Pain:</strong> Degenerative change (conservative analgesia) vs rare <strong>torsion of pedunculated fibroid</strong> (surgery).</li>
+                  <li>• <strong>Post-Menopausal Rapid Growth:</strong> Urgent assessment for hysterectomy (exclude 0.27% sarcoma).</li>
+                </ul>
+              </div>
+              <div class="mt-2.5 pt-2 border-t border-red-200/70 dark:border-red-900/60 text-[10px] font-mono text-red-800 dark:text-red-300">Check Hb &amp; cross-match if acute HMB</div>
+            </div>
+          </div>
+
+          <!-- Pre-Operative Optimisation & Consent Bundle -->
+          <div class="border border-ink-700/30 dark:border-sky-800 bg-ink-50/70 dark:bg-slate-800/60 rounded-xs p-3.5 text-xs">
+            <div class="font-mono text-[10px] font-bold uppercase text-ink-900 dark:text-sky-300 mb-1.5">HKCOG Pre-Operative Optimisation &amp; Informed Consent Bundle</div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-[11px] text-slate-700 dark:text-slate-300">
+              <div><strong>1. Correct Anaemia:</strong> Check FBC; consider short-term pre-op GnRH agonist (A Ia) + iron when uterine bulk or severe anaemia complicates surgery.</div>
+              <div><strong>2. Differentiate Adenomyoma:</strong> Request selective <strong>pelvic MRI</strong> if ultrasound is equivocal or adenomyoma is suspected prior to planned myomectomy.</div>
+              <div><strong>3. Counsel Concrete Numbers:</strong> Quote &lt;1% intra-op hysterectomy, 27%/59% recurrence, &gt;500 g transfusion risk, and 3.7–4.4y earlier menopause.</div>
+              <div><strong>4. Match Route to Expertise:</strong> Discuss vaginal vs laparoscopic vs abdominal trade-offs honestly based on local surgical volume and experience (C).</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 8: TABLE 1 — MEDICAL, UAE & NON-SURGICAL ALTERNATIVES       -->
+      <!-- =================================================================== -->
+      <section id="alternatives" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Tbl 1</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Medical, Radiological &amp; Experimental Modalities <span class="font-normal text-slate-500 text-xs">(§6, §8–§13)</span></h2>
+          </div>
+        </div>
+
+        <!-- Mobile-First List -->
+        <div class="md:hidden print:hidden divide-y divide-slate-100 dark:divide-slate-800 text-xs">
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Pre-Op GnRH Agonist (Short-Term)</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-emerald-100 dark:bg-emerald-950 text-emerald-900 dark:text-emerald-200 border border-emerald-200 dark:border-emerald-800 shrink-0">Grade A (Ia)</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Facilitates hysterectomy/myomectomy (↑Hb, ↓volume/blood loss/stay). Watch menopausal Sx, bone loss &amp; obscured myomectomy planes.</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Long-Term Medical Rx (GnRH, Progestins, SERMs, SPRMs, Mifepristone)</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-amber-100 dark:bg-amber-950 text-amber-900 dark:text-amber-200 border border-amber-200 dark:border-amber-800 shrink-0">Insufficient (C)</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Trials short-term (max 2 years); HKCOG No. 13 finds insufficient evidence to recommend prolonged medical management.</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Uterine Artery Embolization (UAE)</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-sky-100 dark:bg-sky-950 text-sky-900 dark:text-sky-200 border border-sky-200 dark:border-sky-800 shrink-0">Acceptable Alt</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">For uterus preservation in symptomatic women avoiding surgery. ~40% PES, premature ovarian failure risk; avoid 1st-line in subfertility (C).</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">MRI-Guided Focused Ultrasound (MRgFUS)</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 shrink-0">Selective</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Non-invasive thermal ablation requiring pre-treatment MRI delineation; limited long-term comparative outcome data in 2009 guideline.</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Uterine Artery Occlusion (Surgical)</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 shrink-0">Limited Data</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Laparoscopic/vaginal occlusion via transient uterine ischaemia; less established long-term efficacy than UAE or surgery.</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Myolysis (§13)</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-red-100 dark:bg-red-950 text-red-900 dark:text-red-200 border border-red-200 dark:border-red-800 shrink-0">Do Not Routine (C)</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Experimental only; must not be offered as routine clinical service. Effects on future pregnancy &amp; uterine rupture risk largely unknown.</p>
+          </div>
+        </div>
+
+        <!-- Desktop Matrix Table -->
+        <div class="hidden md:block print:block overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse min-w-[600px]">
+            <thead class="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-700 text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <tr>
+                <th class="py-2 px-4 font-semibold w-52">Intervention</th>
+                <th class="py-2 px-3 font-semibold text-center w-24">Grade</th>
+                <th class="py-2 px-3 font-semibold text-center w-24">Future Preg</th>
+                <th class="py-2 px-4 font-semibold">Actionable HKCOG No. 13 Position</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800 text-[11.5px]">
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Pre-Op GnRH Agonist</td>
+                <td class="py-2 px-3 text-center font-mono text-[10px] font-bold text-emerald-700 dark:text-emerald-400">A (Ia)</td>
+                <td class="py-2 px-3 text-center text-slate-600 dark:text-slate-300 text-[10px]">Short-Term</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Facilitates hysterectomy/myomectomy (↑Hb, ↓size/blood loss/stay). Beware osteoporosis, menopausal Sx &amp; obscured myomectomy planes.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Long-Term Medical Rx</td>
+                <td class="py-2 px-3 text-center font-mono text-[10px] font-bold text-amber-700 dark:text-amber-400">C</td>
+                <td class="py-2 px-3 text-center text-slate-400 text-[10px]">Limited</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">GnRH ± add-back, progestins, mifepristone, SERMs, SPRMs: insufficient data (longest trial 2y) to recommend prolonged therapy.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Uterine Artery Embolization</td>
+                <td class="py-2 px-3 text-center font-mono text-[10px] font-bold text-sky-700 dark:text-sky-400">Alt / C</td>
+                <td class="py-2 px-3 text-center font-mono text-[10px] font-bold text-red-700 dark:text-red-400">Caution</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Acceptable uterus-sparing option when declining surgery; ~40% PES &amp; ovarian failure risk; avoid 1st-line for subfertility (C).</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">MRgFUS / Focused US</td>
+                <td class="py-2 px-3 text-center font-mono text-[10px] text-slate-500">Emerging</td>
+                <td class="py-2 px-3 text-center text-slate-400 text-[10px]">Uncertain</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Non-invasive MRI-guided thermal ablation; explicit indication for pre-treatment pelvic MRI mapping (§4.4).</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Uterine Artery Occlusion</td>
+                <td class="py-2 px-3 text-center font-mono text-[10px] text-slate-500">Limited</td>
+                <td class="py-2 px-3 text-center text-slate-400 text-[10px]">Uncertain</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Surgical uterine artery ligation/occlusion induces transient uterine ischaemia; fewer comparative data than UAE.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Myolysis (§13)</td>
+                <td class="py-2 px-3 text-center font-mono text-[10px] font-bold text-red-700 dark:text-red-400">Expt (C)</td>
+                <td class="py-2 px-3 text-center font-mono text-[10px] font-bold text-red-700 dark:text-red-400">Avoid</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Experimental — <strong>should NOT be offered as a routine clinical service</strong>. Pregnancy safety &amp; uterine rupture risk largely unknown.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Collapsible Practical Pearls -->
+        <div class="divide-y divide-slate-200 dark:divide-slate-800 border-t border-slate-200 dark:border-slate-800 text-xs">
+          <details class="group px-4 sm:px-5 py-2.5">
+            <summary class="flex items-center justify-between cursor-pointer font-semibold text-slate-800 dark:text-slate-200">
+              <span>Pre-Operative GnRH Agonist Trade-Offs: Hysterectomy vs Laparoscopic Myomectomy (§6–§7)</span>
+              <svg class="summary-chevron w-3.5 h-3.5 text-slate-400 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <p class="pt-2 pb-1 text-slate-600 dark:text-slate-300 leading-relaxed">
+              Per Cochrane evidence cited in HKCOG No. 13 (Grade A, Level Ia), short-course pre-operative GnRH agonists consistently raise pre- and post-operative haemoglobin, shrink fibroid and uterine volume, reduce blood loss and vertical midline incisions, shorten hospital stay, and enable more vaginal hysterectomies. However, during <strong>myomectomy</strong>, GnRH-induced softening and loss of pseudocapsule tissue planes can make enucleation technically harder, leading to <strong>longer operating times and higher conversion rates in laparoscopic myomectomy</strong>, alongside menopausal side effects, cost, and bone mineral loss.
+            </p>
+          </details>
+          <details class="group px-4 sm:px-5 py-2.5">
+            <summary class="flex items-center justify-between cursor-pointer font-semibold text-slate-800 dark:text-slate-200">
+              <span>UAE Counselling: Post-Embolization Syndrome (~40%), Ovarian Failure &amp; Pregnancy Risks (§8)</span>
+              <svg class="summary-chevron w-3.5 h-3.5 text-slate-400 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <p class="pt-2 pb-1 text-slate-600 dark:text-slate-300 leading-relaxed">
+              Approximately <strong>40%</strong> of women undergoing UAE experience <strong>post-embolization syndrome</strong> (pelvic pain, malaise, low-grade fever) requiring supportive analgesia and distinction from endometritis/sepsis. Premature ovarian failure or amenorrhoea may occur due to non-target embolic occlusion of utero-ovarian arterial anastomoses (or coincidental natural menopause). Because subsequent pregnancies carry higher rates of <strong>preterm delivery and spontaneous miscarriage</strong> compared with myomectomy, UAE should not be first-line when the primary complaint is subfertility.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 9: TABLE 2 — ESCALATION & SURVEILLANCE TRIAGE MATRIX        -->
+      <!-- =================================================================== -->
+      <section id="referrals" class="scroll-mt-16 pb-10">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+          <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-red-700 text-white rounded-xs shrink-0">Tbl 2</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Gynaecology Escalation, MDT &amp; Surveillance Triage Matrix <span class="font-normal text-slate-500 text-xs">(HKCOG No. 13)</span></h2>
+            </div>
+          </div>
+
+          <div class="divide-y divide-slate-200 dark:divide-slate-800 text-xs">
+            <div class="flex flex-col md:flex-row">
+              <div class="md:w-44 shrink-0 px-4 py-2.5 md:py-3 bg-red-50 dark:bg-red-950/50 border-b md:border-b-0 md:border-r border-red-200 dark:border-red-900 flex md:block items-baseline justify-between gap-2">
+                <div class="font-mono text-[10px] font-bold uppercase text-red-700 dark:text-red-400">Priority 1</div>
+                <div class="font-bold text-red-950 dark:text-red-200 md:mt-0.5">Immediate ED / Acute Gynae</div>
+              </div>
+              <div class="flex-1 px-4 py-3 text-slate-700 dark:text-slate-200">
+                <ul class="grid sm:grid-cols-2 gap-x-6 gap-y-1.5">
+                  <li>• <strong>Acute Urinary Retention:</strong> Impacted fibroid compressing urethra → prompt bladder decompression</li>
+                  <li>• <strong>Severe Acute Pelvic Pain:</strong> Suspected torsion of pedunculated fibroid or severe red degeneration in pregnancy</li>
+                  <li>• <strong>Haemodynamic Instability / Severe Anaemia:</strong> Acute flooding menorrhagia requiring resuscitation / transfusion</li>
+                  <li>• <strong>Post-UAE Sepsis:</strong> High fever, foul discharge, or severe persistent pain beyond typical self-limiting PES</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row">
+              <div class="md:w-44 shrink-0 px-4 py-2.5 md:py-3 bg-amber-50 dark:bg-amber-950/40 border-b md:border-b-0 md:border-r border-amber-200 dark:border-amber-900 flex md:block items-baseline justify-between gap-2">
+                <div class="font-mono text-[10px] font-bold uppercase text-amber-700 dark:text-amber-400">Priority 2</div>
+                <div class="font-bold text-amber-950 dark:text-amber-200 md:mt-0.5">Urgent Gynae / Specialist MDT</div>
+              </div>
+              <div class="flex-1 px-4 py-3 text-slate-700 dark:text-slate-200">
+                <ul class="grid sm:grid-cols-2 gap-x-6 gap-y-1.5">
+                  <li>• <strong>Rapid Enlargement (Esp. Post-Menopause):</strong> Urgent gynae evaluation for hysterectomy (exclude 0.27% leiomyosarcoma)</li>
+                  <li>• <strong>Uncertain Pelvic Mass on US:</strong> Arrange pelvic MRI &amp; gynaecology review to exclude adnexal/sarcomatous pathology</li>
+                  <li>• <strong>Refractory HMB / Bulk Symptoms:</strong> Gynaecologist + Interventional Radiologist MDT for surgery vs UAE planning</li>
+                  <li>• <strong>Subfertility + Submucosal / Cavity-Distorting Fibroid:</strong> Reproductive medicine / hysteroscopic surgery evaluation</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row">
+              <div class="md:w-44 shrink-0 px-4 py-2.5 md:py-3 bg-slate-50 dark:bg-slate-800/60 border-b md:border-b-0 md:border-r border-slate-200 dark:border-slate-700 flex md:block items-baseline justify-between gap-2">
+                <div class="font-mono text-[10px] font-bold uppercase text-slate-500">Routine / Surveillance</div>
+                <div class="font-bold text-slate-900 dark:text-white md:mt-0.5">Expectant Primary Care</div>
+              </div>
+              <div class="flex-1 px-4 py-3 text-slate-700 dark:text-slate-200">
+                Asymptomatic premenopausal women with confirmed benign uterine leiomyoma on ultrasound: reassure, monitor clinically if symptoms emerge, and avoid unnecessary surgery or routine CT imaging.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="mt-5 text-[10.5px] text-slate-500 dark:text-slate-400 flex flex-col sm:flex-row justify-between gap-1 px-1">
+          <span>Source: <em>HKCOG Guidelines Number 13 (November 2009): Guidelines for the Management of Uterine Leiomyoma</em>, hkcog.org.hk.</span>
+          <span>For licensed clinicians — integrate with contemporary institutional protocols &amp; local surgical expertise.</span>
+        </footer>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CLIPBOARD FALLBACK (IFRAME-SAFE)
+    // =========================================================================
+    function copyTextFallback(text, btnId) {
+      const btn = document.getElementById(btnId);
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        if (btn) {
+          const orig = btn.textContent;
+          btn.textContent = 'Copied';
+          setTimeout(() => { btn.textContent = orig; }, 1500);
+        }
+      } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    // =========================================================================
+    // TOOL 1A: HKCOG MANAGEMENT & SURGICAL ROUTE SELECTOR
+    // =========================================================================
+    const routeState = {
+      sx: 'hmb',          // 'asx' | 'hmb' | 'bulk' | 'subfert'
+      goal: 'fertility',  // 'fertility' | 'uterus' | 'complete'
+      site: 'submucosal', // 'submucosal' | 'intramural' | 'subserosal'
+      sizeWks: 12,        // 8..24
+      multiple: false,
+      rapidPostMeno: false,
+      highRisk: false,
+      anaemia: false
+    };
+    let lastRouteSummary = '';
+
+    function setRouteSx(val) { routeState.sx = val; renderRouteCalc(); }
+    function setRouteGoal(val) { routeState.goal = val; renderRouteCalc(); }
+    function setRouteSite(val) { routeState.site = val; renderRouteCalc(); }
+    function setRouteSize(val) { routeState.sizeWks = Math.max(8, Math.min(24, parseInt(val, 10) || 12)); renderRouteCalc(); }
+    function toggleRouteMod(key) { routeState[key] = !routeState[key]; renderRouteCalc(); }
+    function resetRouteCalc() {
+      routeState.sx = 'hmb'; routeState.goal = 'fertility'; routeState.site = 'submucosal'; routeState.sizeWks = 12;
+      routeState.multiple = false; routeState.rapidPostMeno = false; routeState.highRisk = false; routeState.anaemia = false;
+      renderRouteCalc();
+    }
+
+    function renderRouteCalc() {
+      const sxBox = document.getElementById('route-sx-btns');
+      const goalBox = document.getElementById('route-goal-btns');
+      const siteBox = document.getElementById('route-site-btns');
+      const sizeVal = document.getElementById('route-size-val');
+      const sizeSlider = document.getElementById('route-size-slider');
+      const sizeHint = document.getElementById('route-size-hint');
+      const modBox = document.getElementById('route-mod-btns');
+      const outBox = document.getElementById('route-output');
+      if (!sxBox || !goalBox || !siteBox || !modBox || !outBox) return;
+
+      const sxOpts = [
+        { id: 'asx', label: 'Asymptomatic' },
+        { id: 'hmb', label: 'HMB / Pain' },
+        { id: 'bulk', label: 'Bulk / Pressure' },
+        { id: 'subfert', label: 'Subfertility' }
+      ];
+      sxBox.innerHTML = sxOpts.map(o => {
+        const act = routeState.sx === o.id;
+        return `<button type="button" onclick="setRouteSx('${o.id}')" class="px-1.5 py-1.5 rounded-xs border text-[10.5px] font-semibold transition text-center ${act ? 'bg-ink-900 text-white border-ink-900 dark:bg-sky-700 dark:border-sky-700' : 'bg-slate-50/70 dark:bg-slate-800/50 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">${o.label}</button>`;
+      }).join('');
+
+      const goalOpts = [
+        { id: 'fertility', label: 'Desires Fertility' },
+        { id: 'uterus', label: 'Keep Uterus Only' },
+        { id: 'complete', label: 'Family Complete' }
+      ];
+      goalBox.innerHTML = goalOpts.map(g => {
+        const act = routeState.goal === g.id;
+        return `<button type="button" onclick="setRouteGoal('${g.id}')" class="py-1.5 px-1.5 rounded-xs border text-[10.5px] font-semibold transition text-center ${act ? 'bg-ink-900 text-white border-ink-900 dark:bg-sky-700 dark:border-sky-700' : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">${g.label}</button>`;
+      }).join('');
+
+      const siteOpts = [
+        { id: 'submucosal', label: 'Submuc' },
+        { id: 'intramural', label: 'Intramur' },
+        { id: 'subserosal', label: 'Subser' }
+      ];
+      siteBox.innerHTML = siteOpts.map(s => {
+        const act = routeState.site === s.id;
+        return `<button type="button" onclick="setRouteSite('${s.id}')" class="py-1.5 px-1 rounded-xs border font-mono text-[10px] font-bold transition text-center ${act ? 'bg-ink-900 text-white border-ink-900 dark:bg-sky-700 dark:border-sky-700' : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">${s.label}</button>`;
+      }).join('');
+
+      if (sizeVal) sizeVal.textContent = `${routeState.sizeWks} wks`;
+      if (sizeSlider) sizeSlider.value = routeState.sizeWks;
+      if (sizeHint) {
+        if (routeState.sizeWks >= 18) {
+          sizeHint.textContent = '≥18 wks (~>500 g): ↑ transfusion risk';
+          sizeHint.className = 'text-[9.5px] font-mono font-bold text-red-700 dark:text-red-400 leading-tight';
+        } else if (routeState.sizeWks > 12) {
+          sizeHint.textContent = '>12 wks: Limits vaginal/lap route';
+          sizeHint.className = 'text-[9.5px] font-mono font-bold text-amber-700 dark:text-amber-400 leading-tight';
+        } else {
+          sizeHint.textContent = '≤12 wks: Vaginal / Lap feasible';
+          sizeHint.className = 'text-[9.5px] font-mono text-emerald-700 dark:text-emerald-400 leading-tight';
+        }
+      }
+
+      const modOpts = [
+        { id: 'multiple', label: 'Multiple Fibroids (>1)' },
+        { id: 'anaemia', label: 'Anaemia / Large Bulk' },
+        { id: 'highRisk', label: 'High Surgical Risk' },
+        { id: 'rapidPostMeno', label: 'Post-Menop Rapid Growth' }
+      ];
+      modBox.innerHTML = modOpts.map(m => {
+        const act = routeState[m.id];
+        return `<button type="button" onclick="toggleRouteMod('${m.id}')" class="px-2 py-1.5 rounded-xs border text-[10.5px] font-semibold transition text-center ${act ? (m.id === 'rapidPostMeno' ? 'bg-red-700 text-white border-red-700' : 'bg-amber-600 text-white border-amber-600') : 'bg-slate-50/70 dark:bg-slate-800/50 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">${act ? '✓ ' : ''}${m.label}</button>`;
+      }).join('');
+
+      // Determine HKCOG Recommendation
+      let badge = '';
+      let badgeCls = 'bg-emerald-700 text-white';
+      let boxCls = 'bg-emerald-50/60 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800';
+      let primary = '';
+      let secondary = '';
+      let notes = [];
+
+      if (routeState.rapidPostMeno) {
+        badge = 'URGENT HYSTERECTOMY EVAL';
+        badgeCls = 'bg-red-700 text-white';
+        boxCls = 'bg-red-50/80 dark:bg-red-950/40 border-red-400 dark:border-red-700';
+        primary = 'Rapid Post-Menopausal Enlargement: Recommend Hysterectomy to Exclude Sarcoma (0.27%)';
+        secondary = 'Obtain pelvic US (and selective MRI if mass characteristics uncertain); do not offer UAE or expectant surveillance.';
+        notes.push('Rapid enlargement post-menopause is the sole indication for hysterectomy in an asymptomatic fibroid (§7.1).');
+      } else if (routeState.sx === 'asx') {
+        badge = 'EXPECTANT (§5 · Grade C IV)';
+        badgeCls = 'bg-emerald-700 text-white';
+        boxCls = 'bg-emerald-50/60 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800';
+        primary = 'Expectant Management — Reassurance & Clinical Observation';
+        secondary = 'Do NOT recommend prophylactic hysterectomy to avoid future growth morbidity (Grade C). Majority regress after menopause.';
+        notes.push('Review only if new HMB, pressure symptoms, urinary retention, or rapid post-menopausal enlargement develop.');
+      } else if (routeState.sx === 'subfert' || routeState.goal === 'fertility') {
+        badge = 'MYOMECTOMY (§7.2 · Grade C)';
+        badgeCls = 'bg-sky-700 text-white';
+        boxCls = 'bg-sky-50/70 dark:bg-sky-950/30 border-sky-300 dark:border-sky-800';
+        if (routeState.site === 'submucosal') {
+          primary = 'Hysteroscopic Myomectomy (Evaluate with TV US / SIS + Diagnostic Hysteroscopy)';
+          secondary = 'Ensure complete resection of intramural component to maximise success and reduce recurrence.';
+        } else if (routeState.sizeWks <= 14 && !routeState.multiple) {
+          primary = 'Laparoscopic or Abdominal Myomectomy (Guided by Location & Surgical Expertise)';
+          secondary = 'Consider pelvic MRI if adenomyoma must be excluded prior to myomectomy (§4.4).';
+        } else {
+          primary = 'Abdominal (or Expert Laparoscopic) Myomectomy — Uterus & Fertility Preserving';
+          secondary = 'Counsel ~50–61% conception rate, ↓ miscarriage, <1% intra-op hysterectomy, and elective CS if cavity entered.';
+        }
+        notes.push(`Recurrence risk: ${routeState.multiple ? '59% (26% re-operation)' : '27% (11% hysterectomy)'}.`);
+        notes.push('Avoid UAE as 1st-line when primary complaint is subfertility (Grade C).');
+      } else if (routeState.goal === 'uterus' || routeState.highRisk) {
+        badge = 'UAE OR MYOMECTOMY (§7.2 / §8)';
+        badgeCls = 'bg-amber-600 text-white';
+        boxCls = 'bg-amber-50/75 dark:bg-amber-950/35 border-amber-300 dark:border-amber-800';
+        primary = routeState.highRisk
+          ? 'Uterine Artery Embolization (UAE) — Preferred Non-Surgical Uterus-Sparing Option'
+          : (routeState.site === 'submucosal'
+            ? 'Hysteroscopic Myomectomy OR Uterine Artery Embolization (UAE)'
+            : 'Uterine Artery Embolization (UAE) OR Myomectomy (Shared Decision)');
+        secondary = 'UAE avoids major surgical morbidity; counsel ~40% post-embolization syndrome, ovarian failure risk & re-intervention.';
+        notes.push('No long-term medical regimen recommended (C). Myolysis is experimental only (C).');
+      } else {
+        badge = 'HYSTERECTOMY (§7.1 · Grade C)';
+        badgeCls = 'bg-ink-900 text-white';
+        boxCls = 'bg-ink-50/80 dark:bg-slate-800/70 border-ink-700/40 dark:border-sky-800';
+        if (routeState.sizeWks <= 12) {
+          primary = 'Total Hysterectomy — Vaginal (Preferred if Feasible) or Laparoscopic Route';
+          secondary = 'Definitive cure of HMB & recurrence; note HK non-prolapse VH requires high surgical expertise.';
+        } else {
+          primary = 'Total Hysterectomy — Laparoscopic (Expert) or Abdominal Route';
+          secondary = 'Total preferred over supracervical (avoids cyclical bleeding with no sexual/bladder downside).';
+        }
+        if (routeState.sizeWks >= 18) notes.push('Large uterus (>500 g): increased blood transfusion risk — optimise Hb & group/save.');
+        notes.push('Counsel earlier menopause by 3.7y (2 ovaries kept) or 4.4y (1 ovary removed).');
+      }
+
+      if (routeState.anaemia && routeState.sx !== 'asx' && !routeState.rapidPostMeno) {
+        notes.push('Pre-Op GnRH Agonist (Grade A Ia): improves pre/post-op Hb & shrinks bulk; note obscured planes if myomectomy.');
+      }
+
+      lastRouteSummary = `HKCOG No. 13 Selector (${badge}, ${routeState.site}, ${routeState.sizeWks}w): ${primary}. ${secondary}${notes.length ? ' Key Points: ' + notes.join(' ') : ''}`;
+
+      outBox.className = `p-3 rounded-xs border space-y-1.5 transition-colors ${boxCls}`;
+      outBox.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="px-1.5 py-0.5 rounded-xs font-mono text-[10px] font-bold uppercase ${badgeCls}">${badge}</span>
+          <button id="route-copy-btn" type="button" onclick="copyTextFallback(lastRouteSummary, 'route-copy-btn')"
+            class="no-print px-2 py-0.5 rounded-xs bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono text-[10px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            Copy Note
+          </button>
+        </div>
+        <div class="font-semibold text-[11.5px] text-slate-900 dark:text-white leading-snug">${primary}</div>
+        <p class="text-[10.5px] text-slate-700 dark:text-slate-200 leading-snug">${secondary}</p>
+        ${notes.length ? `<div class="pt-1 border-t border-slate-200/70 dark:border-slate-700/70 text-[10px] font-mono text-ink-800 dark:text-sky-300 leading-snug">${notes.join(' · ')}</div>` : ''}
+      `;
+    }
+
+    // =========================================================================
+    // TOOL 1B: PRE-PROCEDURE CONSENT & RISK ESTIMATOR (HKCOG BENCHMARKS)
+    // =========================================================================
+    const consentItems = [
+      { id: 'multiple', label: 'Multiple Leiomyomas (>1 fibroid)', sub: 'Elevates post-myomectomy recurrence & re-op' },
+      { id: 'heavyUterus', label: 'Large Uterus (>500 g / >16–18 wks)', sub: 'Higher blood transfusion risk in abdominal surgery' },
+      { id: 'preOpGnrh', label: 'Pre-Op GnRH Agonist Planned', sub: '↑Hb & ↓size, but blurs myomectomy planes' },
+      { id: 'cavityEntry', label: 'Uterine Cavity Entered / Submucosal', sub: 'Impacts future delivery mode counselling' },
+      { id: 'futurePreg', label: 'Future Pregnancy Desired', sub: 'Guides CS advice & flags UAE obstetric risk' }
+    ];
+
+    const consentState = {
+      proc: 'myo', // 'myo' | 'hyst' | 'uae'
+      multiple: false,
+      heavyUterus: false,
+      preOpGnrh: false,
+      cavityEntry: false,
+      futurePreg: true
+    };
+    let lastConsentSummary = '';
+
+    function setConsentProc(val) { consentState.proc = val; renderConsentCalc(); }
+    function toggleConsentItem(id, val) { consentState[id] = val; renderConsentCalc(); }
+    function resetConsentCalc() {
+      consentState.proc = 'myo';
+      consentState.multiple = false; consentState.heavyUterus = false; consentState.preOpGnrh = false;
+      consentState.cavityEntry = false; consentState.futurePreg = true;
+      renderConsentCalc();
+    }
+
+    function renderConsentCalc() {
+      const procBox = document.getElementById('consent-proc-btns');
+      const listBox = document.getElementById('consent-criteria');
+      const outBox = document.getElementById('consent-output');
+      if (!procBox || !listBox || !outBox) return;
+
+      const procs = [
+        { id: 'myo', label: 'Myomectomy' },
+        { id: 'hyst', label: 'Hysterectomy' },
+        { id: 'uae', label: 'UAE' }
+      ];
+      procBox.innerHTML = procs.map(p => {
+        const act = consentState.proc === p.id;
+        return `<button type="button" onclick="setConsentProc('${p.id}')" class="py-1.5 px-1.5 rounded-xs border font-mono text-[10.5px] font-bold transition ${act ? 'bg-ink-900 text-white border-ink-900 dark:bg-sky-700 dark:border-sky-700' : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">${p.label}</button>`;
+      }).join('');
+
+      listBox.innerHTML = consentItems.map((item, i) => {
+        const isYes = consentState[item.id];
+        return `
+          <div class="px-3 py-1.5 flex items-center justify-between gap-2 bg-white dark:bg-slate-900">
+            <div class="min-w-0">
+              <div class="font-semibold text-[11px] text-slate-900 dark:text-white leading-snug">
+                <span class="font-mono text-ink-700 dark:text-sky-400 mr-1">${i + 1}.</span>${item.label}
+              </div>
+              <div class="text-[9.5px] text-slate-500 dark:text-slate-400 leading-tight">${item.sub}</div>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" onclick="toggleConsentItem('${item.id}', false)"
+                class="px-2 py-1 rounded-xs font-mono text-[10px] font-semibold border transition ${!isYes ? 'bg-emerald-700 text-white border-emerald-700' : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700'}">
+                No
+              </button>
+              <button type="button" onclick="toggleConsentItem('${item.id}', true)"
+                class="px-2 py-1 rounded-xs font-mono text-[10px] font-semibold border transition ${isYes ? 'bg-red-700 text-white border-red-700' : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700'}">
+                Yes
+              </button>
+            </div>
+          </div>`;
+      }).join('');
+
+      let badge = '';
+      let badgeCls = 'bg-sky-700 text-white';
+      let boxCls = 'bg-sky-50/70 dark:bg-sky-950/30 border-sky-300 dark:border-sky-800';
+      let headline = '';
+      let bullets = [];
+
+      if (consentState.proc === 'myo') {
+        badge = 'MYOMECTOMY CONSENT (§7.2)';
+        headline = 'Symptom relief ~90% HMB / 67% pain · Intra-op hysterectomy <1%';
+        bullets.push(consentState.multiple
+          ? 'Multiple fibroids: 59% tumour recurrence; 26% require subsequent myomectomy/hysterectomy.'
+          : 'Single fibroid: 27% tumour recurrence; 11% later require hysterectomy.');
+        if (consentState.preOpGnrh) bullets.push('Pre-op GnRH (A Ia): improves Hb & shrinks bulk, but blurs tissue planes (↑ lap op time & conversion).');
+        if (consentState.cavityEntry || consentState.futurePreg) bullets.push('Pregnancy: ~50–61% conception in subfertility & ↓ miscarriage; elective CS generally advised if cavity entered.');
+        if (consentState.heavyUterus) bullets.push('Large uterus (>500 g): higher blood loss/transfusion risk — arrange group & save.');
+      } else if (consentState.proc === 'hyst') {
+        badge = 'HYSTERECTOMY CONSENT (§7.1)';
+        badgeCls = 'bg-ink-900 text-white';
+        boxCls = 'bg-ink-50/80 dark:bg-slate-800/70 border-ink-700/40 dark:border-sky-800';
+        headline = 'Definitive cure · High long-term QoL · Sexual function unchanged/improved (1–2y)';
+        bullets.push('Menopause occurs 3.7y earlier (both ovaries kept) or 4.4y earlier (1 ovary removed).');
+        if (consentState.heavyUterus) bullets.push('Uterine weight >500 g: significantly increased blood transfusion risk.');
+        if (consentState.preOpGnrh) bullets.push('Pre-op GnRH (A Ia): ↑Hb, ↓blood loss, ↓vertical incisions, shorter stay & ↑ vaginal route feasibility.');
+        bullets.push('HK non-prolapse VH audit: 2% conversion, 3% re-op, 9.6% transfusion, 11.7% vault haematoma.');
+        if (consentState.futurePreg) {
+          badge = 'CONTRAINDICATED IF FERTILITY DESIRED';
+          badgeCls = 'bg-red-700 text-white';
+          boxCls = 'bg-red-50/80 dark:bg-red-950/40 border-red-400 dark:border-red-700';
+          bullets.unshift('ALERT: Hysterectomy permanently ends childbearing — consider myomectomy instead.');
+        }
+      } else {
+        badge = consentState.futurePreg ? 'UAE CAUTION — FERTILITY DESIRED' : 'UAE CONSENT (§8)';
+        badgeCls = consentState.futurePreg ? 'bg-red-700 text-white' : 'bg-amber-600 text-white';
+        boxCls = consentState.futurePreg
+          ? 'bg-red-50/80 dark:bg-red-950/40 border-red-400 dark:border-red-700'
+          : 'bg-amber-50/75 dark:bg-amber-950/35 border-amber-300 dark:border-amber-800';
+        headline = 'Uterus-sparing non-surgical option · ~40% Post-Embolization Syndrome';
+        bullets.push('PES (~40%): pelvic pain, malaise & low-grade fever; also counsel fibroid expulsion, infection & re-intervention.');
+        bullets.push('Ovarian risk: premature ovarian failure / amenorrhoea (utero-ovarian collateral occlusion).');
+        if (consentState.futurePreg) bullets.unshift('Not recommended 1st-line for subfertility (C): higher preterm delivery & spontaneous miscarriage vs myomectomy.');
+      }
+
+      lastConsentSummary = `HKCOG No. 13 Pre-Procedure Consent (${badge}): ${headline}. ${bullets.join(' ')}`;
+
+      outBox.className = `p-3 rounded-xs border space-y-1.5 transition-colors ${boxCls}`;
+      outBox.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="px-1.5 py-0.5 rounded-xs font-mono text-[10px] font-bold uppercase ${badgeCls}">${badge}</span>
+          <button id="consent-copy-btn" type="button" onclick="copyTextFallback(lastConsentSummary, 'consent-copy-btn')"
+            class="no-print px-2 py-0.5 rounded-xs bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono text-[10px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            Copy Note
+          </button>
+        </div>
+        <div class="font-semibold text-[11.5px] text-slate-900 dark:text-white leading-snug">${headline}</div>
+        <ul class="space-y-0.5 text-[10.5px] text-slate-700 dark:text-slate-200 leading-snug">
+          ${bullets.map(b => `<li>• ${b}</li>`).join('')}
+        </ul>
+      `;
+    }
+
+    // =========================================================================
+    // DATA-DRIVEN HKCOG TREATMENT & PROCEDURAL MATRIX
+    // =========================================================================
+    const modalityData = [
+      {
+        name: 'Expectant Management',
+        section: 'HKCOG §5',
+        tag: 'Standard',
+        role: 'Grade C (IV) · Asx Norm',
+        fertility: 'Preserved · Uterus Kept',
+        note: 'Reasonable in most asymptomatic women (>50% of cases). Slow growth pre-menopause, shrinks post-menopause. No prophylactic surgery (C).'
+      },
+      {
+        name: 'Pre-Op GnRH Agonist',
+        section: 'HKCOG §6–§7 (Short-Term)',
+        tag: 'Selective / Adjunct',
+        role: 'Grade A (Ia) · Pre-Op',
+        fertility: 'Temporary Suppression',
+        note: 'Improves pre/post-op Hb, ↓ volume/blood loss/vertical incision/stay, ↑ VH rate. Caveat: menopausal Sx, bone loss, obscured myomectomy planes.'
+      },
+      {
+        name: 'Total Hysterectomy (VH / Lap / Abd)',
+        section: 'HKCOG §7.1',
+        tag: 'Standard',
+        role: 'Grade C · Definitive',
+        fertility: 'No Future Pregnancy',
+        note: 'Eliminates symptoms & recurrence permanently; high QoL. Prefer VH → Lap → Abd per expertise. Transfusion ↑ >500 g; menopause 3.7–4.4y earlier.'
+      },
+      {
+        name: 'Supracervical (Subtotal) Hysterectomy',
+        section: 'HKCOG §7.1 (Laparotomy)',
+        tag: 'Selective / Adjunct',
+        role: 'No QoL Superiority',
+        fertility: 'No Future Pregnancy',
+        note: 'Shorter op time & less blood loss/fever, but NO proven sexual, bladder, or bowel benefit; higher cyclical bleeding up to 1 year post-op.'
+      },
+      {
+        name: 'Myomectomy (Abdominal / Laparoscopic)',
+        section: 'HKCOG §7.2',
+        tag: 'Standard',
+        role: 'Grade C · Uterus-Sparing',
+        fertility: 'Preserved (~50–61% Conc)',
+        note: 'Resolves ~90% HMB, 67% pain; <1% intra-op hyst. Recurrence 27% (single) / 59% (multiple). Elective CS generally advised if cavity entered.'
+      },
+      {
+        name: 'Hysteroscopic Myomectomy',
+        section: 'HKCOG §4.3 / §7.2',
+        tag: 'Standard',
+        role: 'Submucosal 1st-Line',
+        fertility: 'Preserved · Cavity Restored',
+        note: 'Minimally invasive resection for submucosal fibroids. Complete excision of intramural component boosts success & reduces recurrence.'
+      },
+      {
+        name: 'Uterine Artery Embolization (UAE)',
+        section: 'HKCOG §8',
+        tag: 'Selective / Adjunct',
+        role: 'Acceptable Alternative',
+        fertility: 'Caution (Not 1st Subfert)',
+        note: 'For uterus preservation in symptomatic women avoiding surgery. ~40% PES; premature ovarian failure & higher pregnancy loss/preterm risk.'
+      },
+      {
+        name: 'MRI-Guided Focused Ultrasound (MRgFUS)',
+        section: 'HKCOG §4.4 / §9',
+        tag: 'Selective / Adjunct',
+        role: 'Emerging Non-Invasive',
+        fertility: 'Uncertain Long-Term',
+        note: 'Non-invasive thermal ablation requiring pre-procedure MRI mapping. Limited comparative long-term efficacy data in HKCOG 2009.'
+      },
+      {
+        name: 'Myolysis (Thermal / Cryo)',
+        section: 'HKCOG §13',
+        tag: 'Restricted / Expt',
+        role: 'Grade C · Experimental',
+        fertility: 'Avoid (Unknown Rupture)',
+        note: 'Must NOT be offered as a routine clinical service (Grade C). Effect on subsequent pregnancy and uterine rupture risk largely unknown.'
+      }
+    ];
+
+    function renderModalityMatrix() {
+      const tbody = document.getElementById('modality-body');
+      const mobile = document.getElementById('modality-mobile');
+      if (!tbody || !mobile) return;
+
+      const tagCls = tag => {
+        if (tag.includes('Standard')) return 'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-200 dark:border-emerald-900 text-emerald-700 dark:text-emerald-300';
+        if (tag.includes('Selective')) return 'bg-sky-50 dark:bg-sky-950/60 border-sky-200 dark:border-sky-900 text-sky-800 dark:text-sky-300';
+        return 'bg-amber-50 dark:bg-amber-950/60 border-amber-200 dark:border-amber-900 text-amber-800 dark:text-amber-300';
+      };
+
+      tbody.innerHTML = modalityData.map(item => `
+        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+          <td class="py-2.5 px-4 align-top">
+            <div class="font-semibold text-slate-900 dark:text-white leading-tight">${item.name}</div>
+            <div class="text-[10px] font-mono text-slate-500 dark:text-slate-400 mt-0.5">${item.section}</div>
+            <span class="inline-block mt-1 px-1.5 py-0.5 rounded-xs border font-mono text-[9.5px] font-semibold ${tagCls(item.tag)}">${item.tag}</span>
+          </td>
+          <td class="py-2.5 px-3 font-semibold text-slate-800 dark:text-slate-200 align-top">${item.role}</td>
+          <td class="py-2.5 px-3 font-mono text-[10.5px] text-ink-800 dark:text-sky-300 align-top">${item.fertility}</td>
+          <td class="py-2.5 px-3 text-[11px] text-slate-600 dark:text-slate-300 leading-snug align-top">${item.note}</td>
+        </tr>
+      `).join('');
+
+      mobile.innerHTML = modalityData.map(item => `
+        <div class="px-4 py-3 space-y-1.5 text-xs num">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="font-semibold text-slate-900 dark:text-white leading-tight">${item.name}</div>
+              <div class="text-[10px] font-mono text-slate-500 dark:text-slate-400">${item.section}</div>
+            </div>
+            <span class="px-1.5 py-0.5 rounded-xs border font-mono text-[9.5px] font-semibold shrink-0 ${tagCls(item.tag)}">${item.tag}</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5 font-mono text-[10px]">
+            <span class="px-1.5 py-0.5 rounded-xs bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200"><strong>Role:</strong> ${item.role}</span>
+            <span class="px-1.5 py-0.5 rounded-xs bg-sky-50 dark:bg-sky-950/50 text-sky-800 dark:text-sky-300"><strong>Fertility:</strong> ${item.fertility}</span>
+          </div>
+          <p class="text-[10.5px] text-slate-600 dark:text-slate-300 leading-snug">${item.note}</p>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // PATHWAY HIGHLIGHTING, QUICK SEARCH, MODAL, THEME, MOBILE NAV & SCROLLSPY
+    // =========================================================================
+    const searchIndex = [
+      { title: 'Core HKCOG No. 13 Rules & Hong Kong Burden', tag: 'Overview', anchor: '#overview', kw: 'hkcog 13 2009 leiomyoma fibroid prevalence 20 40 3000 1800 expectant gnrh sarcoma 0.27' },
+      { title: 'Fig 1: Site-Symptom Map, Recurrence & Imaging', tag: 'Diagnosis', anchor: '#diagnosis', kw: 'submucosal intramural subserosal ultrasound transvaginal transabdominal sonohysterography hysteroscopy mri ct adenomyoma sarcoma' },
+      { title: 'Tool 1A & 1B: Management Route & Consent Estimator', tag: 'Tools', anchor: '#calculators', kw: 'calculator tool 1a 1b route selector consent estimator 500g recurrence 27 59 menopause 3.7 4.4' },
+      { title: 'Fig 2: HKCOG Leiomyoma Management Flowchart', tag: 'Algorithm', anchor: '#algorithm', kw: 'flowchart expectant myomectomy hysterectomy uae gnrh grade a ia grade c myolysis' },
+      { title: 'Fig 3: Comparative Treatment & Procedural Matrix', tag: 'Modalities', anchor: '#treatments', kw: 'expectant gnrh hysterectomy supracervical myomectomy hysteroscopic uae mrgfus hifu myolysis' },
+      { title: 'Fig 4A & 4B: Hysterectomy Audit & Myomectomy Routes', tag: 'Surgery', anchor: '#surgical-outcomes', kw: 'vaginal hysterectomy prolapse 92.3 haematoma 11.7 transfusion 9.6 ovarian menopause supracervical laparoscopic abdominal' },
+      { title: 'Fig 5: Subfertility, Pregnancy & Acute Presentations', tag: 'Obstetrics', anchor: '#fertility-pregnancy', kw: 'subfertility conception 50 61 miscarriage pregnancy caesarean cavity entered red degeneration torsion urinary retention' },
+      { title: 'Table 1: Medical, UAE & Experimental Modalities', tag: 'Alternatives', anchor: '#alternatives', kw: 'gnrh progestin mifepristone serm sprm uae post-embolization syndrome 40 ovarian failure mrgfus occlusion myolysis' },
+      { title: 'Table 2: Escalation, MDT & Surveillance Triage', tag: 'Referrals', anchor: '#referrals', kw: 'referral emergency retention torsion sarcoma rapid growth post-menopausal mdt surveillance' }
+    ];
+
+    function highlightPath(path) {
+      document.querySelectorAll('.path-tab').forEach(btn => {
+        const active = btn.dataset.path === path;
+        btn.classList.toggle('bg-ink-900', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('border-ink-900', active);
+        btn.classList.toggle('font-medium', active);
+        btn.classList.toggle('border-slate-300', !active);
+        btn.classList.toggle('dark:border-slate-700', !active);
+        btn.classList.toggle('text-slate-600', !active);
+        btn.classList.toggle('dark:text-slate-300', !active);
+        btn.classList.toggle('hover:bg-slate-100', !active);
+        btn.classList.toggle('dark:hover:bg-slate-800', !active);
+      });
+
+      document.querySelectorAll('.algo-branch').forEach(card => {
+        const match = path === 'all' || card.id === `branch-${path}`;
+        card.classList.toggle('opacity-25', !match);
+        card.classList.toggle('ring-2', path !== 'all' && match);
+        card.classList.toggle('ring-ink-900', path !== 'all' && match);
+        card.classList.toggle('dark:ring-sky-400', path !== 'all' && match);
+      });
+    }
+
+    function bindSearchInput(inputId, boxId, isMobile) {
+      const input = document.getElementById(inputId);
+      const box = document.getElementById(boxId);
+      if (!input || !box) return;
+
+      input.addEventListener('input', () => {
+        const q = input.value.trim().toLowerCase();
+        if (!q) { box.classList.add('hidden'); return; }
+        const matches = searchIndex.filter(i =>
+          i.title.toLowerCase().includes(q) || i.tag.toLowerCase().includes(q) || i.kw.includes(q)
+        );
+        box.innerHTML = matches.length
+          ? matches.map(m => `
+              <a href="${m.anchor}" onclick="clearAllSearches()" class="flex items-center justify-between px-3 py-2.5 sm:py-2 text-xs hover:bg-slate-50 dark:hover:bg-slate-800 border-b border-slate-100 dark:border-slate-800 last:border-0">
+                <span class="font-medium text-slate-800 dark:text-slate-100">${m.title}</span>
+                <span class="font-mono text-[10px] text-slate-500 ml-2 shrink-0">${m.tag}</span>
+              </a>`).join('')
+          : `<div class="p-3 text-xs text-slate-500">No matches for "${q}"</div>`;
+        box.classList.remove('hidden');
+      });
+
+      document.addEventListener('click', e => {
+        if (!input.contains(e.target) && !box.contains(e.target) && !(isMobile && e.target.closest('[aria-label="Toggle search"]'))) {
+          box.classList.add('hidden');
+        }
+      });
+    }
+
+    function clearAllSearches() {
+      ['search-results', 'search-results-mobile'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
+      });
+      ['quick-search', 'quick-search-mobile'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      const mobileBar = document.getElementById('mobile-search-bar');
+      if (mobileBar) mobileBar.classList.add('hidden');
+    }
+
+    function toggleMobileSearch() {
+      const bar = document.getElementById('mobile-search-bar');
+      const input = document.getElementById('quick-search-mobile');
+      if (!bar) return;
+      if (bar.classList.contains('hidden')) {
+        bar.classList.remove('hidden');
+        if (input) setTimeout(() => input.focus(), 50);
+      } else {
+        bar.classList.add('hidden');
+        const res = document.getElementById('search-results-mobile');
+        if (res) res.classList.add('hidden');
+      }
+    }
+
+    function initQuickSearch() {
+      bindSearchInput('quick-search', 'search-results', false);
+      bindSearchInput('quick-search-mobile', 'search-results-mobile', true);
+
+      document.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement.tagName !== 'INPUT') {
+          e.preventDefault();
+          if (window.innerWidth < 768) {
+            toggleMobileSearch();
+          } else {
+            const el = document.getElementById('quick-search');
+            if (el) el.focus();
+          }
+        }
+        if (e.key === 'Escape') {
+          clearAllSearches();
+          closeEvidenceModal();
+        }
+      });
+    }
+
+    function openEvidenceModal() {
+      const m = document.getElementById('evidence-modal');
+      if (!m) return;
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeEvidenceModal() {
+      const m = document.getElementById('evidence-modal');
+      if (!m) return;
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('hkcog-fibroid-theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light'); } catch (e) {}
+    }
+    function initTheme() {
+      try {
+        const s = localStorage.getItem('hkcog-fibroid-theme');
+        if (s === 'dark') document.documentElement.classList.add('dark');
+      } catch (e) {}
+    }
+
+    function toggleMobileNav() {
+      const n = document.getElementById('sidebar-nav');
+      const b = document.getElementById('mobile-backdrop');
+      if (!n || !b) return;
+      if (n.classList.contains('-translate-x-full')) {
+        n.classList.remove('-translate-x-full'); b.classList.remove('hidden');
+      } else { closeMobileNav(); }
+    }
+    function closeMobileNav() {
+      const n = document.getElementById('sidebar-nav');
+      const b = document.getElementById('mobile-backdrop');
+      if (n) n.classList.add('-translate-x-full');
+      if (b) b.classList.add('hidden');
+    }
+
+    function initScrollSpy() {
+      const sections = document.querySelectorAll('main section[id]');
+      const links = document.querySelectorAll('.toc-link');
+      if (!sections.length || !('IntersectionObserver' in window)) return;
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            const id = e.target.getAttribute('id');
+            links.forEach(l => {
+              const active = l.getAttribute('href') === `#${id}`;
+              l.classList.toggle('border-ink-900', active);
+              l.classList.toggle('dark:border-sky-400', active);
+              l.classList.toggle('text-ink-900', active);
+              l.classList.toggle('dark:text-white', active);
+              l.classList.toggle('font-semibold', active);
+              l.classList.toggle('border-transparent', !active);
+            });
+          }
+        });
+      }, { rootMargin: '-15% 0px -70% 0px' });
+      sections.forEach(s => obs.observe(s));
+    }
+
+    function initApp() {
+      try { initTheme(); } catch (e) {}
+      try { renderRouteCalc(); } catch (e) {}
+      try { renderConsentCalc(); } catch (e) {}
+      try { renderModalityMatrix(); } catch (e) {}
+      try { initQuickSearch(); } catch (e) {}
+      try { initScrollSpy(); } catch (e) {}
+    }
+
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>

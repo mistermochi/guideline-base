@@ -1,0 +1,1721 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Post-Exposure Management for HBV, HCV, and HIV — HK SCAS / CHP (Dec 2025) Clinical Reference</title>
+  <!-- Crisp editorial clinical typography: Inter + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            ink: {
+              900: '#0f2942',
+              800: '#163a5c',
+              700: '#1e4e79',
+              50:  '#f0f4f8',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Tabular numerals for clinical precision */
+    body { font-feature-settings: "cv02", "cv03", "cv04", "cv11"; }
+    .num { font-variant-numeric: tabular-nums; }
+
+    /* Minimal hairline scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.45); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.7); }
+
+    /* Subtle hatch pattern for caution / transitional clinical chart bands */
+    .bg-hatch-amber {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(217, 119, 6, 0.16),
+        rgba(217, 119, 6, 0.16) 4px,
+        rgba(245, 158, 11, 0.05) 4px,
+        rgba(245, 158, 11, 0.05) 8px
+      );
+    }
+    .dark .bg-hatch-amber {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(245, 158, 11, 0.24),
+        rgba(245, 158, 11, 0.24) 4px,
+        rgba(245, 158, 11, 0.08) 4px,
+        rgba(245, 158, 11, 0.08) 8px
+      );
+    }
+
+    /* Crisp clinical range slider for interactive tools */
+    input[type="range"].clinical-range {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 5px;
+      border-radius: 2px;
+      outline: none;
+    }
+    input[type="range"].clinical-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 2px;
+      background: #0f2942;
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 1px 2px rgba(15, 41, 66, 0.35);
+      cursor: pointer;
+    }
+    .dark input[type="range"].clinical-range::-webkit-slider-thumb {
+      background: #38bdf8;
+      border-color: #0f172a;
+    }
+    input[type="range"].clinical-range::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 2px;
+      background: #0f2942;
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 1px 2px rgba(15, 41, 66, 0.35);
+      cursor: pointer;
+    }
+
+    /* Clean details accordion chevron */
+    details > summary { list-style: none; }
+    details > summary::-webkit-details-marker { display: none; }
+    details[open] .summary-chevron { transform: rotate(90deg); }
+
+    /* Publication-grade print styling (A4 clinic reference sheet) */
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; color: #0f172a !important; font-size: 10px !important; }
+      main { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
+      section { break-inside: avoid; page-break-inside: avoid; margin-bottom: 14px !important; }
+      details { display: block !important; }
+      .border { border-color: #cbd5e1 !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-[#0b1120] dark:text-slate-100 font-sans antialiased">
+
+  <!-- HK SCAS / CHP DEC 2025 REVISION KEY MODAL -->
+  <div id="evidence-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/50 p-4" role="dialog" aria-modal="true" aria-labelledby="ev-title">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-md border border-slate-300 dark:border-slate-700 shadow-lg overflow-hidden">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/70">
+        <h3 id="ev-title" class="text-sm font-semibold text-slate-900 dark:text-white">HK SCAS / CHP PEP Guideline &amp; Dec 2025 Revision Key</h3>
+        <button type="button" onclick="closeEvidenceModal()" class="p-1 rounded text-slate-500 hover:text-slate-900 dark:hover:text-white" aria-label="Close">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-4 divide-y divide-slate-100 dark:divide-slate-800 text-xs">
+        <div class="pb-3 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[11px] font-semibold bg-amber-50 dark:bg-amber-950 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-800 rounded shrink-0">2025 Δ Scope</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>Unified Occupational &amp; Non-Occupational Guidance:</strong> Supersedes the Jan 2014 CHP paper to integrate healthcare sharps/mucosal exposures with rising non-occupational (sexual, IDU, household/community) exposures in Hong Kong.</p>
+        </div>
+        <div class="py-3 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[11px] font-semibold bg-emerald-50 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800 rounded shrink-0">HIV INSTI PEP</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>Newer 3-Drug INSTI Regimens:</strong> Start ASAP — <strong>preferably within 1–2 hours (≤72h)</strong> for <strong>28 days</strong> using TDF/FTC + <strong>Dolutegravir (DTG)</strong> or <strong>Raltegravir (RAL)</strong>, or single-tablet <strong>BIC/FTC/TAF</strong> (boosted PI e.g. DRV/r alternative).</p>
+        </div>
+        <div class="py-3 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[11px] font-semibold bg-sky-50 dark:bg-sky-950 text-sky-800 dark:text-sky-300 border border-sky-300 dark:border-sky-800 rounded shrink-0">HCV Early DAA</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>Updated Acute HCV Management:</strong> No HCV vaccine or chemoprophylaxis; repeat <strong>anti-HCV, HCV RNA &amp; LFT at 6–8 weeks</strong> (and anti-HCV at 6m) to detect acute infection early and refer promptly for well-tolerated pan-genotypic <strong>DAAs</strong>.</p>
+        </div>
+        <div class="pt-3 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[11px] font-semibold bg-red-50 dark:bg-red-950 text-red-800 dark:text-red-300 border border-red-300 dark:border-red-800 rounded shrink-0">HBV &amp; PrEP</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>HBIG + Vaccine &amp; PrEP Transition:</strong> Combine <strong>HBIG (≤7d, pref ≤24h) + HBV vaccine</strong> for 85–95% protection (2nd HBIG at 4w if non-responder). Transition clients with ongoing non-occupational HIV risk to <strong>HIV PrEP</strong> after PEP.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ULTRA-CLEAN STICKY HEADER (DYNAMED EDITORIAL BAR) -->
+  <header class="no-print sticky top-0 z-40 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-[1440px] mx-auto px-4 h-12 flex items-center justify-between gap-4">
+      <!-- Left: Mobile Drawer Button + Clinical Title -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <button type="button" onclick="toggleMobileNav()" class="lg:hidden p-1.5 -ml-1.5 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Contents">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="inline-block w-2 h-5 bg-ink-900 dark:bg-sky-400 rounded-xs shrink-0"></span>
+          <span class="font-semibold text-sm text-ink-900 dark:text-white tracking-tight truncate">HK SCAS Reference</span>
+          <span class="hidden sm:inline text-slate-300 dark:text-slate-700">|</span>
+          <span class="hidden sm:inline text-xs text-slate-500 dark:text-slate-400 truncate">Post-Exposure Management: HBV, HCV &amp; HIV (Dec 2025)</span>
+        </div>
+      </div>
+
+      <!-- Center: Minimal Jump Search -->
+      <div class="flex-1 max-w-sm hidden md:block relative">
+        <div class="relative">
+          <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <input id="quick-search" type="text" placeholder="Jump to 72h, HBIG, DTG, BIC, HCV RNA, DAA, PrEP, TPC... (/)" class="w-full pl-8 pr-8 py-1 text-xs rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-ink-700 focus:bg-white dark:focus:bg-slate-900 transition" />
+        </div>
+        <div id="search-results" class="hidden absolute left-0 right-0 mt-1 bg-white dark:bg-slate-900 rounded border border-slate-300 dark:border-slate-700 shadow-lg max-h-72 overflow-y-auto z-50"></div>
+      </div>
+
+      <!-- Right: Concise Utility Actions -->
+      <div class="flex items-center gap-1 shrink-0">
+        <button type="button" onclick="toggleMobileSearch()" class="md:hidden p-1.5 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="Search" aria-label="Toggle search">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </button>
+        <button type="button" onclick="openEvidenceModal()" class="px-2 py-1 sm:px-2.5 text-[11px] sm:text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded transition"><span class="hidden sm:inline">SCAS </span>Key</button>
+        <button type="button" onclick="window.print()" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded transition" title="Print A4 Sheet">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+          Print
+        </button>
+        <button type="button" onclick="toggleTheme()" class="p-1.5 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="Toggle theme" aria-label="Toggle dark mode">
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          <svg class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Mobile Jump Search Bar -->
+    <div id="mobile-search-bar" class="hidden md:hidden px-3 py-2 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 relative">
+      <div class="relative">
+        <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        <input id="quick-search-mobile" type="text" placeholder="Jump to 72h, HBIG, DTG, BIC, HCV RNA, DAA, PrEP..." class="w-full pl-8 pr-8 py-1.5 text-xs rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-ink-700" />
+        <button type="button" onclick="toggleMobileSearch()" class="p-1 absolute right-1.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 dark:hover:text-white" aria-label="Close search">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="search-results-mobile" class="hidden absolute left-3 right-3 mt-1 bg-white dark:bg-slate-900 rounded border border-slate-300 dark:border-slate-700 shadow-lg max-h-64 overflow-y-auto z-50"></div>
+    </div>
+  </header>
+
+  <!-- Mobile Backdrop -->
+  <div id="mobile-backdrop" onclick="toggleMobileNav()" class="no-print fixed inset-0 bg-slate-950/40 z-40 hidden lg:hidden"></div>
+
+  <!-- MAIN EDITORIAL LAYOUT -->
+  <div class="max-w-[1440px] mx-auto flex items-start">
+
+    <!-- LEFT STICKY CONTENTS RAIL (DYNAMED STYLE) -->
+    <aside id="sidebar-nav" class="no-print fixed lg:sticky top-0 lg:top-12 left-0 z-50 lg:z-30 h-screen lg:h-[calc(100vh-3rem)] w-60 shrink-0 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 transform -translate-x-full lg:translate-x-0 transition-transform duration-150 flex flex-col">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-slate-800 lg:hidden">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Contents</span>
+        <button type="button" onclick="closeMobileNav()" class="p-1 text-slate-500 hover:text-slate-900 dark:hover:text-white">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <nav class="flex-1 overflow-y-auto py-4 px-2 space-y-0.5 text-[12.5px]" aria-label="Contents">
+        <div class="px-3 pb-2 text-[10px] font-semibold uppercase tracking-widest text-slate-400">On This Page</div>
+        <a href="#overview" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Core Rules &amp; Dec 2025 Shifts</a>
+        <a href="#risk-stratification" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Windows, Risks &amp; Fluids</a>
+        <a href="#calculators" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">HIV/HCV &amp; HBV PEP Tools</a>
+        <a href="#algorithm" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Post-Exposure Flowchart</a>
+        <a href="#pharmacology" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">HIV PEP &amp; HBIG Regimens</a>
+        <a href="#followup-schedule" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Follow-Up Labs &amp; HBV Table</a>
+        <a href="#special-scenarios" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">nPEP, Acute HCV &amp; PrEP</a>
+        <a href="#hk-pathways" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">HK Pathways &amp; Pearls</a>
+        <a href="#referrals" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Escalation &amp; Referral Triage</a>
+
+        <!-- Compact Document Index -->
+        <div class="mt-6 pt-4 mx-3 border-t border-slate-200 dark:border-slate-800">
+          <div class="text-[10px] font-semibold uppercase tracking-widest text-slate-400 mb-2">SCAS Dec 2025 Map</div>
+          <div class="grid grid-cols-2 gap-y-1 text-[10.5px] font-mono text-slate-500 dark:text-slate-400">
+            <span>Para 5–15 Risk</span><span>Para 16–20 Aid</span>
+            <span>Flowchart 1</span><span>Flowchart 2 HBV</span>
+            <span>Table 1 HIV%</span><span>Table 2 ARVs</span>
+            <span>HCV Early DAA</span><span>PrEP Pathway</span>
+          </div>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- MAIN CLINICAL DOCUMENT COLUMN -->
+    <main class="flex-1 min-w-0 max-w-5xl px-3 sm:px-7 lg:px-10 py-4 sm:py-6 space-y-5 sm:space-y-8">
+
+      <!-- =================================================================== -->
+      <!-- SECTION 1: TOPIC HEADER + CORE PARAMETERS STRIP                     -->
+      <!-- =================================================================== -->
+      <section id="overview" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <!-- Editorial Header -->
+        <div class="px-4 sm:px-5 py-3.5 sm:py-4 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <div class="text-[10.5px] sm:text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">Scientific Committee on AIDS and STI (SCAS) · Centre for Health Protection (CHP), HKSAR · December 2025</div>
+            <h1 class="text-lg sm:text-2xl font-bold text-ink-900 dark:text-white tracking-tight mt-0.5 leading-snug">Post-Exposure Management for HBV, HCV, and HIV Following Exposure to Blood or Body Fluids</h1>
+          </div>
+          <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400 shrink-0">Occupational &amp; Non-Occupational</span>
+        </div>
+
+        <!-- Mobile-First Core Numbers Grid (Zero horizontal scroll) -->
+        <div class="md:hidden print:hidden grid grid-cols-2 text-xs num border-b border-slate-200 dark:border-slate-800 bg-slate-200/70 dark:bg-slate-800 gap-px">
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">HIV PEP Window</div>
+            <div class="font-mono font-bold text-sm text-red-700 dark:text-red-400 mt-0.5">Pref 1–2h (≤72h)</div>
+            <div class="text-[10px] text-slate-500">28-day 3-drug course</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">1st-Line HIV PEP</div>
+            <div class="font-mono font-bold text-sm text-ink-900 dark:text-sky-300 mt-0.5">TDF/FTC + DTG/RAL</div>
+            <div class="text-[10px] text-emerald-700 dark:text-emerald-400">or BIC/FTC/TAF ('25 Δ)</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">HBIG Window</div>
+            <div class="font-mono font-semibold text-xs text-emerald-700 dark:text-emerald-400 mt-1">≤7d (Pref ≤24h)</div>
+            <div class="text-[10px] text-slate-500">+ HBV Vac (85–95%)</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">HBV Immune Gate</div>
+            <div class="font-mono font-semibold text-xs text-slate-800 dark:text-slate-200 mt-1">Anti-HBs ≥10</div>
+            <div class="text-[10px] text-slate-500">mIU/mL (2nd series &lt;10)</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">HCV Plan ('25 Δ)</div>
+            <div class="font-mono font-semibold text-xs text-amber-800 dark:text-amber-300 mt-1">No PEP · Early DAA</div>
+            <div class="text-[10px] text-slate-500">RNA + LFT at 6–8w</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">HK Prevalence</div>
+            <div class="font-mono font-semibold text-xs text-slate-800 dark:text-slate-200 mt-1">HBV 5.6% / HIV &lt;0.1%</div>
+            <div class="text-[10px] text-slate-500">HCV 0.23% (PHS 20–22)</div>
+          </div>
+        </div>
+
+        <!-- Desktop Core Parameters Table -->
+        <div class="hidden md:block print:block overflow-x-auto border-b border-slate-200 dark:border-slate-800">
+          <table class="w-full text-xs text-left border-collapse num">
+            <thead class="bg-slate-50 dark:bg-slate-800/70 text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-700">
+              <tr>
+                <th class="py-2 px-4 font-semibold">SCAS Dec 2025 Core</th>
+                <th class="py-2 px-3 font-semibold">HIV PEP Window</th>
+                <th class="py-2 px-3 font-semibold">1st-Line HIV PEP</th>
+                <th class="py-2 px-3 font-semibold">HBIG Window</th>
+                <th class="py-2 px-3 font-semibold">HBV Immune Gate</th>
+                <th class="py-2 px-3 font-semibold">HCV Plan ('25 Δ)</th>
+                <th class="py-2 px-4 font-semibold">HK Prevalence</th>
+              </tr>
+            </thead>
+            <tbody class="divide-x divide-slate-100 dark:divide-slate-800 font-mono">
+              <tr class="bg-white dark:bg-slate-900">
+                <td class="py-2.5 px-4 font-sans font-semibold text-slate-600 dark:text-slate-300">Standard Protocol</td>
+                <td class="py-2.5 px-3 font-bold text-red-700 dark:text-red-400">Pref 1–2h (≤72h)</td>
+                <td class="py-2.5 px-3 font-bold text-ink-900 dark:text-sky-300">TDF/FTC + DTG/RAL</td>
+                <td class="py-2.5 px-3 font-bold text-emerald-700 dark:text-emerald-400">≤7d (Pref ≤24h)</td>
+                <td class="py-2.5 px-3 text-slate-800 dark:text-slate-200">Anti-HBs ≥10 mIU/mL</td>
+                <td class="py-2.5 px-3 font-bold text-amber-800 dark:text-amber-300">No PEP · Early DAA</td>
+                <td class="py-2.5 px-4 text-slate-800 dark:text-slate-200">HBV 5.6% / HIV &lt;0.1%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Bottom-Line Clinical Summary -->
+        <div class="px-4 sm:px-5 py-3.5 grid sm:grid-cols-2 gap-x-8 gap-y-2 text-[12.5px] text-slate-700 dark:text-slate-300">
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-amber-700 dark:text-amber-400 mt-0.5 shrink-0">[25 Δ]</span>
+            <span><strong>Integrated 3-Virus Update:</strong> Supersedes the Jan 2014 guideline by uniting <strong>occupational &amp; non-occupational</strong> management, INSTI-based HIV PEP (<strong>DTG, RAL, BIC/FTC/TAF</strong>), early <strong>DAA</strong> treatment for acute HCV, and seamless <strong>PrEP transition</strong>.</span>
+          </div>
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-emerald-700 dark:text-emerald-400 mt-0.5 shrink-0">[First Aid]</span>
+            <span><strong>Wash Immediately — Never Squeeze:</strong> Wash wounds thoroughly with <strong>soap and water</strong> (antiseptics unnecessary; <strong>do NOT suck or compress</strong> wounds). Flush exposed mucosa with copious water and irrigate eyes with saline/water.</span>
+          </div>
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-sky-700 dark:text-sky-400 mt-0.5 shrink-0">[Fluids]</span>
+            <span><strong>High-Risk vs Non-Infectious Fluids:</strong> Blood, CSF, synovial/serous/amniotic fluids, semen &amp; vaginal secretions are infectious. <strong>Saliva, urine, faeces, sweat, tears, sputum, nasal secretions &amp; vomitus are NOT infectious unless visibly bloody.</strong></span>
+          </div>
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-red-700 dark:text-red-400 mt-0.5 shrink-0">[AED / TPC]</span>
+            <span><strong>Priority AED Triage &amp; Starter Pack:</strong> Give priority triage at public hospital AEDs to dispense ≥5-day starter PEP ASAP (≤72h), draw baseline bloods <em>before</em> HBIG/PEP, and refer to <strong>Therapeutic Prevention Clinic (TPC)</strong> or designated specialist clinic.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 2: FIG 1 — TIME WINDOWS, VIRAL RISKS & FLUID RULES          -->
+      <!-- =================================================================== -->
+      <section id="risk-stratification" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 1</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Prophylaxis Time Windows, Viral Transmission Risks &amp; Fluid Rules <span class="font-normal text-slate-500 text-xs">(Para 5–15 &amp; Table 1)</span></h2>
+          </div>
+          <span class="text-[10.5px] sm:text-[11px] font-mono text-slate-500">HBV 18–30% · HCV ~0.2% · HIV 0.3% (Percut)</span>
+        </div>
+
+        <div class="p-4 sm:p-5 space-y-5">
+          <!-- Visual Prophylaxis Window Spectrum Bars -->
+          <div class="space-y-4 text-xs num">
+            <!-- Bar 1: HIV PEP Initiation Window -->
+            <div class="flex flex-col sm:grid sm:grid-cols-12 gap-1 sm:gap-3 sm:items-center">
+              <div class="sm:col-span-3 flex items-baseline justify-between sm:block gap-2">
+                <div>
+                  <div class="font-semibold text-slate-900 dark:text-white leading-tight">HIV PEP Window</div>
+                  <div class="text-[10px] sm:text-[10.5px] text-slate-500 font-mono">Hours Post-Exposure</div>
+                </div>
+                <span class="sm:hidden font-mono text-[9.5px] font-bold px-1.5 py-0.5 rounded-xs bg-red-100 dark:bg-red-950/70 text-red-800 dark:text-red-300 border border-red-200 dark:border-red-900 shrink-0">≤72h Cutoff</span>
+              </div>
+              <div class="sm:col-span-9">
+                <div class="relative h-7 flex rounded-xs overflow-hidden border border-slate-300 dark:border-slate-700 font-mono text-[9.5px] sm:text-[10px] font-bold">
+                  <div class="h-full bg-emerald-600/90 text-white flex items-center justify-center px-1 text-center" style="width: 22%">1–2h: Optimal</div>
+                  <div class="h-full bg-hatch-amber border-l-2 border-amber-600 text-amber-950 dark:text-amber-200 flex items-center justify-center px-1 text-center" style="width: 48%">2–72h: Start ASAP (28-Day Course)</div>
+                  <div class="h-full bg-red-700/90 border-l-2 border-white text-white flex items-center justify-center px-1 text-center" style="width: 30%">&gt;72h: Not Routine (Expert)</div>
+                </div>
+                <div class="relative h-4 mt-0.5 text-[9.5px] sm:text-[10px] font-mono text-slate-500">
+                  <span class="absolute left-0">0h</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-emerald-700 dark:text-emerald-400" style="left: 22%">2h</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-red-700 dark:text-red-400" style="left: 70%">72h</span>
+                  <span class="absolute right-0">Starter pack ≥5d at AED</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bar 2: HBV Immunoprophylaxis Window -->
+            <div class="flex flex-col sm:grid sm:grid-cols-12 gap-1 sm:gap-3 sm:items-center">
+              <div class="sm:col-span-3">
+                <div class="font-semibold text-slate-900 dark:text-white leading-tight">HBIG + HBV Vaccine</div>
+                <div class="text-[10px] sm:text-[10.5px] text-slate-500 font-mono">Time Post-Exposure</div>
+              </div>
+              <div class="sm:col-span-9">
+                <div class="relative h-7 flex rounded-xs overflow-hidden border border-slate-300 dark:border-slate-700 font-mono text-[9.5px] sm:text-[10px] font-bold">
+                  <div class="h-full bg-emerald-600/90 text-white flex items-center justify-center px-1 text-center" style="width: 32%">≤24h: Preferred HBIG + Vac</div>
+                  <div class="h-full bg-hatch-amber border-l-2 border-amber-600 text-amber-950 dark:text-amber-200 flex items-center justify-center px-1 text-center" style="width: 40%">24h–7d: Effective HBIG Window</div>
+                  <div class="h-full bg-red-700/90 border-l-2 border-white text-white flex items-center justify-center px-1 text-center" style="width: 28%">&gt;7d: Vac Only / Specialist</div>
+                </div>
+                <div class="relative h-4 mt-0.5 text-[9.5px] sm:text-[10px] font-mono text-slate-500">
+                  <span class="absolute left-0">0h</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-emerald-700 dark:text-emerald-400" style="left: 32%">24h</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-amber-700 dark:text-amber-400" style="left: 72%">7 days</span>
+                  <span class="absolute right-0">Draw bloods BEFORE HBIG</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2-Column Assessment Grid: Viral Risks + Fluid & Injury Rules -->
+          <div class="grid md:grid-cols-2 gap-4 pt-3 border-t border-slate-200 dark:border-slate-800 text-[11px] num">
+            <!-- Box A: The Three Blood-Borne Viruses (HK PHS 2020-22 & Risk) -->
+            <div class="border border-slate-200 dark:border-slate-700 rounded-xs overflow-hidden flex flex-col">
+              <div class="px-3 py-1.5 bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-700 font-semibold text-[10.5px] uppercase tracking-wider text-slate-600 dark:text-slate-300 flex justify-between">
+                <span>HK Prevalence &amp; Per-Exposure Risk</span>
+                <span class="font-mono text-ink-800 dark:text-sky-300">Para 8–15</span>
+              </div>
+              <div class="overflow-x-auto flex-1">
+                <table class="w-full text-[10.5px] text-left border-collapse">
+                  <thead class="bg-slate-50/70 dark:bg-slate-800/40 font-mono text-[9.5px] text-slate-500 border-b border-slate-200 dark:border-slate-700">
+                    <tr>
+                      <th class="py-1.5 px-2">Virus</th>
+                      <th class="py-1.5 px-2">HK Prevalence</th>
+                      <th class="py-1.5 px-2">Percut / Mucosal Risk</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                    <tr class="bg-amber-50/40 dark:bg-amber-950/20">
+                      <td class="py-1.5 px-2 font-mono font-bold text-amber-800 dark:text-amber-300">HBV</td>
+                      <td class="py-1.5 px-2 text-slate-700 dark:text-slate-300"><strong>5.6%</strong> (~410k; 8.4% age 35–54; 0.3% age 15–24)</td>
+                      <td class="py-1.5 px-2 text-slate-700 dark:text-slate-300"><strong>18–30%</strong> overall; <strong>37–62%</strong> if HBeAg+ hollow needle</td>
+                    </tr>
+                    <tr class="bg-sky-50/40 dark:bg-sky-950/20">
+                      <td class="py-1.5 px-2 font-mono font-bold text-sky-800 dark:text-sky-300">HCV</td>
+                      <td class="py-1.5 px-2 text-slate-700 dark:text-slate-300"><strong>0.23%</strong> viremic (~50% PWID; 4.0% new HIV)</td>
+                      <td class="py-1.5 px-2 text-slate-700 dark:text-slate-300"><strong>~0.2%</strong> percut (older lit 1.8%, 0–7%); 25% clear</td>
+                    </tr>
+                    <tr class="bg-red-50/40 dark:bg-red-950/20">
+                      <td class="py-1.5 px-2 font-mono font-bold text-red-700 dark:text-red-400">HIV</td>
+                      <td class="py-1.5 px-2 text-slate-700 dark:text-slate-300"><strong>&lt;0.1%</strong> gen (6.73% MSM; 1.25% PWID; 0.73% FSW)</td>
+                      <td class="py-1.5 px-2 text-slate-700 dark:text-slate-300"><strong>0.3%</strong> percut · <strong>0.1%</strong> mucosal (0 occ. HK cases)</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Box B: Body Fluids & High-Risk Injury Features -->
+            <div class="border border-slate-200 dark:border-slate-700 rounded-xs overflow-hidden flex flex-col">
+              <div class="px-3 py-1.5 bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-700 font-semibold text-[10.5px] uppercase tracking-wider text-slate-600 dark:text-slate-300 flex justify-between">
+                <span>Body Fluid Infectivity &amp; High-Risk Features</span>
+                <span class="font-mono text-ink-800 dark:text-sky-300">Para 5 &amp; 13</span>
+              </div>
+              <div class="p-2.5 space-y-2 flex-1 flex flex-col justify-between">
+                <div class="grid grid-cols-2 gap-1.5 text-[10.5px]">
+                  <div class="p-2 rounded-xs bg-red-50/60 dark:bg-red-950/30 border border-red-200 dark:border-red-900">
+                    <div class="font-mono font-bold text-red-800 dark:text-red-300">Potentially Infectious</div>
+                    <div class="text-slate-700 dark:text-slate-300 mt-0.5 leading-snug">Blood, visibly bloody fluids, CSF, synovial, pleural, peritoneal, pericardial, amniotic fluid, semen, vaginal secretions.</div>
+                  </div>
+                  <div class="p-2 rounded-xs bg-emerald-50/50 dark:bg-emerald-950/25 border border-emerald-200 dark:border-emerald-900">
+                    <div class="font-mono font-bold text-emerald-800 dark:text-emerald-300">NOT Infectious (Unless Bloody)</div>
+                    <div class="text-slate-700 dark:text-slate-300 mt-0.5 leading-snug">Saliva, urine, faeces, sputum, nasal secretions, sweat, tears, vomitus (no PEP if free of visible blood).</div>
+                  </div>
+                </div>
+                <div class="text-[10.5px] text-slate-700 dark:text-slate-300 pt-1.5 border-t border-slate-100 dark:border-slate-800 leading-snug">
+                  <strong>Higher Occupational HIV Risk (Para 13):</strong> (a) Device visibly contaminated with source blood, (b) needle placed directly in vein/artery, (c) deep injury, or source with acute seroconversion / high viral load.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 3: INTERACTIVE CLINICAL TOOLS — TOOL 1A & TOOL 1B           -->
+      <!-- =================================================================== -->
+      <section id="calculators" class="scroll-mt-16 grid lg:grid-cols-2 gap-5">
+        <!-- Tool 1A: Integrated HIV & HCV Post-Exposure Risk & Regimen Selector -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-red-700 text-white rounded-xs shrink-0">Tool 1A</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white truncate">HIV / HCV Exposure Triage &amp; Regimen Selector <span class="text-xs font-normal text-slate-500">(Dec 2025)</span></h2>
+            </div>
+            <button type="button" onclick="resetHivCalc()" class="no-print px-2 py-0.5 text-[10.5px] font-mono text-slate-600 dark:text-slate-300 border border-slate-300 dark:border-slate-700 rounded-xs hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0 transition">Reset</button>
+          </div>
+
+          <div class="p-4 space-y-3 text-xs flex-1 flex flex-col justify-between num">
+            <div class="space-y-2.5">
+              <!-- 1. Exposure Type -->
+              <div>
+                <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">1. Exposure Route &amp; Fluid</div>
+                <div id="hiv-route-btns" class="grid grid-cols-2 gap-1.5"></div>
+              </div>
+
+              <!-- 2. Hours Post-Exposure Slider -->
+              <div class="p-2.5 rounded-xs border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/40 space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <div class="font-semibold text-slate-900 dark:text-white leading-tight">2. Hours Since Exposure</div>
+                    <div id="hiv-hrs-hint" class="text-[10px] font-mono text-emerald-700 dark:text-emerald-400">Optimal window (1–2h): Start immediately</div>
+                  </div>
+                  <div class="flex items-center gap-1 shrink-0">
+                    <button type="button" onclick="adjustHivHrs(-2)" aria-label="Decrease hours" class="w-6 h-6 rounded-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-800 dark:text-white font-mono font-bold hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center">&minus;</button>
+                    <span id="hiv-hrs-val" class="w-10 text-center font-mono font-bold text-sm text-ink-900 dark:text-white">2h</span>
+                    <button type="button" onclick="adjustHivHrs(2)" aria-label="Increase hours" class="w-6 h-6 rounded-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-800 dark:text-white font-mono font-bold hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center">+</button>
+                  </div>
+                </div>
+                <input id="hiv-hrs-slider" type="range" min="1" max="96" value="2" oninput="setHivHrs(this.value)" class="clinical-range w-full bg-slate-200 dark:bg-slate-700" />
+              </div>
+
+              <!-- 3. Source HIV Status -->
+              <div>
+                <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">3. Source HIV Status</div>
+                <div id="hiv-source-btns" class="grid grid-cols-2 gap-1.5"></div>
+              </div>
+
+              <!-- 4. Clinical Modifiers -->
+              <div>
+                <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">4. Risk &amp; Patient Modifiers</div>
+                <div id="hiv-mod-btns" class="grid grid-cols-2 gap-1.5"></div>
+              </div>
+            </div>
+
+            <!-- Live HIV/HCV Triage Output -->
+            <div id="hiv-output" class="p-3 rounded-xs border transition-colors"></div>
+          </div>
+        </div>
+
+        <!-- Tool 1B: HBV Post-Exposure Prophylaxis (HBIG & Vaccine) Matrix Calculator -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Tool 1B</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white truncate">HBV Post-Exposure (HBIG &amp; Vaccine) Calculator <span class="text-xs font-normal text-slate-500">(Flowchart 2)</span></h2>
+            </div>
+            <button type="button" onclick="resetHbvCalc()" class="no-print px-2 py-0.5 text-[10.5px] font-mono text-slate-600 dark:text-slate-300 border border-slate-300 dark:border-slate-700 rounded-xs hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0 transition">Reset</button>
+          </div>
+
+          <div class="p-4 space-y-3 text-xs flex-1 flex flex-col justify-between num">
+            <div class="space-y-2.5">
+              <!-- 1. Source HBsAg Status -->
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">1. Source HBsAg Status</div>
+                  <div id="hbv-src-btns" class="grid grid-cols-3 gap-1"></div>
+                </div>
+                <div>
+                  <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">2. Time Since Exposure</div>
+                  <div id="hbv-time-btns" class="grid grid-cols-3 gap-1"></div>
+                </div>
+              </div>
+
+              <!-- 3. Exposed Person's Immune Status -->
+              <div>
+                <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">3. Exposed Person's HBV Vaccination / Antibody Status</div>
+                <div id="hbv-status-list" class="divide-y divide-slate-100 dark:divide-slate-800 border border-slate-200 dark:border-slate-700 rounded-xs overflow-hidden"></div>
+              </div>
+            </div>
+
+            <!-- Live HBV PEP Output -->
+            <div id="hbv-output" class="p-3 rounded-xs border transition-colors"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 4: FIG 2 — INTEGRATED POST-EXPOSURE FLOWCHART               -->
+      <!-- =================================================================== -->
+      <section id="algorithm" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 2</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Integrated Post-Exposure Management Flowchart <span class="font-normal text-slate-500 text-xs">(Flowcharts 1 &amp; 2)</span></h2>
+          </div>
+          <!-- Touch-friendly Highlight Tabs -->
+          <div class="no-print flex flex-wrap items-center gap-1 text-[11px]">
+            <span class="text-slate-400 mr-1 hidden sm:inline">Highlight:</span>
+            <button type="button" onclick="highlightPath('all')" data-path="all" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-ink-900 bg-ink-900 text-white font-medium">All</button>
+            <button type="button" onclick="highlightPath('aid')" data-path="aid" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">First Aid</button>
+            <button type="button" onclick="highlightPath('hbv')" data-path="hbv" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">HBV PEP</button>
+            <button type="button" onclick="highlightPath('hcv')" data-path="hcv" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">HCV DAA</button>
+            <button type="button" onclick="highlightPath('hiv')" data-path="hiv" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">HIV PEP</button>
+          </div>
+        </div>
+
+        <div class="p-4 sm:p-5">
+          <div class="flex flex-col items-center gap-0">
+            <!-- Step 1: Root Immediate Action -->
+            <div class="w-full md:max-w-2xl bg-ink-900 text-white rounded-xs px-4 sm:px-5 py-2.5 text-center">
+              <div class="text-[10px] font-mono uppercase tracking-wider text-sky-200">Step 1: Immediate First Aid &amp; Rapid Risk Assessment (All Exposures)</div>
+              <div class="text-xs font-semibold mt-0.5 leading-snug">Wash Wound w/ Soap &amp; Water (No Squeezing) · Irrigate Mucosa/Eyes · Assess Source &amp; Fluid · Consent for Baseline Bloods</div>
+            </div>
+
+            <!-- Side Callout Connector -->
+            <div class="w-full md:max-w-2xl flex flex-col md:flex-row items-center justify-center relative py-2 gap-1.5">
+              <div class="w-px h-4 md:h-5 bg-slate-400 dark:bg-slate-600"></div>
+              <div class="w-full md:w-auto md:absolute md:right-0 md:top-1/2 md:-translate-y-1/2 bg-red-50 dark:bg-red-950/60 border border-red-300 dark:border-red-800 px-2.5 py-1.5 md:py-1 rounded-xs text-[10.5px] text-center md:text-left text-red-900 dark:text-red-200">
+                <strong>Substantial HIV Risk ≤72h?</strong> → Priority AED Triage &amp; Dispense ≥5-Day Starter Pack ASAP (Pref 1–2h)
+              </div>
+              <div class="md:hidden text-[10px] font-mono uppercase tracking-wider text-slate-400 pt-1">Parallel Pathogen-Specific Pathways ↓</div>
+            </div>
+
+            <!-- Horizontal Distribution Bracket (Desktop only) -->
+            <div class="hidden md:block print:block w-[88%] h-3 border-t border-l border-r border-slate-400 dark:border-slate-600"></div>
+
+            <!-- 4 Parallel Branch Nodes -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 print:grid-cols-4 gap-2.5 md:gap-3 w-full">
+              <!-- Branch 1: First Aid & Baseline -->
+              <div id="branch-aid" class="algo-branch border border-slate-300 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/40 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-ink-800 dark:text-sky-300 pb-1.5 mb-2 border-b border-slate-200 dark:border-slate-700">1. Baseline &amp; Report (16–20)</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">Source &amp; Exposed Bloods</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• <strong>Exposed:</strong> HBsAg, Anti-HBs, Anti-HCV, HIV Ag/Ab, CBC/RFT/LFT (if PEP), Preg test</li>
+                    <li>• <strong>Source (w/ consent):</strong> HBsAg, Anti-HCV (± RNA), HIV (± VL &amp; ART Hx)</li>
+                    <li>• Report occupational injury confidentially</li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-slate-200 dark:border-slate-700 text-[10px] font-mono text-ink-800 dark:text-sky-300">Draw bloods BEFORE HBIG / PEP</div>
+              </div>
+
+              <!-- Branch 2: HBV PEP -->
+              <div id="branch-hbv" class="algo-branch border border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-emerald-800 dark:text-emerald-300 pb-1.5 mb-2 border-b border-emerald-200 dark:border-emerald-900">2. HBV Prophylaxis (21–26)</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">HBIG + HBV Vaccine</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• <strong>Immune (Anti-HBs ≥10):</strong> No Rx</li>
+                    <li>• <strong>Unvac + HBsAg+/Unk:</strong> HBIG (≤7d, pref ≤24h) + Vac (0, 1, 6m)</li>
+                    <li>• <strong>Non-Responder (2 series):</strong> HBIG ×2 (4w apart)</li>
+                    <li>• Separate IM injection sites</li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-emerald-200/70 dark:border-emerald-900/60 text-[10px] font-mono text-emerald-800 dark:text-emerald-300">Check Anti-HBs 1–2m post-series</div>
+              </div>
+
+              <!-- Branch 3: HCV Monitoring & Early DAA -->
+              <div id="branch-hcv" class="algo-branch border border-sky-300 dark:border-sky-800 bg-sky-50/40 dark:bg-sky-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-sky-800 dark:text-sky-300 pb-1.5 mb-2 border-b border-sky-200 dark:border-sky-900">3. HCV Monitor ('25 Δ)</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">No PEP → Early DAA</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• <strong>No vaccine or PEP</strong> exists for HCV</li>
+                    <li>• Baseline Anti-HCV (+ ALT if HCV+/PWID source)</li>
+                    <li>• <strong>6–8 Weeks:</strong> Anti-HCV + <strong>HCV RNA + LFT</strong></li>
+                    <li>• <strong>6 Months:</strong> Final Anti-HCV</li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-sky-200/70 dark:border-sky-900/60 text-[10px] font-mono text-sky-800 dark:text-sky-300">Refer acute HCV RNA+ for DAAs</div>
+              </div>
+
+              <!-- Branch 4: HIV PEP -->
+              <div id="branch-hiv" class="algo-branch border border-red-300 dark:border-red-800 bg-red-50/40 dark:bg-red-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-red-800 dark:text-red-300 pb-1.5 mb-2 border-b border-red-200 dark:border-red-900">4. HIV PEP &amp; PrEP ('25 Δ)</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">3-Drug ARV × 28 Days</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• Start ≤72h (pref 1–2h); ≥5d starter pack</li>
+                    <li>• <strong>1st-Line:</strong> TDF/FTC + DTG or RAL (or BIC/FTC/TAF)</li>
+                    <li>• Follow-up HIV Ag/Ab: 4–6w, 3m &amp; 6m</li>
+                    <li>• Link ongoing risk to <strong>HIV PrEP</strong></li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-red-200/70 dark:border-red-900/60 text-[10px] font-mono text-red-700 dark:text-red-400">Refer TPC / ID specialist clinic</div>
+              </div>
+            </div>
+
+            <!-- Converging Bracket -->
+            <div class="hidden md:block print:block w-[88%] h-3 border-b border-l border-r border-slate-400 dark:border-slate-600"></div>
+            <div class="w-px h-4 md:h-3 bg-slate-400 dark:bg-slate-600"></div>
+
+            <!-- Safety & CHB Flare Callouts -->
+            <div class="w-full md:max-w-3xl space-y-2">
+              <div class="border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 rounded-xs px-4 py-2.5 text-[11.5px]">
+                <span class="font-mono text-[10px] font-bold uppercase text-red-700 dark:text-red-400 mr-1.5">Chronic HBV Flare Warning on HIV PEP Cessation</span>
+                Because <strong>TDF, TAF, FTC &amp; 3TC</strong> are active against HBV, stopping 28-day HIV PEP in an exposed person who has <strong>underlying Chronic Hepatitis B (HBsAg+)</strong> can trigger a severe rebound hepatitis flare — always screen HBsAg at baseline and arrange hepatology/LFT monitoring upon stopping PEP.
+              </div>
+              <div class="border border-emerald-200 dark:border-emerald-900 bg-emerald-50/50 dark:bg-emerald-950/25 rounded-xs px-4 py-2 text-[11px] text-slate-700 dark:text-slate-300">
+                <span class="font-mono text-[10px] font-bold uppercase text-emerald-800 dark:text-emerald-300 mr-1.5">Suspected Source ART Resistance or Negative Source Re-Evaluation</span>
+                If the source is later confirmed <strong>HIV-negative</strong> (and not in acute seroconversion window), discontinue HIV PEP. If the source is HIV-positive with treatment failure or known drug resistance, consult an <strong>HIV/ID specialist immediately</strong> to tailor the regimen without delaying the first dose.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 5: FIG 3 — HIV PEP & HBV IMMUNOPROPHYLAXIS REGIMEN MATRIX   -->
+      <!-- =================================================================== -->
+      <section id="pharmacology" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 3</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">HIV PEP Antiretroviral &amp; HBV Immunoprophylaxis Matrix <span class="font-normal text-slate-500 text-xs">(Table 2 &amp; Para 21–45)</span></h2>
+          </div>
+          <div class="flex items-center gap-2.5 text-[10.5px] text-slate-600 dark:text-slate-300">
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 bg-emerald-600 rounded-xs"></span>Preferred HIV PEP</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 bg-sky-600 rounded-xs"></span>Alternative ARV</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 bg-amber-500 rounded-xs"></span>HBV Prophylaxis</span>
+          </div>
+        </div>
+
+        <!-- Mobile-First Stacked Drug Cards -->
+        <div id="drug-mobile" class="md:hidden print:hidden divide-y divide-slate-200 dark:divide-slate-800"></div>
+
+        <!-- Desktop Editorial Pharmacology Table -->
+        <div class="hidden md:block print:block overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse num min-w-[760px]">
+            <thead class="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-700 text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <tr>
+                <th class="py-2.5 px-4 font-semibold w-52">Regimen / Adult Dose</th>
+                <th class="py-2.5 px-3 font-semibold w-36">SCAS Role</th>
+                <th class="py-2.5 px-3 font-semibold w-36">Renal / Preg Gate</th>
+                <th class="py-2.5 px-3 font-semibold">Clinical Pearls, Drug Interactions &amp; Toxicity Monitoring</th>
+              </tr>
+            </thead>
+            <tbody id="drug-body" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+          </table>
+        </div>
+
+        <!-- Drug Interaction & Starter Pack Footer Bar -->
+        <div class="px-4 sm:px-5 py-3 bg-slate-50/80 dark:bg-slate-800/40 border-t border-slate-200 dark:border-slate-800 grid sm:grid-cols-2 gap-3 text-[11px] num">
+          <div class="p-2.5 rounded-xs bg-white dark:bg-slate-900 border border-amber-200 dark:border-amber-900">
+            <div class="font-mono text-[10px] font-bold uppercase text-amber-800 dark:text-amber-300">Key ARV Drug-Drug Interactions (DDIs)</div>
+            <p class="text-slate-700 dark:text-slate-300 mt-0.5 leading-snug"><strong>INSTIs (DTG / BIC / RAL):</strong> Separate from polyvalent cations (Ca²⁺, Fe²⁺, Mg²⁺, Al³⁺ antacids/supplements); DTG increases metformin exposure. <strong>Boosted PIs (DRV/r):</strong> Potent CYP3A4 inhibitors — check statins, DOACs, steroids &amp; recreational drugs.</p>
+          </div>
+          <div class="p-2.5 rounded-xs bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-900">
+            <div class="font-mono text-[10px] font-bold uppercase text-emerald-800 dark:text-emerald-300">Starter Pack &amp; 28-Day Adherence Counselling</div>
+            <p class="text-slate-700 dark:text-slate-300 mt-0.5 leading-snug">Dispense <strong>≥5-day starter pack</strong> immediately at AED so no doses are missed before specialist review; review tolerability, CBC/RFT/LFT at 2 weeks, and reinforce completing the full <strong>28-day</strong> course.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 6: FIG 4A & 4B — FOLLOW-UP SCHEDULE & HBV PEP TABLE         -->
+      <!-- =================================================================== -->
+      <section id="followup-schedule" class="scroll-mt-16 grid lg:grid-cols-2 gap-5">
+        <!-- Fig 4A: Integrated Follow-Up Laboratory Testing Schedule -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 4A</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white">Post-Exposure Lab Follow-Up Schedule</h2>
+            </div>
+            <span class="font-mono text-[10.5px] font-bold text-ink-800 dark:text-sky-300">HBV · HCV · HIV</span>
+          </div>
+          <div class="p-3 sm:p-4 flex-1 flex flex-col justify-between space-y-2.5">
+            <table class="w-full table-fixed text-[10px] sm:text-[10.5px] border-collapse text-left num">
+              <thead>
+                <tr class="bg-slate-50 dark:bg-slate-800/70 font-mono font-bold text-slate-700 dark:text-slate-200">
+                  <th class="w-[78px] border border-slate-300 dark:border-slate-700 py-1.5 px-1.5">Timepoint</th>
+                  <th class="border border-slate-300 dark:border-slate-700 py-1.5 px-1.5">HIV (PEP / Non-PEP)</th>
+                  <th class="border border-slate-300 dark:border-slate-700 py-1.5 px-1.5">HCV &amp; HBV Tests</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/40 px-1.5 py-1.5 font-mono font-bold">Baseline</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-1.5">HIV Ag/Ab, CBC, RFT, LFT, Preg (if PEP)</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-1.5">HBsAg, Anti-HBs, Anti-HCV (± ALT); store serum ≥1y</td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/40 px-1.5 py-1.5 font-mono font-bold">2 Weeks</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-1.5"><strong>On PEP:</strong> Adherence, side effects, CBC/RFT/LFT</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-1.5 text-slate-500">Clinical check if symptomatic</td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-amber-50/40 dark:bg-amber-950/25 px-1.5 py-1.5 font-mono font-bold">4–8 Wks</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-1.5"><strong>4–6w:</strong> HIV Ag/Ab (neg does <em>not</em> yet exclude HIV)</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-1.5"><strong>6–8w (HCV):</strong> Anti-HCV, <strong>HCV RNA &amp; LFT</strong> → early DAA if +</td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/40 px-1.5 py-1.5 font-mono font-bold">3 Months</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-1.5"><strong>HIV Ag/Ab</strong> (12w post-exposure; or ≥4–6w post-PEP)</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-1.5">HBV Vac Dose 2 at 1m (rapid: 1m &amp; 2m)</td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-emerald-50/40 dark:bg-emerald-950/25 px-1.5 py-1.5 font-mono font-bold">6 Months</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-1.5"><strong>Final HIV Ag/Ab</strong> (12m if HIV–HCV coinfected source)</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-1.5"><strong>Final Anti-HCV</strong>; HBsAg (if susceptible); HBV Vac Dose 3</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="text-[10px] text-slate-500 leading-snug">
+              Check post-vaccination <strong>Anti-HBs 1–2 months</strong> after final HBV vaccine dose (or 6m after HBIG so passive antibody does not confound results).
+            </p>
+          </div>
+        </div>
+
+        <!-- Fig 4B: HBV Post-Exposure Prophylaxis Decision Matrix (Flowchart 2) -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-emerald-700 text-white rounded-xs shrink-0">Fig 4B</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white">HBV PEP Quick Decision Table <span class="text-xs font-normal text-slate-500">(Flowchart 2)</span></h2>
+            </div>
+            <span class="font-mono text-[10.5px] font-bold text-emerald-700 dark:text-emerald-400">Anti-HBs ≥10 Immune</span>
+          </div>
+          <div class="p-3 sm:p-4 flex-1 flex flex-col justify-between space-y-2.5">
+            <table class="w-full table-fixed text-[10px] sm:text-[10.5px] border-collapse text-left num">
+              <thead>
+                <tr class="bg-slate-50 dark:bg-slate-800/70 font-mono font-bold text-slate-700 dark:text-slate-200">
+                  <th class="w-[106px] border border-slate-300 dark:border-slate-700 py-1.5 px-1.5">Exposed Status</th>
+                  <th class="border border-slate-300 dark:border-slate-700 py-1.5 px-1.5">Source HBsAg+ / Unknown*</th>
+                  <th class="border border-slate-300 dark:border-slate-700 py-1.5 px-1.5">Source HBsAg−</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-red-50/40 dark:bg-red-950/25 px-1.5 py-1.5 font-semibold">Unvaccinated / Incomplete</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-1.5"><strong>HBIG ×1</strong> + Start/complete <strong>HBV Vaccine</strong></td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-1.5">Start/complete <strong>HBV Vaccine</strong> (no HBIG)</td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-emerald-50/40 dark:bg-emerald-950/25 px-1.5 py-1.5 font-semibold">Known Responder (≥10)</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-1.5 text-emerald-800 dark:text-emerald-300 font-semibold">No treatment required</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-1.5 text-slate-500">No treatment</td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-amber-50/40 dark:bg-amber-950/25 px-1.5 py-1.5 font-semibold">Non-Responder (1 series)</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-1.5"><strong>HBIG ×1</strong> + Start <strong>2nd 3-dose Vac</strong> (or HBIG ×2)</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-1.5">Complete <strong>2nd 3-dose Vac</strong> series</td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-red-50/50 dark:bg-red-950/30 px-1.5 py-1.5 font-semibold">Non-Responder (2 series)</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-1.5"><strong>HBIG ×2</strong> (4 weeks apart) — no further vaccine</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-1.5 text-slate-500">No treatment (counsel future risk)</td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-sky-50/40 dark:bg-sky-950/25 px-1.5 py-1.5 font-semibold">Vaccinated (Unk Anti-HBs)</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-1.5"><strong>Test Anti-HBs:</strong> ≥10 no Rx; &lt;10 → <strong>HBIG ×1 + Booster/2nd series</strong></td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-1.5">No PEP (test Anti-HBs for future occupational safety)</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="text-[10px] text-slate-500 leading-snug">
+              *If source status cannot be ascertained in Hong Kong (5.6% CHB prevalence), manage as <strong>HBsAg-positive</strong>. Non-responders have a ~41% response rate to a 2nd 3-dose vaccine series.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 7: FIG 5 — nPEP, ACUTE HCV EARLY DAA & PrEP TRANSITION      -->
+      <!-- =================================================================== -->
+      <section id="special-scenarios" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-red-700 text-white rounded-xs shrink-0">Fig 5</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Non-Occupational PEP (nPEP), Acute HCV DAAs &amp; PrEP Transition <span class="font-normal text-slate-500 text-xs">(Dec 2025 Δ)</span></h2>
+          </div>
+          <span class="font-mono text-[10.5px] font-bold text-amber-800 dark:text-amber-300">Sexual / IDU · Acute HCV · PrEP Bridge</span>
+        </div>
+
+        <div class="p-4 sm:p-5 space-y-4">
+          <!-- 3-Tier Special Scenario Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs num">
+            <!-- Card 1: Non-Occupational HIV PEP (nPEP) -->
+            <div class="border border-red-300 dark:border-red-800 bg-red-50/40 dark:bg-red-950/25 rounded-xs p-3 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between border-b border-red-200 dark:border-red-900 pb-1.5 mb-2">
+                  <span class="font-mono text-[10px] font-bold uppercase text-red-800 dark:text-red-300">Non-Occupational nPEP</span>
+                  <span class="font-mono text-[10px] font-bold text-red-700 dark:text-red-400">Risk &gt;0.1%</span>
+                </div>
+                <p class="text-[11px] text-slate-600 dark:text-slate-300 mb-2">Stratify per-act risk (sexual, shared needles, community sharps) alongside SCAS nPEP guidance:</p>
+                <ul class="text-[11px] text-slate-800 dark:text-slate-200 space-y-1 leading-snug">
+                  <li>• <strong>Risk &gt;0.1%:</strong> nPEP recommended (e.g. receptive anal sex / shared needle w/ HIV+ viremic source).</li>
+                  <li>• <strong>Risk 0.01–0.1%:</strong> Consider if aggravating factors (high VL, ulcerative STI, mucosal trauma, sexual assault).</li>
+                  <li>• <strong>U=U (Sexual):</strong> Not recommended if source has sustained undetectable VL (≥6m) on ART.</li>
+                </ul>
+              </div>
+              <div class="mt-2.5 pt-2 border-t border-red-200/70 dark:border-red-900/60 text-[10px] font-mono text-red-800 dark:text-red-300">Screen STIs, Hep A/B &amp; emerg. contraception</div>
+            </div>
+
+            <!-- Card 2: Acute HCV Early DAA Management ('25 Δ) -->
+            <div class="border border-sky-300 dark:border-sky-800 bg-sky-50/40 dark:bg-sky-950/25 rounded-xs p-3 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between border-b border-sky-200 dark:border-sky-900 pb-1.5 mb-2">
+                  <span class="font-mono text-[10px] font-bold uppercase text-sky-800 dark:text-sky-300">Acute HCV Early DAA ('25 Δ)</span>
+                  <span class="font-mono text-[10px] font-bold text-sky-800 dark:text-sky-300">6–8w RNA</span>
+                </div>
+                <p class="text-[11px] text-slate-600 dark:text-slate-300 mb-2">Only ~25% spontaneously clear HCV within 6 months; modern DAAs achieve &gt;95% cure.</p>
+                <ul class="text-[11px] text-slate-800 dark:text-slate-200 space-y-1 leading-snug">
+                  <li>• <strong>Do NOT give PEP:</strong> No prophylactic antiviral or vaccine is recommended after HCV exposure.</li>
+                  <li>• <strong>6–8 Weeks:</strong> Check <strong>Anti-HCV, HCV RNA &amp; LFT</strong> (detects acute viremia before seroconversion).</li>
+                  <li>• <strong>If HCV RNA+:</strong> Refer promptly to hepatology/ID for early <strong>DAA</strong> therapy (prevents chronicity &amp; onward spread).</li>
+                </ul>
+              </div>
+              <div class="mt-2.5 pt-2 border-t border-sky-200/70 dark:border-sky-900/60 text-[10px] font-mono text-sky-800 dark:text-sky-300">Final Anti-HCV at 6m to confirm clearance</div>
+            </div>
+
+            <!-- Card 3: Transition to HIV PrEP & Preventive Care ('25 Δ) -->
+            <div class="border border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/25 rounded-xs p-3 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between border-b border-emerald-200 dark:border-emerald-900 pb-1.5 mb-2">
+                  <span class="font-mono text-[10px] font-bold uppercase text-emerald-800 dark:text-emerald-300">PEP → PrEP Bridge ('25 Δ)</span>
+                  <span class="font-mono text-[10px] font-bold text-emerald-800 dark:text-emerald-300">Ongoing Risk</span>
+                </div>
+                <p class="text-[11px] text-slate-600 dark:text-slate-300 mb-2">Repeated nPEP presentations signal high ongoing HIV risk requiring long-term prevention.</p>
+                <ul class="text-[11px] text-slate-800 dark:text-slate-200 space-y-1 leading-snug">
+                  <li>• <strong>Identify Candidates:</strong> Condomless sex with HIV+/unknown partners, chemsex, recent bacterial STI, or PWID.</li>
+                  <li>• <strong>Seamless Transition:</strong> Confirm HIV-negative status at completion of 28-day PEP and link to <strong>HIV PrEP</strong> per SCAS Guidance.</li>
+                  <li>• <strong>Check HBV &amp; Renal:</strong> Verify HBsAg &amp; CrCl ≥60 before TDF/FTC PrEP.</li>
+                </ul>
+              </div>
+              <div class="mt-2.5 pt-2 border-t border-emerald-200/70 dark:border-emerald-900/60 text-[10px] font-mono text-emerald-800 dark:text-emerald-300">Pair w/ condom, harm reduction &amp; STI care</div>
+            </div>
+          </div>
+
+          <!-- Post-Exposure Counselling & Interim Precautions Bundle (Para 20) -->
+          <div class="border border-ink-700/30 dark:border-sky-800 bg-ink-50/70 dark:bg-slate-800/60 rounded-xs p-3.5 text-xs">
+            <div class="font-mono text-[10px] font-bold uppercase text-ink-900 dark:text-sky-300 mb-1.5">Mandatory Interim Precautions &amp; Counselling Bundle (Para 20)</div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-[11px] text-slate-700 dark:text-slate-300">
+              <div><strong>1. No Donations:</strong> Refrain from donating blood, plasma, organs, tissue, or semen until all follow-up blood tests rule out infection.</div>
+              <div><strong>2. Safer Sex &amp; Breastfeeding:</strong> Practise safer sex with condoms during follow-up; discuss temporary breastfeeding pause if high HIV seroconversion risk.</div>
+              <div><strong>3. Acute Seroconversion Warning:</strong> Return urgently for fever, rash, pharyngitis, lymphadenopathy, or jaundice (acute HIV / viral hepatitis).</div>
+              <div><strong>4. Psychological &amp; Privacy Support:</strong> Address anxiety proactively; safeguard strict confidentiality during occupational incident reporting.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 8: TABLE 1 — HK SERVICE DELIVERY & CLINICAL PEARLS          -->
+      <!-- =================================================================== -->
+      <section id="hk-pathways" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Tbl 1</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Hong Kong Post-Exposure Care Pathways &amp; Surveillance <span class="font-normal text-slate-500 text-xs">(Para 7, 18–19)</span></h2>
+          </div>
+        </div>
+
+        <!-- Mobile-First List -->
+        <div class="md:hidden print:hidden divide-y divide-slate-100 dark:divide-slate-800 text-xs">
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Hospital Authority AEDs</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-red-100 dark:bg-red-950 text-red-900 dark:text-red-200 border border-red-200 dark:border-red-800 shrink-0">Priority Triage</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Initial 24/7 assessment, baseline bloods, HBIG/HBV vaccine, and immediate ≥5-day HIV PEP starter pack within 72h.</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Therapeutic Prevention Clinic (TPC)</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-ink-900 text-white shrink-0">SPP / CHP</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Department of Health specialist clinic managing documented occupational &amp; non-occupational HBV/HCV/HIV exposures referred by doctors.</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Occupational Health / Staff Clinics</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-amber-100 dark:bg-amber-950 text-amber-900 dark:text-amber-200 border border-amber-200 dark:border-amber-800 shrink-0">Confidential</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Mandatory reporting, root-cause surveillance (DH 2007–24: 93.5% sharps, 58.6% blood, 34.4% saliva) &amp; staff HBV vaccination.</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Hepatology / ID / Social Hygiene</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-emerald-100 dark:bg-emerald-950 text-emerald-900 dark:text-emerald-200 border border-emerald-200 dark:border-emerald-800 shrink-0">Specialist Link</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Early DAA treatment for acute HCV, HIV ART resistance advice, STI screening/treatment, and ongoing HIV PrEP services.</p>
+          </div>
+        </div>
+
+        <!-- Desktop Matrix Table -->
+        <div class="hidden md:block print:block overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse min-w-[600px]">
+            <thead class="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-700 text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <tr>
+                <th class="py-2 px-4 font-semibold w-52">Hong Kong Service Unit</th>
+                <th class="py-2 px-3 font-semibold w-32">Role / Window</th>
+                <th class="py-2 px-4 font-semibold">Operational Responsibility &amp; Linkage</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800 text-[11.5px]">
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Public Hospital AEDs</td>
+                <td class="py-2 px-3 font-mono text-[10.5px] text-red-700 dark:text-red-400">24/7 · ≤72h</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Priority triage, wound/mucosal care, baseline serology, HBIG/HBV vaccine, and immediate <strong>≥5-day HIV PEP starter pack</strong>.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Therapeutic Prevention Clinic (TPC)</td>
+                <td class="py-2 px-3 font-mono text-[10.5px] text-ink-800 dark:text-sky-300">SPP / CHP</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Provides structured follow-up, 28-day PEP completion, toxicity/serology monitoring, counselling &amp; PrEP linkage for doctor-referred exposures.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Occupational Health / Infection Control</td>
+                <td class="py-2 px-3 font-mono text-[10.5px] text-amber-800 dark:text-amber-300">Work Injuries</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Confidential reporting, safety-engineered device audit (DH 2007–24: 520 staff incidents — 93.5% sharps; 58.6% blood; 34.4% saliva) &amp; pre-employment HBV immunity.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Hepatology / ID / STI &amp; PrEP Clinics</td>
+                <td class="py-2 px-3 font-mono text-[10.5px] text-emerald-700 dark:text-emerald-400">Downstream Care</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Prompt <strong>DAA</strong> initiation for acute HCV, complex HIV resistance management, CHB flare surveillance, STI testing, and <strong>HIV PrEP</strong> enrolment.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Collapsible Practical Pearls -->
+        <div class="divide-y divide-slate-200 dark:divide-slate-800 border-t border-slate-200 dark:border-slate-800 text-xs">
+          <details class="group px-4 sm:px-5 py-2.5">
+            <summary class="flex items-center justify-between cursor-pointer font-semibold text-slate-800 dark:text-slate-200">
+              <span>Clinical Nuance: Source on Effective ART with Suppressed HIV Viral Load (Sexual U=U vs Sharps Injury)</span>
+              <svg class="summary-chevron w-3.5 h-3.5 text-slate-400 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <p class="pt-2 pb-1 text-slate-600 dark:text-slate-300 leading-relaxed">
+              For <strong>sexual exposures</strong>, when the HIV-positive source is on effective antiretroviral therapy with a <strong>sustained undetectable viral load (≥6 months)</strong>, sexual transmission risk is effectively zero (U=U) and nPEP is <em>not</em> recommended. For <strong>percutaneous sharps or mucocutaneous blood injuries</strong> from a source with suppressed viral load, transmission risk is extremely low (though direct blood-to-blood evidence is less absolute than sexual U=U) — evaluate case-by-case with the exposed individual (considering depth of injury, needle calibre, and verified viral load recency) and consult an HIV specialist if uncertain.
+            </p>
+          </details>
+          <details class="group px-4 sm:px-5 py-2.5">
+            <summary class="flex items-center justify-between cursor-pointer font-semibold text-slate-800 dark:text-slate-200">
+              <span>HBV Vaccination Nuance: Standard (0, 1, 6m) vs Rapid Schedule &amp; Post-HBIG Antibody Testing</span>
+              <svg class="summary-chevron w-3.5 h-3.5 text-slate-400 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <p class="pt-2 pb-1 text-slate-600 dark:text-slate-300 leading-relaxed">
+              HBIG and the first dose of HBV vaccine may be administered simultaneously at <strong>different anatomical sites</strong> (deltoid IM for vaccine; never gluteal). Standard vaccination is at <strong>0, 1, and 6 months</strong>; where accelerated protection is desired, a rapid schedule (0, 1, 2 months with a <strong>12-month booster</strong> for long-term immunity) can be considered. Always draw baseline bloods <em>before</em> HBIG, and wait at least <strong>1–2 months after the final vaccine dose</strong> (and ~6 months after HBIG) before checking Anti-HBs so passive anti-HBs from HBIG is not misread as active immunity.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 9: TABLE 2 — ESCALATION & SPECIALIST REFERRAL TRIAGE        -->
+      <!-- =================================================================== -->
+      <section id="referrals" class="scroll-mt-16 pb-10">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+          <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-red-700 text-white rounded-xs shrink-0">Tbl 2</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Post-Exposure Escalation &amp; Specialist Referral Triage Matrix <span class="font-normal text-slate-500 text-xs">(SCAS Dec 2025)</span></h2>
+            </div>
+          </div>
+
+          <div class="divide-y divide-slate-200 dark:divide-slate-800 text-xs">
+            <div class="flex flex-col md:flex-row">
+              <div class="md:w-44 shrink-0 px-4 py-2.5 md:py-3 bg-red-50 dark:bg-red-950/50 border-b md:border-b-0 md:border-r border-red-200 dark:border-red-900 flex md:block items-baseline justify-between gap-2">
+                <div class="font-mono text-[10px] font-bold uppercase text-red-700 dark:text-red-400">Priority 1</div>
+                <div class="font-bold text-red-950 dark:text-red-200 md:mt-0.5">Immediate AED (≤72h)</div>
+              </div>
+              <div class="flex-1 px-4 py-3 text-slate-700 dark:text-slate-200">
+                <ul class="grid sm:grid-cols-2 gap-x-6 gap-y-1.5">
+                  <li>• <strong>Substantial HIV Exposure ≤72h:</strong> Immediate priority triage for ≥5-day 3-drug PEP starter pack (preferably within 1–2h)</li>
+                  <li>• <strong>Unprotected HBV Exposure ≤7d:</strong> HBsAg+ or unknown source in non-immune/non-responder needing urgent <strong>HBIG (pref ≤24h)</strong></li>
+                  <li>• <strong>High-Risk Percutaneous Injury:</strong> Deep wound, hollow-bore vascular needle, or visibly blood-contaminated sharp</li>
+                  <li>• <strong>Sexual Assault:</strong> Urgent forensic/medical care, nPEP, HBIG/vac, STI prophylaxis &amp; emergency contraception</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row">
+              <div class="md:w-44 shrink-0 px-4 py-2.5 md:py-3 bg-amber-50 dark:bg-amber-950/40 border-b md:border-b-0 md:border-r border-amber-200 dark:border-amber-900 flex md:block items-baseline justify-between gap-2">
+                <div class="font-mono text-[10px] font-bold uppercase text-amber-700 dark:text-amber-400">Priority 2</div>
+                <div class="font-bold text-amber-950 dark:text-amber-200 md:mt-0.5">TPC / ID / Hepatology</div>
+              </div>
+              <div class="flex-1 px-4 py-3 text-slate-700 dark:text-slate-200">
+                <ul class="grid sm:grid-cols-2 gap-x-6 gap-y-1.5">
+                  <li>• <strong>PEP Continuation &amp; Review:</strong> Refer all starter-pack recipients within 3–5 days to TPC or HA ID clinic to complete 28-day PEP</li>
+                  <li>• <strong>Source HIV Drug Resistance / Special Host:</strong> Known resistant source, CKD (CrCl &lt;60), pregnancy, or major DDIs</li>
+                  <li>• <strong>Acute HCV Detection (6–8w):</strong> Positive HCV RNA or ↑ALT → prompt hepatology/ID referral for early <strong>DAA</strong> cure</li>
+                  <li>• <strong>Underlying CHB on HIV PEP:</strong> HBsAg+ exposed client → hepatology follow-up to guard against post-PEP hepatitis flare</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row">
+              <div class="md:w-44 shrink-0 px-4 py-2.5 md:py-3 bg-emerald-50/50 dark:bg-emerald-950/30 border-b md:border-b-0 md:border-r border-emerald-200 dark:border-emerald-900 flex md:block items-baseline justify-between gap-2">
+                <div class="font-mono text-[10px] font-bold uppercase text-emerald-700 dark:text-emerald-400">Preventive Care</div>
+                <div class="font-bold text-emerald-950 dark:text-emerald-200 md:mt-0.5">PrEP / Occ Health / Primary</div>
+              </div>
+              <div class="flex-1 px-4 py-3 text-slate-700 dark:text-slate-200">
+                Ensure completion of the 3-dose HBV vaccine series &amp; 1–2m post-series Anti-HBs check, confidential workplace reporting/safety review, Social Hygiene Clinic STI screening, and seamless <strong>HIV PrEP</strong> enrolment for ongoing non-occupational risk.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="mt-5 text-[10.5px] text-slate-500 dark:text-slate-400 flex flex-col sm:flex-row justify-between gap-1 px-1">
+          <span>Source: <em>Scientific Committee on AIDS and STI (SCAS), Centre for Health Protection, HKSAR — Recommendations on Post-Exposure Management for HBV, HCV, and HIV Following Exposure to Blood or Other Body Fluids (Dec 2025)</em>.</span>
+          <span>For licensed clinicians — apply independent judgment &amp; local AED/formulary protocols.</span>
+        </footer>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CLIPBOARD FALLBACK (IFRAME-SAFE)
+    // =========================================================================
+    function copyTextFallback(text, btnId) {
+      const btn = document.getElementById(btnId);
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        if (btn) {
+          const orig = btn.textContent;
+          btn.textContent = 'Copied';
+          setTimeout(() => { btn.textContent = orig; }, 1500);
+        }
+      } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    // =========================================================================
+    // TOOL 1A: INTEGRATED HIV & HCV POST-EXPOSURE TRIAGE & REGIMEN SELECTOR
+    // =========================================================================
+    const hivState = {
+      route: 'percut',      // 'percut' | 'mucosal' | 'npep' | 'noninf'
+      hours: 2,             // 1..96
+      source: 'hiv_viremic',// 'hiv_viremic' | 'hiv_supp' | 'unk_high' | 'unk_low'
+      highRiskInjury: false,
+      hcvRisk: false,
+      renal: false,
+      preg: false
+    };
+    let lastHivSummary = '';
+
+    function setHivRoute(val) { hivState.route = val; renderHivCalc(); }
+    function setHivHrs(val) {
+      hivState.hours = Math.max(1, Math.min(96, parseInt(val, 10) || 1));
+      renderHivCalc();
+    }
+    function adjustHivHrs(delta) { setHivHrs(hivState.hours + delta); }
+    function setHivSource(val) { hivState.source = val; renderHivCalc(); }
+    function toggleHivMod(key) { hivState[key] = !hivState[key]; renderHivCalc(); }
+    function resetHivCalc() {
+      hivState.route = 'percut'; hivState.hours = 2; hivState.source = 'hiv_viremic';
+      hivState.highRiskInjury = false; hivState.hcvRisk = false; hivState.renal = false; hivState.preg = false;
+      renderHivCalc();
+    }
+
+    function renderHivCalc() {
+      const routeBox = document.getElementById('hiv-route-btns');
+      const hrsVal = document.getElementById('hiv-hrs-val');
+      const hrsSlider = document.getElementById('hiv-hrs-slider');
+      const hrsHint = document.getElementById('hiv-hrs-hint');
+      const srcBox = document.getElementById('hiv-source-btns');
+      const modBox = document.getElementById('hiv-mod-btns');
+      const outBox = document.getElementById('hiv-output');
+      if (!routeBox || !srcBox || !modBox || !outBox) return;
+
+      const routeOpts = [
+        { id: 'percut', label: 'Percutaneous (Sharp)', sub: 'Needle / blood-stained' },
+        { id: 'mucosal', label: 'Mucosal / Broken Skin', sub: 'Eye / mouth / open cut' },
+        { id: 'npep', label: 'Sexual / Shared Needle', sub: 'Non-occupational nPEP' },
+        { id: 'noninf', label: 'Non-Bloody Saliva/Urine', sub: 'No visible blood' }
+      ];
+      routeBox.innerHTML = routeOpts.map(o => {
+        const act = hivState.route === o.id;
+        return `
+          <button type="button" onclick="setHivRoute('${o.id}')" class="px-2 py-1.5 rounded-xs border text-left transition ${act ? 'bg-ink-900 text-white border-ink-900 dark:bg-sky-700 dark:border-sky-700' : 'bg-slate-50/70 dark:bg-slate-800/50 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">
+            <div class="font-semibold text-[10.5px] leading-tight">${o.label}</div>
+            <div class="font-mono text-[9px] ${act ? 'text-sky-200' : 'text-slate-500 dark:text-slate-400'} mt-0.5">${o.sub}</div>
+          </button>`;
+      }).join('');
+
+      if (hrsVal) hrsVal.textContent = `${hivState.hours}h`;
+      if (hrsSlider) hrsSlider.value = hivState.hours;
+      if (hrsHint) {
+        if (hivState.hours <= 2) {
+          hrsHint.textContent = '1–2h: Optimal window — initiate PEP immediately';
+          hrsHint.className = 'text-[10px] font-mono font-bold text-emerald-700 dark:text-emerald-400';
+        } else if (hivState.hours <= 72) {
+          hrsHint.textContent = '2–72h: Within effective window — start ASAP';
+          hrsHint.className = 'text-[10px] font-mono font-bold text-amber-700 dark:text-amber-400';
+        } else {
+          hrsHint.textContent = '>72h: Outside routine HIV PEP window (consult expert)';
+          hrsHint.className = 'text-[10px] font-mono font-bold text-red-700 dark:text-red-400';
+        }
+      }
+
+      const srcOpts = [
+        { id: 'hiv_viremic', label: 'HIV+ (Viremic / Unk VL)' },
+        { id: 'hiv_supp', label: 'HIV+ (Suppressed VL)' },
+        { id: 'unk_high', label: 'Unknown (High-Risk)' },
+        { id: 'unk_low', label: 'Unknown (Low-Risk / Neg)' }
+      ];
+      srcBox.innerHTML = srcOpts.map(s => {
+        const act = hivState.source === s.id;
+        return `<button type="button" onclick="setHivSource('${s.id}')" class="py-1.5 px-1.5 rounded-xs border text-[10px] font-semibold transition ${act ? 'bg-ink-900 text-white border-ink-900 dark:bg-sky-700 dark:border-sky-700' : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">${s.label}</button>`;
+      }).join('');
+
+      const modOpts = [
+        { id: 'highRiskInjury', label: 'Deep / Hollow / Aggravating' },
+        { id: 'hcvRisk', label: 'Source HCV+ / PWID' },
+        { id: 'renal', label: 'Renal Impairment (CrCl <60)' },
+        { id: 'preg', label: 'Pregnant / Childbearing' }
+      ];
+      modBox.innerHTML = modOpts.map(m => {
+        const act = hivState[m.id];
+        return `<button type="button" onclick="toggleHivMod('${m.id}')" class="px-2 py-1.5 rounded-xs border text-[10px] font-semibold transition text-center ${act ? 'bg-amber-600 text-white border-amber-600' : 'bg-slate-50/70 dark:bg-slate-800/50 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">${act ? '✓ ' : ''}${m.label}</button>`;
+      }).join('');
+
+      // Evaluate HIV PEP & Regimen
+      let regimen = 'TDF/FTC 300/200 mg OD + Dolutegravir (DTG) 50 mg OD (or RAL 400 mg BD) × 28d; BIC/FTC/TAF 50/200/25 mg OD acceptable';
+      if (hivState.renal && hivState.preg) {
+        regimen = 'Renal impairment + Pregnancy: Consult HIV/ID specialist urgently (adjust NRTI backbone e.g. renal-adjusted TAF/FTC or ABC/3TC + DTG/RAL).';
+      } else if (hivState.renal) {
+        regimen = 'Avoid TDF if CrCl <60: Prefer BIC/FTC/TAF (if CrCl ≥30) or specialist renal-adjusted backbone + DTG/RAL × 28d.';
+      } else if (hivState.preg) {
+        regimen = 'Pregnancy-preferred: TDF/FTC 300/200 mg OD + Dolutegravir (DTG) 50 mg OD (or Raltegravir 400 mg BD) × 28d.';
+      }
+
+      let badge = 'HIV PEP NOT INDICATED';
+      let badgeCls = 'bg-emerald-700 text-white';
+      let boxCls = 'bg-emerald-50/60 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800';
+      let headline = 'Negligible HIV transmission risk — HIV PEP is not recommended';
+      let details = 'Provide first aid, reassure, and still assess HBV vaccination status if any skin/mucosal breach occurred.';
+      let alerts = [];
+
+      if (hivState.route === 'noninf') {
+        badge = 'NON-INFECTIOUS FLUID';
+        headline = 'Saliva, urine, faeces, sweat, tears or vomitus without visible blood do NOT transmit HIV/HBV/HCV';
+        details = 'Perform standard washing/wound care and reassure; no HIV PEP or HBIG indicated unless visibly blood-stained.';
+      } else if (hivState.hours > 72) {
+        badge = 'OUTSIDE 72H HIV PEP WINDOW';
+        badgeCls = 'bg-amber-600 text-white';
+        boxCls = 'bg-amber-50/75 dark:bg-amber-950/35 border-amber-300 dark:border-amber-800';
+        headline = 'Presentation >72 hours: Routine HIV PEP is not recommended (delayed initiation ineffective)';
+        details = 'Draw baseline HIV/HBV/HCV bloods, arrange 4–6w / 3m / 6m follow-up, and consult ID specialist only for exceptional high-risk cases. Check HBV HBIG window (up to 7d)!';
+      } else if (hivState.source === 'hiv_viremic' || (hivState.source === 'unk_high' && (hivState.route === 'percut' || hivState.route === 'npep' || hivState.highRiskInjury))) {
+        badge = 'START 3-DRUG HIV PEP NOW';
+        badgeCls = 'bg-red-700 text-white';
+        boxCls = 'bg-red-50/80 dark:bg-red-950/40 border-red-400 dark:border-red-700';
+        headline = `Immediate ≥5-Day Starter Pack (Complete 28d): ${regimen}`;
+        details = 'Draw baseline HIV Ag/Ab, HBsAg, Anti-HBs, Anti-HCV, CBC/RFT/LFT & pregnancy test before first dose; refer to TPC / ID clinic within 3–5 days.';
+      } else if (hivState.source === 'hiv_supp') {
+        if (hivState.route === 'npep') {
+          badge = 'nPEP NOT NEEDED (U=U)';
+          headline = 'Sexual exposure to source on ART with sustained undetectable VL (≥6m): HIV nPEP not recommended';
+          details = 'Verify recent undetectable viral load (<6m) & adherence; still offer STI screening, HBV/HCV check & PrEP discussion if ongoing risk.';
+        } else {
+          badge = 'VERY LOW RISK — CASE-BY-CASE';
+          badgeCls = 'bg-sky-700 text-white';
+          boxCls = 'bg-sky-50/70 dark:bg-sky-950/30 border-sky-300 dark:border-sky-800';
+          headline = 'Sharps/mucosal exposure to suppressed HIV source: Risk extremely low — discuss w/ ID specialist';
+          details = `If deep/vascular injury or uncertain viral suppression, offer starter pack (${regimen}) pending specialist review.`;
+        }
+      } else {
+        // unk_low or unk_high mucosal without aggravating factors
+        if (hivState.highRiskInjury) {
+          badge = 'CONSIDER HIV PEP (CASE-BY-CASE)';
+          badgeCls = 'bg-amber-600 text-white';
+          boxCls = 'bg-amber-50/75 dark:bg-amber-950/35 border-amber-300 dark:border-amber-800';
+          headline = `Aggravating risk factors present — consider starter PEP: ${regimen}`;
+          details = 'Attempt rapid source testing (with consent); stop PEP if source tests HIV-negative outside acute window.';
+        } else {
+          badge = 'HIV PEP GENERALLY NOT NEEDED';
+          headline = 'Low-risk unknown/negative source (HK general HIV <0.1%) — routine HIV PEP not indicated';
+          details = 'Still evaluate HBV immunity (HK CHB 5.6% — use Tool 1B) and complete baseline bloods & reassurance.';
+        }
+      }
+
+      if (hivState.hcvRisk && hivState.route !== 'noninf') {
+        alerts.push('HCV Risk: NO HCV PEP — check baseline Anti-HCV & ALT, then repeat Anti-HCV + HCV RNA + LFT at 6–8 weeks for early DAA referral.');
+      }
+      if (hivState.route === 'npep') {
+        alerts.push('Non-occupational: Screen STIs & consider HIV PrEP transition if ongoing exposure risk.');
+      }
+
+      lastHivSummary = `HK SCAS PEP Triage (${hivState.route}, ${hivState.hours}h, source: ${hivState.source}): ${badge}. ${headline}${alerts.length ? ' ' + alerts.join(' ') : ''}`;
+
+      outBox.className = `p-3 rounded-xs border space-y-1.5 transition-colors ${boxCls}`;
+      outBox.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="px-1.5 py-0.5 rounded-xs font-mono text-[10px] font-bold uppercase ${badgeCls}">${badge}</span>
+          <button id="hiv-copy-btn" type="button" onclick="copyTextFallback(lastHivSummary, 'hiv-copy-btn')"
+            class="no-print px-2 py-0.5 rounded-xs bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono text-[10px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            Copy Note
+          </button>
+        </div>
+        <div class="font-semibold text-[11.5px] text-slate-900 dark:text-white leading-snug">${headline}</div>
+        <p class="text-[10.5px] text-slate-700 dark:text-slate-200 leading-snug">${details}</p>
+        ${alerts.length ? `<div class="pt-1 border-t border-slate-200/70 dark:border-slate-700/70 text-[10px] font-mono text-sky-800 dark:text-sky-300 leading-snug">${alerts.join(' · ')}</div>` : ''}
+      `;
+    }
+
+    // =========================================================================
+    // TOOL 1B: HBV POST-EXPOSURE PROPHYLAXIS (HBIG & VACCINE) CALCULATOR
+    // =========================================================================
+    const hbvState = {
+      source: 'pos',        // 'pos' | 'unk' | 'neg'
+      time: 'le24h',        // 'le24h' | '24h_7d' | 'gt7d'
+      status: 'unvac'       // 'unvac' | 'resp' | 'nonresp1' | 'nonresp2' | 'unk'
+    };
+    let lastHbvSummary = '';
+
+    const hbvStatuses = [
+      { id: 'unvac', label: 'Unvaccinated / Incomplete (<3 doses)', sub: 'No documented full 3-dose HBV vaccine series' },
+      { id: 'resp', label: 'Vaccinated — Known Responder', sub: 'Documented Anti-HBs ≥10 mIU/mL' },
+      { id: 'nonresp1', label: 'Non-Responder (After 1st Series)', sub: 'Anti-HBs <10 after initial 3 doses (41% respond to 2nd)' },
+      { id: 'nonresp2', label: 'Non-Responder (After 2nd Series)', sub: 'Anti-HBs <10 after 2 full vaccine series' },
+      { id: 'unk', label: 'Vaccinated — Response Unknown', sub: 'Completed 3 doses; Anti-HBs never checked' }
+    ];
+
+    function setHbvSrc(val) { hbvState.source = val; renderHbvCalc(); }
+    function setHbvTime(val) { hbvState.time = val; renderHbvCalc(); }
+    function setHbvStatus(val) { hbvState.status = val; renderHbvCalc(); }
+    function resetHbvCalc() {
+      hbvState.source = 'pos'; hbvState.time = 'le24h'; hbvState.status = 'unvac';
+      renderHbvCalc();
+    }
+
+    function renderHbvCalc() {
+      const srcBox = document.getElementById('hbv-src-btns');
+      const timeBox = document.getElementById('hbv-time-btns');
+      const statusBox = document.getElementById('hbv-status-list');
+      const outBox = document.getElementById('hbv-output');
+      if (!srcBox || !timeBox || !statusBox || !outBox) return;
+
+      srcBox.innerHTML = [
+        { id: 'pos', label: 'HBsAg+' },
+        { id: 'unk', label: 'Unknown' },
+        { id: 'neg', label: 'HBsAg−' }
+      ].map(s => {
+        const act = hbvState.source === s.id;
+        return `<button type="button" onclick="setHbvSrc('${s.id}')" class="py-1.5 px-1 rounded-xs border font-mono text-[10px] font-bold transition ${act ? 'bg-ink-900 text-white border-ink-900 dark:bg-sky-700 dark:border-sky-700' : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">${s.label}</button>`;
+      }).join('');
+
+      timeBox.innerHTML = [
+        { id: 'le24h', label: '≤24h' },
+        { id: '24h_7d', label: '1–7d' },
+        { id: 'gt7d', label: '>7d' }
+      ].map(t => {
+        const act = hbvState.time === t.id;
+        return `<button type="button" onclick="setHbvTime('${t.id}')" class="py-1.5 px-1 rounded-xs border font-mono text-[10px] font-bold transition ${act ? 'bg-ink-900 text-white border-ink-900 dark:bg-sky-700 dark:border-sky-700' : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">${t.label}</button>`;
+      }).join('');
+
+      statusBox.innerHTML = hbvStatuses.map(item => {
+        const act = hbvState.status === item.id;
+        return `
+          <button type="button" onclick="setHbvStatus('${item.id}')" class="w-full px-2.5 py-1.5 flex items-center justify-between gap-2 text-left transition ${act ? 'bg-ink-50 dark:bg-sky-950/40' : 'bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/50'}">
+            <div class="min-w-0">
+              <div class="font-semibold text-[11px] ${act ? 'text-ink-900 dark:text-sky-300' : 'text-slate-900 dark:text-white'} leading-snug">${item.label}</div>
+              <div class="text-[9.5px] text-slate-500 dark:text-slate-400 leading-tight">${item.sub}</div>
+            </div>
+            <span class="w-3.5 h-3.5 rounded-full border-2 shrink-0 flex items-center justify-center ${act ? 'border-ink-900 dark:border-sky-400 bg-ink-900 dark:bg-sky-400' : 'border-slate-300 dark:border-slate-600'}">
+              ${act ? '<span class="w-1.5 h-1.5 rounded-full bg-white dark:bg-slate-900"></span>' : ''}
+            </span>
+          </button>`;
+      }).join('');
+
+      const srcPosOrUnk = hbvState.source === 'pos' || hbvState.source === 'unk';
+      const hbigInWindow = hbvState.time !== 'gt7d';
+
+      let badge = 'NO HBV PEP REQUIRED';
+      let badgeCls = 'bg-emerald-700 text-white';
+      let boxCls = 'bg-emerald-50/60 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800';
+      let headline = 'Immune (Anti-HBs ≥10 mIU/mL) — No HBIG or HBV vaccine required';
+      let details = 'Document immunity status and reassure.';
+      let note = '';
+
+      if (hbvState.status === 'resp') {
+        badge = 'IMMUNE — NO HBV PEP';
+        headline = 'Known Vaccine Responder (Anti-HBs ≥10 mIU/mL) — No HBIG or Booster Needed';
+        details = 'Protected by immunologic memory regardless of source HBsAg status.';
+      } else if (!srcPosOrUnk) {
+        if (hbvState.status === 'unvac') {
+          badge = 'START HBV VACCINE (NO HBIG)';
+          badgeCls = 'bg-sky-700 text-white';
+          boxCls = 'bg-sky-50/70 dark:bg-sky-950/30 border-sky-300 dark:border-sky-800';
+          headline = 'Source HBsAg−: No HBIG needed — initiate standard 3-dose HBV vaccine (0, 1, 6m)';
+          details = 'Offers lifelong protection for future exposures; check Anti-HBs 1–2m after 3rd dose.';
+        } else if (hbvState.status === 'nonresp1') {
+          badge = '2ND VACCINE SERIES (NO HBIG)';
+          badgeCls = 'bg-sky-700 text-white';
+          boxCls = 'bg-sky-50/70 dark:bg-sky-950/30 border-sky-300 dark:border-sky-800';
+          headline = 'Source HBsAg−: No HBIG needed — offer 2nd 3-dose HBV vaccine series (~41% respond)';
+          details = 'Retest Anti-HBs 1–2m after completing the second series.';
+        } else {
+          badge = 'NO HBV PEP REQUIRED';
+          headline = 'Source HBsAg−: No HBIG or immediate HBV prophylaxis required';
+          details = hbvState.status === 'unk'
+            ? 'Consider checking Anti-HBs electively to document occupational immunity.'
+            : 'Document persistent non-responder status so HBIG is given promptly for any future HBsAg+ exposure.';
+        }
+      } else {
+        // Source is HBsAg+ or Unknown (manage as HBsAg+ in HK)
+        if (hbvState.status === 'unvac') {
+          badge = hbigInWindow ? 'HBIG ×1 + HBV VACCINE' : 'HBV VACCINE (HBIG >7D)';
+          badgeCls = hbigInWindow ? 'bg-red-700 text-white' : 'bg-amber-600 text-white';
+          boxCls = hbigInWindow ? 'bg-red-50/80 dark:bg-red-950/40 border-red-400 dark:border-red-700' : 'bg-amber-50/75 dark:bg-amber-950/35 border-amber-300 dark:border-amber-800';
+          headline = hbigInWindow
+            ? 'Give HBIG (IM) ASAP + Start 3-Dose HBV Vaccine (0, 1, 6m) at Separate Sites'
+            : 'Exposure >7d: HBIG efficacy uncertain — start HBV Vaccine now & consult specialist';
+          details = 'Draw baseline HBsAg & Anti-HBs BEFORE administering HBIG. Combined HBIG + vaccine provides 85–95% protection.';
+        } else if (hbvState.status === 'nonresp1') {
+          badge = hbigInWindow ? 'HBIG ×1 + 2ND VACCINE SERIES' : '2ND VAC SERIES (SPECIALIST)';
+          badgeCls = 'bg-red-700 text-white';
+          boxCls = 'bg-red-50/80 dark:bg-red-950/40 border-red-400 dark:border-red-700';
+          headline = hbigInWindow
+            ? 'Give HBIG ×1 Now + Start 2nd 3-Dose HBV Vaccine Series (or HBIG ×2 if refusing vac)'
+            : 'Exposure >7d: Initiate 2nd 3-dose vaccine series & consult TPC/specialist';
+          details = 'Check Anti-HBs 1–2m after completing 2nd series (and ≥6m post-HBIG).';
+        } else if (hbvState.status === 'nonresp2') {
+          badge = hbigInWindow ? 'HBIG ×2 (4 WEEKS APART)' : 'SPECIALIST REVIEW (>7D)';
+          badgeCls = 'bg-red-700 text-white';
+          boxCls = 'bg-red-50/80 dark:bg-red-950/40 border-red-400 dark:border-red-700';
+          headline = hbigInWindow
+            ? 'Give HBIG Dose 1 Now + HBIG Dose 2 in 4 Weeks (No Further HBV Vaccine)'
+            : 'Exposure >7d in persistent non-responder: Consult specialist immediately & monitor HBsAg at 6m';
+          details = 'Two doses of HBIG provide 70–75% protection in persistent vaccine non-responders.';
+        } else {
+          // Vaccinated, unknown response
+          badge = 'TEST ANTI-HBS URGENTLY';
+          badgeCls = 'bg-amber-600 text-white';
+          boxCls = 'bg-amber-50/75 dark:bg-amber-950/35 border-amber-300 dark:border-amber-800';
+          headline = 'Check Anti-HBs Now: If ≥10 → No Rx; If <10 → Give HBIG ×1 + Booster / 2nd Series';
+          details = hbigInWindow
+            ? 'If Anti-HBs result will be delayed beyond 24h (or 7d) in a high-risk HBsAg+ exposure, draw blood first and administer HBIG without delay.'
+            : 'Exposure >7d: Check Anti-HBs & HBsAg; give vaccine booster/2nd series if <10.';
+        }
+        note = hbvState.source === 'unk'
+          ? 'Unknown source in HK (5.6% CHB prevalence): Manage as HBsAg-positive per SCAS Flowchart 2.'
+          : 'Draw baseline HBsAg & Anti-HBs BEFORE giving HBIG; inject HBIG & vaccine at different IM sites.';
+      }
+
+      lastHbvSummary = `HK SCAS HBV PEP (Source: ${hbvState.source}, Exposed: ${hbvState.status}, Time: ${hbvState.time}): ${badge}. ${headline} ${details}`;
+
+      outBox.className = `p-3 rounded-xs border space-y-1.5 transition-colors ${boxCls}`;
+      outBox.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="px-1.5 py-0.5 rounded-xs font-mono text-[10px] font-bold uppercase ${badgeCls}">${badge}</span>
+          <button id="hbv-copy-btn" type="button" onclick="copyTextFallback(lastHbvSummary, 'hbv-copy-btn')"
+            class="no-print px-2 py-0.5 rounded-xs bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono text-[10px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            Copy Note
+          </button>
+        </div>
+        <div class="font-semibold text-[11.5px] text-slate-900 dark:text-white leading-snug">${headline}</div>
+        <p class="text-[10.5px] text-slate-700 dark:text-slate-200 leading-snug">${details}</p>
+        ${note ? `<div class="pt-1 border-t border-slate-200/70 dark:border-slate-700/70 text-[10px] font-mono text-ink-800 dark:text-sky-300 leading-snug">${note}</div>` : ''}
+      `;
+    }
+
+    // =========================================================================
+    // DATA-DRIVEN HIV PEP & HBV PROPHYLAXIS REGIMEN MATRIX (TABLE 2)
+    // =========================================================================
+    const drugData = [
+      {
+        name: 'TDF/FTC + Dolutegravir (DTG)',
+        examples: '300/200 mg OD + 50 mg OD × 28 days',
+        tag: 'Preferred HIV PEP',
+        role: '1st-Line INSTI Regimen',
+        target: 'CrCl ≥60 · Safe Preg',
+        note: 'Once-daily, high resistance barrier & excellent tolerability. Separate DTG from Ca²⁺/Fe²⁺/Mg²⁺/Al³⁺ supplements; monitor RFT & check HBsAg before stopping.'
+      },
+      {
+        name: 'TDF/FTC + Raltegravir (RAL)',
+        examples: '300/200 mg OD + 400 mg BD × 28 days',
+        tag: 'Preferred HIV PEP',
+        role: '1st-Line INSTI Regimen',
+        target: 'CrCl ≥60 · Safe Preg',
+        note: 'Minimal CYP450 drug interactions and strong safety profile in pregnancy; twice-daily RAL dosing requires adherence counselling.'
+      },
+      {
+        name: 'BIC/FTC/TAF (Single-Tablet)',
+        examples: '50/200/25 mg PO OD × 28 days',
+        tag: 'Preferred HIV PEP',
+        role: 'Acceptable 1-Pill Option (\'25 Δ)',
+        target: 'CrCl ≥30 · Renal-Sparing',
+        note: 'Complete single-tablet daily regimen with high potency and reduced renal/bone toxicity vs TDF. Separate from polyvalent cations; check HBsAg.'
+      },
+      {
+        name: 'TDF/FTC + Darunavir/ritonavir',
+        examples: '300/200 mg OD + 800/100 mg OD × 28d',
+        tag: 'Alternative ARV',
+        role: 'Alternative Boosted PI',
+        target: 'Take w/ Food · CYP3A4',
+        note: 'Alternative when INSTIs are contraindicated or source has INSTI resistance. Screen carefully for ritonavir CYP3A4 drug interactions and GI upset.'
+      },
+      {
+        name: 'HBIG (Hepatitis B Immunoglobulin)',
+        examples: 'IM Dose per Manufacturer (≤7d, pref ≤24h)',
+        tag: 'HBV Prophylaxis',
+        role: 'Passive HBV Immunity',
+        target: 'Draw Bloods BEFORE Dose',
+        note: 'Provides immediate temporary anti-HBs protection (85–95% when combined with HBV vaccine). Repeat 2nd dose at 4 weeks in persistent vaccine non-responders.'
+      },
+      {
+        name: 'Recombinant HBV Vaccine',
+        examples: '10–20 µg IM Deltoid (0, 1, 6m or rapid 0,1,2,12m)',
+        tag: 'HBV Prophylaxis',
+        role: 'Active Lifelong Immunity',
+        target: 'Separate Site From HBIG',
+        note: 'Administer in deltoid (not gluteal). If HBIG given, 1st vaccine dose can be given concurrently at separate site (or ≤1w pending labs). Check Anti-HBs 1–2m post-series.'
+      }
+    ];
+
+    function renderDrugMatrix() {
+      const tbody = document.getElementById('drug-body');
+      const mobile = document.getElementById('drug-mobile');
+      if (!tbody || !mobile) return;
+
+      const tagCls = tag => {
+        if (tag.includes('Preferred')) return 'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-200 dark:border-emerald-900 text-emerald-700 dark:text-emerald-300';
+        if (tag.includes('Alternative')) return 'bg-sky-50 dark:bg-sky-950/60 border-sky-200 dark:border-sky-900 text-sky-800 dark:text-sky-300';
+        return 'bg-amber-50 dark:bg-amber-950/60 border-amber-200 dark:border-amber-900 text-amber-800 dark:text-amber-300';
+      };
+
+      tbody.innerHTML = drugData.map(item => `
+        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+          <td class="py-2.5 px-4 align-top">
+            <div class="font-semibold text-slate-900 dark:text-white leading-tight">${item.name}</div>
+            <div class="text-[10px] font-mono text-slate-500 dark:text-slate-400 mt-0.5">${item.examples}</div>
+            <span class="inline-block mt-1 px-1.5 py-0.5 rounded-xs border font-mono text-[9.5px] font-semibold ${tagCls(item.tag)}">${item.tag}</span>
+          </td>
+          <td class="py-2.5 px-3 font-semibold text-slate-800 dark:text-slate-200 align-top">${item.role}</td>
+          <td class="py-2.5 px-3 font-mono text-[10.5px] text-ink-800 dark:text-sky-300 align-top">${item.target}</td>
+          <td class="py-2.5 px-3 text-[11px] text-slate-600 dark:text-slate-300 leading-snug align-top">${item.note}</td>
+        </tr>
+      `).join('');
+
+      mobile.innerHTML = drugData.map(item => `
+        <div class="px-4 py-3 space-y-1.5 text-xs num">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="font-semibold text-slate-900 dark:text-white leading-tight">${item.name}</div>
+              <div class="text-[10px] font-mono text-slate-500 dark:text-slate-400">${item.examples}</div>
+            </div>
+            <span class="px-1.5 py-0.5 rounded-xs border font-mono text-[9.5px] font-semibold shrink-0 ${tagCls(item.tag)}">${item.tag}</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5 font-mono text-[10px]">
+            <span class="px-1.5 py-0.5 rounded-xs bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200"><strong>Role:</strong> ${item.role}</span>
+            <span class="px-1.5 py-0.5 rounded-xs bg-sky-50 dark:bg-sky-950/50 text-sky-800 dark:text-sky-300"><strong>Gate:</strong> ${item.target}</span>
+          </div>
+          <p class="text-[10.5px] text-slate-600 dark:text-slate-300 leading-snug">${item.note}</p>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // PATHWAY HIGHLIGHTING, QUICK SEARCH, MODAL, THEME, MOBILE NAV & SCROLLSPY
+    // =========================================================================
+    const searchIndex = [
+      { title: 'Core SCAS Rules & Dec 2025 Shifts', tag: 'Overview', anchor: '#overview', kw: 'scas chp 2025 72h 1-2h 28 days dtg ral bic taf hbig anti-hbs 10 daa first aid soap water' },
+      { title: 'Fig 1: Time Windows, Viral Risks & Fluid Rules', tag: 'Risk', anchor: '#risk-stratification', kw: 'window 2h 72h 24h 7d hbv 18 30 37 62 hcv 0.2 hiv 0.3 0.1 saliva urine csf blood hollow deep' },
+      { title: 'Tool 1A & 1B: HIV/HCV Triage & HBV PEP Calculators', tag: 'Tools', anchor: '#calculators', kw: 'calculator tool 1a 1b hiv pep hours renal pregnancy hbig vaccine responder non-responder' },
+      { title: 'Fig 2: Integrated Post-Exposure Flowchart', tag: 'Workflow', anchor: '#algorithm', kw: 'flowchart first aid baseline bloods hbig hcv rna 6-8w hiv pep starter pack chb flare' },
+      { title: 'Fig 3: HIV PEP & HBV Regimen Matrix (Table 2)', tag: 'Regimens', anchor: '#pharmacology', kw: 'tdf ftc dolutegravir dtg raltegravir ral bictegravir bic taf darunavir drv ritonavir hbig vaccine ddi' },
+      { title: 'Fig 4A & 4B: Follow-Up Lab Schedule & HBV Table', tag: 'Follow-Up', anchor: '#followup-schedule', kw: 'baseline 2 weeks 4-6 weeks 6-8 weeks 3 months 6 months 12 months hcv rna anti-hbs 41%' },
+      { title: 'Fig 5: nPEP, Acute HCV DAAs & PrEP Transition', tag: 'Dec 2025 Δ', anchor: '#special-scenarios', kw: 'npep non-occupational sexual idu u=u undetectable acute hcv daa prep transition condom donation' },
+      { title: 'Table 1: Hong Kong Pathways & Surveillance', tag: 'HK Care', anchor: '#hk-pathways', kw: 'aed therapeutic prevention clinic tpc spp occupational health 520 sharps rapid schedule 0 1 2 12' },
+      { title: 'Table 2: Escalation & Specialist Referral Triage', tag: 'Referrals', anchor: '#referrals', kw: 'referral aed priority triage 72h sexual assault id hepatology resistance chb flare prep' }
+    ];
+
+    function highlightPath(path) {
+      document.querySelectorAll('.path-tab').forEach(btn => {
+        const active = btn.dataset.path === path;
+        btn.classList.toggle('bg-ink-900', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('border-ink-900', active);
+        btn.classList.toggle('font-medium', active);
+        btn.classList.toggle('border-slate-300', !active);
+        btn.classList.toggle('dark:border-slate-700', !active);
+        btn.classList.toggle('text-slate-600', !active);
+        btn.classList.toggle('dark:text-slate-300', !active);
+        btn.classList.toggle('hover:bg-slate-100', !active);
+        btn.classList.toggle('dark:hover:bg-slate-800', !active);
+      });
+
+      document.querySelectorAll('.algo-branch').forEach(card => {
+        const match = path === 'all' || card.id === `branch-${path}`;
+        card.classList.toggle('opacity-25', !match);
+        card.classList.toggle('ring-2', path !== 'all' && match);
+        card.classList.toggle('ring-ink-900', path !== 'all' && match);
+        card.classList.toggle('dark:ring-sky-400', path !== 'all' && match);
+      });
+    }
+
+    function bindSearchInput(inputId, boxId, isMobile) {
+      const input = document.getElementById(inputId);
+      const box = document.getElementById(boxId);
+      if (!input || !box) return;
+
+      input.addEventListener('input', () => {
+        const q = input.value.trim().toLowerCase();
+        if (!q) { box.classList.add('hidden'); return; }
+        const matches = searchIndex.filter(i =>
+          i.title.toLowerCase().includes(q) || i.tag.toLowerCase().includes(q) || i.kw.includes(q)
+        );
+        box.innerHTML = matches.length
+          ? matches.map(m => `
+              <a href="${m.anchor}" onclick="clearAllSearches()" class="flex items-center justify-between px-3 py-2.5 sm:py-2 text-xs hover:bg-slate-50 dark:hover:bg-slate-800 border-b border-slate-100 dark:border-slate-800 last:border-0">
+                <span class="font-medium text-slate-800 dark:text-slate-100">${m.title}</span>
+                <span class="font-mono text-[10px] text-slate-500 ml-2 shrink-0">${m.tag}</span>
+              </a>`).join('')
+          : `<div class="p-3 text-xs text-slate-500">No matches for "${q}"</div>`;
+        box.classList.remove('hidden');
+      });
+
+      document.addEventListener('click', e => {
+        if (!input.contains(e.target) && !box.contains(e.target) && !(isMobile && e.target.closest('[aria-label="Toggle search"]'))) {
+          box.classList.add('hidden');
+        }
+      });
+    }
+
+    function clearAllSearches() {
+      ['search-results', 'search-results-mobile'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
+      });
+      ['quick-search', 'quick-search-mobile'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      const mobileBar = document.getElementById('mobile-search-bar');
+      if (mobileBar) mobileBar.classList.add('hidden');
+    }
+
+    function toggleMobileSearch() {
+      const bar = document.getElementById('mobile-search-bar');
+      const input = document.getElementById('quick-search-mobile');
+      if (!bar) return;
+      if (bar.classList.contains('hidden')) {
+        bar.classList.remove('hidden');
+        if (input) setTimeout(() => input.focus(), 50);
+      } else {
+        bar.classList.add('hidden');
+        const res = document.getElementById('search-results-mobile');
+        if (res) res.classList.add('hidden');
+      }
+    }
+
+    function initQuickSearch() {
+      bindSearchInput('quick-search', 'search-results', false);
+      bindSearchInput('quick-search-mobile', 'search-results-mobile', true);
+
+      document.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement.tagName !== 'INPUT') {
+          e.preventDefault();
+          if (window.innerWidth < 768) {
+            toggleMobileSearch();
+          } else {
+            const el = document.getElementById('quick-search');
+            if (el) el.focus();
+          }
+        }
+        if (e.key === 'Escape') {
+          clearAllSearches();
+          closeEvidenceModal();
+        }
+      });
+    }
+
+    function openEvidenceModal() {
+      const m = document.getElementById('evidence-modal');
+      if (!m) return;
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeEvidenceModal() {
+      const m = document.getElementById('evidence-modal');
+      if (!m) return;
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('hk-scas-pep-theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light'); } catch (e) {}
+    }
+    function initTheme() {
+      try {
+        const s = localStorage.getItem('hk-scas-pep-theme');
+        if (s === 'dark') document.documentElement.classList.add('dark');
+      } catch (e) {}
+    }
+
+    function toggleMobileNav() {
+      const n = document.getElementById('sidebar-nav');
+      const b = document.getElementById('mobile-backdrop');
+      if (!n || !b) return;
+      if (n.classList.contains('-translate-x-full')) {
+        n.classList.remove('-translate-x-full'); b.classList.remove('hidden');
+      } else { closeMobileNav(); }
+    }
+    function closeMobileNav() {
+      const n = document.getElementById('sidebar-nav');
+      const b = document.getElementById('mobile-backdrop');
+      if (n) n.classList.add('-translate-x-full');
+      if (b) b.classList.add('hidden');
+    }
+
+    function initScrollSpy() {
+      const sections = document.querySelectorAll('main section[id]');
+      const links = document.querySelectorAll('.toc-link');
+      if (!sections.length || !('IntersectionObserver' in window)) return;
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            const id = e.target.getAttribute('id');
+            links.forEach(l => {
+              const active = l.getAttribute('href') === `#${id}`;
+              l.classList.toggle('border-ink-900', active);
+              l.classList.toggle('dark:border-sky-400', active);
+              l.classList.toggle('text-ink-900', active);
+              l.classList.toggle('dark:text-white', active);
+              l.classList.toggle('font-semibold', active);
+              l.classList.toggle('border-transparent', !active);
+            });
+          }
+        });
+      }, { rootMargin: '-15% 0px -70% 0px' });
+      sections.forEach(s => obs.observe(s));
+    }
+
+    function initApp() {
+      try { initTheme(); } catch (e) {}
+      try { renderHivCalc(); } catch (e) {}
+      try { renderHbvCalc(); } catch (e) {}
+      try { renderDrugMatrix(); } catch (e) {}
+      try { initQuickSearch(); } catch (e) {}
+      try { initScrollSpy(); } catch (e) {}
+    }
+
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,1580 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Type 2 Diabetes Mellitus (Adults) — HK Primary Care Clinical Reference</title>
+  <!-- Crisp editorial clinical typography: Inter + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            ink: {
+              900: '#0f2942',
+              800: '#163a5c',
+              700: '#1e4e79',
+              50:  '#f0f4f8',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Tabular numerals for clinical precision */
+    body { font-feature-settings: "cv02", "cv03", "cv04", "cv11"; }
+    .num { font-variant-numeric: tabular-nums; }
+
+    /* Minimal hairline scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.45); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.7); }
+
+    /* Subtle hatch pattern for "caution / transitional" clinical chart bands */
+    .bg-hatch-amber {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(217, 119, 6, 0.14),
+        rgba(217, 119, 6, 0.14) 4px,
+        rgba(245, 158, 11, 0.04) 4px,
+        rgba(245, 158, 11, 0.04) 8px
+      );
+    }
+    .dark .bg-hatch-amber {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(245, 158, 11, 0.22),
+        rgba(245, 158, 11, 0.22) 4px,
+        rgba(245, 158, 11, 0.07) 4px,
+        rgba(245, 158, 11, 0.07) 8px
+      );
+    }
+
+    /* Clean details accordion chevron */
+    details > summary { list-style: none; }
+    details > summary::-webkit-details-marker { display: none; }
+    details[open] .summary-chevron { transform: rotate(90deg); }
+
+    /* Publication-grade print styling (A4 clinic reference sheet) */
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; color: #0f172a !important; font-size: 10px !important; }
+      main { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
+      section { break-inside: avoid; page-break-inside: avoid; margin-bottom: 14px !important; }
+      details { display: block !important; }
+      .border { border-color: #cbd5e1 !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-[#0b1120] dark:text-slate-100 font-sans antialiased">
+
+  <!-- EVIDENCE GRADING REFERENCE MODAL -->
+  <div id="evidence-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/50 p-4" role="dialog" aria-modal="true" aria-labelledby="ev-title">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-md border border-slate-300 dark:border-slate-700 shadow-lg overflow-hidden">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/70">
+        <h3 id="ev-title" class="text-sm font-semibold text-slate-900 dark:text-white">Evidence Grading Key (HK RF / SIGN-Adapted)</h3>
+        <button onclick="closeEvidenceModal()" class="p-1 rounded text-slate-500 hover:text-slate-900 dark:hover:text-white" aria-label="Close">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-4 divide-y divide-slate-100 dark:divide-slate-800 text-xs">
+        <div class="pb-3 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[11px] font-semibold bg-emerald-50 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800 rounded shrink-0">Gr A</span>
+          <p class="text-slate-700 dark:text-slate-300">Level 1++ meta-analysis, systematic review, or RCT directly applicable, or consistent body of Level 1+ evidence.</p>
+        </div>
+        <div class="py-3 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[11px] font-semibold bg-sky-50 dark:bg-sky-950 text-sky-800 dark:text-sky-300 border border-sky-300 dark:border-sky-800 rounded shrink-0">Gr B</span>
+          <p class="text-slate-700 dark:text-slate-300">Consistent Level 2++ studies directly applicable, or extrapolated evidence from Level 1++ / 1+ studies.</p>
+        </div>
+        <div class="py-3 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[11px] font-semibold bg-amber-50 dark:bg-amber-950 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-800 rounded shrink-0">Gr C/D</span>
+          <p class="text-slate-700 dark:text-slate-300">Well-conducted observational studies (Level 2+), case series (Level 3), or expert opinion (Level 4).</p>
+        </div>
+        <div class="pt-3 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-600 rounded shrink-0">GPP</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>Good Practice Point:</strong> Recommended best practice based on clinical experience of the Task Force.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ULTRA-CLEAN STICKY HEADER (DYNAMED EDITORIAL BAR) -->
+  <header class="no-print sticky top-0 z-40 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-[1440px] mx-auto px-4 h-12 flex items-center justify-between gap-4">
+      <!-- Left: Mobile Drawer Button + Clinical Title -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <button onclick="toggleMobileNav()" class="lg:hidden p-1.5 -ml-1.5 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Contents">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="inline-block w-2 h-5 bg-ink-900 dark:bg-sky-400 rounded-xs shrink-0"></span>
+          <span class="font-semibold text-sm text-ink-900 dark:text-white tracking-tight truncate">HK Primary Care Clinical Reference</span>
+          <span class="hidden sm:inline text-slate-300 dark:text-slate-700">|</span>
+          <span class="hidden sm:inline text-xs text-slate-500 dark:text-slate-400 truncate">Type 2 Diabetes (RF 2023 Rev.)</span>
+        </div>
+      </div>
+
+      <!-- Center: Minimal Jump Search -->
+      <div class="flex-1 max-w-sm hidden md:block relative">
+        <div class="relative">
+          <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <input id="quick-search" type="text" placeholder="Jump to chart, drug, eGFR cutoff...  (/)" class="w-full pl-8 pr-8 py-1 text-xs rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-ink-700 focus:bg-white dark:focus:bg-slate-900 transition" />
+        </div>
+        <div id="search-results" class="hidden absolute left-0 right-0 mt-1 bg-white dark:bg-slate-900 rounded border border-slate-300 dark:border-slate-700 shadow-lg max-h-72 overflow-y-auto z-50"></div>
+      </div>
+
+      <!-- Right: Concise Utility Actions -->
+      <div class="flex items-center gap-1 shrink-0">
+        <button onclick="toggleMobileSearch()" class="md:hidden p-1.5 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="Search" aria-label="Toggle search">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </button>
+        <button onclick="openEvidenceModal()" class="px-2 py-1 sm:px-2.5 text-[11px] sm:text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded transition"><span class="hidden sm:inline">Evidence </span>Key</button>
+        <button onclick="window.print()" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded transition" title="Print A4 Sheet">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+          Print
+        </button>
+        <button onclick="toggleTheme()" class="p-1.5 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="Toggle theme" aria-label="Toggle dark mode">
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          <svg class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Mobile Jump Search Bar -->
+    <div id="mobile-search-bar" class="hidden md:hidden px-3 py-2 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 relative">
+      <div class="relative">
+        <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        <input id="quick-search-mobile" type="text" placeholder="Jump to chart, drug, eGFR cutoff..." class="w-full pl-8 pr-8 py-1.5 text-xs rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-ink-700" />
+        <button onclick="toggleMobileSearch()" class="p-1 absolute right-1.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 dark:hover:text-white" aria-label="Close search">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="search-results-mobile" class="hidden absolute left-3 right-3 mt-1 bg-white dark:bg-slate-900 rounded border border-slate-300 dark:border-slate-700 shadow-lg max-h-64 overflow-y-auto z-50"></div>
+    </div>
+  </header>
+
+  <!-- Mobile Backdrop -->
+  <div id="mobile-backdrop" onclick="toggleMobileNav()" class="no-print fixed inset-0 bg-slate-950/40 z-40 hidden lg:hidden"></div>
+
+  <!-- MAIN EDITORIAL LAYOUT -->
+  <div class="max-w-[1440px] mx-auto flex items-start">
+
+    <!-- LEFT STICKY CONTENTS RAIL (DYNAMED STYLE) -->
+    <aside id="sidebar-nav" class="no-print fixed lg:sticky top-0 lg:top-12 left-0 z-50 lg:z-30 h-screen lg:h-[calc(100vh-3rem)] w-60 shrink-0 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 transform -translate-x-full lg:translate-x-0 transition-transform duration-150 flex flex-col">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-slate-800 lg:hidden">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Contents</span>
+        <button onclick="closeMobileNav()" class="p-1 text-slate-500 hover:text-slate-900 dark:hover:text-white">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <nav class="flex-1 overflow-y-auto py-4 px-2 space-y-0.5 text-[12.5px]" aria-label="Contents">
+        <div class="px-3 pb-2 text-[10px] font-semibold uppercase tracking-widest text-slate-400">On This Page</div>
+        <a href="#targets" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Targets &amp; Key Actions</a>
+        <a href="#diagnosis-chart" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Diagnostic Spectrum Chart</a>
+        <a href="#hba1c-chart" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">HbA1c Target Continuum</a>
+        <a href="#algorithm" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Pharmacotherapy Flowchart</a>
+        <a href="#drug-profile-chart" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Drug Efficacy &amp; Weight Chart</a>
+        <a href="#renal-dosing-chart" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">eGFR Dosing Safety Chart</a>
+        <a href="#bp-lipids" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">BP &amp; Lipid Targets Chart</a>
+        <a href="#dkd-heatmap" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">DKD Heat Map (eGFR × ACR)</a>
+        <a href="#surveillance" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Surveillance Schedule</a>
+        <a href="#referrals" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Referral Triage Matrix</a>
+
+        <!-- Compact Module Key -->
+        <div class="mt-6 pt-4 mx-3 border-t border-slate-200 dark:border-slate-800">
+          <div class="text-[10px] font-semibold uppercase tracking-widest text-slate-400 mb-2">Source Modules</div>
+          <div class="grid grid-cols-2 gap-y-1 text-[10.5px] font-mono text-slate-500 dark:text-slate-400">
+            <span>M1 Life course</span><span>M7 Drug Rx</span>
+            <span>M2 Prediabetes</span><span>M8 DM+HTN</span>
+            <span>M3 Early ID</span><span>M9 Lipids</span>
+            <span>M4 Diet</span><span>M10 DKD</span>
+            <span>M5 Exercise</span><span>M11 Eye</span>
+            <span>M6 Glucose Mon</span><span>M12 Foot</span>
+          </div>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- MAIN CLINICAL DOCUMENT COLUMN -->
+    <main class="flex-1 min-w-0 max-w-5xl px-3 sm:px-7 lg:px-10 py-4 sm:py-6 space-y-5 sm:space-y-8">
+
+      <!-- =================================================================== -->
+      <!-- SECTION 1: TOPIC HEADER + APPENDIX 1 TARGETS STRIP                  -->
+      <!-- =================================================================== -->
+      <section id="targets" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <!-- Editorial Header -->
+        <div class="px-4 sm:px-5 py-3.5 sm:py-4 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <div class="text-[10.5px] sm:text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">Health Bureau / Primary Healthcare Commission, HKSAR · Revised Ed. 2023</div>
+            <h1 class="text-lg sm:text-2xl font-bold text-ink-900 dark:text-white tracking-tight mt-0.5 leading-snug">Type 2 Diabetes Mellitus in Adults — Management Guide</h1>
+          </div>
+          <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400 shrink-0">Core Doc + Modules 1–12</span>
+        </div>
+
+        <!-- Mobile-First Appendix 1 Targets Grid (Zero horizontal scroll) -->
+        <div class="md:hidden print:hidden grid grid-cols-2 text-xs num border-b border-slate-200 dark:border-slate-800 bg-slate-200/70 dark:bg-slate-800 gap-px">
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">HbA1c</div>
+            <div class="font-mono font-bold text-sm text-ink-900 dark:text-sky-300 mt-0.5">&lt; 7.0% <span class="text-[10px] font-normal text-emerald-700 dark:text-emerald-400">[A]</span></div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Blood Pressure</div>
+            <div class="font-mono font-bold text-sm text-ink-900 dark:text-sky-300 mt-0.5">&lt; 130/80 <span class="text-[10px] font-normal text-emerald-700 dark:text-emerald-400">[A]</span></div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">LDL-C</div>
+            <div class="font-mono font-bold text-sm text-ink-900 dark:text-sky-300 mt-0.5">&lt; 2.6 <span class="text-[10px] font-normal text-slate-500">(&lt;1.8 CHD)</span></div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">FPG / 2hPP</div>
+            <div class="font-mono font-semibold text-xs text-slate-800 dark:text-slate-200 mt-1">4–7 / 5–10 <span class="text-[10px] text-slate-400">mM</span></div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">TG / HDL-C</div>
+            <div class="font-mono font-semibold text-xs text-slate-800 dark:text-slate-200 mt-1">&lt;1.7 / &gt;1.0M, &gt;1.3F</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">BMI (Chinese)</div>
+            <div class="font-mono font-semibold text-xs text-slate-800 dark:text-slate-200 mt-1">&lt; 23.0 <span class="text-[10px] text-slate-400">kg/m²</span></div>
+          </div>
+          <div class="col-span-2 bg-white dark:bg-slate-900 px-3 py-2 flex items-center justify-between">
+            <span class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Waist Circumference (App. 1)</span>
+            <span class="font-mono font-semibold text-xs text-slate-800 dark:text-slate-200">&lt; 90M / &lt; 80F <span class="text-[10px] text-slate-400">cm</span></span>
+          </div>
+        </div>
+
+        <!-- Desktop Appendix 1 Standard Targets Table (Ultra-dense, tabular) -->
+        <div class="hidden md:block print:block overflow-x-auto border-b border-slate-200 dark:border-slate-800">
+          <table class="w-full text-xs text-left border-collapse num">
+            <thead class="bg-slate-50 dark:bg-slate-800/70 text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-700">
+              <tr>
+                <th class="py-2 px-4 font-semibold">Parameter (App. 1)</th>
+                <th class="py-2 px-3 font-semibold">HbA1c</th>
+                <th class="py-2 px-3 font-semibold">FPG / 2hPP</th>
+                <th class="py-2 px-3 font-semibold">Blood Pressure</th>
+                <th class="py-2 px-3 font-semibold">LDL-C</th>
+                <th class="py-2 px-3 font-semibold">TG / HDL-C</th>
+                <th class="py-2 px-3 font-semibold">BMI (Chinese)</th>
+                <th class="py-2 px-4 font-semibold">Waist Circ.</th>
+              </tr>
+            </thead>
+            <tbody class="divide-x divide-slate-100 dark:divide-slate-800 font-mono">
+              <tr class="bg-white dark:bg-slate-900">
+                <td class="py-2.5 px-4 font-sans font-semibold text-slate-600 dark:text-slate-300">Target Value</td>
+                <td class="py-2.5 px-3 font-bold text-ink-900 dark:text-sky-300">&lt; 7.0% <span class="font-normal text-[10px] text-emerald-700 dark:text-emerald-400">[A]</span></td>
+                <td class="py-2.5 px-3 text-slate-800 dark:text-slate-200">4–7 / 5–10 <span class="text-[10px] text-slate-400">mM</span></td>
+                <td class="py-2.5 px-3 font-bold text-ink-900 dark:text-sky-300">&lt; 130/80 <span class="font-normal text-[10px] text-emerald-700 dark:text-emerald-400">[A]</span></td>
+                <td class="py-2.5 px-3 font-bold text-ink-900 dark:text-sky-300">&lt; 2.6 <span class="font-normal text-[10px] text-slate-500">(&lt;1.8 CHD)</span></td>
+                <td class="py-2.5 px-3 text-slate-800 dark:text-slate-200">&lt;1.7 / &gt;1.0M, &gt;1.3F</td>
+                <td class="py-2.5 px-3 text-slate-800 dark:text-slate-200">&lt; 23.0 <span class="text-[10px] text-slate-400">kg/m²</span></td>
+                <td class="py-2.5 px-4 text-slate-800 dark:text-slate-200">&lt;90M / &lt;80F <span class="text-[10px] text-slate-400">cm</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Bottom-Line Clinical Summary (4 concise rows) -->
+        <div class="px-4 sm:px-5 py-3.5 grid sm:grid-cols-2 gap-x-8 gap-y-2 text-[12.5px] text-slate-700 dark:text-slate-300">
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-emerald-700 dark:text-emerald-400 mt-0.5 shrink-0">[Gr A]</span>
+            <span><strong>Multifactorial RAMP-DM Care:</strong> Manage glucose, BP, lipids, obesity, albuminuria &amp; smoking concurrently.</span>
+          </div>
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-emerald-700 dark:text-emerald-400 mt-0.5 shrink-0">[Gr A]</span>
+            <span><strong>Lifestyle Core:</strong> Balanced carb intake, ≥150 min/wk aerobic + 2×/wk resistance exercise, 5–10% wt loss, quit smoking.</span>
+          </div>
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-emerald-700 dark:text-emerald-400 mt-0.5 shrink-0">[Gr A]</span>
+            <span><strong>1st-Line Rx:</strong> Metformin (if eGFR ≥30). Add <strong>SGLT2i / GLP-1 RA</strong> early for ASCVD, HF, or DKD independent of HbA1c.</span>
+          </div>
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-red-700 dark:text-red-400 mt-0.5 shrink-0">[Tbl 1]</span>
+            <span><strong>A&amp;E Red Flag:</strong> BG <strong>≥ 25.0 mmol/L</strong>, acutely ill, DKA/HHS, or uncontrolled hyperglycaemia in pregnancy.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 2: CHART 1 — GLYCAEMIC DIAGNOSTIC SPECTRUM (M2–M3)          -->
+      <!-- =================================================================== -->
+      <section id="diagnosis-chart" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 1</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Glycaemic Diagnostic Thresholds Spectrum <span class="font-normal text-slate-500 text-xs">(M2–3 · WHO &amp; ADA)</span></h2>
+          </div>
+          <span class="text-[10.5px] sm:text-[11px] font-mono text-slate-500">Retest: Normal q3y · Prediabetes q1y</span>
+        </div>
+
+        <div class="p-4 sm:p-5">
+          <!-- Crisp Legend -->
+          <div class="flex flex-wrap items-center gap-x-3.5 gap-y-1.5 text-[10.5px] sm:text-[11px] mb-4 text-slate-600 dark:text-slate-300">
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-2.5 bg-emerald-600/85 rounded-xs inline-block"></span>Normal</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-2.5 bg-hatch-amber border border-amber-500 rounded-xs inline-block"></span>ADA-only IFG (5.6–6.0)</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-2.5 bg-amber-500/85 rounded-xs inline-block"></span>Prediabetes</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-2.5 bg-red-700/90 rounded-xs inline-block"></span>Diabetes</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 bg-red-950 rounded-full inline-block"></span>A&amp;E Urgent (≥25.0 mM)</span>
+          </div>
+
+          <!-- Responsive Stacked-on-Mobile Spectrum Bars (Fits 100% phone width) -->
+          <div class="space-y-4 sm:space-y-5 text-xs num">
+            <!-- Bar 1: FPG -->
+            <div class="flex flex-col sm:grid sm:grid-cols-12 gap-1 sm:gap-3 sm:items-center">
+              <div class="sm:col-span-3 flex items-baseline justify-between sm:block gap-2">
+                <div>
+                  <div class="font-semibold text-slate-900 dark:text-white leading-tight">Fasting Plasma Glucose</div>
+                  <div class="text-[10px] sm:text-[10.5px] text-slate-500 font-mono">mmol/L (≥8h fast)</div>
+                </div>
+                <span class="sm:hidden font-mono text-[9.5px] font-bold px-1.5 py-0.5 rounded-xs bg-red-100 dark:bg-red-950/70 text-red-800 dark:text-red-300 border border-red-200 dark:border-red-900 shrink-0">≥25.0 → A&amp;E</span>
+              </div>
+              <div class="sm:col-span-9">
+                <div class="relative h-7 flex rounded-xs overflow-hidden border border-slate-300 dark:border-slate-700">
+                  <!-- Range 4.0 to 10.0 = 6 units total. 5.6 is 26.7%, 6.1 is 35%, 7.0 is 50%, 10.0 is 100% -->
+                  <div class="h-full bg-emerald-600/85 text-white flex items-center justify-center font-mono text-[10px] sm:text-[10.5px] font-semibold" style="width: 26.7%">&lt;5.6</div>
+                  <div class="h-full bg-hatch-amber border-l border-amber-600/60 text-amber-900 dark:text-amber-200 flex items-center justify-center font-mono text-[10px] font-semibold" style="width: 8.3%" title="WHO normal; ADA Impaired Fasting Glucose"><span class="hidden sm:inline">5.6</span></div>
+                  <div class="h-full bg-amber-500/85 border-l border-amber-700/50 text-white flex items-center justify-center font-mono text-[9px] sm:text-[10px] font-semibold" style="width: 15%"><span class="hidden sm:inline">6.1–6.9</span><span class="sm:hidden">IFG</span></div>
+                  <div class="h-full bg-red-700/90 border-l-2 border-white text-white flex items-center justify-center sm:justify-between px-2 sm:px-3 font-mono text-[10px] sm:text-[10.5px] font-semibold" style="width: 50%">
+                    <span>≥ 7.0 (DM)</span>
+                    <span class="hidden sm:inline text-[10px] opacity-90">••• ≥ 25.0 → A&amp;E</span>
+                  </div>
+                </div>
+                <div class="relative h-4 mt-0.5 text-[9.5px] sm:text-[10px] font-mono text-slate-500">
+                  <span class="absolute left-0">4.0</span>
+                  <span class="hidden sm:inline absolute -translate-x-1/2" style="left: 26.7%">5.6</span>
+                  <span class="absolute -translate-x-1/2" style="left: 35%">6.1</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-red-700 dark:text-red-400" style="left: 50%">7.0</span>
+                  <span class="absolute right-0">10.0+</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bar 2: 2-hr 75g OGTT -->
+            <div class="flex flex-col sm:grid sm:grid-cols-12 gap-1 sm:gap-3 sm:items-center">
+              <div class="sm:col-span-3">
+                <div class="font-semibold text-slate-900 dark:text-white leading-tight">2-hr 75g OGTT</div>
+                <div class="text-[10px] sm:text-[10.5px] text-slate-500 font-mono">mmol/L (post-load)</div>
+              </div>
+              <div class="sm:col-span-9">
+                <div class="relative h-7 flex rounded-xs overflow-hidden border border-slate-300 dark:border-slate-700">
+                  <!-- Range 4.0 to 14.0 = 10 units total. 7.8 is 38%, 11.1 is 71%, 14.0 is 100% -->
+                  <div class="h-full bg-emerald-600/85 text-white flex items-center justify-center font-mono text-[10px] sm:text-[10.5px] font-semibold" style="width: 38%">&lt; 7.8 <span class="hidden sm:inline ml-1">(Normal)</span></div>
+                  <div class="h-full bg-amber-500/85 border-l border-amber-700/50 text-white flex items-center justify-center font-mono text-[10px] font-semibold" style="width: 33%">7.8–11.0 <span class="hidden sm:inline ml-1">(IGT)</span></div>
+                  <div class="h-full bg-red-700/90 border-l-2 border-white text-white flex items-center justify-center font-mono text-[10px] sm:text-[10.5px] font-semibold" style="width: 29%">≥ 11.1 <span class="hidden sm:inline ml-1">(DM)</span></div>
+                </div>
+                <div class="relative h-4 mt-0.5 text-[9.5px] sm:text-[10px] font-mono text-slate-500">
+                  <span class="absolute left-0">4.0</span>
+                  <span class="absolute -translate-x-1/2" style="left: 38%">7.8</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-red-700 dark:text-red-400" style="left: 71%">11.1</span>
+                  <span class="absolute right-0">14.0+</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bar 3: HbA1c -->
+            <div class="flex flex-col sm:grid sm:grid-cols-12 gap-1 sm:gap-3 sm:items-center">
+              <div class="sm:col-span-3">
+                <div class="font-semibold text-slate-900 dark:text-white leading-tight">HbA1c (DCCT-aligned)</div>
+                <div class="text-[10px] sm:text-[10.5px] text-slate-500 font-mono">% (avoid if anaemia/Hb-pathy)</div>
+              </div>
+              <div class="sm:col-span-9">
+                <div class="relative h-7 flex rounded-xs overflow-hidden border border-slate-300 dark:border-slate-700">
+                  <!-- Range 4.5 to 8.5 = 4.0 units. 5.7 is 30%, 6.5 is 50%, 8.5 is 100% -->
+                  <div class="h-full bg-emerald-600/85 text-white flex items-center justify-center font-mono text-[10px] sm:text-[10.5px] font-semibold" style="width: 30%">&lt; 5.7%</div>
+                  <div class="h-full bg-amber-500/85 border-l border-amber-700/50 text-white flex items-center justify-center font-mono text-[9.5px] sm:text-[10px] font-semibold" style="width: 20%">5.7–6.4%</div>
+                  <div class="h-full bg-red-700/90 border-l-2 border-white text-white flex items-center justify-center font-mono text-[10px] sm:text-[10.5px] font-semibold" style="width: 50%">≥ 6.5% (Diabetes)</div>
+                </div>
+                <div class="relative h-4 mt-0.5 text-[9.5px] sm:text-[10px] font-mono text-slate-500">
+                  <span class="absolute left-0">4.5%</span>
+                  <span class="absolute -translate-x-1/2" style="left: 30%">5.7%</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-red-700 dark:text-red-400" style="left: 50%">6.5%</span>
+                  <span class="absolute -translate-x-1/2" style="left: 62.5%">7.0%</span>
+                  <span class="absolute right-0">8.5%+</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Concise Footnote / Screening Trigger Box -->
+          <div class="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800 grid md:grid-cols-2 gap-3 sm:gap-4 text-[11.5px] text-slate-600 dark:text-slate-300">
+            <div>
+              <strong class="text-slate-900 dark:text-white">Screen (Gr B):</strong> Adults ≥ 45 yrs (or earlier with BMI ≥ 23, WC ≥ 90M/80F, 1st° FHx, HTN/CVD, prior IFG/IGT, GDM, PCOS, or systemic steroids). Consider OGTT when FPG 6.1–6.9.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 3: CHART 2 — INDIVIDUALIZED HbA1c TARGET CONTINUUM (M6)     -->
+      <!-- =================================================================== -->
+      <section id="hba1c-chart" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 2</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Individualized HbA1c Target Continuum <span class="font-normal text-slate-500 text-xs">(M6)</span></h2>
+          </div>
+          <span class="text-[10.5px] sm:text-[11px] font-mono text-slate-500">Monitor: q3–6m (unstable) · q6m (at goal)</span>
+        </div>
+
+        <div class="p-4 sm:p-5">
+          <div>
+            <!-- Axis Header (Responsive labels) -->
+            <div class="flex flex-col sm:grid sm:grid-cols-12 sm:items-end mb-2.5 text-[10.5px] sm:text-[11px] gap-1">
+              <div class="hidden sm:block sm:col-span-3 font-semibold text-slate-500 uppercase tracking-wider text-[10px]">Clinical Factor</div>
+              <div class="sm:col-span-9 flex justify-between items-center font-mono font-bold gap-1">
+                <span class="text-emerald-700 dark:text-emerald-400">← <span class="hidden sm:inline">MORE STRINGENT </span>~6.5%</span>
+                <span class="text-ink-900 dark:text-sky-300 px-1.5 sm:px-2 py-0.5 bg-sky-50 dark:bg-sky-950/60 border border-sky-200 dark:border-sky-800 rounded-xs text-[10px] sm:text-[11px]">Std &lt;7.0% [A]</span>
+                <span class="text-amber-700 dark:text-amber-400"><span class="hidden sm:inline">LESS STRINGENT </span>7–8.5% →</span>
+              </div>
+            </div>
+
+            <!-- 6 Factor Continuum Rows (Stacked natively on phones) -->
+            <div class="space-y-2.5 sm:space-y-1.5 text-[10.5px] sm:text-[11px]">
+              <div class="flex flex-col sm:grid sm:grid-cols-12 sm:items-center gap-0.5 sm:gap-0">
+                <div class="sm:col-span-3 font-semibold sm:font-medium text-slate-800 dark:text-slate-200 sm:text-slate-700 sm:dark:text-slate-300 pr-2">Hypoglycaemia Risk</div>
+                <div class="sm:col-span-9 min-h-[26px] flex items-center justify-between gap-2 px-2.5 sm:px-3 py-1 rounded-xs bg-gradient-to-r from-emerald-100 via-slate-100 to-amber-100 dark:from-emerald-950/70 dark:via-slate-800 dark:to-amber-950/70 border border-slate-200 dark:border-slate-700 leading-tight">
+                  <span class="font-medium text-emerald-900 dark:text-emerald-200">Low (non-SU/insulin)</span>
+                  <span class="font-medium text-amber-900 dark:text-amber-200 text-right">High / unaware</span>
+                </div>
+              </div>
+              <div class="flex flex-col sm:grid sm:grid-cols-12 sm:items-center gap-0.5 sm:gap-0">
+                <div class="sm:col-span-3 font-semibold sm:font-medium text-slate-800 dark:text-slate-200 sm:text-slate-700 sm:dark:text-slate-300 pr-2">Disease Duration</div>
+                <div class="sm:col-span-9 min-h-[26px] flex items-center justify-between gap-2 px-2.5 sm:px-3 py-1 rounded-xs bg-gradient-to-r from-emerald-100 via-slate-100 to-amber-100 dark:from-emerald-950/70 dark:via-slate-800 dark:to-amber-950/70 border border-slate-200 dark:border-slate-700 leading-tight">
+                  <span class="font-medium text-emerald-900 dark:text-emerald-200">Newly diagnosed</span>
+                  <span class="font-medium text-amber-900 dark:text-amber-200 text-right">Long-standing (&gt;10y)</span>
+                </div>
+              </div>
+              <div class="flex flex-col sm:grid sm:grid-cols-12 sm:items-center gap-0.5 sm:gap-0">
+                <div class="sm:col-span-3 font-semibold sm:font-medium text-slate-800 dark:text-slate-200 sm:text-slate-700 sm:dark:text-slate-300 pr-2">Life Expectancy / Frailty</div>
+                <div class="sm:col-span-9 min-h-[26px] flex items-center justify-between gap-2 px-2.5 sm:px-3 py-1 rounded-xs bg-gradient-to-r from-emerald-100 via-slate-100 to-amber-100 dark:from-emerald-950/70 dark:via-slate-800 dark:to-amber-950/70 border border-slate-200 dark:border-slate-700 leading-tight">
+                  <span class="font-medium text-emerald-900 dark:text-emerald-200">Long / fit adult</span>
+                  <span class="font-medium text-amber-900 dark:text-amber-200 text-right">Limited / frail elderly</span>
+                </div>
+              </div>
+              <div class="flex flex-col sm:grid sm:grid-cols-12 sm:items-center gap-0.5 sm:gap-0">
+                <div class="sm:col-span-3 font-semibold sm:font-medium text-slate-800 dark:text-slate-200 sm:text-slate-700 sm:dark:text-slate-300 pr-2">Important Comorbidities</div>
+                <div class="sm:col-span-9 min-h-[26px] flex items-center justify-between gap-2 px-2.5 sm:px-3 py-1 rounded-xs bg-gradient-to-r from-emerald-100 via-slate-100 to-amber-100 dark:from-emerald-950/70 dark:via-slate-800 dark:to-amber-950/70 border border-slate-200 dark:border-slate-700 leading-tight">
+                  <span class="font-medium text-emerald-900 dark:text-emerald-200">Absent</span>
+                  <span class="font-medium text-amber-900 dark:text-amber-200 text-right">Severe / cognitive / CKD</span>
+                </div>
+              </div>
+              <div class="flex flex-col sm:grid sm:grid-cols-12 sm:items-center gap-0.5 sm:gap-0">
+                <div class="sm:col-span-3 font-semibold sm:font-medium text-slate-800 dark:text-slate-200 sm:text-slate-700 sm:dark:text-slate-300 pr-2">Vascular Complications</div>
+                <div class="sm:col-span-9 min-h-[26px] flex items-center justify-between gap-2 px-2.5 sm:px-3 py-1 rounded-xs bg-gradient-to-r from-emerald-100 via-slate-100 to-amber-100 dark:from-emerald-950/70 dark:via-slate-800 dark:to-amber-950/70 border border-slate-200 dark:border-slate-700 leading-tight">
+                  <span class="font-medium text-emerald-900 dark:text-emerald-200">Absent</span>
+                  <span class="font-medium text-amber-900 dark:text-amber-200 text-right">Established severe CVD</span>
+                </div>
+              </div>
+              <div class="flex flex-col sm:grid sm:grid-cols-12 sm:items-center gap-0.5 sm:gap-0">
+                <div class="sm:col-span-3 font-semibold sm:font-medium text-slate-800 dark:text-slate-200 sm:text-slate-700 sm:dark:text-slate-300 pr-2">Patient Attitude &amp; Support</div>
+                <div class="sm:col-span-9 min-h-[26px] flex items-center justify-between gap-2 px-2.5 sm:px-3 py-1 rounded-xs bg-gradient-to-r from-emerald-100 via-slate-100 to-amber-100 dark:from-emerald-950/70 dark:via-slate-800 dark:to-amber-950/70 border border-slate-200 dark:border-slate-700 leading-tight">
+                  <span class="font-medium text-emerald-900 dark:text-emerald-200">Motivated, strong support</span>
+                  <span class="font-medium text-amber-900 dark:text-amber-200 text-right">Less motivated / limited</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Quantitative Scale Strip -->
+            <div class="sm:grid sm:grid-cols-12 mt-3.5">
+              <div class="hidden sm:block sm:col-span-3"></div>
+              <div class="sm:col-span-9">
+                <div class="relative h-2 bg-slate-200 dark:bg-slate-700 rounded-xs">
+                  <div class="absolute left-[15%] right-[62%] h-full bg-emerald-600/80 rounded-l-xs"></div>
+                  <div class="absolute left-[38%] right-[45%] h-full bg-ink-700"></div>
+                  <div class="absolute left-[55%] right-[8%] h-full bg-amber-500/85 rounded-r-xs"></div>
+                </div>
+                <div class="flex justify-between font-mono text-[9.5px] sm:text-[10px] text-slate-500 mt-1 px-0.5">
+                  <span>6.0%</span><span>6.5%</span><span class="font-bold text-ink-900 dark:text-sky-300">7.0%</span><span>7.5%</span><span>8.0%</span><span>8.5%</span><span>9.0%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <p class="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500 dark:text-slate-400">
+            <strong>Practice Note:</strong> Do <em>not</em> substitute fructosamine routinely for HbA1c. Reserve SMBG primarily for insulin users, pregnancy, or hypoglycaemia risk; not routinely required in stable diet/metformin-only patients (Module 6).
+          </p>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 4: CHART 3 — VECTOR PHARMACOTHERAPY FLOWCHART (MODULE 7)    -->
+      <!-- =================================================================== -->
+      <section id="algorithm" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 3</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Pharmacotherapy Decision Algorithm <span class="font-normal text-slate-500 text-xs">(M7)</span></h2>
+          </div>
+          <!-- Crisp Subtle Highlight Tabs (Easy touch targets on phone) -->
+          <div class="no-print flex flex-wrap items-center gap-1 text-[11px]">
+            <span class="text-slate-400 mr-1 hidden sm:inline">Highlight:</span>
+            <button onclick="highlightPath('all')" data-path="all" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-ink-900 bg-ink-900 text-white font-medium">All</button>
+            <button onclick="highlightPath('ascvd')" data-path="ascvd" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">ASCVD</button>
+            <button onclick="highlightPath('hf')" data-path="hf" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">HF</button>
+            <button onclick="highlightPath('dkd')" data-path="dkd" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">DKD</button>
+            <button onclick="highlightPath('std')" data-path="std" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Standard</button>
+          </div>
+        </div>
+
+        <div class="p-4 sm:p-5">
+          <div class="flex flex-col items-center gap-0">
+            <!-- Step 1: Root Box -->
+            <div class="w-full md:max-w-2xl bg-ink-900 text-white rounded-xs px-4 sm:px-5 py-2.5 text-center">
+              <div class="text-[10px] font-mono uppercase tracking-wider text-sky-200">Foundation — All Patients [Gr A]</div>
+              <div class="text-xs font-semibold mt-0.5 leading-snug">Lifestyle Modification (M4–M5) + <strong>Metformin</strong> (Start 500 mg OD/BD → 1500–2000 mg; stop if eGFR &lt;30)</div>
+            </div>
+
+            <!-- Acute Catabolic Side Note Connector (Stacked neatly on mobile) -->
+            <div class="w-full md:max-w-2xl flex flex-col md:flex-row items-center justify-center relative py-2 gap-1.5">
+              <div class="w-px h-4 md:h-5 bg-slate-400 dark:bg-slate-600"></div>
+              <div class="w-full md:w-auto md:absolute md:right-0 md:top-1/2 md:-translate-y-1/2 bg-red-50 dark:bg-red-950/60 border border-red-300 dark:border-red-800 px-2.5 py-1.5 md:py-1 rounded-xs text-[10.5px] text-center md:text-left text-red-900 dark:text-red-200">
+                <strong>Symptomatic / BG ≥25 mM / Catabolic?</strong> → Insulin ± A&amp;E (Tbl 1)
+              </div>
+              <div class="md:hidden text-[10px] font-mono uppercase tracking-wider text-slate-400 pt-1">Select primary comorbidity branch ↓</div>
+            </div>
+
+            <!-- Horizontal Distribution Bracket (Desktop only) -->
+            <div class="hidden md:block print:block w-[88%] h-3 border-t border-l border-r border-slate-400 dark:border-slate-600"></div>
+
+            <!-- 4 Parallel Branch Nodes (Vertical stack on phones, 4-col on desktop) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 print:grid-cols-4 gap-2.5 md:gap-3 w-full">
+              <!-- Branch 1: ASCVD -->
+              <div id="branch-ascvd" class="algo-branch border border-sky-300 dark:border-sky-800 bg-sky-50/40 dark:bg-sky-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-sky-800 dark:text-sky-300 pb-1.5 mb-2 border-b border-sky-200 dark:border-sky-900">1. ASCVD / High CV Risk</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">SGLT2i <span class="font-normal text-slate-500">or</span> GLP-1 RA</div>
+                  <p class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">Proven MACE ↓ regardless of baseline HbA1c. Empagliflozin, Dapagliflozin, Liraglutide, Dulaglutide, Semaglutide.</p>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-sky-200/70 dark:border-sky-900/60 text-[10px] font-mono text-slate-500">If unmet → Combine SGLT2i + GLP-1 RA</div>
+              </div>
+
+              <!-- Branch 2: HF -->
+              <div id="branch-hf" class="algo-branch border border-teal-300 dark:border-teal-800 bg-teal-50/40 dark:bg-teal-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-teal-800 dark:text-teal-300 pb-1.5 mb-2 border-b border-teal-200 dark:border-teal-900">2. Heart Failure</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">SGLT2i (Preferred)</div>
+                  <p class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">HHF / CV death ↓ ~23% (Empa / Dapa). Monitor volume status with loop diuretics.</p>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-teal-200/70 dark:border-teal-900/60 text-[10px] font-mono text-red-700 dark:text-red-400">AVOID: TZD, Saxagliptin</div>
+              </div>
+
+              <!-- Branch 3: DKD -->
+              <div id="branch-dkd" class="algo-branch border border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-amber-800 dark:text-amber-300 pb-1.5 mb-2 border-b border-amber-200 dark:border-amber-900">3. DKD / Albuminuria</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">SGLT2i + ACEi / ARB</div>
+                  <p class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">Renal progression ↓ ~45%. Alt if eGFR low/intol: GLP-1 RA or Linagliptin.</p>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-amber-200/70 dark:border-amber-900/60 text-[10px] font-mono text-red-700 dark:text-red-400">AVOID: High-dose SU / Met &lt;30</div>
+              </div>
+
+              <!-- Branch 4: No Compelling Comorbidity -->
+              <div id="branch-std" class="algo-branch border border-slate-300 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/40 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-slate-600 dark:text-slate-300 pb-1.5 mb-2 border-b border-slate-200 dark:border-slate-700">4. No ASCVD / HF / DKD</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">Match Priority</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• <strong>Hypo risk:</strong> DPP-4i / SGLT2i / GLP-1</li>
+                    <li>• <strong>Weight ↓:</strong> GLP-1 RA / SGLT2i</li>
+                    <li>• <strong>Cost:</strong> Gliclazide MR (avoid glibenclamide)</li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-slate-200 dark:border-slate-700 text-[10px] font-mono text-slate-500">De-intensify SU in frail elderly</div>
+              </div>
+            </div>
+
+            <!-- Converging Bracket (Desktop vs Mobile connector) -->
+            <div class="hidden md:block print:block w-[88%] h-3 border-b border-l border-r border-slate-400 dark:border-slate-600"></div>
+            <div class="w-px h-4 md:h-3 bg-slate-400 dark:bg-slate-600"></div>
+
+            <!-- Step 3: Intensification Bar -->
+            <div class="w-full md:max-w-3xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 rounded-xs px-4 py-2.5 flex flex-col md:flex-row md:items-center justify-between gap-1 md:gap-2 text-[11.5px]">
+              <div>
+                <span class="font-mono text-[10px] font-bold uppercase text-slate-500 mr-1.5">Step 3 (If HbA1c &gt; Target)</span>
+                <strong class="text-slate-900 dark:text-white">Triple Oral Therapy</strong> <span class="text-slate-500">or</span> <strong class="text-slate-900 dark:text-white">Add Basal / Premixed Insulin</strong>
+              </div>
+              <span class="text-[10.5px] text-slate-500 font-mono">Continue Metformin · Taper/stop SU · Never GLP-1 + DPP-4i</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 5: CHART 4 — COMPARATIVE DRUG EFFICACY & WEIGHT CHART (M7)  -->
+      <!-- =================================================================== -->
+      <section id="drug-profile-chart" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 4</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Anti-Hyperglycaemic Profile: Efficacy, Weight &amp; Outcomes <span class="font-normal text-slate-500 text-xs">(M7)</span></h2>
+          </div>
+          <span class="text-[10.5px] sm:text-[11px] font-mono text-slate-500">● Benefit &nbsp; ○ Neutral &nbsp; ✕ Caution</span>
+        </div>
+
+        <!-- Mobile-First Stacked Efficacy Cards (Zero horizontal scroll) -->
+        <div id="efficacy-chart-mobile" class="md:hidden print:hidden divide-y divide-slate-200 dark:divide-slate-800"></div>
+
+        <!-- Desktop Editorial Table -->
+        <div class="hidden md:block print:block overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse num min-w-[780px]">
+            <thead class="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-700 text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <tr>
+                <th class="py-2.5 px-4 font-semibold w-48">Drug Class (HK Formulary)</th>
+                <th class="py-2.5 px-3 font-semibold w-44">
+                  <div>HbA1c Reduction (%)</div>
+                  <div class="flex justify-between font-mono text-[9px] text-slate-400 font-normal mt-0.5"><span>0%</span><span>1%</span><span>2%</span><span>3%+</span></div>
+                </th>
+                <th class="py-2.5 px-3 font-semibold w-44">
+                  <div>Weight Effect (kg)</div>
+                  <div class="flex justify-between font-mono text-[9px] text-slate-400 font-normal mt-0.5"><span>-5 kg</span><span>0</span><span>+4 kg</span></div>
+                </th>
+                <th class="py-2.5 px-2 font-semibold text-center w-16">Hypo</th>
+                <th class="py-2.5 px-2 font-semibold text-center w-14">MACE</th>
+                <th class="py-2.5 px-2 font-semibold text-center w-14">HHF</th>
+                <th class="py-2.5 px-2 font-semibold text-center w-14">DKD</th>
+                <th class="py-2.5 px-3 font-semibold">Key Clinical Pearl</th>
+              </tr>
+            </thead>
+            <tbody id="efficacy-chart-body" class="divide-y divide-slate-100 dark:divide-slate-800">
+              <!-- Rendered dynamically by JS for pixel-accurate bar scales -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 6: CHART 5 — RENAL (eGFR) DOSING SAFETY BAND CHART (M7/M10) -->
+      <!-- =================================================================== -->
+      <section id="renal-dosing-chart" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 5</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Renal Function (eGFR) Dosing Safety Matrix <span class="font-normal text-slate-500 text-xs">(mL/min/1.73m²)</span></h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 text-[10.5px] text-slate-600 dark:text-slate-300">
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 bg-emerald-600 rounded-xs"></span>Standard</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 bg-amber-500 rounded-xs"></span>Adjust</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 bg-red-700 rounded-xs"></span>Avoid/Stop</span>
+          </div>
+        </div>
+
+        <!-- Mobile-First Vertical-Header 5-Band Cards (Full text, zero truncation) -->
+        <div class="md:hidden print:hidden">
+          <div class="grid grid-cols-5 text-center font-mono text-[9.5px] font-bold text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-800/60 px-4 py-1.5 border-b border-slate-200 dark:border-slate-800">
+            <span>≥60</span><span>45–59</span><span>30–44</span><span>15–29</span><span>&lt;15</span>
+          </div>
+          <div id="renal-chart-mobile" class="divide-y divide-slate-200 dark:divide-slate-800"></div>
+          <div class="px-4 py-3 border-t border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/30 text-[10.5px] text-slate-500 dark:text-slate-400">
+            <strong>Note:</strong> Verify HK registration inserts for exact initiation vs continuation eGFR cutoffs (*HF/CKD SGLT2i continuation). Hold Metformin &amp; SGLT2i during acute illness/AKI ("sick-day rules").
+          </div>
+        </div>
+
+        <!-- Desktop Matrix -->
+        <div class="hidden md:block print:block p-5 overflow-x-auto">
+          <div class="min-w-[700px] num">
+            <!-- X-Axis eGFR Header -->
+            <div class="grid grid-cols-12 gap-2 items-center pb-2 border-b border-slate-300 dark:border-slate-700 text-[10.5px] font-mono font-bold text-slate-600 dark:text-slate-300">
+              <div class="col-span-3 font-sans uppercase text-[10px] tracking-wider text-slate-500">Agent / Class</div>
+              <div class="col-span-9 grid grid-cols-5 text-center">
+                <span>≥ 60</span>
+                <span>45 – 59</span>
+                <span>30 – 44</span>
+                <span>15 – 29</span>
+                <span>&lt; 15</span>
+              </div>
+            </div>
+
+            <!-- Renal Band Rows (Rendered cleanly via JS for exact proportion & dark-mode parity) -->
+            <div id="renal-chart-rows" class="divide-y divide-slate-100 dark:divide-slate-800 text-[10.5px]"></div>
+
+            <div class="mt-3 pt-2.5 border-t border-slate-200 dark:border-slate-800 text-[10.5px] text-slate-500 dark:text-slate-400">
+              <strong>Note:</strong> Always verify product-specific Hong Kong registration inserts for exact initiation vs continuation eGFR cutoffs (e.g., SGLT2i cardiorenal continuation per HF/CKD indication vs glycaemic initiation). Hold Metformin &amp; SGLT2i during acute illness/AKI/dehydration ("sick-day rules").
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 7: CHART 6 — BP & LIPID TARGETS SIDE-BY-SIDE (M8 & M9)      -->
+      <!-- =================================================================== -->
+      <section id="bp-lipids" class="scroll-mt-16 grid lg:grid-cols-2 gap-5">
+        <!-- Module 8: BP Ladder -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs">Fig 6A</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white">BP Control Step Chart <span class="text-xs font-normal text-slate-500">(M8)</span></h2>
+            </div>
+            <span class="font-mono text-xs font-bold text-ink-900 dark:text-sky-300">&lt; 130/80 mmHg [A]</span>
+          </div>
+          <div class="p-4 space-y-3 text-xs flex-1">
+            <!-- Stepped SVG Ladder Visual -->
+            <div class="space-y-1.5">
+              <div class="flex items-stretch border border-slate-200 dark:border-slate-700 rounded-xs overflow-hidden">
+                <div class="w-16 bg-ink-900 text-white font-mono text-[10px] font-bold flex items-center justify-center shrink-0">STEP 1</div>
+                <div class="p-2.5 bg-slate-50 dark:bg-slate-800/60 flex-1">
+                  <strong class="text-slate-900 dark:text-white">ACEi or ARB</strong> (1st-line if albuminuria / proteinuria / HTN)
+                  <div class="text-[10.5px] text-slate-500">Check serum K⁺ &amp; Cr 1–2 wks after start / uptitration.</div>
+                </div>
+              </div>
+              <div class="flex items-stretch border border-slate-200 dark:border-slate-700 rounded-xs overflow-hidden">
+                <div class="w-16 bg-ink-700 text-white font-mono text-[10px] font-bold flex items-center justify-center shrink-0">STEP 2</div>
+                <div class="p-2.5 bg-slate-50 dark:bg-slate-800/60 flex-1">
+                  + <strong class="text-slate-900 dark:text-white">DHP-CCB</strong> (e.g., amlodipine) <em>or</em> <strong class="text-slate-900 dark:text-white">Thiazide-like diuretic</strong> (e.g., indapamide)
+                </div>
+              </div>
+              <div class="flex items-stretch border border-slate-200 dark:border-slate-700 rounded-xs overflow-hidden">
+                <div class="w-16 bg-slate-600 text-white font-mono text-[10px] font-bold flex items-center justify-center shrink-0">STEP 3</div>
+                <div class="p-2.5 bg-slate-50 dark:bg-slate-800/60 flex-1">
+                  <strong class="text-slate-900 dark:text-white">Triple therapy</strong> (ACEi/ARB + CCB + Diuretic); exclude secondary causes / non-adherence.
+                </div>
+              </div>
+            </div>
+            <div class="px-3 py-2 rounded-xs bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900 text-[11px] text-red-900 dark:text-red-200">
+              <strong>Contraindicated Combination:</strong> Never co-prescribe <strong>ACEi + ARB</strong> (hyperkalaemia &amp; AKI risk). Measure BP every clinic visit; encourage validated Home BP Monitoring.
+            </div>
+          </div>
+        </div>
+
+        <!-- Module 9: Lipid Target Bar Chart -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs">Fig 6B</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white">LDL-C Target Threshold Chart <span class="text-xs font-normal text-slate-500">(M9)</span></h2>
+            </div>
+            <span class="font-mono text-xs font-bold text-ink-900 dark:text-sky-300">Statin 1st-Line [A]</span>
+          </div>
+          <div class="p-4 space-y-4 text-xs num flex-1">
+            <!-- LDL-C Scale Bar: 0 to 4.5 mmol/L -->
+            <div>
+              <div class="text-[11px] font-semibold text-slate-700 dark:text-slate-300 mb-1 flex justify-between">
+                <span>Secondary Prevention (CHD / CVD)</span>
+                <span class="font-mono font-bold text-ink-900 dark:text-sky-300">&lt; 1.8 mmol/L</span>
+              </div>
+              <div class="relative h-5 rounded-xs overflow-hidden bg-slate-200 dark:bg-slate-800 border border-slate-300 dark:border-slate-700">
+                <div class="h-full bg-emerald-600/90 text-white font-mono text-[10px] flex items-center pl-2 font-semibold" style="width: 40%">At Goal (&lt;1.8)</div>
+                <div class="absolute top-0 bottom-0 border-l-2 border-red-700" style="left: 40%"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="text-[11px] font-semibold text-slate-700 dark:text-slate-300 mb-1 flex justify-between">
+                <span>Primary Prevention (DM without CHD)</span>
+                <span class="font-mono font-bold text-ink-900 dark:text-sky-300">&lt; 2.6 mmol/L</span>
+              </div>
+              <div class="relative h-5 rounded-xs overflow-hidden bg-slate-200 dark:bg-slate-800 border border-slate-300 dark:border-slate-700">
+                <div class="h-full bg-emerald-600/90 text-white font-mono text-[10px] flex items-center pl-2 font-semibold truncate" style="width: 57.8%">Goal (&lt;2.6)</div>
+                <div class="absolute top-0 bottom-0 border-l-2 border-amber-600" style="left: 57.8%"></div>
+                <div class="absolute top-0 bottom-0 right-0 flex items-center pr-1.5 sm:pr-2 font-mono text-[9.5px] sm:text-[10px] text-red-700 dark:text-red-400 font-semibold">≥3.4 High</div>
+              </div>
+              <div class="flex justify-between font-mono text-[9.5px] text-slate-400 mt-1">
+                <span>0</span><span>1.0</span><span>1.8</span><span>2.6</span><span>3.4</span><span>4.5 mM</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 text-[11px] pt-2 border-t border-slate-100 dark:border-slate-800">
+              <div class="p-2 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xs">
+                <div class="text-slate-500 text-[10px]">Triglycerides Goal</div>
+                <div class="font-mono font-bold text-slate-900 dark:text-white">&lt; 1.7 mmol/L</div>
+              </div>
+              <div class="p-2 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xs">
+                <div class="text-slate-500 text-[10px]">HDL-C Goal (M / F)</div>
+                <div class="font-mono font-bold text-slate-900 dark:text-white">&gt;1.0 / &gt;1.3 mmol/L</div>
+              </div>
+            </div>
+            <p class="text-[10.5px] text-slate-500">Fibrates are <strong>not</strong> recommended as routine add-on to statins for CV reduction. Check lipid profile at diagnosis, 4–12 wks post-change, and annually.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 8: CHART 7 — KDIGO / HK DKD HEAT MAP (MODULE 10)            -->
+      <!-- =================================================================== -->
+      <section id="dkd-heatmap" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 7</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">DKD Risk Heat Map: Monitoring &amp; Referral <span class="font-normal text-slate-500 text-xs">(M10 · KDIGO)</span></h2>
+          </div>
+          <span class="text-[10.5px] font-mono text-slate-500">Value = labs/yr · <strong>Ref</strong> = Nephrology</span>
+        </div>
+
+        <div class="p-3 sm:p-5">
+          <!-- Fits 100% natively on 360px phones — zero horizontal scroll -->
+          <table class="w-full table-fixed text-[10px] sm:text-xs border-collapse text-center num">
+            <thead>
+              <tr>
+                <th rowspan="2" class="w-[62px] sm:w-[130px] border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 px-1.5 sm:px-2.5 py-1.5 text-left text-[9.5px] sm:text-[10.5px] font-semibold text-slate-600 dark:text-slate-300 leading-tight">
+                  eGFR<br /><span class="font-normal text-slate-400 text-[8.5px] sm:text-[9.5px]">mL/min</span>
+                </th>
+                <th colspan="3" class="border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 py-1.5 px-1 text-[9.5px] sm:text-[10.5px] uppercase tracking-wider font-bold text-slate-700 dark:text-slate-200">
+                  Persistent Spot uACR <span class="hidden sm:inline">(mg/mmol)</span>
+                </th>
+              </tr>
+              <tr class="text-[9.5px] sm:text-[10.5px] font-mono bg-slate-50 dark:bg-slate-800/50">
+                <th class="border border-slate-300 dark:border-slate-700 py-1.5 px-1 sm:px-3">
+                  <div class="font-bold text-slate-800 dark:text-slate-100">A1<span class="hidden sm:inline">: Normal–Mild</span></div>
+                  <div class="text-slate-500 font-normal text-[9px] sm:text-[10px]">&lt; 3</div>
+                </th>
+                <th class="border border-slate-300 dark:border-slate-700 py-1.5 px-1 sm:px-3">
+                  <div class="font-bold text-slate-800 dark:text-slate-100">A2<span class="hidden sm:inline">: Micro</span></div>
+                  <div class="text-slate-500 font-normal text-[9px] sm:text-[10px]">3–30<span class="hidden sm:inline"> (HK &gt;2.5M/3.5F)</span></div>
+                </th>
+                <th class="border border-slate-300 dark:border-slate-700 py-1.5 px-1 sm:px-3">
+                  <div class="font-bold text-slate-800 dark:text-slate-100">A3<span class="hidden sm:inline">: Macro</span></div>
+                  <div class="text-slate-500 font-normal text-[9px] sm:text-[10px]">&gt; 30</div>
+                </th>
+              </tr>
+            </thead>
+            <tbody class="font-mono font-semibold text-[10px] sm:text-[11px] leading-tight">
+              <tr>
+                <td class="border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 px-1.5 sm:px-2.5 py-2 text-left">
+                  <div class="font-bold text-slate-900 dark:text-white">G1</div>
+                  <div class="text-[9px] sm:text-[10px] font-normal text-slate-500">≥ 90</div>
+                </td>
+                <td class="border border-emerald-700/20 bg-emerald-100 dark:bg-emerald-950/60 text-emerald-900 dark:text-emerald-200 py-2 px-1">1/yr</td>
+                <td class="border border-amber-700/20 bg-amber-100 dark:bg-amber-950/60 text-amber-900 dark:text-amber-200 py-2 px-1">1/yr<span class="hidden sm:inline"> · </span><br class="sm:hidden" /><span class="text-[9px] sm:text-[11px] font-medium">Treat</span></td>
+                <td class="border border-orange-700/20 bg-orange-200/80 dark:bg-orange-950/70 text-orange-950 dark:text-orange-200 py-2 px-1">2/yr<span class="hidden sm:inline"> · </span><br class="sm:hidden" /><span class="text-[9px] sm:text-[11px] font-medium">Treat</span></td>
+              </tr>
+              <tr>
+                <td class="border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 px-1.5 sm:px-2.5 py-2 text-left">
+                  <div class="font-bold text-slate-900 dark:text-white">G2</div>
+                  <div class="text-[9px] sm:text-[10px] font-normal text-slate-500">60–89</div>
+                </td>
+                <td class="border border-emerald-700/20 bg-emerald-100 dark:bg-emerald-950/60 text-emerald-900 dark:text-emerald-200 py-2 px-1">1/yr</td>
+                <td class="border border-amber-700/20 bg-amber-100 dark:bg-amber-950/60 text-amber-900 dark:text-amber-200 py-2 px-1">1/yr<span class="hidden sm:inline"> · </span><br class="sm:hidden" /><span class="text-[9px] sm:text-[11px] font-medium">Treat</span></td>
+                <td class="border border-orange-700/20 bg-orange-200/80 dark:bg-orange-950/70 text-orange-950 dark:text-orange-200 py-2 px-1">2/yr<span class="hidden sm:inline"> · </span><br class="sm:hidden" /><span class="text-[9px] sm:text-[11px] font-medium">Treat</span></td>
+              </tr>
+              <tr>
+                <td class="border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 px-1.5 sm:px-2.5 py-2 text-left">
+                  <div class="font-bold text-slate-900 dark:text-white">G3a</div>
+                  <div class="text-[9px] sm:text-[10px] font-normal text-slate-500">45–59</div>
+                </td>
+                <td class="border border-amber-700/20 bg-amber-100 dark:bg-amber-950/60 text-amber-900 dark:text-amber-200 py-2 px-1">1/yr</td>
+                <td class="border border-orange-700/20 bg-orange-200/80 dark:bg-orange-950/70 text-orange-950 dark:text-orange-200 py-2 px-1">2/yr<span class="hidden sm:inline"> · </span><br class="sm:hidden" /><span class="text-[9px] sm:text-[11px] font-medium">Treat</span></td>
+                <td class="border border-red-700/25 bg-red-200/85 dark:bg-red-950/70 text-red-950 dark:text-red-200 py-2 px-1">3/yr<span class="hidden sm:inline"> · </span><br class="sm:hidden" /><strong>Ref*</strong></td>
+              </tr>
+              <tr>
+                <td class="border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 px-1.5 sm:px-2.5 py-2 text-left">
+                  <div class="font-bold text-slate-900 dark:text-white">G3b</div>
+                  <div class="text-[9px] sm:text-[10px] font-normal text-slate-500">30–44</div>
+                </td>
+                <td class="border border-orange-700/20 bg-orange-200/80 dark:bg-orange-950/70 text-orange-950 dark:text-orange-200 py-2 px-1">2/yr</td>
+                <td class="border border-red-700/25 bg-red-200/85 dark:bg-red-950/70 text-red-950 dark:text-red-200 py-2 px-1">3/yr<span class="hidden sm:inline"> · </span><br class="sm:hidden" /><span class="text-[9px] sm:text-[11px] font-medium">Treat</span></td>
+                <td class="border border-red-700/25 bg-red-200/85 dark:bg-red-950/70 text-red-950 dark:text-red-200 py-2 px-1">3/yr<span class="hidden sm:inline"> · </span><br class="sm:hidden" /><strong>Ref</strong></td>
+              </tr>
+              <tr>
+                <td class="border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 px-1.5 sm:px-2.5 py-2 text-left">
+                  <div class="font-bold text-slate-900 dark:text-white">G4</div>
+                  <div class="text-[9px] sm:text-[10px] font-normal text-slate-500">15–29</div>
+                </td>
+                <td class="border border-red-700/25 bg-red-200/85 dark:bg-red-950/70 text-red-950 dark:text-red-200 py-2 px-1">3/yr<span class="hidden sm:inline"> · </span><br class="sm:hidden" /><strong>Ref</strong></td>
+                <td class="border border-red-700/25 bg-red-200/85 dark:bg-red-950/70 text-red-950 dark:text-red-200 py-2 px-1">3/yr<span class="hidden sm:inline"> · </span><br class="sm:hidden" /><strong>Ref</strong></td>
+                <td class="border border-red-800/30 bg-red-300/90 dark:bg-red-900/75 text-red-950 dark:text-red-100 py-2 px-1">4+/yr<span class="hidden sm:inline"> · </span><br class="sm:hidden" /><strong>Ref</strong></td>
+              </tr>
+              <tr>
+                <td class="border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 px-1.5 sm:px-2.5 py-2 text-left">
+                  <div class="font-bold text-slate-900 dark:text-white">G5</div>
+                  <div class="text-[9px] sm:text-[10px] font-normal text-slate-500">&lt; 15</div>
+                </td>
+                <td class="border border-red-800/30 bg-red-300/90 dark:bg-red-900/75 text-red-950 dark:text-red-100 py-2 px-1">4+/yr<span class="hidden sm:inline"> · </span><br class="sm:hidden" /><strong>Ref</strong></td>
+                <td class="border border-red-800/30 bg-red-300/90 dark:bg-red-900/75 text-red-950 dark:text-red-100 py-2 px-1">4+/yr<span class="hidden sm:inline"> · </span><br class="sm:hidden" /><strong>Ref</strong></td>
+                <td class="border border-red-800/30 bg-red-300/90 dark:bg-red-900/75 text-red-950 dark:text-red-100 py-2 px-1">4+/yr<span class="hidden sm:inline"> · </span><br class="sm:hidden" /><strong>Ref</strong></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="mt-3 text-[10.5px] text-slate-600 dark:text-slate-400 leading-relaxed">
+            <strong>HK A2 Cutoff:</strong> &gt;2.5M / &gt;3.5F mg/mmol. Confirm abnormal ACR in 3 mo; exclude UTI, fever, HF, acute hyperglycaemia. <strong>Treat</strong> = ACEi/ARB + SGLT2i (if eligible). <strong>*Additional Nephrology Triggers:</strong> Cr &gt;300 µmol/L, rapid eGFR fall, haematuria, short DM duration without retinopathy.
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 9: SURVEILLANCE SCHEDULE & COLLAPSIBLE CLINIC PEARLS        -->
+      <!-- =================================================================== -->
+      <section id="surveillance" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Tbl 1</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Ongoing Surveillance Matrix <span class="font-normal text-slate-500 text-xs">(M6, M10–12)</span></h2>
+          </div>
+        </div>
+
+        <!-- Mobile-First Frequency List (Zero horizontal scroll) -->
+        <div class="md:hidden print:hidden divide-y divide-slate-100 dark:divide-slate-800 text-xs">
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">BP, Weight, BMI, Adherence</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-ink-900 text-white shrink-0">Every Visit</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Waist annually. Review hypo, smoking, diet &amp; exercise.</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">HbA1c (M6)</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-sky-100 dark:bg-sky-950 text-sky-900 dark:text-sky-200 border border-sky-200 dark:border-sky-800 shrink-0">q3–6 mo</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">q6m if stable at target; q3–6m if therapy altered or above target.</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Fasting Lipids (M9)</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 shrink-0">Annual</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Recheck 4–12 wk post change. LDL &lt;2.6 (&lt;1.8 if CHD).</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Renal: uACR + Cr/eGFR (M10)</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 shrink-0">Annual+</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">q3–6m+ if G3b–G5 per Fig 7. Check K⁺/Cr 1–2 wk post ACEi/ARB Δ.</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Eye: Retinal Screen (M11)</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 shrink-0">Annual</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">VA + dilated fundoscopy/digital photo. Urgent Ophthal if sight-threatening DR.</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Foot Assessment (M12)</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 shrink-0">Annual</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Every visit if ulcer/high risk. Skin, 10g monofilament, 128Hz fork &amp; pulses.</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Vitamin B12</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-slate-50 dark:bg-slate-800 text-slate-500 border border-slate-200 dark:border-slate-700 shrink-0">Periodic</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">If long-term Metformin (&gt;1.5 g/d) or unexplained anaemia/neuropathy.</p>
+          </div>
+        </div>
+
+        <!-- Desktop Dot Matrix Table -->
+        <div class="hidden md:block print:block overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse min-w-[600px]">
+            <thead class="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-700 text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <tr>
+                <th class="py-2 px-4 font-semibold w-44">Domain</th>
+                <th class="py-2 px-3 font-semibold text-center w-28">Every Visit</th>
+                <th class="py-2 px-3 font-semibold text-center w-28">q3–6 Months</th>
+                <th class="py-2 px-3 font-semibold text-center w-28">Annually</th>
+                <th class="py-2 px-4 font-semibold">Clinical Action / Trigger</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800 text-[11.5px]">
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">BP, Weight, BMI, Adherence</td>
+                <td class="py-2 px-3 text-center font-bold text-ink-900 dark:text-sky-300">●</td>
+                <td class="py-2 px-3 text-center text-slate-300">—</td>
+                <td class="py-2 px-3 text-center text-slate-500">Waist</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Review hypoglycaemia, smoking cessation, diet &amp; exercise barriers.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">HbA1c (Module 6)</td>
+                <td class="py-2 px-3 text-center text-slate-300">—</td>
+                <td class="py-2 px-3 text-center font-bold text-ink-900 dark:text-sky-300">●</td>
+                <td class="py-2 px-3 text-center text-slate-300">—</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">q6m if stable at target; q3–6m if therapy altered or above target.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Fasting Lipids (Module 9)</td>
+                <td class="py-2 px-3 text-center text-slate-300">—</td>
+                <td class="py-2 px-3 text-center text-slate-500 text-[10px]">4–12 wk post Δ</td>
+                <td class="py-2 px-3 text-center font-bold text-ink-900 dark:text-sky-300">●</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Target LDL &lt;2.6 (&lt;1.8 if CHD). Adjust statin intensity.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Renal: uACR + Cr/eGFR (M10)</td>
+                <td class="py-2 px-3 text-center text-slate-300">—</td>
+                <td class="py-2 px-3 text-center text-slate-500 text-[10px]">If G3b–G5</td>
+                <td class="py-2 px-3 text-center font-bold text-ink-900 dark:text-sky-300">●</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">More often per Fig 7. Also K⁺/Cr 1–2 wks after ACEi/ARB change.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Eye: Retinal Screen (M11)</td>
+                <td class="py-2 px-3 text-center text-slate-300">—</td>
+                <td class="py-2 px-3 text-center text-slate-300">—</td>
+                <td class="py-2 px-3 text-center font-bold text-ink-900 dark:text-sky-300">●</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">VA + dilated fundoscopy/digital photo. Urgent Ophthal if sight-threatening DR.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Foot Assessment (M12)</td>
+                <td class="py-2 px-3 text-center text-slate-500 text-[10px]">If ulcer/high risk</td>
+                <td class="py-2 px-3 text-center text-slate-300">—</td>
+                <td class="py-2 px-3 text-center font-bold text-ink-900 dark:text-sky-300">●</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Skin/callus/deformity + 10g monofilament + 128Hz tuning fork + DP/PT pulses.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Vitamin B12</td>
+                <td class="py-2 px-3 text-center text-slate-300">—</td>
+                <td class="py-2 px-3 text-center text-slate-300">—</td>
+                <td class="py-2 px-3 text-center text-slate-500 text-[10px]">Periodic</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">If long-term Metformin (&gt;1.5 g/day) or unexplained anaemia/neuropathy.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Crisp Collapsible Practical Pearls -->
+        <div class="divide-y divide-slate-200 dark:divide-slate-800 border-t border-slate-200 dark:border-slate-800 text-xs">
+          <details class="group px-4 sm:px-5 py-2.5">
+            <summary class="flex items-center justify-between cursor-pointer font-semibold text-slate-800 dark:text-slate-200">
+              <span>Sick-Day Rules &amp; Peri-Procedural Holds (SADMANS)</span>
+              <svg class="summary-chevron w-3.5 h-3.5 text-slate-400 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <p class="pt-2 pb-1 text-slate-600 dark:text-slate-300 leading-relaxed">
+              Temporarily withhold <strong>SGLT2i</strong> (euglycaemic DKA risk — hold 3 days pre-major surgery), <strong>Metformin</strong> (lactic acidosis in AKI/dehydration), <strong>ACEi/ARB</strong>, and <strong>Diuretics</strong> during acute dehydrating illness, persistent vomiting/diarrhoea, or sepsis. Restart once eating/drinking normally and renal function is stable. Maintain hydration and monitor BG closely; never abruptly stop basal insulin.
+            </p>
+          </details>
+          <details class="group px-4 sm:px-5 py-2.5">
+            <summary class="flex items-center justify-between cursor-pointer font-semibold text-slate-800 dark:text-slate-200">
+              <span>Lifestyle Prescription Summary (Modules 4 &amp; 5)</span>
+              <svg class="summary-chevron w-3.5 h-3.5 text-slate-400 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <p class="pt-2 pb-1 text-slate-600 dark:text-slate-300 leading-relaxed">
+              <strong>Diet (M4):</strong> Carbohydrate Exchange System distributed evenly; high fibre, low GI, avoid cornstarch gravies/refined sugars, Na &lt;2 g/day (salt &lt;5 g/day), target 5–10% weight loss if BMI ≥23 kg/m². &nbsp;|&nbsp; <strong>Exercise (M5):</strong> ≥150 min/wk moderate-to-vigorous aerobic activity (≥3 days/wk, bouts ≥10 min, no &gt;2 consecutive days off) + ≥2 sessions/wk resistance training if no contraindication.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 10: REFERRAL TRIAGE MATRIX (CORE DOC TABLE 1)               -->
+      <!-- =================================================================== -->
+      <section id="referrals" class="scroll-mt-16 pb-10">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+          <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-red-700 text-white rounded-xs shrink-0">Tbl 2</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Hospital &amp; Specialist Referral Triage Matrix <span class="font-normal text-slate-500 text-xs">(Ch. 8.1)</span></h2>
+            </div>
+          </div>
+
+          <div class="divide-y divide-slate-200 dark:divide-slate-800 text-xs">
+            <div class="flex flex-col md:flex-row">
+              <div class="md:w-44 shrink-0 px-4 py-2.5 md:py-3 bg-red-50 dark:bg-red-950/50 border-b md:border-b-0 md:border-r border-red-200 dark:border-red-900 flex md:block items-baseline justify-between gap-2">
+                <div class="font-mono text-[10px] font-bold uppercase text-red-700 dark:text-red-400">Priority 1</div>
+                <div class="font-bold text-red-950 dark:text-red-200 md:mt-0.5">Immediate Hospital / A&amp;E</div>
+              </div>
+              <div class="flex-1 px-4 py-3 text-slate-700 dark:text-slate-200">
+                <ul class="grid sm:grid-cols-2 gap-x-6 gap-y-1.5">
+                  <li>• <strong>Acutely ill</strong> or haemodynamically unstable</li>
+                  <li>• <strong>Blood glucose ≥ 25.0 mmol/L</strong></li>
+                  <li>• Suspected <strong>DKA</strong> or <strong>HHS / HONK</strong></li>
+                  <li>• <strong>Pregnancy</strong> with new or uncontrolled hyperglycaemia</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row">
+              <div class="md:w-44 shrink-0 px-4 py-2.5 md:py-3 bg-amber-50 dark:bg-amber-950/40 border-b md:border-b-0 md:border-r border-amber-200 dark:border-amber-900 flex md:block items-baseline justify-between gap-2">
+                <div class="font-mono text-[10px] font-bold uppercase text-amber-700 dark:text-amber-400">Priority 2</div>
+                <div class="font-bold text-amber-950 dark:text-amber-200 md:mt-0.5">Specialist Clinic (SOPD)</div>
+              </div>
+              <div class="flex-1 px-4 py-3 text-slate-700 dark:text-slate-200">
+                <ul class="grid sm:grid-cols-2 gap-x-6 gap-y-1.5">
+                  <li>• <strong>Endocrine:</strong> Age &lt;30 (suspected T1DM/MODY), Cushing's, refractory control, recurrent severe hypo</li>
+                  <li>• <strong>Nephrology:</strong> Cr &gt;300 µmol/L, rapid eGFR ↓, heavy proteinuria, haematuria, atypical DKD</li>
+                  <li>• <strong>Ophthalmology:</strong> Pre-/proliferative DR, maculopathy, acute vision loss, vitreous bleed</li>
+                  <li>• <strong>Podiatry / Vascular / Ortho:</strong> Active foot ulcer (broad-spectrum abx if infected), deformity, severe ischaemia</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row">
+              <div class="md:w-44 shrink-0 px-4 py-2.5 md:py-3 bg-slate-50 dark:bg-slate-800/60 border-b md:border-b-0 md:border-r border-slate-200 dark:border-slate-700 flex md:block items-baseline justify-between gap-2">
+                <div class="font-mono text-[10px] font-bold uppercase text-slate-500">Routine / Shared</div>
+                <div class="font-bold text-slate-900 dark:text-white md:mt-0.5">Primary Care MDT / DHC</div>
+              </div>
+              <div class="flex-1 px-4 py-3 text-slate-700 dark:text-slate-200">
+                Enrol in <strong>RAMP-DM</strong> (GOPC) or <strong>CDCC / DHC</strong> shared-care programme with nurse educator, dietitian, optometrist, and podiatrist.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="mt-5 text-[10.5px] text-slate-500 dark:text-slate-400 flex flex-col sm:flex-row justify-between gap-1 px-1">
+          <span>Source: <em>Hong Kong Reference Framework for Diabetes Care for Adults in Primary Care Settings (Revised Edition 2023)</em>, Primary Healthcare Commission, Health Bureau, HKSAR.</span>
+          <span>For licensed clinicians — apply independent judgment.</span>
+        </footer>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    // =========================================================================
+    // DATA-DRIVEN CLINICAL CHARTS (NO EXTERNAL CHARTING DEPS — ZERO FAILURES)
+    // =========================================================================
+
+    // Fig 4: Drug Efficacy, Weight Change & Cardiorenal Outcome Data (Module 7)
+    const drugMatrixData = [
+      {
+        name: 'Insulin (Basal / Premix)', ex: 'NPH, Glargine, Detemir, 30/70',
+        a1cMin: 1.5, a1cMax: 3.2, a1cLabel: '1.5–3.5%',
+        wtMin: 1.5, wtMax: 4.0, wtLabel: '+1.5 to +4',
+        hypo: 'high', mace: 'neu', hhf: 'neu', dkd: 'neu',
+        pearl: 'Highest efficacy; taper/stop SU. Titrate by FBG.'
+      },
+      {
+        name: 'GLP-1 RA', ex: 'Liraglutide, Dulaglutide, Semaglutide',
+        a1cMin: 0.8, a1cMax: 1.5, a1cLabel: '0.8–1.5%',
+        wtMin: -4.5, wtMax: -1.5, wtLabel: '-1.5 to -4.5',
+        hypo: 'low', mace: 'ben', hhf: 'neu', dkd: 'ben',
+        pearl: 'GI nausea. Avoid MTC / MEN2 / gastroparesis.'
+      },
+      {
+        name: 'Sulfonylurea (SU)', ex: 'Gliclazide MR, Glimepiride',
+        a1cMin: 1.0, a1cMax: 1.5, a1cLabel: '1.0–1.5%',
+        wtMin: 1.0, wtMax: 2.5, wtLabel: '+1 to +2.5',
+        hypo: 'high', mace: 'neu', hhf: 'neu', dkd: 'neu',
+        pearl: 'Low cost. Avoid glibenclamide & high dose in elderly/CKD.'
+      },
+      {
+        name: 'Metformin (Biguanide)', ex: 'IR / XR 500–2000 mg/d',
+        a1cMin: 0.9, a1cMax: 1.2, a1cLabel: '~1.0%',
+        wtMin: -1.0, wtMax: 0.0, wtLabel: '0 to -1',
+        hypo: 'low', mace: 'ben', hhf: 'neu', dkd: 'neu',
+        pearl: '1st-line. Stop eGFR <30. Watch B12 if >1.5 g/d.'
+      },
+      {
+        name: 'TZD', ex: 'Pioglitazone',
+        a1cMin: 0.8, a1cMax: 1.2, a1cLabel: '0.8–1.2%',
+        wtMin: 1.5, wtMax: 3.5, wtLabel: '+1.5 to +3.5',
+        hypo: 'low', mace: 'neu', hhf: 'caut', dkd: 'neu',
+        pearl: 'Oedema, fracture risk. Avoid NYHA III–IV HF.'
+      },
+      {
+        name: 'DPP-4 Inhibitor', ex: 'Sitagliptin, Linagliptin, Vildagliptin',
+        a1cMin: 0.5, a1cMax: 0.8, a1cLabel: '0.5–0.8%',
+        wtMin: -0.2, wtMax: 0.2, wtLabel: 'Neutral',
+        hypo: 'low', mace: 'neu', hhf: 'neu', dkd: 'neu',
+        pearl: 'Avoid saxagliptin in HF. Stop if pancreatitis suspected.'
+      },
+      {
+        name: 'SGLT2 Inhibitor', ex: 'Empa-, Dapa-, Cana-, Ertugliflozin',
+        a1cMin: 0.4, a1cMax: 0.7, a1cLabel: '0.4–0.7%',
+        wtMin: -3.0, wtMax: -1.5, wtLabel: '-1.5 to -3',
+        hypo: 'low', mace: 'ben', hhf: 'ben', dkd: 'ben',
+        pearl: 'Genital infection, eDKA (sick-day hold), ↓ vol.'
+      },
+      {
+        name: 'Alpha-Glucosidase Inhib.', ex: 'Acarbose',
+        a1cMin: 0.5, a1cMax: 0.8, a1cLabel: '0.5–0.8%',
+        wtMin: -0.2, wtMax: 0.2, wtLabel: 'Neutral',
+        hypo: 'low', mace: 'neu', hhf: 'neu', dkd: 'neu',
+        pearl: 'Targets postprandial rise. GI flatulence.'
+      }
+    ];
+
+    function renderEfficacyChart() {
+      const tbody = document.getElementById('efficacy-chart-body');
+      const mobile = document.getElementById('efficacy-chart-mobile');
+      const iconMap = {
+        ben:  '<span class="inline-block w-3 h-3 rounded-full bg-emerald-600" title="Proven Benefit"></span>',
+        neu:  '<span class="inline-block w-3 h-3 rounded-full border-2 border-slate-300 dark:border-slate-600" title="Neutral"></span>',
+        caut: '<span class="font-bold text-red-700 dark:text-red-400 text-xs" title="Caution / Avoid">✕</span>',
+        low:  '<span class="font-mono text-[10px] font-semibold text-emerald-700 dark:text-emerald-400">Low</span>',
+        high: '<span class="font-mono text-[10px] font-bold text-red-700 dark:text-red-400">High</span>',
+      };
+      const dotSmall = {
+        ben:  '<span class="inline-block w-2 h-2 rounded-full bg-emerald-600"></span>',
+        neu:  '<span class="inline-block w-2 h-2 rounded-full border border-slate-400 dark:border-slate-500"></span>',
+        caut: '<span class="font-bold text-red-700 dark:text-red-400 leading-none">✕</span>'
+      };
+
+      const calcBars = d => {
+        const a1cLeft = (d.a1cMin / 3.4) * 100;
+        const a1cWidth = Math.max(((d.a1cMax - d.a1cMin) / 3.4) * 100, 6);
+        const zeroPct = (5 / 9) * 100;
+        const minPct = ((d.wtMin + 5) / 9) * 100;
+        const maxPct = ((d.wtMax + 5) / 9) * 100;
+        const isLoss = d.wtMax <= 0 && d.wtMin < 0;
+        const isNeutral = d.wtMin >= -0.3 && d.wtMax <= 0.3;
+        const wtBarColor = isLoss ? 'bg-emerald-600' : (isNeutral ? 'bg-slate-400' : 'bg-amber-500');
+        return { a1cLeft, a1cWidth, zeroPct, minPct, maxPct, wtBarColor };
+      };
+
+      tbody.innerHTML = drugMatrixData.map(d => {
+        const { a1cLeft, a1cWidth, zeroPct, minPct, maxPct, wtBarColor } = calcBars(d);
+        return `
+          <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+            <td class="py-2.5 px-4">
+              <div class="font-semibold text-slate-900 dark:text-white leading-tight">${d.name}</div>
+              <div class="text-[10px] text-slate-500 truncate max-w-[180px]">${d.ex}</div>
+            </td>
+            <td class="py-2.5 px-3">
+              <div class="relative h-3 bg-slate-100 dark:bg-slate-800 rounded-xs border border-slate-200 dark:border-slate-700">
+                <div class="absolute top-0 bottom-0 bg-ink-700 dark:bg-sky-500 rounded-xs" style="left:${a1cLeft}%; width:${a1cWidth}%"></div>
+              </div>
+              <div class="font-mono text-[9.5px] text-slate-500 mt-0.5">${d.a1cLabel}</div>
+            </td>
+            <td class="py-2.5 px-3">
+              <div class="relative h-3 bg-slate-100 dark:bg-slate-800 rounded-xs border border-slate-200 dark:border-slate-700">
+                <div class="absolute top-0 bottom-0 border-l border-slate-500 dark:border-slate-400 z-10" style="left:${zeroPct}%"></div>
+                <div class="absolute top-0.5 bottom-0.5 ${wtBarColor} rounded-xs" style="left:${minPct}%; width:${Math.max(maxPct - minPct, 4)}%"></div>
+              </div>
+              <div class="font-mono text-[9.5px] text-slate-500 mt-0.5 text-center">${d.wtLabel}</div>
+            </td>
+            <td class="py-2.5 px-2 text-center">${iconMap[d.hypo]}</td>
+            <td class="py-2.5 px-2 text-center">${iconMap[d.mace]}</td>
+            <td class="py-2.5 px-2 text-center">${iconMap[d.hhf]}</td>
+            <td class="py-2.5 px-2 text-center">${iconMap[d.dkd]}</td>
+            <td class="py-2.5 px-3 text-[11px] text-slate-600 dark:text-slate-300">${d.pearl}</td>
+          </tr>
+        `;
+      }).join('');
+
+      mobile.innerHTML = drugMatrixData.map(d => {
+        const { a1cLeft, a1cWidth, zeroPct, minPct, maxPct, wtBarColor } = calcBars(d);
+        const hypoBadge = d.hypo === 'high'
+          ? '<span class="px-1.5 py-0.5 rounded-xs bg-red-50 dark:bg-red-950/60 border border-red-200 dark:border-red-900 font-mono text-[9.5px] font-bold text-red-700 dark:text-red-300 shrink-0">Hypo: High</span>'
+          : '<span class="px-1.5 py-0.5 rounded-xs bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-900 font-mono text-[9.5px] font-semibold text-emerald-700 dark:text-emerald-300 shrink-0">Hypo: Low</span>';
+        return `
+          <div class="px-4 py-3 space-y-2 text-xs num">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="font-semibold text-slate-900 dark:text-white leading-tight">${d.name}</div>
+                <div class="text-[10px] text-slate-500 truncate">${d.ex}</div>
+              </div>
+              ${hypoBadge}
+            </div>
+            <div class="grid grid-cols-2 gap-3 pt-0.5">
+              <div>
+                <div class="flex justify-between text-[9.5px] font-mono text-slate-500 mb-0.5">
+                  <span>HbA1c ↓</span><span class="font-semibold text-slate-700 dark:text-slate-200">${d.a1cLabel}</span>
+                </div>
+                <div class="relative h-2.5 bg-slate-100 dark:bg-slate-800 rounded-xs border border-slate-200 dark:border-slate-700">
+                  <div class="absolute top-0 bottom-0 bg-ink-700 dark:bg-sky-500 rounded-xs" style="left:${a1cLeft}%; width:${a1cWidth}%"></div>
+                </div>
+                <div class="flex justify-between text-[8.5px] font-mono text-slate-400 mt-0.5"><span>0</span><span>1.5</span><span>3%+</span></div>
+              </div>
+              <div>
+                <div class="flex justify-between text-[9.5px] font-mono text-slate-500 mb-0.5">
+                  <span>Weight</span><span class="font-semibold text-slate-700 dark:text-slate-200">${d.wtLabel}</span>
+                </div>
+                <div class="relative h-2.5 bg-slate-100 dark:bg-slate-800 rounded-xs border border-slate-200 dark:border-slate-700">
+                  <div class="absolute top-0 bottom-0 border-l border-slate-500 dark:border-slate-400 z-10" style="left:${zeroPct}%"></div>
+                  <div class="absolute top-0.5 bottom-0.5 ${wtBarColor} rounded-xs" style="left:${minPct}%; width:${Math.max(maxPct - minPct, 4)}%"></div>
+                </div>
+                <div class="flex justify-between text-[8.5px] font-mono text-slate-400 mt-0.5"><span>-5</span><span>0</span><span>+4 kg</span></div>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+              <div class="flex items-center gap-2.5 font-mono text-[10px] text-slate-600 dark:text-slate-300">
+                <span class="inline-flex items-center gap-1">${dotSmall[d.mace]} MACE</span>
+                <span class="inline-flex items-center gap-1">${dotSmall[d.hhf]} HHF</span>
+                <span class="inline-flex items-center gap-1">${dotSmall[d.dkd]} DKD</span>
+              </div>
+              <div class="text-[10.5px] text-slate-500 dark:text-slate-400">${d.pearl}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Fig 5: Continuous eGFR Dosing Safety Band Matrix (5 equal columns: ≥60 | 45-59 | 30-44 | 15-29 | <15)
+    const renalData = [
+      { drug: 'Metformin', segs: [
+        { span: 2, cls: 'g', txt: 'Standard (max 2 g/d) · Monitor q6m' },
+        { span: 1, cls: 'a', txt: 'Max 1 g/d · No init' },
+        { span: 2, cls: 'r', txt: 'STOP (Contraindicated)' }
+      ]},
+      { drug: 'SGLT2i (Empa/Dapa)', segs: [
+        { span: 2, cls: 'g', txt: 'Standard (glycaemic + CV/renal)' },
+        { span: 1, cls: 'a', txt: 'CV/renal* (↓ glycaemic)' },
+        { span: 1, cls: 'a', txt: 'Empa ≥20 / Dapa ≥25*' },
+        { span: 1, cls: 'r', txt: 'Avoid init / Dialysis' }
+      ]},
+      { drug: 'GLP-1 RA (Lira/Dula/Sema)', segs: [
+        { span: 4, cls: 'g', txt: 'No dose adj. (watch GI / AKI dehydration)' },
+        { span: 1, cls: 'a', txt: 'Limited data' }
+      ]},
+      { drug: 'DPP-4i: Linagliptin', segs: [
+        { span: 5, cls: 'g', txt: '5 mg OD — No renal dose adjustment' }
+      ]},
+      { drug: 'DPP-4i: Sitagliptin', segs: [
+        { span: 2, cls: 'g', txt: '100 mg OD' },
+        { span: 1, cls: 'a', txt: '50 mg OD' },
+        { span: 2, cls: 'a', txt: '25 mg OD' }
+      ]},
+      { drug: 'DPP-4i: Vildagliptin', segs: [
+        { span: 1, cls: 'g', txt: '50 mg BD' },
+        { span: 1, cls: 'a', txt: '50 mg OD if <50' },
+        { span: 3, cls: 'a', txt: '50 mg OD (caution ESKD)' }
+      ]},
+      { drug: 'Gliclazide MR (SU)', segs: [
+        { span: 2, cls: 'g', txt: 'Standard (avoid glibenclamide)' },
+        { span: 1, cls: 'a', txt: 'Low dose · Hypo risk' },
+        { span: 2, cls: 'r', txt: 'Avoid (prolonged hypo risk)' }
+      ]},
+      { drug: 'Acarbose (AGI)', segs: [
+        { span: 3, cls: 'g', txt: 'Standard (50–100 mg TDS)' },
+        { span: 2, cls: 'r', txt: 'Avoid (Cr >177 µmol/L / eGFR <25)' }
+      ]},
+      { drug: 'Pioglitazone (TZD)', segs: [
+        { span: 3, cls: 'g', txt: 'No adj. (watch oedema / HF)' },
+        { span: 2, cls: 'a', txt: 'Caution: fluid retention & fracture' }
+      ]},
+      { drug: 'Insulin', segs: [
+        { span: 3, cls: 'g', txt: 'No fixed cutoff · Titrate to BG' },
+        { span: 2, cls: 'a', txt: 'Reduce dose (↓ clearance · hypo risk)' }
+      ]}
+    ];
+
+    function getEgfrRangeLabel(start, span) {
+      const lower = [60, 45, 30, 15, 0];
+      const upper = [null, 59, 44, 29, 14];
+      if (start === 0 && span === 5) return 'Any eGFR';
+      if (start === 0) return `≥${lower[span - 1]}`;
+      if (start + span === 5) return `<${lower[start - 1]}`;
+      return `${lower[start + span - 1]}–${upper[start]}`;
+    }
+
+    function renderRenalChart() {
+      const container = document.getElementById('renal-chart-rows');
+      const mobile = document.getElementById('renal-chart-mobile');
+      const clsMap = {
+        g: 'bg-emerald-600/90 text-white border-emerald-700/30',
+        a: 'bg-amber-500/90 text-white border-amber-700/30',
+        r: 'bg-red-700/90 text-white border-red-900/30',
+      };
+      const dotCls = { g: 'bg-emerald-600', a: 'bg-amber-500', r: 'bg-red-700' };
+      const spanMap = { 1: 'col-span-1', 2: 'col-span-2', 3: 'col-span-3', 4: 'col-span-4', 5: 'col-span-5' };
+
+      container.innerHTML = renalData.map(row => `
+        <div class="grid grid-cols-12 gap-2 items-center py-1.5">
+          <div class="col-span-3 font-semibold text-slate-800 dark:text-slate-200 pr-2 truncate">${row.drug}</div>
+          <div class="col-span-9 grid grid-cols-5 gap-0.5">
+            ${row.segs.map(s => `
+              <div class="${spanMap[s.span]} ${clsMap[s.cls]} border rounded-xs h-6 flex items-center justify-center px-1.5 font-mono text-[9.5px] font-semibold text-center leading-none truncate" title="${s.txt}">
+                ${s.txt}
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      mobile.innerHTML = renalData.map(row => {
+        let colIdx = 0;
+        const details = row.segs.map(s => {
+          const range = getEgfrRangeLabel(colIdx, s.span);
+          colIdx += s.span;
+          return { range, cls: s.cls, txt: s.txt };
+        });
+
+        return `
+          <div class="px-4 py-2.5 space-y-1.5 num">
+            <div class="text-xs font-semibold text-slate-900 dark:text-white">${row.drug}</div>
+            <div class="grid grid-cols-5 gap-0.5">
+              ${row.segs.map(s => `
+                <div class="${spanMap[s.span]} ${clsMap[s.cls]} h-2.5 rounded-xs border"></div>
+              `).join('')}
+            </div>
+            <div class="space-y-0.5 pt-0.5">
+              ${details.map(item => `
+                <div class="flex items-start gap-1.5 text-[10.5px] leading-snug">
+                  <span class="w-1.5 h-1.5 rounded-full ${dotCls[item.cls]} mt-1.5 shrink-0"></span>
+                  <span class="font-mono font-bold text-slate-700 dark:text-slate-200 shrink-0 w-14">${item.range}</span>
+                  <span class="text-slate-600 dark:text-slate-300">${item.txt}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+    function bindSearchInput(inputId, boxId, isMobile) {
+      const input = document.getElementById(inputId);
+      const box = document.getElementById(boxId);
+      if (!input || !box) return;
+
+      input.addEventListener('input', () => {
+        const q = input.value.trim().toLowerCase();
+        if (!q) { box.classList.add('hidden'); return; }
+        const matches = searchIndex.filter(i =>
+          i.title.toLowerCase().includes(q) || i.tag.toLowerCase().includes(q) || i.kw.includes(q)
+        );
+        box.innerHTML = matches.length
+          ? matches.map(m => `
+              <a href="${m.anchor}" onclick="clearAllSearches()" class="flex items-center justify-between px-3 py-2.5 sm:py-2 text-xs hover:bg-slate-50 dark:hover:bg-slate-800 border-b border-slate-100 dark:border-slate-800 last:border-0">
+                <span class="font-medium text-slate-800 dark:text-slate-100">${m.title}</span>
+                <span class="font-mono text-[10px] text-slate-500 ml-2 shrink-0">${m.tag}</span>
+              </a>`).join('')
+          : `<div class="p-3 text-xs text-slate-500">No matches for "${q}"</div>`;
+        box.classList.remove('hidden');
+      });
+
+      document.addEventListener('click', e => {
+        if (!input.contains(e.target) && !box.contains(e.target) && !(isMobile && e.target.closest('[aria-label="Toggle search"]'))) {
+          box.classList.add('hidden');
+        }
+      });
+    }
+
+    function clearAllSearches() {
+      ['search-results', 'search-results-mobile'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
+      });
+      ['quick-search', 'quick-search-mobile'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      const mobileBar = document.getElementById('mobile-search-bar');
+      if (mobileBar) mobileBar.classList.add('hidden');
+    }
+
+    function toggleMobileSearch() {
+      const bar = document.getElementById('mobile-search-bar');
+      const input = document.getElementById('quick-search-mobile');
+      if (bar.classList.contains('hidden')) {
+        bar.classList.remove('hidden');
+        setTimeout(() => input.focus(), 50);
+      } else {
+        bar.classList.add('hidden');
+        document.getElementById('search-results-mobile').classList.add('hidden');
+      }
+    }
+
+    function initQuickSearch() {
+      bindSearchInput('quick-search', 'search-results', false);
+      bindSearchInput('quick-search-mobile', 'search-results-mobile', true);
+
+      document.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement.tagName !== 'INPUT') {
+          e.preventDefault();
+          if (window.innerWidth < 768) {
+            toggleMobileSearch();
+          } else {
+            document.getElementById('quick-search').focus();
+          }
+        }
+        if (e.key === 'Escape') {
+          clearAllSearches();
+          closeEvidenceModal();
+        }
+      });
+    }
+
+    // =========================================================================
+    // QUICK SEARCH, MODAL, THEME, MOBILE NAV & SCROLLSPY
+    // =========================================================================
+    const searchIndex = [
+      { title: 'Standard Treatment Targets (App. 1)', tag: 'Targets', anchor: '#targets', kw: 'hba1c 7.0 bp 130/80 ldl 2.6 1.8 bmi 23 waist 90 80' },
+      { title: 'Fig 1: Glycaemic Diagnostic Spectrum (WHO/ADA)', tag: 'M2–3', anchor: '#diagnosis-chart', kw: 'fpg ogtt hba1c prediabetes ifg igt 5.6 6.1 7.0 11.1 6.5 25' },
+      { title: 'Fig 2: Individualized HbA1c Target Continuum', tag: 'M6', anchor: '#hba1c-chart', kw: 'frail elderly stringent 6.5 lenient 7 8.5 fructosamine smbg' },
+      { title: 'Fig 3: Pharmacotherapy Decision Flowchart', tag: 'M7', anchor: '#algorithm', kw: 'metformin ascvd hf dkd sglt2i glp-1 insulin algorithm' },
+      { title: 'Fig 4: Drug Efficacy, Weight & CV/Renal Chart', tag: 'M7', anchor: '#drug-profile-chart', kw: 'mace hhf dkd weight hypo insulin sulfonylurea dpp-4 pioglitazone acarbose' },
+      { title: 'Fig 5: eGFR Dosing Safety Band Chart', tag: 'M7/10', anchor: '#renal-dosing-chart', kw: 'egfr renal dosing metformin 30 45 linagliptin sitagliptin vildagliptin gliclazide' },
+      { title: 'Fig 6: BP Ladder & LDL-C Threshold Charts', tag: 'M8–9', anchor: '#bp-lipids', kw: 'acei arb ccb diuretic potassium statin ldl 2.6 1.8 tg hdl' },
+      { title: 'Fig 7: KDIGO / HK DKD Heat Map (eGFR × ACR)', tag: 'M10', anchor: '#dkd-heatmap', kw: 'acr microalbuminuria 2.5 3.5 30 nephrology creatinine 300' },
+      { title: 'Table 1: Surveillance Schedule & Sick-Day Rules', tag: 'M10–12', anchor: '#surveillance', kw: 'eye retinopathy foot monofilament b12 sadmans diet exercise' },
+      { title: 'Table 2: Referral Triage Matrix (A&E / SOPD)', tag: 'Tbl 1', anchor: '#referrals', kw: 'referral 25.0 dka hhs pregnancy young <30 ramp-dm cdcc dhc' }
+    ];
+
+    function highlightPath(path) {
+      document.querySelectorAll('.path-tab').forEach(btn => {
+        const active = btn.dataset.path === path;
+        btn.classList.toggle('bg-ink-900', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('border-ink-900', active);
+        btn.classList.toggle('font-medium', active);
+        btn.classList.toggle('border-slate-300', !active);
+        btn.classList.toggle('dark:border-slate-700', !active);
+        btn.classList.toggle('text-slate-600', !active);
+        btn.classList.toggle('dark:text-slate-300', !active);
+        btn.classList.toggle('hover:bg-slate-100', !active);
+        btn.classList.toggle('dark:hover:bg-slate-800', !active);
+      });
+
+      document.querySelectorAll('.algo-branch').forEach(card => {
+        const match = path === 'all' || card.id === `branch-${path}`;
+        card.classList.toggle('opacity-25', !match);
+        card.classList.toggle('ring-2', path !== 'all' && match);
+        card.classList.toggle('ring-ink-900', path !== 'all' && match);
+        card.classList.toggle('dark:ring-sky-400', path !== 'all' && match);
+      });
+    }
+
+    function openEvidenceModal() {
+      const m = document.getElementById('evidence-modal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeEvidenceModal() {
+      const m = document.getElementById('evidence-modal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('hk-dm-theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light'); } catch (e) {}
+    }
+    function initTheme() {
+      try {
+        const s = localStorage.getItem('hk-dm-theme');
+        if (s === 'dark') document.documentElement.classList.add('dark');
+      } catch (e) {}
+    }
+
+    function toggleMobileNav() {
+      const n = document.getElementById('sidebar-nav');
+      const b = document.getElementById('mobile-backdrop');
+      if (n.classList.contains('-translate-x-full')) {
+        n.classList.remove('-translate-x-full'); b.classList.remove('hidden');
+      } else { closeMobileNav(); }
+    }
+    function closeMobileNav() {
+      document.getElementById('sidebar-nav').classList.add('-translate-x-full');
+      document.getElementById('mobile-backdrop').classList.add('hidden');
+    }
+
+    function initScrollSpy() {
+      const sections = document.querySelectorAll('main section[id]');
+      const links = document.querySelectorAll('.toc-link');
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            const id = e.target.getAttribute('id');
+            links.forEach(l => {
+              const active = l.getAttribute('href') === `#${id}`;
+              l.classList.toggle('border-ink-900', active);
+              l.classList.toggle('dark:border-sky-400', active);
+              l.classList.toggle('text-ink-900', active);
+              l.classList.toggle('dark:text-white', active);
+              l.classList.toggle('font-semibold', active);
+              l.classList.toggle('border-transparent', !active);
+            });
+          }
+        });
+      }, { rootMargin: '-15% 0px -70% 0px' });
+      sections.forEach(s => obs.observe(s));
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      renderEfficacyChart();
+      renderRenalChart();
+      initQuickSearch();
+      initScrollSpy();
+    });
+  </script>
+</body>
+</html>

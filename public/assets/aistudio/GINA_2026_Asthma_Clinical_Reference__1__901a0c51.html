@@ -1,0 +1,1724 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Asthma Management &amp; Prevention — GINA 2026 Clinical Reference</title>
+  <!-- Crisp editorial clinical typography: Inter + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            ink: {
+              900: '#0f2942',
+              800: '#163a5c',
+              700: '#1e4e79',
+              50:  '#f0f4f8',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Tabular numerals for clinical precision */
+    body { font-feature-settings: "cv02", "cv03", "cv04", "cv11"; }
+    .num { font-variant-numeric: tabular-nums; }
+
+    /* Minimal hairline scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.45); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.7); }
+
+    /* Subtle hatch pattern for caution / transitional clinical chart bands */
+    .bg-hatch-amber {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(217, 119, 6, 0.16),
+        rgba(217, 119, 6, 0.16) 4px,
+        rgba(245, 158, 11, 0.05) 4px,
+        rgba(245, 158, 11, 0.05) 8px
+      );
+    }
+    .dark .bg-hatch-amber {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(245, 158, 11, 0.24),
+        rgba(245, 158, 11, 0.24) 4px,
+        rgba(245, 158, 11, 0.08) 4px,
+        rgba(245, 158, 11, 0.08) 8px
+      );
+    }
+
+    /* Crisp clinical range slider for Tool 1B */
+    input[type="range"].clinical-range {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 5px;
+      border-radius: 2px;
+      outline: none;
+    }
+    input[type="range"].clinical-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 2px;
+      background: #0f2942;
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 1px 2px rgba(15, 41, 66, 0.35);
+      cursor: pointer;
+    }
+    .dark input[type="range"].clinical-range::-webkit-slider-thumb {
+      background: #38bdf8;
+      border-color: #0f172a;
+    }
+    input[type="range"].clinical-range::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 2px;
+      background: #0f2942;
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 1px 2px rgba(15, 41, 66, 0.35);
+      cursor: pointer;
+    }
+
+    /* Clean details accordion chevron */
+    details > summary { list-style: none; }
+    details > summary::-webkit-details-marker { display: none; }
+    details[open] .summary-chevron { transform: rotate(90deg); }
+
+    /* Publication-grade print styling (A4 clinic reference sheet) */
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; color: #0f172a !important; font-size: 10px !important; }
+      main { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
+      section { break-inside: avoid; page-break-inside: avoid; margin-bottom: 14px !important; }
+      details { display: block !important; }
+      .border { border-color: #cbd5e1 !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-[#0b1120] dark:text-slate-100 font-sans antialiased">
+
+  <!-- GINA EVIDENCE & 2026 UPDATE KEY MODAL -->
+  <div id="evidence-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/50 p-4" role="dialog" aria-modal="true" aria-labelledby="ev-title">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-md border border-slate-300 dark:border-slate-700 shadow-lg overflow-hidden">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/70">
+        <h3 id="ev-title" class="text-sm font-semibold text-slate-900 dark:text-white">GINA Evidence Levels &amp; 2026 Revision Key</h3>
+        <button type="button" onclick="closeEvidenceModal()" class="p-1 rounded text-slate-500 hover:text-slate-900 dark:hover:text-white" aria-label="Close">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-4 divide-y divide-slate-100 dark:divide-slate-800 text-xs">
+        <div class="pb-3 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[11px] font-semibold bg-emerald-50 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800 rounded shrink-0">Ev A</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>Rich body of RCTs / Meta-analyses:</strong> Consistent, high-certainty evidence in the target population (e.g., Track 1 ICS-formoterol AIR/MART, early OCS in acute asthma).</p>
+        </div>
+        <div class="py-3 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[11px] font-semibold bg-sky-50 dark:bg-sky-950 text-sky-800 dark:text-sky-300 border border-sky-300 dark:border-sky-800 rounded shrink-0">Ev B / C</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>Limited RCTs (B) or Non-randomised / Observational data (C):</strong> Moderate certainty or extrapolated clinical evidence.</p>
+        </div>
+        <div class="py-3 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-600 rounded shrink-0">Ev D</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>Panel Consensus Judgment:</strong> Clinical best practice where trial evidence is insufficient.</p>
+        </div>
+        <div class="pt-3 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[11px] font-semibold bg-amber-50 dark:bg-amber-950 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-800 rounded shrink-0">2026 Δ</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>Key GINA 2026 Updates:</strong> Retains 2005 BDR rule (<strong>≥12% &amp; ≥200 mL</strong>); 4 new acute care flowcharts (O₂ only if <strong>SpO₂ &lt;92%</strong>, target <strong>92–95%</strong>; lower SABA doses; <strong>ICS-formoterol</strong> option for mild acute flares); <strong>AIR budesonide-formoterol</strong> added for children 6–11y Steps 1–2; <strong>budesonide-formoterol-glycopyrronium</strong> triple therapy (≥12y); <strong>depemokimab</strong> (q6mo anti-IL-5) &amp; biosimilar anti-IgE added.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ULTRA-CLEAN STICKY HEADER (DYNAMED EDITORIAL BAR) -->
+  <header class="no-print sticky top-0 z-40 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-[1440px] mx-auto px-4 h-12 flex items-center justify-between gap-4">
+      <!-- Left: Mobile Drawer Button + Clinical Title -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <button type="button" onclick="toggleMobileNav()" class="lg:hidden p-1.5 -ml-1.5 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Contents">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="inline-block w-2 h-5 bg-ink-900 dark:bg-sky-400 rounded-xs shrink-0"></span>
+          <span class="font-semibold text-sm text-ink-900 dark:text-white tracking-tight truncate">GINA Clinical Reference</span>
+          <span class="hidden sm:inline text-slate-300 dark:text-slate-700">|</span>
+          <span class="hidden sm:inline text-xs text-slate-500 dark:text-slate-400 truncate">Asthma Management (2026 Strategy)</span>
+        </div>
+      </div>
+
+      <!-- Center: Minimal Jump Search -->
+      <div class="flex-1 max-w-sm hidden md:block relative">
+        <div class="relative">
+          <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <input id="quick-search" type="text" placeholder="Jump to Track 1, MART, calculator, SpO2, biologics... (/)" class="w-full pl-8 pr-8 py-1 text-xs rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-ink-700 focus:bg-white dark:focus:bg-slate-900 transition" />
+        </div>
+        <div id="search-results" class="hidden absolute left-0 right-0 mt-1 bg-white dark:bg-slate-900 rounded border border-slate-300 dark:border-slate-700 shadow-lg max-h-72 overflow-y-auto z-50"></div>
+      </div>
+
+      <!-- Right: Concise Utility Actions -->
+      <div class="flex items-center gap-1 shrink-0">
+        <button type="button" onclick="toggleMobileSearch()" class="md:hidden p-1.5 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="Search" aria-label="Toggle search">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </button>
+        <button type="button" onclick="openEvidenceModal()" class="px-2 py-1 sm:px-2.5 text-[11px] sm:text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded transition"><span class="hidden sm:inline">GINA </span>Key</button>
+        <button type="button" onclick="window.print()" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded transition" title="Print A4 Sheet">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+          Print
+        </button>
+        <button type="button" onclick="toggleTheme()" class="p-1.5 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="Toggle theme" aria-label="Toggle dark mode">
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          <svg class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Mobile Jump Search Bar -->
+    <div id="mobile-search-bar" class="hidden md:hidden px-3 py-2 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 relative">
+      <div class="relative">
+        <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        <input id="quick-search-mobile" type="text" placeholder="Jump to Track 1, MART, calculator, SpO2..." class="w-full pl-8 pr-8 py-1.5 text-xs rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-ink-700" />
+        <button type="button" onclick="toggleMobileSearch()" class="p-1 absolute right-1.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 dark:hover:text-white" aria-label="Close search">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="search-results-mobile" class="hidden absolute left-3 right-3 mt-1 bg-white dark:bg-slate-900 rounded border border-slate-300 dark:border-slate-700 shadow-lg max-h-64 overflow-y-auto z-50"></div>
+    </div>
+  </header>
+
+  <!-- Mobile Backdrop -->
+  <div id="mobile-backdrop" onclick="toggleMobileNav()" class="no-print fixed inset-0 bg-slate-950/40 z-40 hidden lg:hidden"></div>
+
+  <!-- MAIN EDITORIAL LAYOUT -->
+  <div class="max-w-[1440px] mx-auto flex items-start">
+
+    <!-- LEFT STICKY CONTENTS RAIL (DYNAMED STYLE) -->
+    <aside id="sidebar-nav" class="no-print fixed lg:sticky top-0 lg:top-12 left-0 z-50 lg:z-30 h-screen lg:h-[calc(100vh-3rem)] w-60 shrink-0 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 transform -translate-x-full lg:translate-x-0 transition-transform duration-150 flex flex-col">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-slate-800 lg:hidden">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Contents</span>
+        <button type="button" onclick="closeMobileNav()" class="p-1 text-slate-500 hover:text-slate-900 dark:hover:text-white">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <nav class="flex-1 overflow-y-auto py-4 px-2 space-y-0.5 text-[12.5px]" aria-label="Contents">
+        <div class="px-3 pb-2 text-[10px] font-semibold uppercase tracking-widest text-slate-400">On This Page</div>
+        <a href="#overview" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Core Rules &amp; 2026 Shifts</a>
+        <a href="#diagnosis-control" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Diagnosis, Control &amp; Risk</a>
+        <a href="#calculators" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Control &amp; MART Calculator</a>
+        <a href="#algorithm" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Track 1 / Track 2 Steps</a>
+        <a href="#ics-dosing" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">ICS Doses &amp; MART Limits</a>
+        <a href="#severe-biologics" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Severe Asthma &amp; Biologics</a>
+        <a href="#acute-asthma" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Acute Asthma (2026 Update)</a>
+        <a href="#skills-special" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Skills, Review &amp; Special Groups</a>
+        <a href="#referrals" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Escalation &amp; Referral Triage</a>
+
+        <!-- Compact Chapter Index -->
+        <div class="mt-6 pt-4 mx-3 border-t border-slate-200 dark:border-slate-800">
+          <div class="text-[10px] font-semibold uppercase tracking-widest text-slate-400 mb-2">GINA 2026 Chapters</div>
+          <div class="grid grid-cols-2 gap-y-1 text-[10.5px] font-mono text-slate-500 dark:text-slate-400">
+            <span>Ch.1 Dx</span><span>Ch.6 Context</span>
+            <span>Ch.2 Assess</span><span>Ch.7 ACO</span>
+            <span>Ch.4 Steps</span><span>Ch.8 Severe</span>
+            <span>Ch.5 Skills</span><span>Ch.9 Acute</span>
+          </div>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- MAIN CLINICAL DOCUMENT COLUMN -->
+    <main class="flex-1 min-w-0 max-w-5xl px-3 sm:px-7 lg:px-10 py-4 sm:py-6 space-y-5 sm:space-y-8">
+
+      <!-- =================================================================== -->
+      <!-- SECTION 1: TOPIC HEADER + CORE PARAMETERS STRIP                     -->
+      <!-- =================================================================== -->
+      <section id="overview" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <!-- Editorial Header -->
+        <div class="px-4 sm:px-5 py-3.5 sm:py-4 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <div class="text-[10.5px] sm:text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">Global Initiative for Asthma (GINA) · Strategy Report May 2026 &amp; Summary Guide Jul 2026</div>
+            <h1 class="text-lg sm:text-2xl font-bold text-ink-900 dark:text-white tracking-tight mt-0.5 leading-snug">Asthma Management &amp; Prevention — Clinical Reference Guide</h1>
+          </div>
+          <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400 shrink-0">Adults ≥12y + Paed 6–11y</span>
+        </div>
+
+        <!-- Mobile-First Core Numbers Grid (Zero horizontal scroll) -->
+        <div class="md:hidden print:hidden grid grid-cols-2 text-xs num border-b border-slate-200 dark:border-slate-800 bg-slate-200/70 dark:bg-slate-800 gap-px">
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Track 1 Reliever</div>
+            <div class="font-mono font-bold text-sm text-ink-900 dark:text-sky-300 mt-0.5">ICS-Formoterol</div>
+            <div class="text-[10px] text-emerald-700 dark:text-emerald-400">Preferred [Ev A]</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">SABA-Only Therapy</div>
+            <div class="font-mono font-bold text-sm text-red-700 dark:text-red-400 mt-0.5">NEVER (≥12y)</div>
+            <div class="text-[10px] text-slate-500">↑Death &amp; flare risk</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Spirometry BDR</div>
+            <div class="font-mono font-semibold text-xs text-slate-800 dark:text-slate-200 mt-1">↑FEV₁ ≥12% &amp; 200 mL</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">MART Max / Day</div>
+            <div class="font-mono font-semibold text-xs text-slate-800 dark:text-slate-200 mt-1">12 Bud · 8 BDP puffs</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Acute O₂ Target ('26)</div>
+            <div class="font-mono font-semibold text-xs text-amber-800 dark:text-amber-300 mt-1">92–95% (if &lt;92%)</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Acute Adult OCS</div>
+            <div class="font-mono font-semibold text-xs text-slate-800 dark:text-slate-200 mt-1">Pred 40–50 mg × 5–7d</div>
+          </div>
+        </div>
+
+        <!-- Desktop Core Parameters Table -->
+        <div class="hidden md:block print:block overflow-x-auto border-b border-slate-200 dark:border-slate-800">
+          <table class="w-full text-xs text-left border-collapse num">
+            <thead class="bg-slate-50 dark:bg-slate-800/70 text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-700">
+              <tr>
+                <th class="py-2 px-4 font-semibold">GINA 2026 Core</th>
+                <th class="py-2 px-3 font-semibold">Track 1 Reliever</th>
+                <th class="py-2 px-3 font-semibold">SABA-Only Rule</th>
+                <th class="py-2 px-3 font-semibold">Adult BDR Cutoff</th>
+                <th class="py-2 px-3 font-semibold">MART Daily Cap</th>
+                <th class="py-2 px-3 font-semibold">Acute O₂ (2026)</th>
+                <th class="py-2 px-4 font-semibold">Acute Adult OCS</th>
+              </tr>
+            </thead>
+            <tbody class="divide-x divide-slate-100 dark:divide-slate-800 font-mono">
+              <tr class="bg-white dark:bg-slate-900">
+                <td class="py-2.5 px-4 font-sans font-semibold text-slate-600 dark:text-slate-300">Standard Rule</td>
+                <td class="py-2.5 px-3 font-bold text-ink-900 dark:text-sky-300">ICS-Formoterol <span class="font-normal text-[10px] text-emerald-700 dark:text-emerald-400">[A]</span></td>
+                <td class="py-2.5 px-3 font-bold text-red-700 dark:text-red-400">NEVER ≥12y <span class="font-normal text-[10px] text-slate-500">[A]</span></td>
+                <td class="py-2.5 px-3 text-slate-800 dark:text-slate-200">≥12% &amp; ≥200 mL</td>
+                <td class="py-2.5 px-3 text-slate-800 dark:text-slate-200">12 Bud / 8 BDP</td>
+                <td class="py-2.5 px-3 font-bold text-amber-800 dark:text-amber-300">92–95% <span class="font-normal text-[10px] text-slate-500">(if &lt;92%)</span></td>
+                <td class="py-2.5 px-4 text-slate-800 dark:text-slate-200">1 mg/kg (≤50) 5–7d</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Bottom-Line Clinical Summary -->
+        <div class="px-4 sm:px-5 py-3.5 grid sm:grid-cols-2 gap-x-8 gap-y-2 text-[12.5px] text-slate-700 dark:text-slate-300">
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-emerald-700 dark:text-emerald-400 mt-0.5 shrink-0">[Ev A]</span>
+            <span><strong>Anti-Inflammatory Reliever First:</strong> All adults &amp; adolescents need ICS-containing therapy. <strong>Track 1 (ICS-formoterol)</strong> is preferred across Steps 1–5 to cut severe exacerbations vs SABA reliever.</span>
+          </div>
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-sky-700 dark:text-sky-400 mt-0.5 shrink-0">[Ch 1–2]</span>
+            <span><strong>Confirm &amp; Assess Twice:</strong> 25–35% of primary care asthma diagnoses are unconfirmed — document objective airflow variability. Assess <strong>both symptom control &amp; future risk</strong> at every visit.</span>
+          </div>
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-amber-700 dark:text-amber-400 mt-0.5 shrink-0">[2026 Δ]</span>
+            <span><strong>2026 Acute &amp; Paed Shifts:</strong> Conservative SABA dosing in acute care, O₂ only if <strong>SpO₂ &lt;92%</strong>, ICS-formoterol option in mild acute flares, and <strong>AIR budesonide-formoterol</strong> added for ages 6–11y (Steps 1–2).</span>
+          </div>
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-red-700 dark:text-red-400 mt-0.5 shrink-0">[Ch 8–9]</span>
+            <span><strong>OCS Stewardship:</strong> Any exacerbation requiring OCS or urgent care is a red flag — discharge on ICS (preferably <strong>MART</strong>), optimize technique, and refer early for <strong>biologics</strong> rather than maintenance OCS.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 2: FIG 1 — DIAGNOSIS, BIOMARKERS & CONTROL SPECTRUM (CH 1–2)-->
+      <!-- =================================================================== -->
+      <section id="diagnosis-control" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 1</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Objective Diagnosis, Control Score &amp; Risk Thresholds <span class="font-normal text-slate-500 text-xs">(Ch. 1–2 · Box 1-2)</span></h2>
+          </div>
+          <span class="text-[10.5px] sm:text-[11px] font-mono text-slate-500">Typical Symptoms + Variable Airflow Limitation</span>
+        </div>
+
+        <div class="p-4 sm:p-5 space-y-5">
+          <!-- Objective Diagnostic Threshold Bars (Fits 100% phone width) -->
+          <div class="space-y-4 text-xs num">
+            <!-- Bar 1: Bronchodilator Responsiveness (Scale 0 to 24% FEV1) -->
+            <div class="flex flex-col sm:grid sm:grid-cols-12 gap-1 sm:gap-3 sm:items-center">
+              <div class="sm:col-span-3 flex items-baseline justify-between sm:block gap-2">
+                <div>
+                  <div class="font-semibold text-slate-900 dark:text-white leading-tight">Post-BD Spirometry (BDR)</div>
+                  <div class="text-[10px] sm:text-[10.5px] text-slate-500 font-mono">Retains 2005 rule (2026)</div>
+                </div>
+                <span class="sm:hidden font-mono text-[9.5px] font-bold px-1.5 py-0.5 rounded-xs bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-900 shrink-0">≥12% &amp; 200 mL</span>
+              </div>
+              <div class="sm:col-span-9">
+                <div class="relative h-7 flex rounded-xs overflow-hidden border border-slate-300 dark:border-slate-700">
+                  <!-- 0-12% (50%) | >=12% & >=200mL (50%) -->
+                  <div class="h-full bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center font-mono text-[9.5px] sm:text-[10px]" style="width: 50%">&lt;12% (Repeat if symptomatic / try PEF)</div>
+                  <div class="h-full bg-emerald-600/90 border-l-2 border-white text-white flex items-center justify-center font-mono text-[9.5px] sm:text-[10.5px] font-bold px-1 text-center" style="width: 50%">POSITIVE: ↑FEV₁/FVC ≥12% &amp; ≥200 mL*</div>
+                </div>
+                <div class="relative h-4 mt-0.5 text-[9.5px] sm:text-[10px] font-mono text-slate-500">
+                  <span class="absolute left-0">0%</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-emerald-700 dark:text-emerald-400" style="left: 50%">12% (+200 mL)</span>
+                  <span class="absolute right-0">*Child: ≥12% pred</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bar 2: 2-Week Diurnal PEF Variability (Scale 0 to 25%) -->
+            <div class="flex flex-col sm:grid sm:grid-cols-12 gap-1 sm:gap-3 sm:items-center">
+              <div class="sm:col-span-3">
+                <div class="font-semibold text-slate-900 dark:text-white leading-tight">2-Wk Diurnal PEF Var.</div>
+                <div class="text-[10px] sm:text-[10.5px] text-slate-500 font-mono">Twice-daily (best of 3)</div>
+              </div>
+              <div class="sm:col-span-9">
+                <div class="relative h-7 flex rounded-xs overflow-hidden border border-slate-300 dark:border-slate-700">
+                  <!-- 0-10% (40%) | 10-13% (12%) | >13% (48%) -->
+                  <div class="h-full bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center font-mono text-[9.5px] sm:text-[10px]" style="width: 40%">≤10% Normal</div>
+                  <div class="h-full bg-hatch-amber border-l-2 border-emerald-600 text-amber-950 dark:text-amber-200 flex items-center justify-center font-mono text-[9px] font-bold" style="width: 12%" title="Adult >10% positive">&gt;10%</div>
+                  <div class="h-full bg-emerald-600/90 border-l-2 border-white text-white flex items-center justify-center font-mono text-[9.5px] sm:text-[10.5px] font-bold px-1 text-center" style="width: 48%">POSITIVE (&gt;10% Adult · &gt;13% Child)</div>
+                </div>
+                <div class="relative h-4 mt-0.5 text-[9.5px] sm:text-[10px] font-mono text-slate-500">
+                  <span class="absolute left-0">0%</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-emerald-700 dark:text-emerald-400" style="left: 40%">10% Adult</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-ink-800 dark:text-sky-300" style="left: 52%">13% Child</span>
+                  <span class="absolute right-0">Post-BD PEF ≥20% (15% Ch)</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bar 3: Type 2 Biomarkers (Supportive — BEC & FeNO) -->
+            <div class="flex flex-col sm:grid sm:grid-cols-12 gap-1 sm:gap-3 sm:items-center">
+              <div class="sm:col-span-3">
+                <div class="font-semibold text-slate-900 dark:text-white leading-tight">Type 2 Biomarkers (T2)</div>
+                <div class="text-[10px] sm:text-[10.5px] text-slate-500 font-mono">BEC /µL · FeNO ppb</div>
+              </div>
+              <div class="sm:col-span-9">
+                <div class="grid grid-cols-3 gap-1.5 text-center font-mono">
+                  <div class="py-1.5 px-2 rounded-xs bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                    <div class="text-[10px] font-bold text-slate-700 dark:text-slate-200">Low T2</div>
+                    <div class="text-[9.5px] text-slate-500">Does NOT rule out asthma</div>
+                  </div>
+                  <div class="py-1.5 px-2 rounded-xs bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800">
+                    <div class="text-[10px] font-bold text-sky-800 dark:text-sky-300">BEC ≥150 · FeNO ≥20</div>
+                    <div class="text-[9.5px] text-slate-600 dark:text-slate-300">Refractory T2 (on ICS)</div>
+                  </div>
+                  <div class="py-1.5 px-2 rounded-xs bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-300 dark:border-emerald-800">
+                    <div class="text-[10px] font-bold text-emerald-800 dark:text-emerald-300">BEC ≥300 · FeNO ≥25</div>
+                    <div class="text-[9.5px] text-slate-600 dark:text-slate-300">Strong ICS / Biologic resp.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2-Column Assessment Grid: 4-Week Symptom Control + Future Exacerbation Risk -->
+          <div class="grid md:grid-cols-2 gap-4 pt-3 border-t border-slate-200 dark:border-slate-800 text-[11px] num">
+            <!-- Box A: 4-Week Symptom Control -->
+            <div class="border border-slate-200 dark:border-slate-700 rounded-xs overflow-hidden flex flex-col justify-between">
+              <div>
+                <div class="px-3 py-1.5 bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-700 font-semibold text-[10.5px] uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                  Asthma Symptom Control (Past 4 Weeks · Ch. 2)
+                </div>
+                <div class="divide-y divide-slate-100 dark:divide-slate-800">
+                  <div class="px-3 py-1.5 flex justify-between gap-2"><span>1. Daytime asthma symptoms <strong>&gt;2× / week</strong>?</span><span class="font-mono text-slate-400">Yes / No</span></div>
+                  <div class="px-3 py-1.5 flex justify-between gap-2"><span>2. <strong>Any night waking</strong> due to asthma?</span><span class="font-mono text-slate-400">Yes / No</span></div>
+                  <div class="px-3 py-1.5 flex justify-between gap-2"><span>3. <strong>SABA reliever</strong> needed <strong>&gt;2× / week</strong>?*</span><span class="font-mono text-slate-400">Yes / No</span></div>
+                  <div class="px-3 py-1.5 flex justify-between gap-2"><span>4. <strong>Any activity limitation</strong> due to asthma?</span><span class="font-mono text-slate-400">Yes / No</span></div>
+                </div>
+              </div>
+              <div class="grid grid-cols-3 divide-x divide-slate-200 dark:divide-slate-700 border-t border-slate-200 dark:border-slate-700 text-center font-mono text-[10px] font-bold">
+                <div class="py-1.5 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300">0: Well Controlled</div>
+                <div class="py-1.5 bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300">1–2: Partly</div>
+                <div class="py-1.5 bg-red-50 dark:bg-red-950/50 text-red-800 dark:text-red-300">3–4: Uncontrolled</div>
+              </div>
+            </div>
+
+            <!-- Box B: Independent Future Risk Factors -->
+            <div class="border border-slate-200 dark:border-slate-700 rounded-xs overflow-hidden">
+              <div class="px-3 py-1.5 bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-700 font-semibold text-[10.5px] uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                High-Risk Predictors of Exacerbations (Even if Few Symptoms)
+              </div>
+              <ul class="p-3 space-y-1.5 text-slate-700 dark:text-slate-300 leading-snug">
+                <li>• <strong>Prior Flare / ICU:</strong> ≥1 severe exacerbation in last 12 mo, or <em>ever</em> intubated/ICU for asthma.</li>
+                <li>• <strong>SABA Overuse:</strong> ≥3 canisters/yr (↑flare risk); <strong>≥12 canisters/yr</strong> (high mortality risk!).</li>
+                <li>• <strong>Inadequate ICS:</strong> Not prescribed ICS, poor adherence, or incorrect inhaler technique.</li>
+                <li>• <strong>Lung Function &amp; T2:</strong> Low FEV₁ (<strong>&lt;60% pred</strong>), high BDR, high BEC or high FeNO despite ICS.</li>
+                <li>• <strong>Exposures / Comorbidities:</strong> Smoking/vaping, allergens, obesity, CRSwNP, GERD, food allergy, pregnancy.</li>
+              </ul>
+            </div>
+          </div>
+          <p class="text-[10.5px] text-slate-500 dark:text-slate-400">
+            <strong>*Note:</strong> Symptom criteria also satisfied if FEV₁ improves ≥12% &amp; ≥200 mL after 4 wks of ICS, or positive bronchial challenge test. On Track 1 (ICS-formoterol reliever), track average weekly reliever puffs (e.g., &gt;2 days/wk prompts review of adherence/step-up).
+          </p>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- INTERACTIVE CLINICAL TOOLS: TOOL 1A & TOOL 1B                       -->
+      <!-- =================================================================== -->
+      <section id="calculators" class="scroll-mt-16 grid lg:grid-cols-2 gap-5">
+        <!-- Tool 1A: 4-Week Symptom Control & Risk Scorer -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Tool 1A</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white truncate">4-Week Symptom Control Scorer <span class="text-xs font-normal text-slate-500">(Ch. 2)</span></h2>
+            </div>
+            <button type="button" onclick="resetControlCalc()" class="no-print px-2 py-0.5 text-[10.5px] font-mono text-slate-600 dark:text-slate-300 border border-slate-300 dark:border-slate-700 rounded-xs hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0 transition">Reset</button>
+          </div>
+
+          <div class="p-4 space-y-3 text-xs flex-1 flex flex-col justify-between num">
+            <div class="space-y-2.5">
+              <!-- 4 Interactive Symptom Questions -->
+              <div id="ctrl-questions" class="divide-y divide-slate-100 dark:divide-slate-800 border border-slate-200 dark:border-slate-700 rounded-xs overflow-hidden"></div>
+
+              <!-- Optional Future Exacerbation Risk Modifiers -->
+              <div class="space-y-1.5">
+                <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Independent Future Risk Flags</div>
+                <div id="ctrl-risks" class="grid sm:grid-cols-2 gap-1.5"></div>
+              </div>
+            </div>
+
+            <!-- Live Classification & Action Box -->
+            <div id="ctrl-output" class="p-3 rounded-xs border transition-colors"></div>
+          </div>
+        </div>
+
+        <!-- Tool 1B: Track 1 AIR / MART Daily Dose & Safety Cap Calculator -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Tool 1B</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white truncate">Track 1 AIR / MART Dose Calculator <span class="text-xs font-normal text-slate-500">(Ch. 4)</span></h2>
+            </div>
+            <button type="button" onclick="resetMartCalc()" class="no-print px-2 py-0.5 text-[10.5px] font-mono text-slate-600 dark:text-slate-300 border border-slate-300 dark:border-slate-700 rounded-xs hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0 transition">Reset</button>
+          </div>
+
+          <div class="p-4 space-y-3 text-xs flex-1 flex flex-col justify-between num">
+            <div class="space-y-2.5">
+              <!-- 1. Age Group -->
+              <div>
+                <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">1. Age Group</div>
+                <div id="mart-age-btns" class="grid grid-cols-2 gap-1.5"></div>
+              </div>
+
+              <!-- 2. Formulation -->
+              <div>
+                <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">2. ICS-Formoterol Formulation (Metered)</div>
+                <div id="mart-drug-btns" class="grid grid-cols-2 gap-1.5"></div>
+              </div>
+
+              <!-- 3. Regimen Step -->
+              <div>
+                <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">3. Track 1 Maintenance Regimen</div>
+                <div id="mart-step-btns" class="grid grid-cols-3 gap-1.5"></div>
+              </div>
+
+              <!-- 4. As-Needed (PRN) Relief Puffs -->
+              <div class="p-2.5 rounded-xs border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/40 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <div class="font-semibold text-slate-900 dark:text-white leading-tight">4. PRN Relief Puffs / 24h</div>
+                    <div id="mart-prn-hint" class="text-[10px] font-mono text-slate-500 dark:text-slate-400 mt-0.5"></div>
+                  </div>
+                  <div class="flex items-center gap-1 shrink-0">
+                    <button type="button" onclick="adjustMartPrn(-1)" aria-label="Decrease PRN puffs" class="w-7 h-7 rounded-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-800 dark:text-white font-mono font-bold hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center justify-center">&minus;</button>
+                    <span id="mart-prn-val" class="w-7 text-center font-mono font-bold text-sm text-ink-900 dark:text-white">2</span>
+                    <button type="button" onclick="adjustMartPrn(1)" aria-label="Increase PRN puffs" class="w-7 h-7 rounded-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-800 dark:text-white font-mono font-bold hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center justify-center">+</button>
+                  </div>
+                </div>
+                <input id="mart-prn-slider" type="range" min="0" max="14" value="2" oninput="setMartPrn(this.value)" class="clinical-range w-full bg-slate-200 dark:bg-slate-700" />
+              </div>
+            </div>
+
+            <!-- Live Daily Exposure & Cap Safety Box -->
+            <div id="mart-output" class="p-3 rounded-xs border transition-colors"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 3: FIG 2 — GINA 2026 STEPWISE TREATMENT FLOWCHART (CH 4)    -->
+      <!-- =================================================================== -->
+      <section id="algorithm" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 2</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Personalized Stepwise Treatment Algorithm <span class="font-normal text-slate-500 text-xs">(Adults &amp; ≥12y · Ch. 4)</span></h2>
+          </div>
+          <!-- Touch-friendly Highlight Tabs -->
+          <div class="no-print flex flex-wrap items-center gap-1 text-[11px]">
+            <span class="text-slate-400 mr-1 hidden sm:inline">Highlight:</span>
+            <button type="button" onclick="highlightPath('all')" data-path="all" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-ink-900 bg-ink-900 text-white font-medium">All</button>
+            <button type="button" onclick="highlightPath('t1mild')" data-path="t1mild" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Track 1: 1–2</button>
+            <button type="button" onclick="highlightPath('t1mart')" data-path="t1mart" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Track 1: MART</button>
+            <button type="button" onclick="highlightPath('t2')" data-path="t2" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Track 2 (Alt)</button>
+            <button type="button" onclick="highlightPath('step5')" data-path="step5" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Step 5</button>
+          </div>
+        </div>
+
+        <div class="p-4 sm:p-5">
+          <div class="flex flex-col items-center gap-0">
+            <!-- Step 1: Root Box -->
+            <div class="w-full md:max-w-2xl bg-ink-900 text-white rounded-xs px-4 sm:px-5 py-2.5 text-center">
+              <div class="text-[10px] font-mono uppercase tracking-wider text-sky-200">Assess — Adjust — Review Cycle (All Patients)</div>
+              <div class="text-xs font-semibold mt-0.5 leading-snug">Confirm Asthma Diagnosis · Check Inhaler Technique &amp; Adherence · Treat Modifiable Risks · Written Action Plan</div>
+            </div>
+
+            <!-- Acute Side Note Connector -->
+            <div class="w-full md:max-w-2xl flex flex-col md:flex-row items-center justify-center relative py-2 gap-1.5">
+              <div class="w-px h-4 md:h-5 bg-slate-400 dark:bg-slate-600"></div>
+              <div class="w-full md:w-auto md:absolute md:right-0 md:top-1/2 md:-translate-y-1/2 bg-red-50 dark:bg-red-950/60 border border-red-300 dark:border-red-800 px-2.5 py-1.5 md:py-1 rounded-xs text-[10.5px] text-center md:text-left text-red-900 dark:text-red-200">
+                <strong>Presenting w/ Acute Flare?</strong> → Treat Exacerbation (Fig 5)
+              </div>
+              <div class="md:hidden text-[10px] font-mono uppercase tracking-wider text-slate-400 pt-1">Select initial or step-up track ↓</div>
+            </div>
+
+            <!-- Horizontal Distribution Bracket (Desktop only) -->
+            <div class="hidden md:block print:block w-[88%] h-3 border-t border-l border-r border-slate-400 dark:border-slate-600"></div>
+
+            <!-- 4 Parallel Branch Nodes -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 print:grid-cols-4 gap-2.5 md:gap-3 w-full">
+              <!-- Branch 1: Track 1 Steps 1-2 -->
+              <div id="branch-t1mild" class="algo-branch border border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-emerald-800 dark:text-emerald-300 pb-1.5 mb-2 border-b border-emerald-200 dark:border-emerald-900">Track 1 · Steps 1–2 [Pref]</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">As-Needed Low-Dose ICS-Formoterol (AIR)</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• Start here if symptoms <strong>&lt;4–5 days/wk</strong></li>
+                    <li>• Single inhaler delivers ICS with every relief puff</li>
+                    <li>• Cuts severe flares ≥60% vs SABA alone [Ev A]</li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-emerald-200/70 dark:border-emerald-900/60 text-[10px] font-mono text-emerald-800 dark:text-emerald-300">Reliever: ICS-Formoterol</div>
+              </div>
+
+              <!-- Branch 2: Track 1 Steps 3-4 (MART) -->
+              <div id="branch-t1mart" class="algo-branch border border-sky-300 dark:border-sky-800 bg-sky-50/40 dark:bg-sky-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-sky-800 dark:text-sky-300 pb-1.5 mb-2 border-b border-sky-200 dark:border-sky-900">Track 1 · Steps 3–4 [MART]</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">ICS-Formoterol Maint. + Reliever</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• <strong>Step 3 (Low MART):</strong> Symptoms most days or waking ≥1×/wk</li>
+                    <li>• <strong>Step 4 (Med MART):</strong> Daily symptoms + low lung function / flare</li>
+                    <li>• Do NOT mix MART w/ non-formoterol LABA</li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-sky-200/70 dark:border-sky-900/60 text-[10px] font-mono text-sky-800 dark:text-sky-300">Single Inhaler MART [Ev A]</div>
+              </div>
+
+              <!-- Branch 3: Track 2 Alternative -->
+              <div id="branch-t2" class="algo-branch border border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-amber-800 dark:text-amber-300 pb-1.5 mb-2 border-b border-amber-200 dark:border-amber-900">Track 2 · Steps 1–4 [Alt]</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">Fixed ICS / ICS-LABA + SABA / ICS-SABA</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• <strong>Step 1:</strong> Take ICS whenever SABA taken</li>
+                    <li>• <strong>Step 2:</strong> Daily low-dose ICS</li>
+                    <li>• <strong>Step 3–4:</strong> Low → Med/High ICS-LABA</li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-amber-200/70 dark:border-amber-900/60 text-[10px] font-mono text-amber-800 dark:text-amber-300">Check adherence before Track 2</div>
+              </div>
+
+              <!-- Branch 4: Step 5 Severe Asthma -->
+              <div id="branch-step5" class="algo-branch border border-red-300 dark:border-red-800 bg-red-50/40 dark:bg-red-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-red-800 dark:text-red-300 pb-1.5 mb-2 border-b border-red-200 dark:border-red-900">Step 5 · Specialist Care</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">Add LAMA · Phenotype · Biologics</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• Add-on <strong>LAMA</strong> (e.g., Bud-Form-Glyc ≥12y)</li>
+                    <li>• Refer for <strong>Type 2 biologic</strong> (IgE, IL-5/5R, IL-4Rα, TSLP)</li>
+                    <li>• High-dose ICS-LABA; <strong>OCS last resort</strong></li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-red-200/70 dark:border-red-900/60 text-[10px] font-mono text-red-700 dark:text-red-400">Azithromycin (adults) alt add-on</div>
+              </div>
+            </div>
+
+            <!-- Converging Bracket -->
+            <div class="hidden md:block print:block w-[88%] h-3 border-b border-l border-r border-slate-400 dark:border-slate-600"></div>
+            <div class="w-px h-4 md:h-3 bg-slate-400 dark:bg-slate-600"></div>
+
+            <!-- Step-Down & Children 6-11y Summary Strip -->
+            <div class="w-full md:max-w-3xl space-y-2">
+              <div class="border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 rounded-xs px-4 py-2.5 flex flex-col md:flex-row md:items-center justify-between gap-1 md:gap-2 text-[11.5px]">
+                <div>
+                  <span class="font-mono text-[10px] font-bold uppercase text-ink-700 dark:text-sky-400 mr-1.5">Step-Up / Step-Down</span>
+                  <strong class="text-slate-900 dark:text-white">Before stepping up:</strong> Verify diagnosis, inhaler technique, adherence &amp; triggers. <strong class="text-slate-900 dark:text-white">Step-down:</strong> Consider after <strong>3 months</strong> good control (cut ICS 25–50%; <em>never stop ICS completely</em>).
+                </div>
+              </div>
+              <div class="border border-sky-200 dark:border-sky-900 bg-sky-50/50 dark:bg-sky-950/25 rounded-xs px-4 py-2 text-[11px] text-slate-700 dark:text-slate-300">
+                <span class="font-mono text-[10px] font-bold uppercase text-sky-800 dark:text-sky-300 mr-1.5">Children 6–11y (2026 Δ)</span>
+                <strong>Steps 1–2:</strong> New 2026 option of <strong>AIR with low-dose budesonide-formoterol</strong> (alt: ICS taken whenever SABA taken [Step 1] or daily low-dose ICS [Step 2]). <strong>Step 3:</strong> Low-dose MART (or med ICS / low ICS-LABA). <strong>Step 4:</strong> Med-dose MART / specialist review.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 4: FIG 3 — ICS DOSE EQUIVALENTS & MART LIMITS (CH 4)        -->
+      <!-- =================================================================== -->
+      <section id="ics-dosing" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 3</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">ICS Total Daily Doses (Adults &amp; ≥12y) &amp; MART Caps <span class="font-normal text-slate-500 text-xs">(Ch. 4 Box 4-2)</span></h2>
+          </div>
+          <div class="flex items-center gap-2.5 text-[10.5px] text-slate-600 dark:text-slate-300">
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 bg-emerald-600 rounded-xs"></span>Low</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 bg-amber-500 rounded-xs"></span>Med</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 bg-red-700 rounded-xs"></span>High</span>
+          </div>
+        </div>
+
+        <!-- Mobile-First Stacked ICS Cards (Zero horizontal scroll) -->
+        <div id="ics-mobile" class="md:hidden print:hidden divide-y divide-slate-200 dark:divide-slate-800"></div>
+
+        <!-- Desktop Editorial ICS Dosing Table -->
+        <div class="hidden md:block print:block overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse num min-w-[760px]">
+            <thead class="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-700 text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <tr>
+                <th class="py-2.5 px-4 font-semibold w-52">Inhaled Corticosteroid (mcg/d)</th>
+                <th class="py-2.5 px-3 font-semibold w-28">Low Dose</th>
+                <th class="py-2.5 px-3 font-semibold w-28">Medium Dose</th>
+                <th class="py-2.5 px-3 font-semibold w-28">High Dose*</th>
+                <th class="py-2.5 px-3 font-semibold w-40">Relative Dose Ladder</th>
+                <th class="py-2.5 px-3 font-semibold">Clinical Prescribing Note</th>
+              </tr>
+            </thead>
+            <tbody id="ics-body" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+          </table>
+        </div>
+
+        <!-- MART Maximum Daily Actuations Reference Bar -->
+        <div class="px-4 sm:px-5 py-3 bg-slate-50/80 dark:bg-slate-800/40 border-t border-slate-200 dark:border-slate-800 grid sm:grid-cols-2 gap-3 text-[11px] num">
+          <div class="p-2.5 rounded-xs bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-900">
+            <div class="font-mono text-[10px] font-bold uppercase text-emerald-800 dark:text-emerald-300">Budesonide-Formoterol (200/6 metered · 160/4.5 deliv.)</div>
+            <p class="text-slate-700 dark:text-slate-300 mt-0.5 leading-snug"><strong>≥12y:</strong> 1 puff PRN (Steps 1–2); 1 puff BD + PRN (Step 3); 2 puffs BD + PRN (Step 4). <strong>Max 12 total puffs/day</strong> (max 6 single occasion). <em>Children 6–11y (100/6): max 8/day.</em></p>
+          </div>
+          <div class="p-2.5 rounded-xs bg-white dark:bg-slate-900 border border-sky-200 dark:border-sky-900">
+            <div class="font-mono text-[10px] font-bold uppercase text-sky-800 dark:text-sky-300">Beclometasone-Formoterol (100/6 extrafine)</div>
+            <p class="text-slate-700 dark:text-slate-300 mt-0.5 leading-snug"><strong>≥18y (MART):</strong> 1 puff BD + PRN (Step 3); 2 puffs BD + PRN (Step 4). <strong>Max 8 total puffs/day</strong> (seek same-day medical review if approaching max). <em>*High-dose ICS carries ↑ systemic risk; most clinical benefit occurs at low–med doses.</em></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 5: FIG 4 — SEVERE ASTHMA & BIOLOGICS MATRIX (CH 8 · 2026)   -->
+      <!-- =================================================================== -->
+      <section id="severe-biologics" class="scroll-mt-16 grid lg:grid-cols-2 gap-5">
+        <!-- Fig 4A: Difficult-to-Treat vs Severe Asthma Triage -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 4A</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white">Severe Asthma Workup <span class="text-xs font-normal text-slate-500">(Ch. 8)</span></h2>
+            </div>
+            <span class="font-mono text-[10.5px] font-bold text-ink-800 dark:text-sky-300">Before Biologics</span>
+          </div>
+          <div class="p-4 space-y-2.5 text-xs flex-1 flex flex-col justify-between">
+            <div class="space-y-2">
+              <div class="p-2.5 rounded-xs border border-slate-200 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/40 flex items-start gap-2.5">
+                <span class="font-mono text-[10px] font-bold text-ink-800 dark:text-sky-300 mt-0.5 shrink-0">01</span>
+                <div><strong class="text-slate-900 dark:text-white">Rule Out Mimics &amp; Fix Basics:</strong> Up to 80% of "difficult" asthma has poor technique, suboptimal adherence, ongoing triggers, or mimics (ILO/VCD, bronchiectasis, HF, COPD).</div>
+              </div>
+              <div class="p-2.5 rounded-xs border border-slate-200 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/40 flex items-start gap-2.5">
+                <span class="font-mono text-[10px] font-bold text-ink-800 dark:text-sky-300 mt-0.5 shrink-0">02</span>
+                <div><strong class="text-slate-900 dark:text-white">Confirm Severe Asthma:</strong> Uncontrolled despite optimized high-dose ICS-LABA (or requires high-dose ICS-LABA to stay controlled) for 3–6 mo after fixing modifiable factors.</div>
+              </div>
+              <div class="p-2.5 rounded-xs border border-sky-200 dark:border-sky-900 bg-sky-50/40 dark:bg-sky-950/25 flex items-start gap-2.5">
+                <span class="font-mono text-[10px] font-bold text-sky-800 dark:text-sky-300 mt-0.5 shrink-0">03</span>
+                <div><strong class="text-slate-900 dark:text-white">Assess Type 2 Phenotype:</strong> Blood eosinophils <strong>≥150/µL</strong>, FeNO <strong>≥20 ppb</strong>, sputum eos ≥2%, allergen-driven symptoms, or maintenance OCS. <em>(If low on OCS, repeat BEC/FeNO up to 3× on lowest OCS dose.)</em></div>
+              </div>
+              <div class="p-2.5 rounded-xs border border-amber-200 dark:border-amber-900 bg-amber-50/40 dark:bg-amber-950/25 flex items-start gap-2.5">
+                <span class="font-mono text-[10px] font-bold text-amber-800 dark:text-amber-300 mt-0.5 shrink-0">04</span>
+                <div><strong class="text-slate-900 dark:text-white">Non-Biologic Add-Ons:</strong> Add-on <strong>LAMA</strong> (triple therapy, incl. budesonide-formoterol-glycopyrronium ≥12y) modestly cuts flares (less than biologics); low-dose <strong>azithromycin</strong> (3×/wk, adults — check ECG QTc &amp; sputum NTM first).</div>
+              </div>
+            </div>
+            <div class="px-3 py-2 rounded-xs bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900 text-[10.5px] text-emerald-900 dark:text-emerald-200">
+              <strong>Biologic Trial Gate:</strong> Assess response at <strong>4 months</strong> (extend to 6–12 mo if partial). If good response: gradually taper/stop OCS first, then consider stepping down ICS (never stop ICS completely).
+            </div>
+          </div>
+        </div>
+
+        <!-- Fig 4B: GINA 2026 Severe Asthma Biologics Selection Matrix -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 4B</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white">GINA 2026 Biologics Matrix <span class="text-xs font-normal text-slate-500">(Step 5)</span></h2>
+            </div>
+            <span class="font-mono text-[10.5px] font-bold text-amber-700 dark:text-amber-400">Depemokimab Added</span>
+          </div>
+          <div class="p-3 sm:p-4 flex-1 flex flex-col justify-between space-y-2.5">
+            <table class="w-full table-fixed text-[10px] sm:text-[10.5px] border-collapse text-left num">
+              <thead>
+                <tr class="bg-slate-50 dark:bg-slate-800/70 font-mono font-bold text-slate-700 dark:text-slate-200">
+                  <th class="w-[96px] sm:w-[118px] border border-slate-300 dark:border-slate-700 py-1.5 px-1.5">Class / Drug</th>
+                  <th class="border border-slate-300 dark:border-slate-700 py-1.5 px-1.5">Target / Biomarker</th>
+                  <th class="border border-slate-300 dark:border-slate-700 py-1.5 px-1.5">Comorbidity &amp; Pearl</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 px-1.5 py-2 align-top">
+                    <div class="font-bold text-slate-900 dark:text-white">Anti-IgE</div>
+                    <div class="font-mono text-[9.5px] text-slate-500">Omalizumab*<br/>SC q2–4w (≥6y)</div>
+                  </td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-700 dark:text-slate-300">Allergic asthma; sensitized + total IgE in dosing range</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-600 dark:text-slate-300">CRSwNP, CSU, childhood-onset allergy. *Biosimilars added '26.</td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-sky-50/50 dark:bg-sky-950/30 px-1.5 py-2 align-top">
+                    <div class="font-bold text-slate-900 dark:text-white">Anti-IL-5 / 5R</div>
+                    <div class="font-mono text-[9.5px] text-sky-800 dark:text-sky-300">Mepo q4w · Benra q8w<br/><strong>Depemokimab q6m</strong></div>
+                  </td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-700 dark:text-slate-300">Severe eosinophilic; higher <strong>BEC</strong> (≥150–300/µL) &amp; prior flares</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-600 dark:text-slate-300">CRSwNP, EGPA (Mepo/Benra). <strong>Depemokimab</strong> 100 mg SC q6m (≥12y; switch option from Mepo).</td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 px-1.5 py-2 align-top">
+                    <div class="font-bold text-slate-900 dark:text-white">Anti-IL-4Rα</div>
+                    <div class="font-mono text-[9.5px] text-slate-500">Dupilumab<br/>SC q2w (≥6y)</div>
+                  </td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-700 dark:text-slate-300"><strong>BEC ≥150/µL</strong> OR <strong>FeNO ≥25 ppb</strong> OR OCS-dependent</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-600 dark:text-slate-300">Atopic dermatitis, CRSwNP, EoE. Caution if BEC &gt;1500/µL (transient ↑eos).</td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-emerald-50/40 dark:bg-emerald-950/25 px-1.5 py-2 align-top">
+                    <div class="font-bold text-slate-900 dark:text-white">Anti-TSLP</div>
+                    <div class="font-mono text-[9.5px] text-emerald-800 dark:text-emerald-300">Tezepelumab<br/>SC q4w (≥12y)</div>
+                  </td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-700 dark:text-slate-300"><strong>Type 2-high OR Type 2-low</strong> (greater benefit w/ ↑BEC/FeNO)</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-600 dark:text-slate-300">Key option for severe <strong>non-T2</strong> asthma; broad upstream alarmin blockade.</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="text-[10px] text-slate-500">Screen for helminth/parasitic infection before starting Type 2 biologics in endemic/at-risk patients.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 6: FIG 5 — ACUTE ASTHMA & EXACERBATIONS (2026 MAJOR UPDATE) -->
+      <!-- =================================================================== -->
+      <section id="acute-asthma" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-red-700 text-white rounded-xs shrink-0">Fig 5</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Acute Asthma Exacerbation Pathway — GINA 2026 Revised <span class="font-normal text-slate-500 text-xs">(Ch. 9 · ≥6 yrs)</span></h2>
+          </div>
+          <span class="font-mono text-[10.5px] font-bold text-red-700 dark:text-red-400">Anaphylaxis + Asthma → IM Epinephrine FIRST</span>
+        </div>
+
+        <div class="p-4 sm:p-5 space-y-4">
+          <!-- 3-Tier Severity Assessment Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs num">
+            <!-- Mild to Moderate -->
+            <div class="border border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/25 rounded-xs p-3 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between border-b border-amber-200 dark:border-amber-900 pb-1.5 mb-2">
+                  <span class="font-mono text-[10px] font-bold uppercase text-amber-800 dark:text-amber-300">Mild to Moderate</span>
+                  <span class="font-mono text-[10px] font-bold text-slate-700 dark:text-slate-200">SpO₂ ≥92% · PEF &gt;50%</span>
+                </div>
+                <p class="text-[11px] text-slate-600 dark:text-slate-300 mb-2">Talks in phrases, prefers sitting, not agitated, RR↑, HR 100–120, no accessory muscles.</p>
+                <ul class="text-[11px] text-slate-800 dark:text-slate-200 space-y-1 leading-snug">
+                  <li>• <strong>Bronchodilator (2026 Δ):</strong> Conservative <strong>SABA</strong> via pMDI + spacer (e.g., 2–4 puffs, reassess), OR <strong>ICS-formoterol</strong> (mild adult/adol flares).</li>
+                  <li>• <strong>Moderate:</strong> Add <strong>ipratropium</strong> + early oral <strong>prednisolone</strong>.</li>
+                  <li>• <strong>O₂:</strong> <em>Not needed</em> if SpO₂ ≥92%.</li>
+                </ul>
+              </div>
+              <div class="mt-2.5 pt-2 border-t border-amber-200/70 dark:border-amber-900/60 text-[10px] font-mono text-amber-800 dark:text-amber-300">Reassess symptoms, SpO₂ &amp; PEF q1h</div>
+            </div>
+
+            <!-- Severe -->
+            <div class="border border-orange-300 dark:border-orange-800 bg-orange-50/40 dark:bg-orange-950/25 rounded-xs p-3 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between border-b border-orange-200 dark:border-orange-900 pb-1.5 mb-2">
+                  <span class="font-mono text-[10px] font-bold uppercase text-orange-800 dark:text-orange-300">Severe Exacerbation</span>
+                  <span class="font-mono text-[10px] font-bold text-red-700 dark:text-red-400">SpO₂ &lt;92% · PEF ≤50%</span>
+                </div>
+                <p class="text-[11px] text-slate-600 dark:text-slate-300 mb-2">Talks in words, sits hunched, agitated, RR &gt;30, HR &gt;120, accessory muscle use.</p>
+                <ul class="text-[11px] text-slate-800 dark:text-slate-200 space-y-1 leading-snug">
+                  <li>• <strong>Transfer to Acute Facility (ED)</strong> while treating.</li>
+                  <li>• <strong>Controlled O₂:</strong> Start if <strong>&lt;92%</strong>; target <strong>92–95%</strong>.</li>
+                  <li>• <strong>SABA + Ipratropium</strong> via spacer (or O₂-driven neb w/ infection control).</li>
+                  <li>• <strong>Systemic Steroid ≤1h [Ev A]:</strong> Prednisolone <strong>1 mg/kg (max 50 mg)</strong> PO (or IV hydrocortisone if unable).</li>
+                  <li>• <strong>Refractory:</strong> Consider <strong>IV MgSO₄ 2 g</strong> over 20 min.</li>
+                </ul>
+              </div>
+              <div class="mt-2.5 pt-2 border-t border-orange-200/70 dark:border-orange-900/60 text-[10px] font-mono text-red-700 dark:text-red-400">Avoid aminophylline &amp; routine abx</div>
+            </div>
+
+            <!-- Life-Threatening -->
+            <div class="border border-red-300 dark:border-red-800 bg-red-50/50 dark:bg-red-950/35 rounded-xs p-3 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between border-b border-red-200 dark:border-red-900 pb-1.5 mb-2">
+                  <span class="font-mono text-[10px] font-bold uppercase text-red-800 dark:text-red-300">Life-Threatening</span>
+                  <span class="font-mono text-[10px] font-bold text-red-700 dark:text-red-400">ICU / 999 STAT</span>
+                </div>
+                <p class="text-[11px] text-red-950 dark:text-red-200 mb-2">Drowsy, confused, exhausted, cyanosis, bradycardia/hypotension, or <strong>silent chest</strong>. <em>Do NOT attempt spirometry/PEF!</em></p>
+                <ul class="text-[11px] text-slate-800 dark:text-slate-200 space-y-1 leading-snug">
+                  <li>• <strong>Immediate Emergency Transfer / ICU</strong></li>
+                  <li>• High-flow controlled O₂ (target 92–95%)</li>
+                  <li>• Repeated/back-to-back SABA + ipratropium + IV corticosteroids + IV MgSO₄</li>
+                  <li>• Early senior airway / NIV / intubation assessment</li>
+                </ul>
+              </div>
+              <div class="mt-2.5 pt-2 border-t border-red-200/70 dark:border-red-900/60 text-[10px] font-mono text-red-800 dark:text-red-300">Note: Oximetry overestimates in dark skin</div>
+            </div>
+          </div>
+
+          <!-- 2026 Discharge & Post-Exacerbation Checklist Strip -->
+          <div class="border border-ink-700/30 dark:border-sky-800 bg-ink-50/70 dark:bg-slate-800/60 rounded-xs p-3.5 text-xs">
+            <div class="font-mono text-[10px] font-bold uppercase text-ink-900 dark:text-sky-300 mb-1.5">GINA 2026 Mandatory Discharge &amp; Follow-Up Bundle (When Stable &amp; PEF &gt;60–80% Best)</div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-[11px] text-slate-700 dark:text-slate-300">
+              <div><strong>1. Controller Upgrade:</strong> Discharge ALL on ICS — preferably <strong>ICS-formoterol MART</strong> (≥12y). Reliever <em>PRN only</em>, not regular q4h.</div>
+              <div><strong>2. OCS Course:</strong> Adult prednisolone <strong>40–50 mg OD × 5–7d</strong> (children 1–2 mg/kg max 40 mg × 3–5d). No taper if &lt;2 wks.</div>
+              <div><strong>3. Confirm Diagnosis:</strong> Record PEF/FEV₁ early &amp; pre-discharge to document objective airflow variability if unconfirmed.</div>
+              <div><strong>4. Rapid Follow-Up:</strong> Primary care review in <strong>2–7 days</strong> (1–2d in children) — check inhaler technique, adherence, triggers &amp; Action Plan.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 7: TABLE 1 — MONITORING, SKILLS & SPECIAL POPULATIONS       -->
+      <!-- =================================================================== -->
+      <section id="skills-special" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Tbl 1</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Ongoing Review, Inhaler Skills &amp; Special Contexts <span class="font-normal text-slate-500 text-xs">(Ch. 5–7)</span></h2>
+          </div>
+        </div>
+
+        <!-- Mobile-First List -->
+        <div class="md:hidden print:hidden divide-y divide-slate-100 dark:divide-slate-800 text-xs">
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Symptom Control, Technique &amp; Adherence</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-ink-900 text-white shrink-0">Every Visit</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Watch patient use inhaler physically; count SABA/reliever refills; update written/digital Action Plan.</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Spirometry (FEV₁ / FVC)</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-sky-100 dark:bg-sky-950 text-sky-900 dark:text-sky-200 border border-sky-200 dark:border-sky-800 shrink-0">Dx · 3–6m · q1–2y</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Record personal best after 3–6 mo controller therapy; monitor decline in high-risk/severe patients.</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Post-Exacerbation &amp; Post-Step Change</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-amber-100 dark:bg-amber-950 text-amber-900 dark:text-amber-200 border border-amber-200 dark:border-amber-800 shrink-0">2–7d / 1–3m</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Review 2–7d after any ED/OCS flare; review 1–3 mo after starting/changing controller, then q3–12m.</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Comorbidities &amp; Non-Pharm Care</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 shrink-0">Annual / PRN</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Smoking/vaping cessation, treat rhinitis/CRSwNP/GERD/OSA/obesity, annual flu + pneumo/COVID/RSV vaccines.</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Pregnancy Review</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-emerald-100 dark:bg-emerald-950 text-emerald-900 dark:text-emerald-200 border border-emerald-200 dark:border-emerald-800 shrink-0">q4–6 Wks</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Continue ICS! Uncontrolled asthma poses far greater fetal risk than ICS/LABA; defer step-down until postpartum.</p>
+          </div>
+        </div>
+
+        <!-- Desktop Dot Matrix Table -->
+        <div class="hidden md:block print:block overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse min-w-[600px]">
+            <thead class="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-700 text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <tr>
+                <th class="py-2 px-4 font-semibold w-52">Review Domain</th>
+                <th class="py-2 px-3 font-semibold text-center w-24">Dx / Post-Δ</th>
+                <th class="py-2 px-3 font-semibold text-center w-24">Every Visit</th>
+                <th class="py-2 px-3 font-semibold text-center w-24">q1–2 Yrs</th>
+                <th class="py-2 px-4 font-semibold">Actionable GINA 2026 Standard</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800 text-[11.5px]">
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Control, Adherence &amp; Inhaler Demo</td>
+                <td class="py-2 px-3 text-center font-bold text-ink-900 dark:text-sky-300">●</td>
+                <td class="py-2 px-3 text-center font-bold text-ink-900 dark:text-sky-300">●</td>
+                <td class="py-2 px-3 text-center font-bold text-ink-900 dark:text-sky-300">●</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Physically observe technique; check SABA/MART refill frequency; ask non-judgmentally about missed doses.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Written / Digital Action Plan</td>
+                <td class="py-2 px-3 text-center font-bold text-ink-900 dark:text-sky-300">●</td>
+                <td class="py-2 px-3 text-center text-slate-500 text-[10px]">Post-Flare</td>
+                <td class="py-2 px-3 text-center font-bold text-ink-900 dark:text-sky-300">●</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Include usual Rx, how/when to increase ICS-formoterol or start OCS, and when to seek urgent care.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Spirometry (FEV₁ / FVC)</td>
+                <td class="py-2 px-3 text-center font-mono text-[10px] font-bold text-ink-900 dark:text-sky-300">Dx &amp; 3–6m</td>
+                <td class="py-2 px-3 text-center text-slate-300">—</td>
+                <td class="py-2 px-3 text-center font-bold text-ink-900 dark:text-sky-300">●</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Establish personal-best FEV₁ at 3–6 mo; repeat q1–2y (more often if severe, high-risk, or paediatric).</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Comorbidities, Vaccines &amp; Triggers</td>
+                <td class="py-2 px-3 text-center font-bold text-ink-900 dark:text-sky-300">●</td>
+                <td class="py-2 px-3 text-center text-slate-500 text-[10px]">Smoke/Vape</td>
+                <td class="py-2 px-3 text-center font-bold text-ink-900 dark:text-sky-300">●</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Quit smoking/vaping; treat rhinitis/CRSwNP, GERD, OSA, obesity, anxiety; update annual vaccinations.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Pregnancy &amp; Peri-Operative Care</td>
+                <td class="py-2 px-3 text-center text-slate-300">—</td>
+                <td class="py-2 px-3 text-center font-mono text-[10px] font-bold text-emerald-700 dark:text-emerald-400">q4–6w Preg</td>
+                <td class="py-2 px-3 text-center text-slate-300">—</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Never stop ICS in pregnancy; treat flares aggressively. Optimize asthma pre-op; monitor adrenal risk if recent OCS.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Collapsible Practical Pearls -->
+        <div class="divide-y divide-slate-200 dark:divide-slate-800 border-t border-slate-200 dark:border-slate-800 text-xs">
+          <details class="group px-4 sm:px-5 py-2.5">
+            <summary class="flex items-center justify-between cursor-pointer font-semibold text-slate-800 dark:text-slate-200">
+              <span>2026 Inhaler Technique &amp; Environmental Stewardship Pearls (Ch. 5)</span>
+              <svg class="summary-chevron w-3.5 h-3.5 text-slate-400 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <p class="pt-2 pb-1 text-slate-600 dark:text-slate-300 leading-relaxed">
+              <strong>pMDI + Spacer (2026 Emphasis):</strong> Shake pMDI immediately before <em>every</em> individual actuation (prevents substantial over- or underdosing). For <strong>routine maintenance</strong>, use a slow deep single breath + 5–10 sec breath-hold. During <strong>acute dyspnea</strong> or in young children, use <strong>tidal breathing</strong> (5–6 normal breaths per puff, w/ tight facemask if needed). Rinse mouth &amp; spit after ICS. Consider lower-carbon DPIs when clinically suitable and patient can generate adequate inspiratory flow — always prioritize clinical safety &amp; patient preference.
+            </p>
+          </details>
+          <details class="group px-4 sm:px-5 py-2.5">
+            <summary class="flex items-center justify-between cursor-pointer font-semibold text-slate-800 dark:text-slate-200">
+              <span>Asthma–COPD Overlap (ACO), EIB &amp; NSAID-Exacerbated Disease (Ch. 6–7)</span>
+              <svg class="summary-chevron w-3.5 h-3.5 text-slate-400 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <p class="pt-2 pb-1 text-slate-600 dark:text-slate-300 leading-relaxed">
+              <strong>Features of Both Asthma &amp; COPD (Ch. 7):</strong> Treat as asthma first — <strong>ALWAYS include ICS</strong> (never LABA and/or LAMA monotherapy without ICS, which increases mortality/hospitalization in asthma). <strong>Exercise-Induced Bronchoconstriction (EIB):</strong> Prevent with regular ICS or pre-exercise low-dose ICS-formoterol (avoid relying on SABA-only pre-exercise). <strong>NERD / Aspirin Sensitivity:</strong> Suspect if asthma + CRSwNP + bronchospasm after aspirin/NSAIDs; avoid COX-1 NSAIDs (selective COX-2 / paracetamol usually tolerated) and consider biologics if severe.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 8: TABLE 2 — ESCALATION & SPECIALIST REFERRAL MATRIX        -->
+      <!-- =================================================================== -->
+      <section id="referrals" class="scroll-mt-16 pb-10">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+          <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-red-700 text-white rounded-xs shrink-0">Tbl 2</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Emergency &amp; Specialist Referral Triage Matrix <span class="font-normal text-slate-500 text-xs">(Ch. 3, 8 &amp; 9)</span></h2>
+            </div>
+          </div>
+
+          <div class="divide-y divide-slate-200 dark:divide-slate-800 text-xs">
+            <div class="flex flex-col md:flex-row">
+              <div class="md:w-44 shrink-0 px-4 py-2.5 md:py-3 bg-red-50 dark:bg-red-950/50 border-b md:border-b-0 md:border-r border-red-200 dark:border-red-900 flex md:block items-baseline justify-between gap-2">
+                <div class="font-mono text-[10px] font-bold uppercase text-red-700 dark:text-red-400">Priority 1</div>
+                <div class="font-bold text-red-950 dark:text-red-200 md:mt-0.5">Immediate ED / ICU</div>
+              </div>
+              <div class="flex-1 px-4 py-3 text-slate-700 dark:text-slate-200">
+                <ul class="grid sm:grid-cols-2 gap-x-6 gap-y-1.5">
+                  <li>• <strong>Life-Threatening Features:</strong> Drowsiness, confusion, exhaustion, cyanosis, or <strong>silent chest</strong></li>
+                  <li>• <strong>Severe Exacerbation:</strong> Talks in words, RR &gt;30, HR &gt;120, <strong>SpO₂ &lt;92%</strong>, or PEF ≤50% best/pred</li>
+                  <li>• <strong>Poor Initial Response:</strong> Worsening or failure to improve within 1–2 hrs of initial primary care bronchodilator + OCS</li>
+                  <li>• <strong>Concomitant Anaphylaxis:</strong> Give <strong>IM epinephrine immediately</strong>, then bronchodilators &amp; transfer</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row">
+              <div class="md:w-44 shrink-0 px-4 py-2.5 md:py-3 bg-amber-50 dark:bg-amber-950/40 border-b md:border-b-0 md:border-r border-amber-200 dark:border-amber-900 flex md:block items-baseline justify-between gap-2">
+                <div class="font-mono text-[10px] font-bold uppercase text-amber-700 dark:text-amber-400">Priority 2</div>
+                <div class="font-bold text-amber-950 dark:text-amber-200 md:mt-0.5">Respiratory / Severe Clinic</div>
+              </div>
+              <div class="flex-1 px-4 py-3 text-slate-700 dark:text-slate-200">
+                <ul class="grid sm:grid-cols-2 gap-x-6 gap-y-1.5">
+                  <li>• <strong>Difficult / Severe Asthma:</strong> Persistent uncontrolled symptoms or exacerbations at <strong>Step 4–5</strong> (assess for Type 2 biologics)</li>
+                  <li>• <strong>OCS Burden:</strong> <strong>≥2 OCS courses/year</strong>, any hospitalization, prior ICU/intubation, or need for maintenance OCS</li>
+                  <li>• <strong>Diagnostic Uncertainty:</strong> Suspected ACO, occupational asthma, bronchiectasis, ABPA, EGPA, or inducible laryngeal obstruction</li>
+                  <li>• <strong>Special Cases:</strong> Severe CRSwNP/NERD, severe adverse drug reactions, or persistent decline in lung function</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row">
+              <div class="md:w-44 shrink-0 px-4 py-2.5 md:py-3 bg-slate-50 dark:bg-slate-800/60 border-b md:border-b-0 md:border-r border-slate-200 dark:border-slate-700 flex md:block items-baseline justify-between gap-2">
+                <div class="font-mono text-[10px] font-bold uppercase text-slate-500">Routine / MDT</div>
+                <div class="font-bold text-slate-900 dark:text-white md:mt-0.5">Primary Care Asthma Team</div>
+              </div>
+              <div class="flex-1 px-4 py-3 text-slate-700 dark:text-slate-200">
+                Coordinate with asthma nurses &amp; pharmacists for hands-on inhaler/spacer coaching, structured written Action Plans, smoking/vaping cessation, weight reduction, and allergen/air-quality mitigation.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="mt-5 text-[10.5px] text-slate-500 dark:text-slate-400 flex flex-col sm:flex-row justify-between gap-1 px-1">
+          <span>Source: <em>Global Initiative for Asthma (GINA). Global Strategy for Asthma Management and Prevention, 2026</em> (Updated May 2026) &amp; <em>2026 Summary Guide</em> (Jul 2026), ginasthma.org.</span>
+          <span>For licensed clinicians — apply independent judgment &amp; local formulary.</span>
+        </footer>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    // =========================================================================
+    // TOOL 1A: INTERACTIVE 4-WEEK SYMPTOM CONTROL & RISK SCORER (CH. 2)
+    // =========================================================================
+    const controlQuestions = [
+      { id: 'q1', label: 'Daytime symptoms >2× / week', sub: 'Wheeze, cough, chest tightness, or dyspnoea' },
+      { id: 'q2', label: 'Any night waking due to asthma', sub: 'Even a single awakening in past 4 weeks' },
+      { id: 'q3', label: 'SABA reliever needed >2× / week', sub: 'Excl. Track 1 AIR/MART & pre-exercise use' },
+      { id: 'q4', label: 'Any activity limitation due to asthma', sub: 'Work, school, exercise, or daily exertion' }
+    ];
+
+    const controlRiskItems = [
+      { id: 'r1', label: '≥1 severe flare in past 12 mo', sub: 'OCS course, ED visit, or admission' },
+      { id: 'r2', label: '≥3 SABA/yr or FEV₁ <60%', sub: 'High flare & mortality risk' }
+    ];
+
+    const ctrlState = { q1: false, q2: false, q3: false, q4: false, r1: false, r2: false };
+    let lastCtrlSummary = '';
+
+    function toggleCtrlQ(id, val) {
+      ctrlState[id] = val;
+      renderControlCalc();
+    }
+
+    function toggleCtrlRisk(id) {
+      ctrlState[id] = !ctrlState[id];
+      renderControlCalc();
+    }
+
+    function resetControlCalc() {
+      Object.keys(ctrlState).forEach(k => { ctrlState[k] = false; });
+      renderControlCalc();
+    }
+
+    function copyCtrlSummary() {
+      const btn = document.getElementById('ctrl-copy-btn');
+      const ta = document.createElement('textarea');
+      ta.value = lastCtrlSummary;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        if (btn) {
+          const orig = btn.textContent;
+          btn.textContent = 'Copied';
+          setTimeout(() => { btn.textContent = orig; }, 1500);
+        }
+      } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function renderControlCalc() {
+      const qBox = document.getElementById('ctrl-questions');
+      const rBox = document.getElementById('ctrl-risks');
+      const outBox = document.getElementById('ctrl-output');
+      if (!qBox || !rBox || !outBox) return;
+
+      qBox.innerHTML = controlQuestions.map((q, idx) => {
+        const isYes = ctrlState[q.id];
+        return `
+          <div class="px-3 py-2 flex items-center justify-between gap-2 bg-white dark:bg-slate-900">
+            <div class="min-w-0">
+              <div class="font-semibold text-[11.5px] text-slate-900 dark:text-white leading-snug">
+                <span class="font-mono text-ink-700 dark:text-sky-400 mr-1">${idx + 1}.</span>${q.label}
+              </div>
+              <div class="text-[10px] text-slate-500 dark:text-slate-400 leading-tight">${q.sub}</div>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" onclick="toggleCtrlQ('${q.id}', false)"
+                class="px-2 py-1 rounded-xs font-mono text-[10.5px] font-semibold border transition ${!isYes ? 'bg-emerald-700 text-white border-emerald-700' : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700'}">
+                No
+              </button>
+              <button type="button" onclick="toggleCtrlQ('${q.id}', true)"
+                class="px-2 py-1 rounded-xs font-mono text-[10.5px] font-semibold border transition ${isYes ? 'bg-red-700 text-white border-red-700' : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700'}">
+                Yes
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      rBox.innerHTML = controlRiskItems.map(r => {
+        const active = ctrlState[r.id];
+        return `
+          <button type="button" onclick="toggleCtrlRisk('${r.id}')"
+            class="text-left px-2.5 py-2 rounded-xs border transition flex items-start gap-2 ${active ? 'bg-amber-50 dark:bg-amber-950/50 border-amber-400 dark:border-amber-700' : 'bg-slate-50/70 dark:bg-slate-800/40 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">
+            <span class="mt-0.5 w-3.5 h-3.5 rounded-xs border flex items-center justify-center shrink-0 font-mono text-[9px] font-bold ${active ? 'bg-amber-600 border-amber-600 text-white' : 'border-slate-400 dark:border-slate-600 text-transparent'}">&#10003;</span>
+            <span class="min-w-0">
+              <span class="block text-[11px] font-semibold text-slate-900 dark:text-white leading-tight">${r.label}</span>
+              <span class="block text-[9.5px] text-slate-500 dark:text-slate-400 leading-tight mt-0.5">${r.sub}</span>
+            </span>
+          </button>
+        `;
+      }).join('');
+
+      const score = ['q1', 'q2', 'q3', 'q4'].filter(k => ctrlState[k]).length;
+      const highRisk = ctrlState.r1 || ctrlState.r2;
+
+      let status = '';
+      let badgeCls = '';
+      let boxCls = '';
+      let guidance = '';
+
+      if (score === 0 && !highRisk) {
+        status = 'Well Controlled';
+        badgeCls = 'bg-emerald-700 text-white';
+        boxCls = 'bg-emerald-50/60 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800';
+        guidance = 'Maintain current Track 1 therapy. If stable ≥3 mo with low flare risk, consider stepping down ICS 25–50% (never stop ICS completely in ≥12y).';
+      } else if (score === 0 && highRisk) {
+        status = 'Controlled Symptoms · High Future Risk';
+        badgeCls = 'bg-amber-600 text-white';
+        boxCls = 'bg-amber-50/70 dark:bg-amber-950/30 border-amber-300 dark:border-amber-800';
+        guidance = 'Do NOT step down despite 0/4 symptoms. Switch from SABA reliever to Track 1 ICS-formoterol MART, fix adherence/technique, and address modifiable risks.';
+      } else if (score <= 2) {
+        status = 'Partly Controlled';
+        badgeCls = 'bg-amber-600 text-white';
+        boxCls = 'bg-amber-50/70 dark:bg-amber-950/30 border-amber-300 dark:border-amber-800';
+        guidance = 'Verify inhaler technique, adherence, triggers & comorbidities first. If confirmed, consider stepping up (e.g., AIR → Step 3 Low MART) and review in 1–3 mo.';
+      } else {
+        status = 'Uncontrolled Asthma';
+        badgeCls = 'bg-red-700 text-white';
+        boxCls = 'bg-red-50/70 dark:bg-red-950/35 border-red-300 dark:border-red-800';
+        guidance = 'Confirm diagnosis, check inhaler technique & adherence now. Step up therapy (Track 1 MART Step 3–4), rule out acute flare (Fig 5), and review in 2–4 wks (refer if Step 4).';
+      }
+
+      const posList = controlQuestions.filter(q => ctrlState[q.id]).map(q => q.label);
+      const riskList = controlRiskItems.filter(r => ctrlState[r.id]).map(r => r.label);
+      lastCtrlSummary = `GINA 2026 4-Wk Control: ${status} (${score}/4${posList.length ? ': ' + posList.join('; ') : ''}).` +
+        (riskList.length ? ` Risk Flags: ${riskList.join('; ')}.` : '') +
+        ` Plan: ${guidance}`;
+
+      outBox.className = `p-3 rounded-xs border space-y-1.5 transition-colors ${boxCls}`;
+      outBox.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="px-1.5 py-0.5 rounded-xs font-mono text-[10px] font-bold uppercase ${badgeCls}">${status}</span>
+            <span class="font-mono text-[11px] font-bold text-slate-800 dark:text-slate-200">Score ${score}/4</span>
+          </div>
+          <button id="ctrl-copy-btn" type="button" onclick="copyCtrlSummary()"
+            class="no-print px-2 py-0.5 rounded-xs bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono text-[10px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            Copy Note
+          </button>
+        </div>
+        <p class="text-[11px] text-slate-700 dark:text-slate-200 leading-snug">${guidance}</p>
+      `;
+    }
+
+    // =========================================================================
+    // TOOL 1B: TRACK 1 AIR / MART DAILY DOSE & SAFETY CAP CALCULATOR (CH. 4)
+    // =========================================================================
+    const martConfig = {
+      adult: {
+        label: 'Adults / ≥12y',
+        drugs: {
+          bud200: {
+            label: 'BUD-FOR 200/6 (160/4.5 del)',
+            icsName: 'Budesonide',
+            icsPerPuff: 200,
+            forPerPuff: 6,
+            maxPuffs: 12,
+            lowMax: 400,
+            medMax: 800
+          },
+          bdp100: {
+            label: 'BDP-FOR 100/6 extrafine',
+            icsName: 'Beclometasone (EF)',
+            icsPerPuff: 100,
+            forPerPuff: 6,
+            maxPuffs: 8,
+            lowMax: 200,
+            medMax: 400
+          }
+        },
+        steps: [
+          { id: 'air', label: 'Steps 1–2 AIR', sub: '0 + PRN', maint: 0 },
+          { id: 'step3', label: 'Step 3 Low MART', sub: '1 BD + PRN', maint: 2 },
+          { id: 'step4', label: 'Step 4 Med MART', sub: '2 BD + PRN', maint: 4 }
+        ]
+      },
+      paed: {
+        label: 'Children 6–11y (2026 Δ)',
+        drugs: {
+          bud100: {
+            label: 'BUD-FOR 100/6 (80/4.5 del)',
+            icsName: 'Budesonide',
+            icsPerPuff: 100,
+            forPerPuff: 6,
+            maxPuffs: 8,
+            lowMax: 200,
+            medMax: 400
+          }
+        },
+        steps: [
+          { id: 'air', label: 'Steps 1–2 AIR', sub: '0 + PRN', maint: 0 },
+          { id: 'step3', label: 'Step 3 V-Low', sub: '1 OD + PRN', maint: 1 },
+          { id: 'step4', label: 'Step 4 Low MART', sub: '1 BD + PRN', maint: 2 }
+        ]
+      }
+    };
+
+    const martState = { age: 'adult', drug: 'bud200', step: 'step3', prn: 2 };
+
+    function setMartAge(age) {
+      martState.age = age;
+      const cfg = martConfig[age];
+      martState.drug = Object.keys(cfg.drugs)[0];
+      if (!cfg.steps.some(s => s.id === martState.step)) martState.step = cfg.steps[0].id;
+      const d = cfg.drugs[martState.drug];
+      if (martState.prn > d.maxPuffs + 2) martState.prn = d.maxPuffs;
+      renderMartCalc();
+    }
+
+    function setMartDrug(drug) {
+      martState.drug = drug;
+      const d = martConfig[martState.age].drugs[drug];
+      if (martState.prn > d.maxPuffs + 2) martState.prn = d.maxPuffs;
+      renderMartCalc();
+    }
+
+    function setMartStep(step) {
+      martState.step = step;
+      renderMartCalc();
+    }
+
+    function setMartPrn(val) {
+      const d = martConfig[martState.age].drugs[martState.drug];
+      const maxSlider = d.maxPuffs + 2;
+      martState.prn = Math.max(0, Math.min(maxSlider, parseInt(val, 10) || 0));
+      renderMartCalc();
+    }
+
+    function adjustMartPrn(delta) {
+      setMartPrn(martState.prn + delta);
+    }
+
+    function resetMartCalc() {
+      martState.age = 'adult';
+      martState.drug = 'bud200';
+      martState.step = 'step3';
+      martState.prn = 2;
+      renderMartCalc();
+    }
+
+    function renderMartCalc() {
+      const cfg = martConfig[martState.age];
+      const drug = cfg.drugs[martState.drug];
+      const stepObj = cfg.steps.find(s => s.id === martState.step) || cfg.steps[0];
+
+      const ageBox = document.getElementById('mart-age-btns');
+      if (ageBox) {
+        ageBox.innerHTML = Object.entries(martConfig).map(([id, c]) => {
+          const act = martState.age === id;
+          return `<button type="button" onclick="setMartAge('${id}')" class="px-2.5 py-1.5 rounded-xs border text-[11px] font-semibold transition ${act ? 'bg-ink-900 text-white border-ink-900 dark:bg-sky-700 dark:border-sky-700' : 'bg-slate-50/70 dark:bg-slate-800/50 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">${c.label}</button>`;
+        }).join('');
+      }
+
+      const drugBox = document.getElementById('mart-drug-btns');
+      if (drugBox) {
+        const entries = Object.entries(cfg.drugs);
+        drugBox.className = `grid ${entries.length === 1 ? 'grid-cols-1' : 'grid-cols-2'} gap-1.5`;
+        drugBox.innerHTML = entries.map(([id, d]) => {
+          const act = martState.drug === id;
+          return `<button type="button" onclick="setMartDrug('${id}')" class="px-2 py-1.5 rounded-xs border text-[10.5px] font-mono font-semibold truncate transition ${act ? 'bg-ink-900 text-white border-ink-900 dark:bg-sky-700 dark:border-sky-700' : 'bg-slate-50/70 dark:bg-slate-800/50 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">${d.label}</button>`;
+        }).join('');
+      }
+
+      const stepBox = document.getElementById('mart-step-btns');
+      if (stepBox) {
+        stepBox.innerHTML = cfg.steps.map(s => {
+          const act = martState.step === s.id;
+          return `
+            <button type="button" onclick="setMartStep('${s.id}')" class="px-1.5 py-1.5 rounded-xs border text-center transition ${act ? 'bg-sky-50 dark:bg-sky-950/60 border-ink-800 dark:border-sky-400 text-ink-900 dark:text-sky-200 ring-1 ring-ink-900/20' : 'bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'}">
+              <div class="font-semibold text-[10.5px] leading-tight">${s.label}</div>
+              <div class="font-mono text-[9.5px] text-slate-500 dark:text-slate-400 mt-0.5">${s.sub}</div>
+            </button>`;
+        }).join('');
+      }
+
+      const prnValEl = document.getElementById('mart-prn-val');
+      const prnSlider = document.getElementById('mart-prn-slider');
+      const prnHint = document.getElementById('mart-prn-hint');
+      if (prnValEl) prnValEl.textContent = martState.prn;
+      if (prnSlider) {
+        prnSlider.max = drug.maxPuffs + 2;
+        prnSlider.value = martState.prn;
+      }
+      const maxSafePrn = Math.max(0, drug.maxPuffs - stepObj.maint);
+      if (prnHint) {
+        prnHint.textContent = `Max safe PRN today: ${maxSafePrn} puffs (Cap: ${drug.maxPuffs}/24h)`;
+      }
+
+      const totalPuffs = stepObj.maint + martState.prn;
+      const totalIcs = totalPuffs * drug.icsPerPuff;
+      const totalForm = totalPuffs * drug.forPerPuff;
+      const pct = Math.round((totalPuffs / drug.maxPuffs) * 100);
+      const barPct = Math.min(100, pct);
+
+      let icsTier = 'Low';
+      if (totalIcs > drug.medMax) icsTier = 'High';
+      else if (totalIcs > drug.lowMax) icsTier = 'Med';
+
+      let boxCls = 'bg-emerald-50/60 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800';
+      let barCls = 'bg-emerald-600';
+      let msg = 'Within GINA 2026 daily safety cap. Remind patient to rinse mouth & spit after maintenance doses.';
+
+      if (totalPuffs > drug.maxPuffs) {
+        boxCls = 'bg-red-50/80 dark:bg-red-950/40 border-red-400 dark:border-red-700';
+        barCls = 'bg-red-700';
+        msg = `EXCEEDS DAILY CAP (${drug.maxPuffs} puffs / ${drug.maxPuffs * drug.forPerPuff} µg formoterol). Assess urgently for acute exacerbation (Fig 5); avoid extra formoterol.`;
+      } else if (totalPuffs >= Math.ceil(drug.maxPuffs * 0.75)) {
+        boxCls = 'bg-amber-50/80 dark:bg-amber-950/35 border-amber-300 dark:border-amber-800';
+        barCls = 'bg-amber-500';
+        msg = `Approaching daily cap (${totalPuffs}/${drug.maxPuffs} puffs). Same-day clinical review advised if needing near-maximum doses; assess for flare or step-up.`;
+      } else if (martState.prn >= 4) {
+        boxCls = 'bg-amber-50/60 dark:bg-amber-950/25 border-amber-300 dark:border-amber-800';
+        barCls = 'bg-amber-500';
+        msg = `Frequent PRN reliever (${martState.prn}/d). If required on most days, check inhaler technique/adherence and consider stepping up maintenance.`;
+      }
+
+      const outBox = document.getElementById('mart-output');
+      if (outBox) {
+        outBox.className = `p-3 rounded-xs border space-y-2 transition-colors ${boxCls}`;
+        outBox.innerHTML = `
+          <div class="flex items-baseline justify-between gap-2">
+            <div>
+              <div class="text-[9.5px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">Total 24h Intake (${stepObj.maint} Maint + ${martState.prn} PRN)</div>
+              <div class="font-mono text-sm font-bold text-slate-900 dark:text-white">${totalPuffs} <span class="text-[11px] font-normal text-slate-500">/ ${drug.maxPuffs} puffs max</span></div>
+            </div>
+            <span class="font-mono text-[10.5px] font-bold px-1.5 py-0.5 rounded-xs bg-white/80 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100">${pct}% cap</span>
+          </div>
+
+          <div class="w-full h-2 rounded-xs bg-slate-200 dark:bg-slate-800 overflow-hidden border border-slate-300/60 dark:border-slate-700">
+            <div class="h-full transition-all duration-150 ${barCls}" style="width:${barPct}%"></div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-1.5 font-mono text-[10.5px]">
+            <div class="px-2 py-1 rounded-xs bg-white/80 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700">
+              <div class="text-[9px] font-sans text-slate-500 dark:text-slate-400">${drug.icsName} (Metered)</div>
+              <div class="font-bold text-slate-900 dark:text-white">${totalIcs} µg/d <span class="text-ink-700 dark:text-sky-400">(${icsTier})</span></div>
+            </div>
+            <div class="px-2 py-1 rounded-xs bg-white/80 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700">
+              <div class="text-[9px] font-sans text-slate-500 dark:text-slate-400">Formoterol (Metered)</div>
+              <div class="font-bold text-slate-900 dark:text-white">${totalForm} <span class="font-normal text-slate-500">/ ${drug.maxPuffs * drug.forPerPuff} µg</span></div>
+            </div>
+          </div>
+
+          <p class="text-[11px] text-slate-700 dark:text-slate-200 leading-snug">${msg}</p>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // DATA-DRIVEN ICS DAILY DOSE EQUIVALENTS MATRIX (GINA BOX 4-2, ADULTS ≥12Y)
+    // =========================================================================
+    const icsData = [
+      {
+        name: 'Budesonide (DPI)',
+        tag: 'Track 1 MART',
+        low: '200–400', med: '>400–800', high: '>800',
+        lW: 28, mW: 34, hW: 38,
+        note: 'Core Track 1 AIR/MART agent with formoterol (200/6 metered). Rinse mouth after use.'
+      },
+      {
+        name: 'Beclometasone (Standard pMDI)',
+        tag: 'Track 2',
+        low: '200–500', med: '>500–1000', high: '>1000',
+        lW: 30, mW: 34, hW: 36,
+        note: 'Standard particle HFA pMDI; use with spacer to maximize lung deposition & cut thrush.'
+      },
+      {
+        name: 'Beclometasone (Extrafine HFA)',
+        tag: 'Track 1 MART',
+        low: '100–200', med: '>200–400', high: '>400',
+        lW: 30, mW: 34, hW: 36,
+        note: '~2× potency vs standard BDP. Licensed with formoterol (100/6) for adult MART (≥18y).'
+      },
+      {
+        name: 'Fluticasone Propionate (DPI/HFA)',
+        tag: 'Track 2',
+        low: '100–250', med: '>250–500', high: '>500',
+        lW: 30, mW: 34, hW: 36,
+        note: 'Not for MART (salmeterol has slower onset). Higher adrenal suppression risk at high doses.'
+      },
+      {
+        name: 'Fluticasone Furoate (DPI)',
+        tag: 'OD Maint',
+        low: '100 OD', med: '100 OD', high: '200 OD',
+        lW: 25, mW: 35, hW: 40,
+        note: 'Convenient once-daily dosing (alone or with vilanterol / umeclidinium). Track 2 only.'
+      },
+      {
+        name: 'Ciclesonide (Extrafine HFA)',
+        tag: 'Prodrug',
+        low: '80–160', med: '>160–320', high: '>320',
+        lW: 30, mW: 34, hW: 36,
+        note: 'Lung-activated prodrug with lower oropharyngeal candidiasis / dysphonia rates.'
+      }
+    ];
+
+    function renderIcsMatrix() {
+      const tbody = document.getElementById('ics-body');
+      const mobile = document.getElementById('ics-mobile');
+      if (!tbody || !mobile) return;
+
+      const tagCls = tag => {
+        if (tag.includes('Track 1')) return 'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-200 dark:border-emerald-900 text-emerald-700 dark:text-emerald-300';
+        if (tag.includes('Track 2')) return 'bg-amber-50 dark:bg-amber-950/60 border-amber-200 dark:border-amber-900 text-amber-800 dark:text-amber-300';
+        return 'bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300';
+      };
+
+      tbody.innerHTML = icsData.map(item => `
+        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+          <td class="py-2.5 px-4">
+            <div class="font-semibold text-slate-900 dark:text-white leading-tight">${item.name}</div>
+            <span class="inline-block mt-1 px-1.5 py-0.5 rounded-xs border font-mono text-[9.5px] font-semibold ${tagCls(item.tag)}">${item.tag}</span>
+          </td>
+          <td class="py-2.5 px-3 font-mono font-semibold text-emerald-800 dark:text-emerald-300">${item.low}</td>
+          <td class="py-2.5 px-3 font-mono font-semibold text-amber-800 dark:text-amber-300">${item.med}</td>
+          <td class="py-2.5 px-3 font-mono font-semibold text-red-700 dark:text-red-400">${item.high}</td>
+          <td class="py-2.5 px-3">
+            <div class="h-3 flex rounded-xs overflow-hidden border border-slate-200 dark:border-slate-700">
+              <div class="bg-emerald-600/85" style="width:${item.lW}%" title="Low: ${item.low}"></div>
+              <div class="bg-amber-500/90 border-l border-white/60" style="width:${item.mW}%" title="Med: ${item.med}"></div>
+              <div class="bg-red-700/90 border-l border-white/60" style="width:${item.hW}%" title="High: ${item.high}"></div>
+            </div>
+            <div class="flex justify-between font-mono text-[9px] text-slate-400 mt-0.5"><span>Low</span><span>Med</span><span>High</span></div>
+          </td>
+          <td class="py-2.5 px-3 text-[11px] text-slate-600 dark:text-slate-300 leading-snug">${item.note}</td>
+        </tr>
+      `).join('');
+
+      mobile.innerHTML = icsData.map(item => `
+        <div class="px-4 py-3 space-y-2 text-xs num">
+          <div class="flex items-start justify-between gap-2">
+            <div class="font-semibold text-slate-900 dark:text-white leading-tight">${item.name}</div>
+            <span class="px-1.5 py-0.5 rounded-xs border font-mono text-[9.5px] font-semibold shrink-0 ${tagCls(item.tag)}">${item.tag}</span>
+          </div>
+          <div class="grid grid-cols-3 gap-1.5 text-center font-mono text-[10px]">
+            <div class="py-1 px-1.5 rounded-xs bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-900 text-emerald-800 dark:text-emerald-300"><strong>L:</strong> ${item.low}</div>
+            <div class="py-1 px-1.5 rounded-xs bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-900 text-amber-800 dark:text-amber-300"><strong>M:</strong> ${item.med}</div>
+            <div class="py-1 px-1.5 rounded-xs bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-900 text-red-700 dark:text-red-300"><strong>H:</strong> ${item.high}</div>
+          </div>
+          <p class="text-[10.5px] text-slate-600 dark:text-slate-300 leading-snug">${item.note}</p>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // PATHWAY HIGHLIGHTING, QUICK SEARCH, MODAL, THEME, MOBILE NAV & SCROLLSPY
+    // =========================================================================
+    const searchIndex = [
+      { title: 'Core GINA 2026 Rules & Key Shifts', tag: 'Overview', anchor: '#overview', kw: 'ics-formoterol saba never track 1 2026 spo2 92 95 depemokimab air children' },
+      { title: 'Fig 1: Diagnosis, BDR, PEF, Biomarkers & Control', tag: 'Ch. 1–2', anchor: '#diagnosis-control', kw: 'spirometry 12 200 ml pef 10 13 feno 20 25 bec eosinophils 150 300 symptom control 4 weeks risk' },
+      { title: 'Tool 1A & 1B: Symptom Control & MART Dose Calculator', tag: 'Tools', anchor: '#calculators', kw: 'calculator tool 1a 1b score control well partly uncontrolled mart air puffs cap budesonide beclometasone formoterol daily dose prn' },
+      { title: 'Fig 2: Track 1 / Track 2 Treatment Steps & Paed 6–11y', tag: 'Ch. 4', anchor: '#algorithm', kw: 'track 1 track 2 air mart step 1 2 3 4 5 lama triple budesonide formoterol glycopyrronium children 6-11 step down' },
+      { title: 'Fig 3: ICS Daily Dose Equivalents & MART Caps', tag: 'Box 4-2', anchor: '#ics-dosing', kw: 'budesonide fluticasone propionate furoate beclometasone extrafine ciclesonide 12 puffs 8 puffs max low medium high' },
+      { title: 'Fig 4A & 4B: Severe Asthma & 2026 Biologics Matrix', tag: 'Ch. 8', anchor: '#severe-biologics', kw: 'severe asthma difficult biologic omalizumab biosimilar mepolizumab benralizumab depemokimab 6 months dupilumab tezepelumab tslp azithromycin' },
+      { title: 'Fig 5: Acute Asthma Exacerbation Pathway (2026)', tag: 'Ch. 9', anchor: '#acute-asthma', kw: 'acute exacerbation spo2 92 95 oxygen saba ipratropium prednisolone 50 mg 5-7 days mgso4 epinephrine anaphylaxis discharge 2-7 days' },
+      { title: 'Table 1: Inhaler Skills, Pregnancy, ACO & NERD', tag: 'Ch. 5–7', anchor: '#skills-special', kw: 'pmdi shake spacer tidal breathing pregnancy aco copd eib exercise aspirin nerd action plan vaccines' },
+      { title: 'Table 2: Emergency & Specialist Referral Triage', tag: 'Ch. 3/8/9', anchor: '#referrals', kw: 'referral icu silent chest ocs 2 courses abpa egpa occupational vcd ilo' }
+    ];
+
+    function highlightPath(path) {
+      document.querySelectorAll('.path-tab').forEach(btn => {
+        const active = btn.dataset.path === path;
+        btn.classList.toggle('bg-ink-900', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('border-ink-900', active);
+        btn.classList.toggle('font-medium', active);
+        btn.classList.toggle('border-slate-300', !active);
+        btn.classList.toggle('dark:border-slate-700', !active);
+        btn.classList.toggle('text-slate-600', !active);
+        btn.classList.toggle('dark:text-slate-300', !active);
+        btn.classList.toggle('hover:bg-slate-100', !active);
+        btn.classList.toggle('dark:hover:bg-slate-800', !active);
+      });
+
+      document.querySelectorAll('.algo-branch').forEach(card => {
+        const match = path === 'all' || card.id === `branch-${path}`;
+        card.classList.toggle('opacity-25', !match);
+        card.classList.toggle('ring-2', path !== 'all' && match);
+        card.classList.toggle('ring-ink-900', path !== 'all' && match);
+        card.classList.toggle('dark:ring-sky-400', path !== 'all' && match);
+      });
+    }
+
+    function bindSearchInput(inputId, boxId, isMobile) {
+      const input = document.getElementById(inputId);
+      const box = document.getElementById(boxId);
+      if (!input || !box) return;
+
+      input.addEventListener('input', () => {
+        const q = input.value.trim().toLowerCase();
+        if (!q) { box.classList.add('hidden'); return; }
+        const matches = searchIndex.filter(i =>
+          i.title.toLowerCase().includes(q) || i.tag.toLowerCase().includes(q) || i.kw.includes(q)
+        );
+        box.innerHTML = matches.length
+          ? matches.map(m => `
+              <a href="${m.anchor}" onclick="clearAllSearches()" class="flex items-center justify-between px-3 py-2.5 sm:py-2 text-xs hover:bg-slate-50 dark:hover:bg-slate-800 border-b border-slate-100 dark:border-slate-800 last:border-0">
+                <span class="font-medium text-slate-800 dark:text-slate-100">${m.title}</span>
+                <span class="font-mono text-[10px] text-slate-500 ml-2 shrink-0">${m.tag}</span>
+              </a>`).join('')
+          : `<div class="p-3 text-xs text-slate-500">No matches for "${q}"</div>`;
+        box.classList.remove('hidden');
+      });
+
+      document.addEventListener('click', e => {
+        if (!input.contains(e.target) && !box.contains(e.target) && !(isMobile && e.target.closest('[aria-label="Toggle search"]'))) {
+          box.classList.add('hidden');
+        }
+      });
+    }
+
+    function clearAllSearches() {
+      ['search-results', 'search-results-mobile'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
+      });
+      ['quick-search', 'quick-search-mobile'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      const mobileBar = document.getElementById('mobile-search-bar');
+      if (mobileBar) mobileBar.classList.add('hidden');
+    }
+
+    function toggleMobileSearch() {
+      const bar = document.getElementById('mobile-search-bar');
+      const input = document.getElementById('quick-search-mobile');
+      if (!bar) return;
+      if (bar.classList.contains('hidden')) {
+        bar.classList.remove('hidden');
+        if (input) setTimeout(() => input.focus(), 50);
+      } else {
+        bar.classList.add('hidden');
+        const res = document.getElementById('search-results-mobile');
+        if (res) res.classList.add('hidden');
+      }
+    }
+
+    function initQuickSearch() {
+      bindSearchInput('quick-search', 'search-results', false);
+      bindSearchInput('quick-search-mobile', 'search-results-mobile', true);
+
+      document.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement.tagName !== 'INPUT') {
+          e.preventDefault();
+          if (window.innerWidth < 768) {
+            toggleMobileSearch();
+          } else {
+            const el = document.getElementById('quick-search');
+            if (el) el.focus();
+          }
+        }
+        if (e.key === 'Escape') {
+          clearAllSearches();
+          closeEvidenceModal();
+        }
+      });
+    }
+
+    function openEvidenceModal() {
+      const m = document.getElementById('evidence-modal');
+      if (!m) return;
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeEvidenceModal() {
+      const m = document.getElementById('evidence-modal');
+      if (!m) return;
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('gina-2026-theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light'); } catch (e) {}
+    }
+    function initTheme() {
+      try {
+        const s = localStorage.getItem('gina-2026-theme');
+        if (s === 'dark') document.documentElement.classList.add('dark');
+      } catch (e) {}
+    }
+
+    function toggleMobileNav() {
+      const n = document.getElementById('sidebar-nav');
+      const b = document.getElementById('mobile-backdrop');
+      if (!n || !b) return;
+      if (n.classList.contains('-translate-x-full')) {
+        n.classList.remove('-translate-x-full'); b.classList.remove('hidden');
+      } else { closeMobileNav(); }
+    }
+    function closeMobileNav() {
+      const n = document.getElementById('sidebar-nav');
+      const b = document.getElementById('mobile-backdrop');
+      if (n) n.classList.add('-translate-x-full');
+      if (b) b.classList.add('hidden');
+    }
+
+    function initScrollSpy() {
+      const sections = document.querySelectorAll('main section[id]');
+      const links = document.querySelectorAll('.toc-link');
+      if (!sections.length || !('IntersectionObserver' in window)) return;
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            const id = e.target.getAttribute('id');
+            links.forEach(l => {
+              const active = l.getAttribute('href') === `#${id}`;
+              l.classList.toggle('border-ink-900', active);
+              l.classList.toggle('dark:border-sky-400', active);
+              l.classList.toggle('text-ink-900', active);
+              l.classList.toggle('dark:text-white', active);
+              l.classList.toggle('font-semibold', active);
+              l.classList.toggle('border-transparent', !active);
+            });
+          }
+        });
+      }, { rootMargin: '-15% 0px -70% 0px' });
+      sections.forEach(s => obs.observe(s));
+    }
+
+    function initApp() {
+      try { initTheme(); } catch (e) {}
+      try { renderControlCalc(); } catch (e) {}
+      try { renderMartCalc(); } catch (e) {}
+      try { renderIcsMatrix(); } catch (e) {}
+      try { initQuickSearch(); } catch (e) {}
+      try { initScrollSpy(); } catch (e) {}
+    }
+
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>

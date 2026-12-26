@@ -1,0 +1,1749 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fever in Under 5s: Assessment &amp; Initial Management — NICE NG143 Clinical Reference</title>
+  <!-- Crisp editorial clinical typography: Inter + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            ink: {
+              900: '#0f2942',
+              800: '#163a5c',
+              700: '#1e4e79',
+              50:  '#f0f4f8',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Tabular numerals for clinical precision */
+    body { font-feature-settings: "cv02", "cv03", "cv04", "cv11"; }
+    .num { font-variant-numeric: tabular-nums; }
+
+    /* Minimal hairline scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.45); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.7); }
+
+    /* Subtle hatch pattern for caution / transitional clinical chart bands */
+    .bg-hatch-amber {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(217, 119, 6, 0.16),
+        rgba(217, 119, 6, 0.16) 4px,
+        rgba(245, 158, 11, 0.05) 4px,
+        rgba(245, 158, 11, 0.05) 8px
+      );
+    }
+    .dark .bg-hatch-amber {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(245, 158, 11, 0.24),
+        rgba(245, 158, 11, 0.24) 4px,
+        rgba(245, 158, 11, 0.08) 4px,
+        rgba(245, 158, 11, 0.08) 8px
+      );
+    }
+
+    /* Crisp clinical range slider for interactive tools */
+    input[type="range"].clinical-range {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 5px;
+      border-radius: 2px;
+      outline: none;
+    }
+    input[type="range"].clinical-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 2px;
+      background: #0f2942;
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 1px 2px rgba(15, 41, 66, 0.35);
+      cursor: pointer;
+    }
+    .dark input[type="range"].clinical-range::-webkit-slider-thumb {
+      background: #38bdf8;
+      border-color: #0f172a;
+    }
+    input[type="range"].clinical-range::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 2px;
+      background: #0f2942;
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 1px 2px rgba(15, 41, 66, 0.35);
+      cursor: pointer;
+    }
+
+    /* Clean details accordion chevron */
+    details > summary { list-style: none; }
+    details > summary::-webkit-details-marker { display: none; }
+    details[open] .summary-chevron { transform: rotate(90deg); }
+
+    /* Publication-grade print styling (A4 clinic reference sheet) */
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; color: #0f172a !important; font-size: 10px !important; }
+      main { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
+      section { break-inside: avoid; page-break-inside: avoid; margin-bottom: 14px !important; }
+      details { display: block !important; }
+      .border { border-color: #cbd5e1 !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-[#0b1120] dark:text-slate-100 font-sans antialiased">
+
+  <!-- NICE NG143 EVIDENCE & 2019-2025 REVISION KEY MODAL -->
+  <div id="evidence-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/50 p-4" role="dialog" aria-modal="true" aria-labelledby="ev-title">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-md border border-slate-300 dark:border-slate-700 shadow-lg overflow-hidden">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/70">
+        <h3 id="ev-title" class="text-sm font-semibold text-slate-900 dark:text-white">NICE NG143 Evidence &amp; 2019–2025 Revision Key</h3>
+        <button type="button" onclick="closeEvidenceModal()" class="p-1 rounded text-slate-500 hover:text-slate-900 dark:hover:text-white" aria-label="Close">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-4 divide-y divide-slate-100 dark:divide-slate-800 text-xs">
+        <div class="pb-3 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[11px] font-semibold bg-emerald-50 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800 rounded shrink-0">NG143 Core</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>Published Nov 2019 (Replaces CG160):</strong> Covers children under 5 years with measured or parent-reported fever. <strong>April 2025 surveillance</strong> confirmed the Traffic Light risk table remains current without revision.</p>
+        </div>
+        <div class="py-3 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[11px] font-semibold bg-amber-50 dark:bg-amber-950 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-800 rounded shrink-0">2019–21 Δ</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>Kawasaki Disease &amp; Sepsis Links:</strong> Threshold amended from &gt;5 days to <strong>≥5 days</strong>; explicit warning that infants <strong>&lt;1 year</strong> may have fewer Kawasaki features yet higher coronary aneurysm risk. Added sepsis definition &amp; cross-reference.</p>
+        </div>
+        <div class="py-3 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[11px] font-semibold bg-red-50 dark:bg-red-950 text-red-800 dark:text-red-300 border border-red-300 dark:border-red-800 rounded shrink-0">Nov 2025 Δ</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>Shock Fluid Bolus &amp; NG254 Alignment:</strong> Rec 1.5.16 updated immediate IV fluid bolus in children with fever and shock from 20 ml/kg to <strong>10 ml/kg</strong> (0.9% NaCl), aligning with NICE suspected sepsis in under 16s (NG254).</p>
+        </div>
+        <div class="pt-3 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[11px] font-semibold bg-sky-50 dark:bg-sky-950 text-sky-800 dark:text-sky-300 border border-sky-300 dark:border-sky-800 rounded shrink-0">Safety Key</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>Critical Traps:</strong> Never use <strong>response to antipyretics</strong> (1–2h) or fever height/duration alone to exclude serious illness; pulse oximetry may <strong>overestimate SpO₂ in dark skin</strong>; always cross-check <strong>NG240</strong> (meningitis) &amp; <strong>NG224</strong> (UTI).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ULTRA-CLEAN STICKY HEADER (DYNAMED EDITORIAL BAR) -->
+  <header class="no-print sticky top-0 z-40 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-[1440px] mx-auto px-4 h-12 flex items-center justify-between gap-4">
+      <!-- Left: Mobile Drawer Button + Clinical Title -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <button type="button" onclick="toggleMobileNav()" class="lg:hidden p-1.5 -ml-1.5 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Contents">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="inline-block w-2 h-5 bg-ink-900 dark:bg-sky-400 rounded-xs shrink-0"></span>
+          <span class="font-semibold text-sm text-ink-900 dark:text-white tracking-tight truncate">NICE Clinical Reference</span>
+          <span class="hidden sm:inline text-slate-300 dark:text-slate-700">|</span>
+          <span class="hidden sm:inline text-xs text-slate-500 dark:text-slate-400 truncate">Fever in Under 5s (NG143)</span>
+        </div>
+      </div>
+
+      <!-- Center: Minimal Jump Search -->
+      <div class="flex-1 max-w-sm hidden md:block relative">
+        <div class="relative">
+          <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <input id="quick-search" type="text" placeholder="Jump to traffic light, <3m, HR/RR, Kawasaki, LP, 10 ml/kg... (/)" class="w-full pl-8 pr-8 py-1 text-xs rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-ink-700 focus:bg-white dark:focus:bg-slate-900 transition" />
+        </div>
+        <div id="search-results" class="hidden absolute left-0 right-0 mt-1 bg-white dark:bg-slate-900 rounded border border-slate-300 dark:border-slate-700 shadow-lg max-h-72 overflow-y-auto z-50"></div>
+      </div>
+
+      <!-- Right: Concise Utility Actions -->
+      <div class="flex items-center gap-1 shrink-0">
+        <button type="button" onclick="toggleMobileSearch()" class="md:hidden p-1.5 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="Search" aria-label="Toggle search">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </button>
+        <button type="button" onclick="openEvidenceModal()" class="px-2 py-1 sm:px-2.5 text-[11px] sm:text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded transition"><span class="hidden sm:inline">NICE </span>Key</button>
+        <button type="button" onclick="window.print()" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded transition" title="Print A4 Sheet">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+          Print
+        </button>
+        <button type="button" onclick="toggleTheme()" class="p-1.5 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="Toggle theme" aria-label="Toggle dark mode">
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          <svg class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Mobile Jump Search Bar -->
+    <div id="mobile-search-bar" class="hidden md:hidden px-3 py-2 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 relative">
+      <div class="relative">
+        <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        <input id="quick-search-mobile" type="text" placeholder="Jump to traffic light, <3m, Kawasaki, LP, 10 ml/kg..." class="w-full pl-8 pr-8 py-1.5 text-xs rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-ink-700" />
+        <button type="button" onclick="toggleMobileSearch()" class="p-1 absolute right-1.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 dark:hover:text-white" aria-label="Close search">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="search-results-mobile" class="hidden absolute left-3 right-3 mt-1 bg-white dark:bg-slate-900 rounded border border-slate-300 dark:border-slate-700 shadow-lg max-h-64 overflow-y-auto z-50"></div>
+    </div>
+  </header>
+
+  <!-- Mobile Backdrop -->
+  <div id="mobile-backdrop" onclick="toggleMobileNav()" class="no-print fixed inset-0 bg-slate-950/40 z-40 hidden lg:hidden"></div>
+
+  <!-- MAIN EDITORIAL LAYOUT -->
+  <div class="max-w-[1440px] mx-auto flex items-start">
+
+    <!-- LEFT STICKY CONTENTS RAIL (DYNAMED STYLE) -->
+    <aside id="sidebar-nav" class="no-print fixed lg:sticky top-0 lg:top-12 left-0 z-50 lg:z-30 h-screen lg:h-[calc(100vh-3rem)] w-60 shrink-0 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 transform -translate-x-full lg:translate-x-0 transition-transform duration-150 flex flex-col">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-slate-800 lg:hidden">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Contents</span>
+        <button type="button" onclick="closeMobileNav()" class="p-1 text-slate-500 hover:text-slate-900 dark:hover:text-white">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <nav class="flex-1 overflow-y-auto py-4 px-2 space-y-0.5 text-[12.5px]" aria-label="Contents">
+        <div class="px-3 pb-2 text-[10px] font-semibold uppercase tracking-widest text-slate-400">On This Page</div>
+        <a href="#overview" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Core Rules &amp; 2025 Shifts</a>
+        <a href="#traffic-light" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Traffic Light &amp; Vital Cutoffs</a>
+        <a href="#calculators" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Traffic Light &amp; &lt;3m Tools</a>
+        <a href="#algorithm" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Remote &amp; Community Triage</a>
+        <a href="#pharmacology" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Antibiotics, Fluids &amp; Relief</a>
+        <a href="#specific-illnesses" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Specific Illnesses &amp; Kawasaki</a>
+        <a href="#specialist-workup" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Hospital Work-Up by Age</a>
+        <a href="#home-care" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Thermometers &amp; Home Care</a>
+        <a href="#referrals" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Escalation &amp; Referral Triage</a>
+
+        <!-- Compact Section Index -->
+        <div class="mt-6 pt-4 mx-3 border-t border-slate-200 dark:border-slate-800">
+          <div class="text-[10px] font-semibold uppercase tracking-widest text-slate-400 mb-2">NG143 Sections</div>
+          <div class="grid grid-cols-2 gap-y-1 text-[10.5px] font-mono text-slate-500 dark:text-slate-400">
+            <span>§1.1 Thermo</span><span>§1.5 Spec</span>
+            <span>§1.2 Traffic</span><span>§1.6 Relief</span>
+            <span>§1.3 Remote</span><span>§1.7 Home</span>
+            <span>§1.4 Primary</span><span>NG254/240</span>
+          </div>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- MAIN CLINICAL DOCUMENT COLUMN -->
+    <main class="flex-1 min-w-0 max-w-5xl px-3 sm:px-7 lg:px-10 py-4 sm:py-6 space-y-5 sm:space-y-8">
+
+      <!-- =================================================================== -->
+      <!-- SECTION 1: TOPIC HEADER + CORE PARAMETERS STRIP                     -->
+      <!-- =================================================================== -->
+      <section id="overview" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <!-- Editorial Header -->
+        <div class="px-4 sm:px-5 py-3.5 sm:py-4 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <div class="text-[10.5px] sm:text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">NICE Guideline NG143 · Published Nov 2019 · Reviewed Apr / Amended Nov 2025</div>
+            <h1 class="text-lg sm:text-2xl font-bold text-ink-900 dark:text-white tracking-tight mt-0.5 leading-snug">Fever in Under 5s: Assessment &amp; Initial Management — Clinical Reference</h1>
+          </div>
+          <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400 shrink-0">Age &lt;5 Years · Traffic Light + Sepsis</span>
+        </div>
+
+        <!-- Mobile-First Core Numbers Grid (Zero horizontal scroll) -->
+        <div class="md:hidden print:hidden grid grid-cols-2 text-xs num border-b border-slate-200 dark:border-slate-800 bg-slate-200/70 dark:bg-slate-800 gap-px">
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">High-Risk Infant</div>
+            <div class="font-mono font-bold text-sm text-red-700 dark:text-red-400 mt-0.5">&lt;3 mo &amp; ≥38°C</div>
+            <div class="text-[10px] text-slate-500">Automatic RED</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Intermediate Infant</div>
+            <div class="font-mono font-bold text-sm text-amber-800 dark:text-amber-300 mt-0.5">3–6 mo &amp; ≥39°C</div>
+            <div class="text-[10px] text-slate-500">At least AMBER</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Kawasaki Gate ('19 Δ)</div>
+            <div class="font-mono font-semibold text-xs text-ink-900 dark:text-sky-300 mt-1">Fever ≥5 Days</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Red Remote Target</div>
+            <div class="font-mono font-semibold text-xs text-red-700 dark:text-red-400 mt-1">Face-to-Face ≤2h</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Shock Bolus ('25 Δ)</div>
+            <div class="font-mono font-semibold text-xs text-emerald-800 dark:text-emerald-300 mt-1">10 ml/kg 0.9% NaCl</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Antipyretic Rule</div>
+            <div class="font-mono font-semibold text-xs text-slate-800 dark:text-slate-200 mt-1">Distress Only (No Dual)</div>
+          </div>
+        </div>
+
+        <!-- Desktop Core Parameters Table -->
+        <div class="hidden md:block print:block overflow-x-auto border-b border-slate-200 dark:border-slate-800">
+          <table class="w-full text-xs text-left border-collapse num">
+            <thead class="bg-slate-50 dark:bg-slate-800/70 text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-700">
+              <tr>
+                <th class="py-2 px-4 font-semibold">NG143 Core</th>
+                <th class="py-2 px-3 font-semibold">Age &lt;3 mo Cutoff</th>
+                <th class="py-2 px-3 font-semibold">Age 3–6 mo Cutoff</th>
+                <th class="py-2 px-3 font-semibold">Kawasaki Gate</th>
+                <th class="py-2 px-3 font-semibold">Red F2F Target</th>
+                <th class="py-2 px-3 font-semibold">Shock Bolus ('25 Δ)</th>
+                <th class="py-2 px-4 font-semibold">Antipyretic Rule</th>
+              </tr>
+            </thead>
+            <tbody class="divide-x divide-slate-100 dark:divide-slate-800 font-mono">
+              <tr class="bg-white dark:bg-slate-900">
+                <td class="py-2.5 px-4 font-sans font-semibold text-slate-600 dark:text-slate-300">Standard Rule</td>
+                <td class="py-2.5 px-3 font-bold text-red-700 dark:text-red-400">≥38°C = RED</td>
+                <td class="py-2.5 px-3 font-bold text-amber-800 dark:text-amber-300">≥39°C = AMBER</td>
+                <td class="py-2.5 px-3 font-bold text-ink-900 dark:text-sky-300">Fever ≥5 days</td>
+                <td class="py-2.5 px-3 font-bold text-red-700 dark:text-red-400">Within 2 hours</td>
+                <td class="py-2.5 px-3 font-bold text-emerald-700 dark:text-emerald-400">10 ml/kg NaCl</td>
+                <td class="py-2.5 px-4 text-slate-800 dark:text-slate-200">Distress only</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Bottom-Line Clinical Summary -->
+        <div class="px-4 sm:px-5 py-3.5 grid sm:grid-cols-2 gap-x-8 gap-y-2 text-[12.5px] text-slate-700 dark:text-slate-300">
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-red-700 dark:text-red-400 mt-0.5 shrink-0">[RULE 1]</span>
+            <span><strong>Highest Colour Governs:</strong> A single <strong>Red</strong> feature places the child in High Risk; a single <strong>Amber</strong> feature places them in at least Intermediate Risk. Always assess ABC/life-threatening signs and <strong>sepsis (NG254)</strong> first.</span>
+          </div>
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-amber-700 dark:text-amber-400 mt-0.5 shrink-0">[1.5 &lt;3m]</span>
+            <span><strong>Febrile Infants &lt;3 Months:</strong> ALL get FBC, CRP, blood culture &amp; urine test. Perform <strong>LP + IV Cefotaxime + Amoxicillin/Ampicillin</strong> (Listeria cover) for ALL <strong>&lt;1m</strong>, any unwell <strong>1–3m</strong>, or 1–3m with <strong>WBC &lt;5 or &gt;15 ×10⁹/L</strong>.</span>
+          </div>
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-emerald-700 dark:text-emerald-400 mt-0.5 shrink-0">[25 Δ]</span>
+            <span><strong>10 ml/kg Shock Bolus &amp; Antipyretic Trap:</strong> Nov 2025 aligned shock fluid bolus to <strong>10 ml/kg</strong> 0.9% NaCl. Never use fever fall after paracetamol/ibuprofen to rule out serious illness, and never give antipyretics to prevent febrile seizures.</span>
+          </div>
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-sky-700 dark:text-sky-400 mt-0.5 shrink-0">[1.2.25]</span>
+            <span><strong>Kawasaki ≥5 Days &amp; Axillary Route:</strong> Assess any fever <strong>≥5 days</strong> for Kawasaki disease (infants &lt;1y often have incomplete signs but highest coronary risk). Use <strong>electronic axillary thermometer</strong> in &lt;4 weeks.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 2: FIG 1 — TRAFFIC LIGHT & AGE-STRATIFIED VITAL CUTOFFS     -->
+      <!-- =================================================================== -->
+      <section id="traffic-light" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 1</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">NICE Traffic Light System &amp; Age-Stratified Vital Cutoffs <span class="font-normal text-slate-500 text-xs">(§1.2 · Table 2)</span></h2>
+          </div>
+          <span class="text-[10.5px] sm:text-[11px] font-mono text-slate-500">Measure Temp, HR, RR &amp; CRT in Every Child</span>
+        </div>
+
+        <div class="p-4 sm:p-5 space-y-5">
+          <!-- Visual Diagnostic & Vital Sign Spectrum Bars -->
+          <div class="space-y-4 text-xs num">
+            <!-- Bar 1: Respiratory Rate Thresholds -->
+            <div class="flex flex-col sm:grid sm:grid-cols-12 gap-1 sm:gap-3 sm:items-center">
+              <div class="sm:col-span-3 flex items-baseline justify-between sm:block gap-2">
+                <div>
+                  <div class="font-semibold text-slate-900 dark:text-white leading-tight">Tachypnoea (RR)</div>
+                  <div class="text-[10px] sm:text-[10.5px] text-slate-500 font-mono">breaths / min (APLS)</div>
+                </div>
+                <span class="sm:hidden font-mono text-[9.5px] font-bold px-1.5 py-0.5 rounded-xs bg-red-100 dark:bg-red-950/70 text-red-800 dark:text-red-300 border border-red-200 dark:border-red-900 shrink-0">&gt;60 = RED (All)</span>
+              </div>
+              <div class="sm:col-span-9">
+                <div class="relative h-7 flex rounded-xs overflow-hidden border border-slate-300 dark:border-slate-700 font-mono text-[9.5px] sm:text-[10px] font-bold">
+                  <div class="h-full bg-emerald-600/90 text-white flex items-center justify-center px-1 text-center" style="width: 34%">≤40 (&gt;12m) / ≤50 (6–12m)</div>
+                  <div class="h-full bg-hatch-amber border-l-2 border-amber-600 text-amber-950 dark:text-amber-200 flex items-center justify-center px-1 text-center" style="width: 34%">AMBER: &gt;40 (&gt;12m) · &gt;50 (6–12m)</div>
+                  <div class="h-full bg-red-700/90 border-l-2 border-white text-white flex items-center justify-center px-1 text-center" style="width: 32%">RED: &gt;60/min (Any Age)</div>
+                </div>
+                <div class="relative h-4 mt-0.5 text-[9.5px] sm:text-[10px] font-mono text-slate-500">
+                  <span class="absolute left-0">Normal</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-amber-700 dark:text-amber-400" style="left: 34%">&gt;40 / &gt;50</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-red-700 dark:text-red-400" style="left: 68%">&gt;60 /min</span>
+                  <span class="absolute right-0">Grunting / Indrawing = RED</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bar 2: Heart Rate (Tachycardia) Thresholds -->
+            <div class="flex flex-col sm:grid sm:grid-cols-12 gap-1 sm:gap-3 sm:items-center">
+              <div class="sm:col-span-3">
+                <div class="font-semibold text-slate-900 dark:text-white leading-tight">Tachycardia (HR)</div>
+                <div class="text-[10px] sm:text-[10.5px] text-slate-500 font-mono">beats / min → AMBER</div>
+              </div>
+              <div class="sm:col-span-9">
+                <div class="relative h-7 flex rounded-xs overflow-hidden border border-slate-300 dark:border-slate-700 font-mono text-[9.5px] sm:text-[10px] font-bold">
+                  <div class="h-full bg-emerald-600/90 text-white flex items-center justify-center px-1 text-center" style="width: 28%">Within Age Limit</div>
+                  <div class="h-full bg-amber-500/85 border-l border-white/60 text-amber-950 flex items-center justify-center px-1 text-center" style="width: 24%">2–5y: &gt;140</div>
+                  <div class="h-full bg-amber-600/90 border-l border-white/60 text-white flex items-center justify-center px-1 text-center" style="width: 24%">12–24m: &gt;150</div>
+                  <div class="h-full bg-orange-700/90 border-l border-white/60 text-white flex items-center justify-center px-1 text-center" style="width: 24%">&lt;12m: &gt;160</div>
+                </div>
+                <div class="relative h-4 mt-0.5 text-[9.5px] sm:text-[10px] font-mono text-slate-500">
+                  <span class="absolute left-0">Green</span>
+                  <span class="absolute -translate-x-1/2" style="left: 28%">&gt;140</span>
+                  <span class="absolute -translate-x-1/2" style="left: 52%">&gt;150</span>
+                  <span class="absolute -translate-x-1/2" style="left: 76%">&gt;160</span>
+                  <span class="absolute right-0">Check NG254 Sepsis HR</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bar 3: Age-Temperature Risk Gate -->
+            <div class="flex flex-col sm:grid sm:grid-cols-12 gap-1 sm:gap-3 sm:items-center">
+              <div class="sm:col-span-3">
+                <div class="font-semibold text-slate-900 dark:text-white leading-tight">Age–Temp Fever Gate</div>
+                <div class="text-[10px] sm:text-[10.5px] text-slate-500 font-mono">Height ≠ severity if &gt;6m</div>
+              </div>
+              <div class="sm:col-span-9">
+                <div class="relative h-7 flex rounded-xs overflow-hidden border border-slate-300 dark:border-slate-700 font-mono text-[9.5px] sm:text-[10px] font-bold">
+                  <div class="h-full bg-red-700/90 text-white flex items-center justify-center px-1 text-center" style="width: 30%">&lt;3 mo + ≥38°C: RED*</div>
+                  <div class="h-full bg-hatch-amber border-l-2 border-amber-600 text-amber-950 dark:text-amber-200 flex items-center justify-center px-1 text-center" style="width: 32%">3–6 mo + ≥39°C: AMBER</div>
+                  <div class="h-full bg-slate-200 dark:bg-slate-800 border-l border-slate-400 dark:border-slate-600 text-slate-700 dark:text-slate-300 flex items-center justify-center px-1 text-center" style="width: 38%">&gt;6 mo: Temp height alone NOT risk</div>
+                </div>
+                <div class="relative h-4 mt-0.5 text-[9.5px] sm:text-[10px] font-mono text-slate-500">
+                  <span class="absolute left-0">Birth</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-red-700 dark:text-red-400" style="left: 30%">3 months</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-amber-700 dark:text-amber-400" style="left: 62%">6 months</span>
+                  <span class="absolute right-0">5 years</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Full 5-Domain NICE Traffic Light Table -->
+          <div class="pt-3 border-t border-slate-200 dark:border-slate-800">
+            <div class="overflow-x-auto border border-slate-200 dark:border-slate-700 rounded-xs">
+              <table class="w-full text-[11px] text-left border-collapse min-w-[640px]">
+                <thead>
+                  <tr class="font-mono text-[10px] uppercase tracking-wider border-b border-slate-200 dark:border-slate-700">
+                    <th class="py-2 px-3 bg-slate-50 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 w-28">Domain</th>
+                    <th class="py-2 px-3 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-900 dark:text-emerald-300 border-l border-slate-200 dark:border-slate-700 w-[26%]">Green — Low Risk</th>
+                    <th class="py-2 px-3 bg-amber-50 dark:bg-amber-950/60 text-amber-900 dark:text-amber-300 border-l border-slate-200 dark:border-slate-700 w-[32%]">Amber — Intermediate Risk</th>
+                    <th class="py-2 px-3 bg-red-50 dark:bg-red-950/60 text-red-900 dark:text-red-300 border-l border-slate-200 dark:border-slate-700">Red — High Risk</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 dark:divide-slate-700 align-top">
+                  <tr>
+                    <td class="py-2 px-3 font-semibold bg-slate-50/70 dark:bg-slate-800/40 text-slate-900 dark:text-white">Colour<div class="font-normal text-[9.5px] text-slate-500">Skin, lips, tongue</div></td>
+                    <td class="py-2 px-3 border-l border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300">• Normal colour</td>
+                    <td class="py-2 px-3 border-l border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300">• Pallor reported by parent/carer</td>
+                    <td class="py-2 px-3 border-l border-slate-200 dark:border-slate-700 bg-red-50/30 dark:bg-red-950/15 font-medium text-red-950 dark:text-red-200">• Pale, mottled, ashen, or blue</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2 px-3 font-semibold bg-slate-50/70 dark:bg-slate-800/40 text-slate-900 dark:text-white">Activity</td>
+                    <td class="py-2 px-3 border-l border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300">• Responds normally to social cues<br>• Content / smiles<br>• Stays awake or awakens quickly<br>• Strong normal cry / not crying</td>
+                    <td class="py-2 px-3 border-l border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300">• Not responding normally to social cues<br>• No smile<br>• Wakes only with prolonged stimulation<br>• Decreased activity</td>
+                    <td class="py-2 px-3 border-l border-slate-200 dark:border-slate-700 bg-red-50/30 dark:bg-red-950/15 font-medium text-red-950 dark:text-red-200">• No response to social cues<br>• Appears ill to HCP<br>• Does not wake or if roused does not stay awake<br>• Weak, high-pitched, or continuous cry</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2 px-3 font-semibold bg-slate-50/70 dark:bg-slate-800/40 text-slate-900 dark:text-white">Respiratory</td>
+                    <td class="py-2 px-3 border-l border-slate-200 dark:border-slate-700 text-slate-500 italic">• None of the amber or red features</td>
+                    <td class="py-2 px-3 border-l border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300">• Nasal flaring<br>• RR &gt;50 (6–12m) or &gt;40 (&gt;12m)<br>• SpO₂ ≤95% in air<br>• Crackles in chest</td>
+                    <td class="py-2 px-3 border-l border-slate-200 dark:border-slate-700 bg-red-50/30 dark:bg-red-950/15 font-medium text-red-950 dark:text-red-200">• Grunting<br>• Tachypnoea: RR &gt;60 breaths/min<br>• Moderate or severe chest indrawing</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2 px-3 font-semibold bg-slate-50/70 dark:bg-slate-800/40 text-slate-900 dark:text-white">Circulation &amp; Hydration</td>
+                    <td class="py-2 px-3 border-l border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300">• Normal skin and eyes<br>• Moist mucous membranes</td>
+                    <td class="py-2 px-3 border-l border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300">• Tachycardia (&gt;160 &lt;12m; &gt;150 12–24m; &gt;140 2–5y)<br>• CRT ≥3 seconds<br>• Dry mucous membranes<br>• Poor feeding in infants · ↓Urine output</td>
+                    <td class="py-2 px-3 border-l border-slate-200 dark:border-slate-700 bg-red-50/30 dark:bg-red-950/15 font-medium text-red-950 dark:text-red-200">• Reduced skin turgor</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2 px-3 font-semibold bg-slate-50/70 dark:bg-slate-800/40 text-slate-900 dark:text-white">Other</td>
+                    <td class="py-2 px-3 border-l border-slate-200 dark:border-slate-700 text-slate-500 italic">• None of the amber or red features</td>
+                    <td class="py-2 px-3 border-l border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300">• Age 3–6 months, temp ≥39°C<br>• Fever for ≥5 days (Kawasaki!)<br>• Rigors<br>• Swelling of limb or joint<br>• Non-weight bearing / not using limb</td>
+                    <td class="py-2 px-3 border-l border-slate-200 dark:border-slate-700 bg-red-50/30 dark:bg-red-950/15 font-medium text-red-950 dark:text-red-200">• Age &lt;3 months, temp ≥38°C*<br>• Non-blanching rash<br>• Bulging fontanelle · Neck stiffness<br>• Status epilepticus<br>• Focal neuro signs · Focal seizures</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p class="text-[10.5px] text-slate-500 dark:text-slate-400">
+            <strong>*Notes:</strong> Some vaccinations induce fever in infants &lt;3m — assess clinically with specialist guidance. Take individual learning disabilities into account when scoring activity/social cues. <strong>Pulse oximetry caution:</strong> Overestimation of SpO₂ has been reported in children with dark skin tones; interpret alongside clinical signs.
+          </p>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- INTERACTIVE CLINICAL TOOLS: TOOL 1A & TOOL 1B                       -->
+      <!-- =================================================================== -->
+      <section id="calculators" class="scroll-mt-16 grid lg:grid-cols-2 gap-5">
+        <!-- Tool 1A: NICE NG143 Traffic Light & Vital Sign Triage -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Tool 1A</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white truncate">Traffic Light &amp; Vital Sign Triage <span class="text-xs font-normal text-slate-500">(§1.2–1.4)</span></h2>
+            </div>
+            <button type="button" onclick="resetTrafficCalc()" class="no-print px-2 py-0.5 text-[10.5px] font-mono text-slate-600 dark:text-slate-300 border border-slate-300 dark:border-slate-700 rounded-xs hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0 transition">Reset</button>
+          </div>
+
+          <div class="p-4 space-y-3 text-xs flex-1 flex flex-col justify-between num">
+            <div class="space-y-2.5">
+              <!-- 1. Age Group Selector -->
+              <div>
+                <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">1. Child Age Band</div>
+                <div id="tl-age-btns" class="grid grid-cols-3 sm:grid-cols-5 gap-1"></div>
+              </div>
+
+              <!-- 2. Temperature, HR, RR Sliders -->
+              <div class="grid sm:grid-cols-3 gap-2">
+                <!-- Temp -->
+                <div class="p-2 rounded-xs border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/40 space-y-1">
+                  <div class="flex items-center justify-between">
+                    <span class="font-semibold text-[10.5px] text-slate-700 dark:text-slate-200">Temp (°C)</span>
+                    <span id="tl-temp-val" class="font-mono font-bold text-xs text-ink-900 dark:text-sky-300">38.2</span>
+                  </div>
+                  <input id="tl-temp-slider" type="range" min="36.0" max="41.5" step="0.1" value="38.2" oninput="setTlVital('temp', this.value)" class="clinical-range w-full bg-slate-200 dark:bg-slate-700" />
+                </div>
+                <!-- HR -->
+                <div class="p-2 rounded-xs border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/40 space-y-1">
+                  <div class="flex items-center justify-between">
+                    <span class="font-semibold text-[10.5px] text-slate-700 dark:text-slate-200">HR (bpm)</span>
+                    <span id="tl-hr-val" class="font-mono font-bold text-xs text-ink-900 dark:text-sky-300">128</span>
+                  </div>
+                  <input id="tl-hr-slider" type="range" min="80" max="210" step="2" value="128" oninput="setTlVital('hr', this.value)" class="clinical-range w-full bg-slate-200 dark:bg-slate-700" />
+                </div>
+                <!-- RR -->
+                <div class="p-2 rounded-xs border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/40 space-y-1">
+                  <div class="flex items-center justify-between">
+                    <span class="font-semibold text-[10.5px] text-slate-700 dark:text-slate-200">RR (/min)</span>
+                    <span id="tl-rr-val" class="font-mono font-bold text-xs text-ink-900 dark:text-sky-300">30</span>
+                  </div>
+                  <input id="tl-rr-slider" type="range" min="16" max="80" step="1" value="30" oninput="setTlVital('rr', this.value)" class="clinical-range w-full bg-slate-200 dark:bg-slate-700" />
+                </div>
+              </div>
+
+              <!-- 3. Clinical Feature Toggle Chips -->
+              <div>
+                <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">2. Select Any Present Red or Amber Clinical Features</div>
+                <div id="tl-flags-grid" class="grid grid-cols-2 gap-1.5"></div>
+              </div>
+            </div>
+
+            <!-- Live Traffic Light Verdict -->
+            <div id="tl-output" class="p-3 rounded-xs border transition-colors"></div>
+          </div>
+        </div>
+
+        <!-- Tool 1B: Paediatric Specialist Work-Up, LP & Empiric IV Planner (§1.5) -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-red-700 text-white rounded-xs shrink-0">Tool 1B</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white truncate">Specialist Work-Up, LP &amp; IV Rx Planner <span class="text-xs font-normal text-slate-500">(§1.5)</span></h2>
+            </div>
+            <button type="button" onclick="resetSpecCalc()" class="no-print px-2 py-0.5 text-[10.5px] font-mono text-slate-600 dark:text-slate-300 border border-slate-300 dark:border-slate-700 rounded-xs hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0 transition">Reset</button>
+          </div>
+
+          <div class="p-4 space-y-3 text-xs flex-1 flex flex-col justify-between num">
+            <div class="space-y-2.5">
+              <!-- 1. Specialist Age Tier -->
+              <div>
+                <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">1. Age Category (Fever Without Apparent Source)</div>
+                <div id="sp-age-btns" class="grid grid-cols-4 gap-1"></div>
+              </div>
+
+              <!-- 2. Risk Tier / Clinical State -->
+              <div>
+                <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">2. Clinical Appearance / Traffic Light Tier</div>
+                <div id="sp-tier-btns" class="grid grid-cols-3 gap-1.5"></div>
+              </div>
+
+              <!-- 3. WBC Count Slider -->
+              <div class="p-2.5 rounded-xs border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/40 space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <div class="font-semibold text-slate-900 dark:text-white leading-tight">3. White Blood Cell Count (×10⁹/L)</div>
+                    <div class="text-[10px] font-mono text-slate-500 dark:text-slate-400">1–3m LP/IV gate: &lt;5 or &gt;15 · Amber CXR: &gt;20 (+ &gt;39°C)</div>
+                  </div>
+                  <div class="flex items-center gap-1 shrink-0">
+                    <button type="button" onclick="adjustWbc(-1)" aria-label="Decrease WBC" class="w-6 h-6 rounded-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-800 dark:text-white font-mono font-bold hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center">&minus;</button>
+                    <span id="sp-wbc-val" class="w-8 text-center font-mono font-bold text-sm text-ink-900 dark:text-white">10</span>
+                    <button type="button" onclick="adjustWbc(1)" aria-label="Increase WBC" class="w-6 h-6 rounded-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-800 dark:text-white font-mono font-bold hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center">+</button>
+                  </div>
+                </div>
+                <input id="sp-wbc-slider" type="range" min="1" max="30" step="1" value="10" oninput="setSpWbc(this.value)" class="clinical-range w-full bg-slate-200 dark:bg-slate-700" />
+              </div>
+
+              <!-- 4. Modifiers -->
+              <div id="sp-mods-grid" class="grid grid-cols-2 gap-1.5"></div>
+            </div>
+
+            <!-- Live Specialist Plan Output -->
+            <div id="sp-output" class="p-3 rounded-xs border transition-colors"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 3: FIG 2 — REMOTE & COMMUNITY TRIAGE ALGORITHM (§1.3–1.4)   -->
+      <!-- =================================================================== -->
+      <section id="algorithm" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 2</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Remote &amp; Non-Paediatric Management Algorithm <span class="font-normal text-slate-500 text-xs">(§1.3–1.4)</span></h2>
+          </div>
+          <!-- Touch-friendly Highlight Tabs -->
+          <div class="no-print flex flex-wrap items-center gap-1 text-[11px]">
+            <span class="text-slate-400 mr-1 hidden sm:inline">Highlight:</span>
+            <button type="button" onclick="highlightPath('all')" data-path="all" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-ink-900 bg-ink-900 text-white font-medium">All</button>
+            <button type="button" onclick="highlightPath('emerg')" data-path="emerg" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Life-Threatening</button>
+            <button type="button" onclick="highlightPath('red')" data-path="red" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Red Tier</button>
+            <button type="button" onclick="highlightPath('amber')" data-path="amber" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Amber Tier</button>
+            <button type="button" onclick="highlightPath('green')" data-path="green" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Green Tier</button>
+          </div>
+        </div>
+
+        <div class="p-4 sm:p-5">
+          <div class="flex flex-col items-center gap-0">
+            <!-- Step 1: Root Assessment Step -->
+            <div class="w-full md:max-w-2xl bg-ink-900 text-white rounded-xs px-4 sm:px-5 py-2.5 text-center">
+              <div class="text-[10px] font-mono uppercase tracking-wider text-sky-200">Universal Initial Assessment (§1.2)</div>
+              <div class="text-xs font-semibold mt-0.5 leading-snug">Check ABC &amp; Consciousness First · Record Temp, HR, RR &amp; CRT · Search for Focus &amp; Specific Illnesses · Apply Traffic Light</div>
+            </div>
+
+            <!-- Side Callout Connector -->
+            <div class="w-full md:max-w-2xl flex flex-col md:flex-row items-center justify-center relative py-2 gap-1.5">
+              <div class="w-px h-4 md:h-5 bg-slate-400 dark:bg-slate-600"></div>
+              <div class="w-full md:w-auto md:absolute md:right-0 md:top-1/2 md:-translate-y-1/2 bg-red-50 dark:bg-red-950/60 border border-red-300 dark:border-red-800 px-2.5 py-1.5 md:py-1 rounded-xs text-[10.5px] text-center md:text-left text-red-900 dark:text-red-200">
+                <strong>Suspected Meningococcal?</strong> → Give IM/IV Benzylpenicillin or 3rd-gen ceph immediately
+              </div>
+              <div class="md:hidden text-[10px] font-mono uppercase tracking-wider text-slate-400 pt-1">Disposition by Highest Risk Feature ↓</div>
+            </div>
+
+            <!-- Horizontal Distribution Bracket (Desktop only) -->
+            <div class="hidden md:block print:block w-[88%] h-3 border-t border-l border-r border-slate-400 dark:border-slate-600"></div>
+
+            <!-- 4 Parallel Branch Nodes -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 print:grid-cols-4 gap-2.5 md:gap-3 w-full">
+              <!-- Branch 1: Life-Threatening -->
+              <div id="branch-emerg" class="algo-branch border border-red-400 dark:border-red-700 bg-red-50/70 dark:bg-red-950/40 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-red-800 dark:text-red-300 pb-1.5 mb-2 border-b border-red-200 dark:border-red-900">1 · Life-Threatening</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">Immediate 999 Emergency</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• Airway, breathing, or circulation compromise</li>
+                    <li>• Decreased consciousness / unarousable</li>
+                    <li>• Immediate ambulance transfer + resus</li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-red-200/70 dark:border-red-900/60 text-[10px] font-mono text-red-800 dark:text-red-300">Cross-refer NG254 Sepsis</div>
+              </div>
+
+              <!-- Branch 2: Red Tier -->
+              <div id="branch-red" class="algo-branch border border-red-300 dark:border-red-800 bg-red-50/35 dark:bg-red-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-red-800 dark:text-red-300 pb-1.5 mb-2 border-b border-red-200 dark:border-red-900">2 · Any Red Feature</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">Urgent Paed Specialist</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• <strong>Remote:</strong> Urgent face-to-face review <strong>within 2 hours</strong></li>
+                    <li>• <strong>Non-paed:</strong> Urgent same-day referral to paediatric team</li>
+                    <li>• Do NOT delay transfer for tests</li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-red-200/70 dark:border-red-900/60 text-[10px] font-mono text-red-700 dark:text-red-400">Includes all &lt;3m w/ ≥38°C</div>
+              </div>
+
+              <!-- Branch 3: Amber Tier -->
+              <div id="branch-amber" class="algo-branch border border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-amber-800 dark:text-amber-300 pb-1.5 mb-2 border-b border-amber-200 dark:border-amber-900">3 · Any Amber (No Red)</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">Safety Net OR Refer</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• <strong>Remote:</strong> Arrange face-to-face clinical assessment</li>
+                    <li>• <strong>Non-paed (no dx):</strong> Refer to paediatrics OR provide structured <strong>Safety Net</strong></li>
+                    <li>• Test urine if UTI suspected (NG224); no routine community CXR</li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-amber-200/70 dark:border-amber-900/60 text-[10px] font-mono text-amber-800 dark:text-amber-300">Never oral abx if no focus</div>
+              </div>
+
+              <!-- Branch 4: Green Tier -->
+              <div id="branch-green" class="algo-branch border border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-emerald-800 dark:text-emerald-300 pb-1.5 mb-2 border-b border-emerald-200 dark:border-emerald-900">4 · Green Features Only</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">Home Care + Advice</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• Manage at home with clear written/verbal advice (§1.7)</li>
+                    <li>• Consider UTI urine test if unexplained fever</li>
+                    <li>• Give explicit return triggers (rash, fit, dehydration, fever ≥5d)</li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-emerald-200/70 dark:border-emerald-900/60 text-[10px] font-mono text-emerald-800 dark:text-emerald-300">No routine bloods or CXR</div>
+              </div>
+            </div>
+
+            <!-- Converging Bracket -->
+            <div class="hidden md:block print:block w-[88%] h-3 border-b border-l border-r border-slate-400 dark:border-slate-600"></div>
+            <div class="w-px h-4 md:h-3 bg-slate-400 dark:bg-slate-600"></div>
+
+            <!-- Safety-Netting & Prescribing Stewardship Strip -->
+            <div class="w-full md:max-w-3xl space-y-2">
+              <div class="border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 rounded-xs px-4 py-2.5 text-[11.5px]">
+                <span class="font-mono text-[10px] font-bold uppercase text-ink-700 dark:text-sky-400 mr-1.5">4 Elements of a Valid Safety Net (§1.4.4)</span>
+                Provide ≥1 of: <strong>(1)</strong> Written/verbal warning symptoms &amp; how to access care; <strong>(2)</strong> Arranged follow-up at a specific time/place; <strong>(3)</strong> Liaising with other HCPs (e.g. out-of-hours) to guarantee direct access if deteriorating; <strong>(4)</strong> Clear instruction on when to call 999.
+              </div>
+              <div class="border border-amber-200 dark:border-amber-900 bg-amber-50/50 dark:bg-amber-950/25 rounded-xs px-4 py-2 text-[11px] text-slate-700 dark:text-slate-300">
+                <span class="font-mono text-[10px] font-bold uppercase text-amber-800 dark:text-amber-300 mr-1.5">Key Non-Paediatric Prohibitions (§1.4.6–1.4.9)</span>
+                <strong>Do NOT</strong> prescribe oral antibiotics for fever without an apparent source · <strong>Do NOT</strong> order routine CXR for community pneumonia not needing admission · <strong>Do NOT</strong> rely on antipyretic temperature response at 1–2h to rule out serious illness.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 4: FIG 3 — ANTIMICROBIALS, FLUIDS & ANTIPYRETICS MATRIX     -->
+      <!-- =================================================================== -->
+      <section id="pharmacology" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 3</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Empiric Parenteral Therapy, Resuscitation &amp; Antipyretic Matrix <span class="font-normal text-slate-500 text-xs">(§1.5–1.6)</span></h2>
+          </div>
+          <div class="flex items-center gap-2.5 text-[10.5px] text-slate-600 dark:text-slate-300">
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 bg-red-600 rounded-xs"></span>Emergency IV</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 bg-sky-600 rounded-xs"></span>Support</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 bg-emerald-600 rounded-xs"></span>Symptomatic</span>
+          </div>
+        </div>
+
+        <!-- Mobile-First Stacked Drug Cards (Zero horizontal scroll) -->
+        <div id="drug-mobile" class="md:hidden print:hidden divide-y divide-slate-200 dark:divide-slate-800"></div>
+
+        <!-- Desktop Editorial Pharmacology Table -->
+        <div class="hidden md:block print:block overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse num min-w-[760px]">
+            <thead class="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-700 text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <tr>
+                <th class="py-2.5 px-4 font-semibold w-52">Agent / Intervention</th>
+                <th class="py-2.5 px-3 font-semibold w-36">NG143 Role</th>
+                <th class="py-2.5 px-3 font-semibold w-40">Key Gate / Target</th>
+                <th class="py-2.5 px-3 font-semibold">Clinical Pearls &amp; Safety Rules</th>
+              </tr>
+            </thead>
+            <tbody id="drug-body" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+          </table>
+        </div>
+
+        <!-- Antipyretic & Stewardship Footer Bar -->
+        <div class="px-4 sm:px-5 py-3 bg-slate-50/80 dark:bg-slate-800/40 border-t border-slate-200 dark:border-slate-800 grid sm:grid-cols-2 gap-3 text-[11px] num">
+          <div class="p-2.5 rounded-xs bg-white dark:bg-slate-900 border border-amber-200 dark:border-amber-900">
+            <div class="font-mono text-[10px] font-bold uppercase text-amber-800 dark:text-amber-300">Antipyretic Stewardship (§1.6)</div>
+            <p class="text-slate-700 dark:text-slate-300 mt-0.5 leading-snug">Treat <strong>distress</strong>, NOT the thermometer reading. <strong>Do NOT</strong> give paracetamol and ibuprofen simultaneously. Only switch/alternate if distress persists or recurs before the next dose. Avoid ibuprofen in dehydration/varicella/age &lt;3m.</p>
+          </div>
+          <div class="p-2.5 rounded-xs bg-white dark:bg-slate-900 border border-red-200 dark:border-red-900">
+            <div class="font-mono text-[10px] font-bold uppercase text-red-800 dark:text-red-300">Mandatory Listeria &amp; Sepsis Check (§1.5 / NG254)</div>
+            <p class="text-slate-700 dark:text-slate-300 mt-0.5 leading-snug">Always add <strong>amoxicillin or ampicillin</strong> to a 3rd-gen cephalosporin in febrile infants <strong>&lt;3 months</strong> to cover <em>Listeria monocytogenes</em>. Check local neonatal/paediatric antimicrobial policy &amp; BNFC dosing.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 5: FIG 4 — SPECIFIC SERIOUS ILLNESSES & KAWASAKI DISEASE    -->
+      <!-- =================================================================== -->
+      <section id="specific-illnesses" class="scroll-mt-16 grid lg:grid-cols-2 gap-5">
+        <!-- Fig 4A: Specific Serious Illnesses Checklist (§1.2.18-1.2.28) -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 4A</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white">Specific Serious Illnesses <span class="text-xs font-normal text-slate-500">(§1.2 · Table 3)</span></h2>
+            </div>
+            <span class="font-mono text-[10.5px] font-bold text-red-700 dark:text-red-400">Always Seek Focus</span>
+          </div>
+          <div class="p-4 space-y-2.5 text-xs flex-1 flex flex-col justify-between">
+            <div class="space-y-2">
+              <div class="p-2.5 rounded-xs border border-red-200 dark:border-red-900 bg-red-50/40 dark:bg-red-950/25 flex items-start gap-2.5">
+                <span class="font-mono text-[10px] font-bold text-red-700 dark:text-red-400 mt-0.5 shrink-0">01</span>
+                <div><strong class="text-slate-900 dark:text-white">Meningococcal Disease / Meningitis (NG240):</strong> Non-blanching rash — especially if <strong>ill-looking</strong>, lesions <strong>&gt;2 mm (purpura)</strong>, <strong>CRT ≥3s</strong>, or <strong>neck stiffness</strong>. Meningitis: neck stiffness, bulging fontanelle, ↓GCS, convulsive status epilepticus.</div>
+              </div>
+              <div class="p-2.5 rounded-xs border border-red-200 dark:border-red-900 bg-red-50/30 dark:bg-red-950/20 flex items-start gap-2.5">
+                <span class="font-mono text-[10px] font-bold text-red-700 dark:text-red-400 mt-0.5 shrink-0">02</span>
+                <div><strong class="text-slate-900 dark:text-white">Herpes Simplex Encephalitis:</strong> Consider in any febrile child with <strong>focal neurological signs</strong>, <strong>focal seizures</strong>, or <strong>decreased level of consciousness</strong> → start empiric <strong>IV aciclovir</strong>.</div>
+              </div>
+              <div class="p-2.5 rounded-xs border border-sky-200 dark:border-sky-900 bg-sky-50/40 dark:bg-sky-950/25 flex items-start gap-2.5">
+                <span class="font-mono text-[10px] font-bold text-sky-800 dark:text-sky-300 mt-0.5 shrink-0">03</span>
+                <div><strong class="text-slate-900 dark:text-white">Pneumonia:</strong> Tachypnoea (<strong>&gt;60</strong> 0–5m; <strong>&gt;50</strong> 6–12m; <strong>&gt;40</strong> &gt;12m), crackles, nasal flaring, chest indrawing, cyanosis, or <strong>SpO₂ ≤95%</strong> in air.</div>
+              </div>
+              <div class="p-2.5 rounded-xs border border-slate-200 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/40 flex items-start gap-2.5">
+                <span class="font-mono text-[10px] font-bold text-ink-800 dark:text-sky-300 mt-0.5 shrink-0">04</span>
+                <div><strong class="text-slate-900 dark:text-white">UTI (NG224) &amp; Septic Arthritis / Osteomyelitis:</strong> Test urine in unexplained fever (vomiting, poor feeding, lethargy, abdominal pain, dysuria). Consider bone/joint infection if <strong>limb/joint swelling</strong>, <strong>non-weight bearing</strong>, or not using an extremity.</div>
+              </div>
+            </div>
+            <div class="px-3 py-2 rounded-xs bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900 text-[10.5px] text-amber-900 dark:text-amber-200">
+              <strong>Imported Infections (§1.2.28):</strong> Always ask about <strong>recent travel abroad</strong> — consider malaria, typhoid, dengue, and viral haemorrhagic fevers according to travel itinerary.
+            </div>
+          </div>
+        </div>
+
+        <!-- Fig 4B: Kawasaki Disease Focus (2019 Update) -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-amber-600 text-white rounded-xs shrink-0">Fig 4B</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white">Kawasaki Disease Assessment <span class="text-xs font-normal text-slate-500">(§1.2.25–27 · '19 Δ)</span></h2>
+            </div>
+            <span class="font-mono text-[10.5px] font-bold text-amber-800 dark:text-amber-300">Fever ≥5 Days</span>
+          </div>
+          <div class="p-3 sm:p-4 flex-1 flex flex-col justify-between space-y-2.5">
+            <table class="w-full table-fixed text-[10px] sm:text-[10.5px] border-collapse text-left num">
+              <thead>
+                <tr class="bg-slate-50 dark:bg-slate-800/70 font-mono font-bold text-slate-700 dark:text-slate-200">
+                  <th class="w-[100px] sm:w-[116px] border border-slate-300 dark:border-slate-700 py-1.5 px-1.5">Feature Domain</th>
+                  <th class="border border-slate-300 dark:border-slate-700 py-1.5 px-1.5">NG143 Clinical Presentation</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-amber-50/50 dark:bg-amber-950/25 px-1.5 py-1.5 font-bold text-slate-900 dark:text-white">Core Trigger</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-1.5 text-slate-700 dark:text-slate-300"><strong>Fever lasting ≥5 days</strong> (amended from &gt;5d) — may appear alongside features below (not all appear at once!)</td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 px-1.5 py-1.5 font-semibold text-slate-900 dark:text-white">1. Eyes</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-1.5 text-slate-700 dark:text-slate-300"><strong>Bilateral conjunctival injection</strong> without exudate</td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 px-1.5 py-1.5 font-semibold text-slate-900 dark:text-white">2. Oral / Lips</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-1.5 text-slate-700 dark:text-slate-300"><strong>Erythema &amp; cracking of lips</strong>, strawberry tongue, or erythematous oral/pharyngeal mucosa</td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 px-1.5 py-1.5 font-semibold text-slate-900 dark:text-white">3. Extremities</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-1.5 text-slate-700 dark:text-slate-300"><strong>Oedema and erythema</strong> of hands and feet (later periungual desquamation)</td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 px-1.5 py-1.5 font-semibold text-slate-900 dark:text-white">4. Skin &amp; Nodes</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-1.5 text-slate-700 dark:text-slate-300"><strong>Polymorphous rash</strong> · <strong>Cervical lymphadenopathy</strong> (often unilateral &gt;1.5 cm)</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="p-2.5 rounded-xs bg-red-50/70 dark:bg-red-950/35 border border-red-300 dark:border-red-800 text-[10.5px] text-red-950 dark:text-red-200 leading-snug">
+              <strong>Infants &lt;1 Year Warning (§1.2.27):</strong> Children under 1 year frequently present with <strong>incomplete / fewer clinical features</strong> alongside fever, yet carry a <strong>higher risk of coronary artery aneurysms</strong>. Refer urgently to paediatrics for early echo &amp; IVIG.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 6: FIG 5 — PAEDIATRIC SPECIALIST WORK-UP BY AGE (§1.5)      -->
+      <!-- =================================================================== -->
+      <section id="specialist-workup" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-red-700 text-white rounded-xs shrink-0">Fig 5</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Paediatric Specialist Investigation &amp; Initial Management Pathway <span class="font-normal text-slate-500 text-xs">(§1.5)</span></h2>
+          </div>
+          <span class="font-mono text-[10.5px] font-bold text-amber-800 dark:text-amber-300">Fever Without Apparent Source</span>
+        </div>
+
+        <div class="p-4 sm:p-5 space-y-4">
+          <!-- 3-Tier Hospital Work-Up Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs num">
+            <!-- Infants <3 Months -->
+            <div class="border border-red-300 dark:border-red-800 bg-red-50/50 dark:bg-red-950/35 rounded-xs p-3 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between border-b border-red-200 dark:border-red-900 pb-1.5 mb-2">
+                  <span class="font-mono text-[10px] font-bold uppercase text-red-800 dark:text-red-300">Infants &lt;3 Months</span>
+                  <span class="font-mono text-[10px] font-bold text-red-700 dark:text-red-400">Always High Risk</span>
+                </div>
+                <p class="text-[11px] text-red-950 dark:text-red-200 mb-2"><strong>All &lt;3m:</strong> FBC, CRP, Blood culture, Urine test (NG224). CXR <em>only</em> if resp signs; stool culture if diarrhoea.</p>
+                <ul class="text-[11px] text-slate-800 dark:text-slate-200 space-y-1 leading-snug">
+                  <li>• <strong>LP (before abx) + Parenteral Abx if:</strong>
+                    <br>– Age <strong>&lt;1 month</strong> (ALL)
+                    <br>– Age <strong>1–3m</strong> appearing <strong>unwell</strong>
+                    <br>– Age <strong>1–3m</strong> with <strong>WBC &lt;5 or &gt;15 ×10⁹/L</strong></li>
+                  <li>• <strong>IV Regimen:</strong> 3rd-gen ceph (<strong>Cefotaxime</strong>) + <strong>Amoxicillin/Ampicillin</strong> (Listeria).</li>
+                </ul>
+              </div>
+              <div class="mt-2.5 pt-2 border-t border-red-200/70 dark:border-red-900/60 text-[10px] font-mono text-red-800 dark:text-red-300">Well 1–3m w/ normal WBC: admit &amp; observe</div>
+            </div>
+
+            <!-- >=3 Months: Red Features -->
+            <div class="border border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/25 rounded-xs p-3 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between border-b border-amber-200 dark:border-amber-900 pb-1.5 mb-2">
+                  <span class="font-mono text-[10px] font-bold uppercase text-amber-800 dark:text-amber-300">≥3 Months · Red Tier</span>
+                  <span class="font-mono text-[10px] font-bold text-amber-800 dark:text-amber-300">Full Septic Work-Up</span>
+                </div>
+                <p class="text-[11px] text-slate-600 dark:text-slate-300 mb-2"><strong>Mandatory:</strong> FBC, Blood culture, CRP, and Urine testing for UTI.</p>
+                <ul class="text-[11px] text-slate-800 dark:text-slate-200 space-y-1 leading-snug">
+                  <li>• <strong>Consider (clinically guided):</strong> <strong>LP</strong> (any age if not contraindicated), <strong>CXR</strong> irrespective of temp/WBC, serum electrolytes &amp; blood gas.</li>
+                  <li>• <strong>Immediate IV Abx:</strong> Shocked, unarousable, or meningococcal signs (3rd-gen cephalosporin).</li>
+                  <li>• <strong>IV Aciclovir:</strong> Focal neuro signs, focal seizures, or ↓GCS.</li>
+                </ul>
+              </div>
+              <div class="mt-2.5 pt-2 border-t border-amber-200/70 dark:border-amber-900/60 text-[10px] font-mono text-amber-800 dark:text-amber-300">Shock → 10 ml/kg 0.9% NaCl bolus ('25 Δ)</div>
+            </div>
+
+            <!-- >=3 Months: Amber & Green -->
+            <div class="border border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/25 rounded-xs p-3 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between border-b border-emerald-200 dark:border-emerald-900 pb-1.5 mb-2">
+                  <span class="font-mono text-[10px] font-bold uppercase text-emerald-800 dark:text-emerald-300">≥3m · Amber / Green</span>
+                  <span class="font-mono text-[10px] font-bold text-slate-700 dark:text-slate-200">Targeted Testing</span>
+                </div>
+                <p class="text-[11px] text-slate-600 dark:text-slate-300 mb-2"><strong>Amber:</strong> Urine test, FBC, CRP, Blood culture. Consider <strong>LP if &lt;1 year</strong>.</p>
+                <ul class="text-[11px] text-slate-800 dark:text-slate-200 space-y-1 leading-snug">
+                  <li>• <strong>Amber CXR Rule:</strong> Perform CXR if <strong>temp &gt;39°C AND WBC &gt;20 ×10⁹/L</strong> (or resp signs).</li>
+                  <li>• <strong>Green (Referred):</strong> Urine test for UTI + assess for pneumonia signs.</li>
+                  <li>• <strong>Stewardship:</strong> Do <strong>NOT</strong> routinely do blood tests or CXR in Green-only children.</li>
+                </ul>
+              </div>
+              <div class="mt-2.5 pt-2 border-t border-emerald-200/70 dark:border-emerald-900/60 text-[10px] font-mono text-emerald-800 dark:text-emerald-300">Observe in hospital if no clear source</div>
+            </div>
+          </div>
+
+          <!-- Mandatory Observation, Reassessment & Admission Bundle -->
+          <div class="border border-ink-700/30 dark:border-sky-800 bg-ink-50/70 dark:bg-slate-800/60 rounded-xs p-3.5 text-xs">
+            <div class="font-mono text-[10px] font-bold uppercase text-ink-900 dark:text-sky-300 mb-1.5">Hospital Observation, Admission Factors &amp; Reassessment Bundle (§1.5.13–1.5.15)</div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-[11px] text-slate-700 dark:text-slate-300">
+              <div><strong>1. Reassess at 1–2 Hours:</strong> Re-evaluate Amber/Red children after antipyretics to track clinical signs (never use temp drop alone to exclude SBI).</div>
+              <div><strong>2. Admission Social Factors:</strong> Consider social/family circumstances, parental anxiety/instinct, repeat consultations, and travel distance/ability to return.</div>
+              <div><strong>3. Clear Viral Focus:</strong> If an obvious non-serious source is identified, manage condition directly; avoid unnecessary broad septic screens in well &gt;3m children.</div>
+              <div><strong>4. Discharge Safety Net:</strong> Give written red-flag checklist, direct open-access/re-review pathway, and confirm urine/blood culture follow-up responsibility.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 7: TABLE 1 — THERMOMETERS, HOME CARE & SAFETY NET (§1.1,1.7)-->
+      <!-- =================================================================== -->
+      <section id="home-care" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Tbl 1</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Temperature Measurement, Cooling &amp; Home Care Advice <span class="font-normal text-slate-500 text-xs">(§1.1, 1.6, 1.7)</span></h2>
+          </div>
+        </div>
+
+        <!-- Mobile-First List -->
+        <div class="md:hidden print:hidden divide-y divide-slate-100 dark:divide-slate-800 text-xs">
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Thermometer Route (&lt;4 wks vs ≥4 wks)</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-ink-900 text-white shrink-0">Axilla / Tympanic</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1"><strong>&lt;4 weeks:</strong> Electronic axillary ONLY. <strong>4 wks–5 yrs:</strong> Electronic axillary, chemical dot axillary, or IR tympanic. Avoid oral, rectal &amp; forehead strips.</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Physical Cooling &amp; Clothing</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-red-100 dark:bg-red-950 text-red-900 dark:text-red-200 border border-red-200 dark:border-red-800 shrink-0">No Tepid Sponging</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1"><strong>Do NOT</strong> use tepid sponging (causes shivering/discomfort). Do NOT over-wrap or strip/underdress the child.</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Hydration &amp; Dehydration Checks</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-emerald-100 dark:bg-emerald-950 text-emerald-900 dark:text-emerald-200 border border-emerald-200 dark:border-emerald-800 shrink-0">Regular Fluids</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Offer regular fluids (continue breastfeeding). Teach parents signs: sunken fontanelle, dry mouth, sunken eyes, absent tears, poor overall appearance.</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Overnight Monitoring &amp; Nursery</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-sky-100 dark:bg-sky-950 text-sky-900 dark:text-sky-200 border border-sky-200 dark:border-sky-800 shrink-0">Check Overnight</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Check the child during the night; keep away from nursery/school while febrile and notify school/nursery of illness.</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">When Parents Must Seek Further Help</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-amber-100 dark:bg-amber-950 text-amber-900 dark:text-amber-200 border border-amber-200 dark:border-amber-800 shrink-0">5 Triggers</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Fit/seizure; non-blanching rash (glass test); parent feels child is less well; fever lasts <strong>≥5 days</strong>; child becomes dehydrated; or parent is more worried.</p>
+          </div>
+        </div>
+
+        <!-- Desktop Matrix Table -->
+        <div class="hidden md:block print:block overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse min-w-[600px]">
+            <thead class="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-700 text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <tr>
+                <th class="py-2 px-4 font-semibold w-52">Care Domain</th>
+                <th class="py-2 px-3 font-semibold text-center w-24">Recommended</th>
+                <th class="py-2 px-3 font-semibold text-center w-28">Avoid / Trap</th>
+                <th class="py-2 px-4 font-semibold">Actionable NICE NG143 Standard</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800 text-[11.5px]">
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Thermometry (§1.1)</td>
+                <td class="py-2 px-3 text-center font-mono text-[10px] font-bold text-emerald-700 dark:text-emerald-400">Axilla / Ear</td>
+                <td class="py-2 px-3 text-center font-mono text-[10px] font-bold text-red-700 dark:text-red-400">Oral/Rectal/Strip</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300"><strong>&lt;4 wks:</strong> electronic axilla only. <strong>4 wks–5 yrs:</strong> electronic axilla, chemical dot axilla, or IR tympanic. Treat parental report of fever as valid.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Cooling &amp; Dressing (§1.6)</td>
+                <td class="py-2 px-3 text-center font-mono text-[10px] font-bold text-emerald-700 dark:text-emerald-400">Comfortable</td>
+                <td class="py-2 px-3 text-center font-mono text-[10px] font-bold text-red-700 dark:text-red-400">Tepid Sponge</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Do <strong>NOT</strong> use tepid sponging. Do <strong>NOT</strong> underdress or over-wrap febrile children.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Antipyretic Use (§1.6)</td>
+                <td class="py-2 px-3 text-center font-mono text-[10px] font-bold text-emerald-700 dark:text-emerald-400">Distress Only</td>
+                <td class="py-2 px-3 text-center font-mono text-[10px] font-bold text-red-700 dark:text-red-400">Dual / Seizures</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Use paracetamol <em>or</em> ibuprofen for distress only — never solely to lower temp, never simultaneously, and never to prevent febrile convulsions.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Hydration &amp; Night Check (§1.7)</td>
+                <td class="py-2 px-3 text-center font-mono text-[10px] font-bold text-emerald-700 dark:text-emerald-400">Regular Fluids</td>
+                <td class="py-2 px-3 text-center font-mono text-[10px] font-bold text-slate-500">Nursery/School</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Encourage fluids/breastfeeding; monitor for dehydration (sunken fontanelle/eyes, dry mouth, no tears); check during night; keep off nursery/school.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Parent Return Triggers (§1.7.3)</td>
+                <td class="py-2 px-3 text-center font-mono text-[10px] font-bold text-amber-700 dark:text-amber-400">Written Info</td>
+                <td class="py-2 px-3 text-center font-mono text-[10px] font-bold text-red-700 dark:text-red-400">Fever ≥5d / Rash</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Seek help if: <strong>fit</strong>, <strong>non-blanching rash</strong> (explain glass test), parent feels child is <strong>less well</strong>, <strong>fever ≥5 days</strong>, or <strong>dehydration</strong>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Collapsible Practical Pearls -->
+        <div class="divide-y divide-slate-200 dark:divide-slate-800 border-t border-slate-200 dark:border-slate-800 text-xs">
+          <details class="group px-4 sm:px-5 py-2.5">
+            <summary class="flex items-center justify-between cursor-pointer font-semibold text-slate-800 dark:text-slate-200">
+              <span>Post-Vaccination Fever in Infants &lt;3 Months &amp; MenB Prophylactic Paracetamol</span>
+              <svg class="summary-chevron w-3.5 h-3.5 text-slate-400 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <p class="pt-2 pb-1 text-slate-600 dark:text-slate-300 leading-relaxed">
+              NG143 notes in rec 1.2.12 and Table 2 that <strong>routine vaccinations (especially MenB at 8 weeks)</strong> frequently cause transient fever in infants under 3 months. While UK Green Book guidance advises prophylactic paracetamol after MenB vaccination, <strong>any infant &lt;3 months with temperature ≥38°C still warrants careful clinical assessment</strong> — do not automatically assume vaccine fever if the infant is unwell, has persistent fever &gt;48h post-vaccine, or shows any other Amber/Red signs.
+            </p>
+          </details>
+          <details class="group px-4 sm:px-5 py-2.5">
+            <summary class="flex items-center justify-between cursor-pointer font-semibold text-slate-800 dark:text-slate-200">
+              <span>Skin Tone Caution: Pulse Oximetry &amp; Assessing Pallor / Non-Blanching Rashes</span>
+              <svg class="summary-chevron w-3.5 h-3.5 text-slate-400 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <p class="pt-2 pb-1 text-slate-600 dark:text-slate-300 leading-relaxed">
+              NICE highlights that <strong>pulse oximeters may overestimate SpO₂ in children with dark skin</strong> (and requires proper paediatric probe placement per NHS England Patient Safety Alerts). Similarly, in darker skin tones, inspect the <strong>palms, soles, conjunctivae, tongue, and oral mucosa</strong> carefully for pallor, cyanosis, or non-blanching petechiae/purpura, and always listen to parental reports of colour change.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 8: TABLE 2 — ESCALATION & SPECIALIST REFERRAL TRIAGE        -->
+      <!-- =================================================================== -->
+      <section id="referrals" class="scroll-mt-16 pb-10">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+          <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-red-700 text-white rounded-xs shrink-0">Tbl 2</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Emergency, Paediatric Specialist &amp; Primary Care Referral Triage <span class="font-normal text-slate-500 text-xs">(§1.3–1.5)</span></h2>
+            </div>
+          </div>
+
+          <div class="divide-y divide-slate-200 dark:divide-slate-800 text-xs">
+            <div class="flex flex-col md:flex-row">
+              <div class="md:w-44 shrink-0 px-4 py-2.5 md:py-3 bg-red-50 dark:bg-red-950/50 border-b md:border-b-0 md:border-r border-red-200 dark:border-red-900 flex md:block items-baseline justify-between gap-2">
+                <div class="font-mono text-[10px] font-bold uppercase text-red-700 dark:text-red-400">Priority 1</div>
+                <div class="font-bold text-red-950 dark:text-red-200 md:mt-0.5">Immediate 999 / Resus</div>
+              </div>
+              <div class="flex-1 px-4 py-3 text-slate-700 dark:text-slate-200">
+                <ul class="grid sm:grid-cols-2 gap-x-6 gap-y-1.5">
+                  <li>• <strong>Life-Threatening Signs:</strong> Compromise of airway, breathing, or circulation; decreased consciousness or unarousable</li>
+                  <li>• <strong>Meningococcal / Sepsis:</strong> Non-blanching purpuric rash (give immediate IM/IV benzylpenicillin or 3rd-gen ceph) or NG254 high-risk sepsis</li>
+                  <li>• <strong>Neurological Emergency:</strong> Status epilepticus, focal seizures, focal neurological signs, bulging fontanelle, or neck stiffness</li>
+                  <li>• <strong>Shock / Hypoxia:</strong> Pale/mottled/ashen/blue, weak pulse, grunting, severe indrawing, or SpO₂ &lt;92% (10 ml/kg 0.9% NaCl bolus if shocked)</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row">
+              <div class="md:w-44 shrink-0 px-4 py-2.5 md:py-3 bg-amber-50 dark:bg-amber-950/40 border-b md:border-b-0 md:border-r border-amber-200 dark:border-amber-900 flex md:block items-baseline justify-between gap-2">
+                <div class="font-mono text-[10px] font-bold uppercase text-amber-700 dark:text-amber-400">Priority 2</div>
+                <div class="font-bold text-amber-950 dark:text-amber-200 md:mt-0.5">Urgent Paediatrics (&lt;2h)</div>
+              </div>
+              <div class="flex-1 px-4 py-3 text-slate-700 dark:text-slate-200">
+                <ul class="grid sm:grid-cols-2 gap-x-6 gap-y-1.5">
+                  <li>• <strong>Any Red Feature (Non-Life-Threatening):</strong> Face-to-face clinical assessment within <strong>2 hours</strong> &amp; urgent specialist paediatric referral</li>
+                  <li>• <strong>Febrile Infants &lt;3 Months:</strong> Temperature ≥38°C requires paediatric specialist assessment &amp; baseline septic screen</li>
+                  <li>• <strong>Suspected Kawasaki Disease:</strong> Fever <strong>≥5 days</strong> (especially &lt;1y) or limb/joint swelling / non-weight bearing (bone/joint infection)</li>
+                  <li>• <strong>Amber Without Diagnosis:</strong> Refer if unable to establish a safe structured safety net, repeat attendance, or marked parental concern</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row">
+              <div class="md:w-44 shrink-0 px-4 py-2.5 md:py-3 bg-slate-50 dark:bg-slate-800/60 border-b md:border-b-0 md:border-r border-slate-200 dark:border-slate-700 flex md:block items-baseline justify-between gap-2">
+                <div class="font-mono text-[10px] font-bold uppercase text-slate-500">Priority 3</div>
+                <div class="font-bold text-slate-900 dark:text-white md:mt-0.5">Primary Care / Home</div>
+              </div>
+              <div class="flex-1 px-4 py-3 text-slate-700 dark:text-slate-200">
+                <strong>Green-only children</strong> (and selected Amber children with clear safety netting) may be cared for at home with written warning signs, fluid/distress advice, UTI urine sampling if indicated (NG224), and clear re-access instructions.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="mt-5 text-[10.5px] text-slate-500 dark:text-slate-400 flex flex-col sm:flex-row justify-between gap-1 px-1">
+          <span>Source: <em>NICE Guideline NG143: Fever in under 5s: assessment and initial management</em> (Nov 2019; updated Nov 2021; surveillance confirmed Apr 2025; fluid/sepsis links amended Nov 2025), nice.org.uk/guidance/ng143.</span>
+          <span>For licensed clinicians — cross-check NG254 (Sepsis), NG240 (Meningitis), NG224 (UTI) &amp; BNFC.</span>
+        </footer>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    // =========================================================================
+    // TOOL 1A: NICE NG143 TRAFFIC LIGHT & VITAL SIGN TRIAGE CALCULATOR
+    // =========================================================================
+    const tlAges = [
+      { id: 'lt3m',   label: '<3 mo',   hrCut: 160, rrAmber: null },
+      { id: '3_6m',   label: '3–6 mo',  hrCut: 160, rrAmber: null },
+      { id: '6_12m',  label: '6–12 mo', hrCut: 160, rrAmber: 50   },
+      { id: '12_24m', label: '12–24 m', hrCut: 150, rrAmber: 40   },
+      { id: '2_5y',   label: '2–5 yrs', hrCut: 140, rrAmber: 40   }
+    ];
+
+    const tlFlagsList = [
+      { id: 'colour_red',   tier: 'red',   label: 'Pale / mottled / ashen / blue' },
+      { id: 'activity_red', tier: 'red',   label: 'Appears ill / no social cues / unrousable' },
+      { id: 'resp_red',     tier: 'red',   label: 'Grunting or mod/sev indrawing' },
+      { id: 'turgor_red',   tier: 'red',   label: 'Reduced skin turgor' },
+      { id: 'rash_red',     tier: 'red',   label: 'Non-blanching rash' },
+      { id: 'neuro_red',    tier: 'red',   label: 'Bulging fontanelle / neck stiff / focal sz' },
+      { id: 'spo2_amb',     tier: 'amber', label: 'SpO₂ ≤95% / nasal flaring / crackles' },
+      { id: 'circ_amb',     tier: 'amber', label: 'CRT ≥3s / dry mouth / ↓feeds or urine' },
+      { id: 'fev5_amb',     tier: 'amber', label: 'Fever ≥5 days (Kawasaki check)' },
+      { id: 'limb_amb',     tier: 'amber', label: 'Limb/joint swelling, NWB, or rigors' }
+    ];
+
+    const tlState = {
+      age: '12_24m',
+      temp: 38.2,
+      hr: 128,
+      rr: 30,
+      flags: {}
+    };
+    let lastTlSummary = '';
+
+    function setTlAge(id) { tlState.age = id; renderTrafficCalc(); }
+    function setTlVital(key, val) {
+      tlState[key] = key === 'temp' ? parseFloat(val) : parseInt(val, 10);
+      renderTrafficCalc();
+    }
+    function toggleTlFlag(id) {
+      tlState.flags[id] = !tlState.flags[id];
+      renderTrafficCalc();
+    }
+    function resetTrafficCalc() {
+      tlState.age = '12_24m';
+      tlState.temp = 38.2;
+      tlState.hr = 128;
+      tlState.rr = 30;
+      tlState.flags = {};
+      renderTrafficCalc();
+    }
+
+    function copyTextFallback(text, btnId) {
+      const btn = document.getElementById(btnId);
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        if (btn) {
+          const orig = btn.textContent;
+          btn.textContent = 'Copied';
+          setTimeout(() => { btn.textContent = orig; }, 1500);
+        }
+      } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function renderTrafficCalc() {
+      const ageBox = document.getElementById('tl-age-btns');
+      const flagsBox = document.getElementById('tl-flags-grid');
+      const outBox = document.getElementById('tl-output');
+      const tempVal = document.getElementById('tl-temp-val');
+      const hrVal = document.getElementById('tl-hr-val');
+      const rrVal = document.getElementById('tl-rr-val');
+      const tempSl = document.getElementById('tl-temp-slider');
+      const hrSl = document.getElementById('tl-hr-slider');
+      const rrSl = document.getElementById('tl-rr-slider');
+      if (!ageBox || !flagsBox || !outBox) return;
+
+      const curAge = tlAges.find(a => a.id === tlState.age) || tlAges[3];
+
+      ageBox.innerHTML = tlAges.map(a => {
+        const act = tlState.age === a.id;
+        return `<button type="button" onclick="setTlAge('${a.id}')" class="py-1.5 px-1 rounded-xs border font-mono text-[10px] font-bold transition ${act ? 'bg-ink-900 text-white border-ink-900 dark:bg-sky-700 dark:border-sky-700' : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">${a.label}</button>`;
+      }).join('');
+
+      if (tempVal) tempVal.textContent = tlState.temp.toFixed(1);
+      if (hrVal) hrVal.textContent = tlState.hr;
+      if (rrVal) rrVal.textContent = tlState.rr;
+      if (tempSl) tempSl.value = tlState.temp;
+      if (hrSl) hrSl.value = tlState.hr;
+      if (rrSl) rrSl.value = tlState.rr;
+
+      flagsBox.innerHTML = tlFlagsList.map(f => {
+        const on = !!tlState.flags[f.id];
+        const onCls = f.tier === 'red'
+          ? 'bg-red-50 dark:bg-red-950/50 border-red-400 dark:border-red-700 text-red-950 dark:text-red-100'
+          : 'bg-amber-50 dark:bg-amber-950/50 border-amber-400 dark:border-amber-700 text-amber-950 dark:text-amber-100';
+        const boxTick = f.tier === 'red' ? 'bg-red-700 border-red-700 text-white' : 'bg-amber-600 border-amber-600 text-white';
+        return `
+          <button type="button" onclick="toggleTlFlag('${f.id}')" class="text-left px-2 py-1.5 rounded-xs border transition flex items-start gap-1.5 ${on ? onCls : 'bg-slate-50/70 dark:bg-slate-800/40 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}">
+            <span class="mt-0.5 w-3 h-3 rounded-xs border flex items-center justify-center shrink-0 font-mono text-[8.5px] font-bold ${on ? boxTick : 'border-slate-400 dark:border-slate-600 text-transparent'}">&#10003;</span>
+            <span class="text-[10px] leading-tight font-medium">${f.label}</span>
+          </button>`;
+      }).join('');
+
+      // Evaluate triggered Red & Amber rules
+      const redReasons = [];
+      const amberReasons = [];
+
+      if (tlState.age === 'lt3m' && tlState.temp >= 38.0) redReasons.push(`Age <3m with Temp ${tlState.temp.toFixed(1)}°C (≥38°C)`);
+      if (tlState.age === '3_6m' && tlState.temp >= 39.0) amberReasons.push(`Age 3–6m with Temp ${tlState.temp.toFixed(1)}°C (≥39°C)`);
+
+      if (tlState.rr > 60) {
+        redReasons.push(`RR ${tlState.rr}/min (>60/min)`);
+      } else if (curAge.rrAmber && tlState.rr > curAge.rrAmber) {
+        amberReasons.push(`Tachypnoea RR ${tlState.rr}/min (>${curAge.rrAmber} for ${curAge.label})`);
+      }
+
+      if (tlState.hr > curAge.hrCut) {
+        amberReasons.push(`Tachycardia HR ${tlState.hr} bpm (>${curAge.hrCut} for ${curAge.label})`);
+      }
+
+      tlFlagsList.forEach(f => {
+        if (tlState.flags[f.id]) {
+          if (f.tier === 'red') redReasons.push(f.label);
+          else amberReasons.push(f.label);
+        }
+      });
+
+      let tier = 'GREEN — LOW RISK';
+      let badgeCls = 'bg-emerald-700 text-white';
+      let boxCls = 'bg-emerald-50/60 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800';
+      let action = 'Care at home with NG143 written/verbal advice (fluids, distress-only antipyretics, overnight checks, rash/fit/≥5d return triggers). Test urine if unexplained fever (NG224).';
+
+      if (redReasons.length > 0) {
+        tier = 'RED — HIGH RISK';
+        badgeCls = 'bg-red-700 text-white';
+        boxCls = 'bg-red-50/80 dark:bg-red-950/40 border-red-400 dark:border-red-700';
+        action = tlState.flags.rash_red
+          ? 'EMERGENCY: Immediate 999 transfer + immediate parenteral benzylpenicillin or 3rd-gen cephalosporin if meningococcal suspected. Cross-check NG254 Sepsis.'
+          : 'URGENT PAEDIATRIC REFERRAL: Immediate 999 if ABC/life-threatening; otherwise urgent face-to-face review ≤2 hours & same-day paediatric specialist assessment.';
+      } else if (amberReasons.length > 0) {
+        tier = 'AMBER — INTERMEDIATE';
+        badgeCls = 'bg-amber-600 text-white';
+        boxCls = 'bg-amber-50/75 dark:bg-amber-950/35 border-amber-300 dark:border-amber-800';
+        action = tlState.flags.fev5_amb
+          ? 'ASSESS FOR KAWASAKI DISEASE (fever ≥5d; especially high coronary risk if <1y) → refer to paediatric specialist. Otherwise face-to-face review + structured Safety Net or referral.'
+          : 'Face-to-face clinical assessment required. If no clear diagnosis: refer to paediatric specialist OR discharge with structured NG143 Safety Net (4-part warning/access plan). Do not give oral abx without focus.';
+      }
+
+      const trigStr = [...redReasons.map(r => `[RED] ${r}`), ...amberReasons.map(a => `[AMB] ${a}`)].join('; ') || 'No Red or Amber features triggered';
+      lastTlSummary = `NICE NG143 Triage (${curAge.label}, T ${tlState.temp.toFixed(1)}°C, HR ${tlState.hr}, RR ${tlState.rr}): ${tier}. Triggers: ${trigStr}. Plan: ${action}`;
+
+      outBox.className = `p-3 rounded-xs border space-y-1.5 transition-colors ${boxCls}`;
+      outBox.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="px-1.5 py-0.5 rounded-xs font-mono text-[10px] font-bold uppercase ${badgeCls}">${tier}</span>
+            <span class="font-mono text-[10px] font-semibold text-slate-600 dark:text-slate-300">${redReasons.length} Red · ${amberReasons.length} Amber</span>
+          </div>
+          <button id="tl-copy-btn" type="button" onclick="copyTextFallback(lastTlSummary, 'tl-copy-btn')"
+            class="no-print px-2 py-0.5 rounded-xs bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono text-[10px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            Copy Note
+          </button>
+        </div>
+        <div class="text-[10px] font-mono text-slate-600 dark:text-slate-300 leading-snug">${trigStr}</div>
+        <p class="text-[11px] text-slate-800 dark:text-slate-100 leading-snug">${action}</p>
+      `;
+    }
+
+    // =========================================================================
+    // TOOL 1B: PAEDIATRIC SPECIALIST WORK-UP, LP & EMPIRIC IV PLANNER (§1.5)
+    // =========================================================================
+    const spAges = [
+      { id: 'lt1m',   label: '<1 mo' },
+      { id: '1_3m',   label: '1–3 mo' },
+      { id: '3_12m',  label: '3–12 mo' },
+      { id: '1_5y',   label: '1–5 yrs' }
+    ];
+    const spTiers = [
+      { id: 'green', label: 'Well / Green' },
+      { id: 'amber', label: 'Amber Tier' },
+      { id: 'red',   label: 'Unwell / Red' }
+    ];
+    const spMods = [
+      { id: 'shock',  label: 'Shock / Meningococcal' },
+      { id: 'hsv',    label: 'Focal neuro / ↓GCS (HSV)' },
+      { id: 'temp39', label: 'Temp >39°C (CXR check)' },
+      { id: 'resp',   label: 'Resp signs / Diarrhoea' }
+    ];
+
+    const spState = {
+      age: '1_3m',
+      tier: 'green',
+      wbc: 10,
+      mods: { shock: false, hsv: false, temp39: false, resp: false }
+    };
+    let lastSpSummary = '';
+
+    function setSpAge(id) { spState.age = id; renderSpecCalc(); }
+    function setSpTier(id) { spState.tier = id; renderSpecCalc(); }
+    function setSpWbc(val) {
+      spState.wbc = Math.max(1, Math.min(30, parseInt(val, 10) || 10));
+      renderSpecCalc();
+    }
+    function adjustWbc(d) { setSpWbc(spState.wbc + d); }
+    function toggleSpMod(id) { spState.mods[id] = !spState.mods[id]; renderSpecCalc(); }
+    function resetSpecCalc() {
+      spState.age = '1_3m';
+      spState.tier = 'green';
+      spState.wbc = 10;
+      spState.mods = { shock: false, hsv: false, temp39: false, resp: false };
+      renderSpecCalc();
+    }
+
+    function renderSpecCalc() {
+      const ageBox = document.getElementById('sp-age-btns');
+      const tierBox = document.getElementById('sp-tier-btns');
+      const wbcVal = document.getElementById('sp-wbc-val');
+      const wbcSl = document.getElementById('sp-wbc-slider');
+      const modsBox = document.getElementById('sp-mods-grid');
+      const outBox = document.getElementById('sp-output');
+      if (!ageBox || !tierBox || !modsBox || !outBox) return;
+
+      ageBox.innerHTML = spAges.map(a => {
+        const act = spState.age === a.id;
+        return `<button type="button" onclick="setSpAge('${a.id}')" class="py-1.5 px-1 rounded-xs border font-mono text-[10px] font-bold transition ${act ? 'bg-ink-900 text-white border-ink-900 dark:bg-sky-700 dark:border-sky-700' : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">${a.label}</button>`;
+      }).join('');
+
+      tierBox.innerHTML = spTiers.map(t => {
+        const act = spState.tier === t.id;
+        const activeBg = t.id === 'red' ? 'bg-red-700 border-red-700 text-white' : t.id === 'amber' ? 'bg-amber-600 border-amber-600 text-white' : 'bg-emerald-700 border-emerald-700 text-white';
+        return `<button type="button" onclick="setSpTier('${t.id}')" class="py-1.5 px-1.5 rounded-xs border font-mono text-[10px] font-bold transition ${act ? activeBg : 'bg-slate-50/70 dark:bg-slate-800/50 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">${t.label}</button>`;
+      }).join('');
+
+      if (wbcVal) wbcVal.textContent = spState.wbc;
+      if (wbcSl) wbcSl.value = spState.wbc;
+
+      modsBox.innerHTML = spMods.map(m => {
+        const on = !!spState.mods[m.id];
+        return `
+          <button type="button" onclick="toggleSpMod('${m.id}')" class="text-left px-2 py-1.5 rounded-xs border transition flex items-start gap-1.5 ${on ? 'bg-red-50 dark:bg-red-950/50 border-red-400 dark:border-red-700 text-red-950 dark:text-red-100' : 'bg-slate-50/70 dark:bg-slate-800/40 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}">
+            <span class="mt-0.5 w-3 h-3 rounded-xs border flex items-center justify-center shrink-0 font-mono text-[8.5px] font-bold ${on ? 'bg-red-700 border-red-700 text-white' : 'border-slate-400 dark:border-slate-600 text-transparent'}">&#10003;</span>
+            <span class="text-[10px] leading-tight font-medium">${m.label}</span>
+          </button>`;
+      }).join('');
+
+      // Compute NG143 Section 1.5 Work-Up, LP & IV Regimen
+      const isUnder3m = spState.age === 'lt1m' || spState.age === '1_3m';
+      const abnWbc1_3m = spState.wbc < 5 || spState.wbc > 15;
+      const needUnder3mLpAbx = spState.age === 'lt1m' || (spState.age === '1_3m' && (spState.tier === 'red' || abnWbc1_3m || spState.mods.shock));
+
+      let badge = '';
+      let badgeCls = '';
+      let boxCls = '';
+      let tests = [];
+      let lpText = '';
+      let ivText = [];
+
+      if (isUnder3m) {
+        tests.push('FBC, CRP, Blood culture, Urine test (NG224)');
+        if (spState.mods.resp) tests.push('CXR (resp signs) / Stool culture (if diarrhoea)');
+        if (needUnder3mLpAbx) {
+          badge = spState.age === 'lt1m' ? '<1 MO — FULL SEPSIS & LP' : '1–3 MO — HIGH RISK / WBC GATE';
+          badgeCls = 'bg-red-700 text-white';
+          boxCls = 'bg-red-50/80 dark:bg-red-950/40 border-red-400 dark:border-red-700';
+          lpText = 'Perform Lumbar Puncture (before antibiotics, unless contraindicated).';
+          ivText.push('Start IV Cefotaxime + Amoxicillin/Ampicillin (Listeria cover)');
+        } else {
+          badge = '1–3 MO — WELL & NORMAL WBC';
+          badgeCls = 'bg-amber-600 text-white';
+          boxCls = 'bg-amber-50/75 dark:bg-amber-950/35 border-amber-300 dark:border-amber-800';
+          lpText = 'LP & empiric antibiotics not mandatory if well-appearing, WBC 5–15, & normal urine — admit/observe closely with low threshold to escalate.';
+          ivText.push('Observe in hospital; start IV Cefotaxime + Amoxicillin/Ampicillin immediately if any deterioration');
+        }
+      } else {
+        if (spState.tier === 'red' || spState.mods.shock) {
+          badge = '≥3 MO — RED WORK-UP';
+          badgeCls = 'bg-red-700 text-white';
+          boxCls = 'bg-red-50/80 dark:bg-red-950/40 border-red-400 dark:border-red-700';
+          tests.push('FBC, Blood culture, CRP, Urine test');
+          tests.push('Consider CXR (any temp/WBC), U&Es & Blood gas');
+          lpText = 'Consider Lumbar Puncture (if not contraindicated).';
+          ivText.push('Give immediate IV 3rd-gen cephalosporin (ceftriaxone/cefotaxime) if shocked, unarousable, or meningococcal signs');
+        } else if (spState.tier === 'amber') {
+          badge = '≥3 MO — AMBER WORK-UP';
+          badgeCls = 'bg-amber-600 text-white';
+          boxCls = 'bg-amber-50/75 dark:bg-amber-950/35 border-amber-300 dark:border-amber-800';
+          tests.push('Urine test, FBC, CRP, Blood culture');
+          if ((spState.mods.temp39 && spState.wbc > 20) || spState.mods.resp) {
+            tests.push('CXR indicated (Temp >39°C & WBC >20, or resp signs)');
+          }
+          lpText = spState.age === '3_12m' ? 'Consider Lumbar Puncture (child <1 year with Amber features).' : 'LP only if clinically indicated.';
+          ivText.push('Observe & reassess in 1–2h; start IV abx if clinical deterioration or positive focus');
+        } else {
+          badge = '≥3 MO — GREEN (REFERRED)';
+          badgeCls = 'bg-emerald-700 text-white';
+          boxCls = 'bg-emerald-50/60 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800';
+          tests.push('Urine test for UTI + clinical pneumonia check');
+          tests.push('Do NOT routinely perform blood tests or CXR');
+          lpText = 'LP not indicated.';
+          ivText.push('No routine antibiotics without focus; discharge with home care & safety net');
+        }
+      }
+
+      if (spState.mods.shock) {
+        ivText.push('SHOCK: Immediate 10 ml/kg IV 0.9% NaCl bolus (Nov 2025 Δ) + O₂ if SpO₂ <92%/shock');
+      }
+      if (spState.mods.hsv) {
+        ivText.push('HSV ENCEPHALITIS: Consider empiric IV Aciclovir');
+      }
+
+      const ageLbl = (spAges.find(a => a.id === spState.age) || spAges[0]).label;
+      lastSpSummary = `NICE NG143 Specialist Plan (${ageLbl}, ${spState.tier.toUpperCase()}, WBC ${spState.wbc}): ${badge}. Tests: ${tests.join('; ')}. LP: ${lpText} Rx: ${ivText.join('; ')}.`;
+
+      outBox.className = `p-3 rounded-xs border space-y-1.5 transition-colors ${boxCls}`;
+      outBox.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="px-1.5 py-0.5 rounded-xs font-mono text-[10px] font-bold uppercase ${badgeCls}">${badge}</span>
+          <button id="sp-copy-btn" type="button" onclick="copyTextFallback(lastSpSummary, 'sp-copy-btn')"
+            class="no-print px-2 py-0.5 rounded-xs bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono text-[10px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            Copy Note
+          </button>
+        </div>
+        <div class="text-[11px] text-slate-800 dark:text-slate-100 space-y-1 leading-snug">
+          <div><strong>Tests:</strong> ${tests.join(' · ')}</div>
+          <div><strong>LP:</strong> ${lpText}</div>
+          <div><strong>Rx:</strong> ${ivText.join(' · ')}</div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // DATA-DRIVEN ANTIMICROBIALS, FLUIDS & ANTIPYRETICS MATRIX (§1.5–1.6)
+    // =========================================================================
+    const drugData = [
+      {
+        name: 'Cefotaxime (IV)',
+        examples: '3rd-Gen Cephalosporin (BNFC age/wt dosing)',
+        tag: 'Emergency IV',
+        role: '1st-Line Sepsis / <3 mo',
+        target: 'All <1m · Unwell/WBC 1–3m · Red/Shock',
+        note: 'Preferred 3rd-gen cephalosporin in neonates & infants <3 months (avoids ceftriaxone calcium/bilirubin risks). Combine with amoxicillin/ampicillin if <3m.'
+      },
+      {
+        name: 'Ceftriaxone (IV / IM)',
+        examples: '3rd-Gen Cephalosporin (≥1–3 mo / ≥41 wks CGA)',
+        tag: 'Emergency IV',
+        role: '1st-Line Sepsis ≥3 mo',
+        target: 'Shock · Unarousable · Meningococcal',
+        note: 'Convenient once-daily IV/IM option in children ≥3 months (check NG240/NG254). Avoid in neonates with hyperbilirubinaemia or concurrent IV calcium.'
+      },
+      {
+        name: 'Amoxicillin or Ampicillin (IV)',
+        examples: 'Anti-Listeria Addition (BNFC dosing)',
+        tag: 'Emergency IV',
+        role: 'Mandatory <3 mo Add-On',
+        target: 'All Febrile Infants <3m Getting IV Abx',
+        note: '3rd-gen cephalosporins have NO activity against Listeria monocytogenes — always add ampicillin/amoxicillin in infants <3 months.'
+      },
+      {
+        name: 'Benzylpenicillin (IM / IV)',
+        examples: 'Pre-Hospital Community Dose (BNFC)',
+        tag: 'Emergency IV',
+        role: 'Community Meningococcal',
+        target: 'Fever + Non-Blanching Rash (§1.4.10)',
+        note: 'Give at earliest opportunity in primary care (or 3rd-gen cephalosporin) unless history of penicillin anaphylaxis; NEVER delay 999 hospital transfer.'
+      },
+      {
+        name: 'Aciclovir (IV)',
+        examples: 'Empiric Antiviral (BNFC dosing)',
+        tag: 'Emergency IV',
+        role: 'Suspected HSV Encephalitis',
+        target: 'Focal Neuro · Focal Seizures · ↓GCS',
+        note: 'Start promptly alongside empiric bacterial cover in febrile children with encephalopathy or focal neurological features; maintain good hydration.'
+      },
+      {
+        name: '0.9% Sodium Chloride Bolus',
+        examples: '10 ml/kg IV/IO Rapid Bolus (Nov 2025 Δ)',
+        tag: 'Support [25 Δ]',
+        role: 'Immediate Shock Resus',
+        target: 'Fever + Clinical Shock (§1.5.16)',
+        note: 'Updated from 20 ml/kg → 10 ml/kg to align with NICE NG254 Sepsis. Reassess perfusion, HR, CRT, lung crackles & liver edge after each bolus.'
+      },
+      {
+        name: 'Supplemental Oxygen',
+        examples: 'High-Flow / Titrated Paediatric O₂',
+        tag: 'Support',
+        role: 'Hypoxia / Shock Support',
+        target: 'SpO₂ <92% or Signs of Shock (§1.5.21)',
+        note: 'Also consider O₂ if clinically indicated even when SpO₂ ≥92% (especially in children with dark skin where pulse oximetry may overestimate).'
+      },
+      {
+        name: 'Paracetamol (Oral)',
+        examples: 'BNFC Weight/Age Dosing (q4–6h, max 4/24h)',
+        tag: 'Symptomatic',
+        role: 'Distress Relief Only (§1.6)',
+        target: 'Child Appearing Distressed',
+        note: 'Do NOT use solely to reduce temperature or prevent febrile seizures. Do NOT use 1–2h temp drop to exclude serious bacterial infection.'
+      },
+      {
+        name: 'Ibuprofen (Oral)',
+        examples: 'BNFC Dosing (≥3 mo & ≥5 kg; q6–8h)',
+        tag: 'Symptomatic',
+        role: 'Distress Relief Alt (§1.6)',
+        target: 'Distressed Child (Not Dehydrated)',
+        note: 'Do NOT give simultaneously with paracetamol. Switch/alternate ONLY if distress persists/recurs. Avoid in dehydration, chickenpox (varicella), or age <3m.'
+      }
+    ];
+
+    function renderDrugMatrix() {
+      const tbody = document.getElementById('drug-body');
+      const mobile = document.getElementById('drug-mobile');
+      if (!tbody || !mobile) return;
+
+      const tagCls = tag => {
+        if (tag.includes('Emergency')) return 'bg-red-50 dark:bg-red-950/60 border-red-200 dark:border-red-900 text-red-700 dark:text-red-300';
+        if (tag.includes('Support')) return 'bg-sky-50 dark:bg-sky-950/60 border-sky-200 dark:border-sky-900 text-sky-800 dark:text-sky-300';
+        return 'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-200 dark:border-emerald-900 text-emerald-700 dark:text-emerald-300';
+      };
+
+      tbody.innerHTML = drugData.map(item => `
+        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+          <td class="py-2.5 px-4 align-top">
+            <div class="font-semibold text-slate-900 dark:text-white leading-tight">${item.name}</div>
+            <div class="text-[10px] font-mono text-slate-500 dark:text-slate-400 mt-0.5">${item.examples}</div>
+            <span class="inline-block mt-1 px-1.5 py-0.5 rounded-xs border font-mono text-[9.5px] font-semibold ${tagCls(item.tag)}">${item.tag}</span>
+          </td>
+          <td class="py-2.5 px-3 font-semibold text-slate-800 dark:text-slate-200 align-top">${item.role}</td>
+          <td class="py-2.5 px-3 font-mono text-[10.5px] text-ink-800 dark:text-sky-300 align-top">${item.target}</td>
+          <td class="py-2.5 px-3 text-[11px] text-slate-600 dark:text-slate-300 leading-snug align-top">${item.note}</td>
+        </tr>
+      `).join('');
+
+      mobile.innerHTML = drugData.map(item => `
+        <div class="px-4 py-3 space-y-1.5 text-xs num">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="font-semibold text-slate-900 dark:text-white leading-tight">${item.name}</div>
+              <div class="text-[10px] font-mono text-slate-500 dark:text-slate-400">${item.examples}</div>
+            </div>
+            <span class="px-1.5 py-0.5 rounded-xs border font-mono text-[9.5px] font-semibold shrink-0 ${tagCls(item.tag)}">${item.tag}</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5 font-mono text-[10px]">
+            <span class="px-1.5 py-0.5 rounded-xs bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200"><strong>Role:</strong> ${item.role}</span>
+            <span class="px-1.5 py-0.5 rounded-xs bg-sky-50 dark:bg-sky-950/50 text-sky-800 dark:text-sky-300"><strong>Gate:</strong> ${item.target}</span>
+          </div>
+          <p class="text-[10.5px] text-slate-600 dark:text-slate-300 leading-snug">${item.note}</p>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // PATHWAY HIGHLIGHTING, QUICK SEARCH, MODAL, THEME, MOBILE NAV & SCROLLSPY
+    // =========================================================================
+    const searchIndex = [
+      { title: 'Core NG143 Rules & Nov 2025 Shifts', tag: 'Overview', anchor: '#overview', kw: 'ng143 nice 2019 2021 2025 3 months 38 39 kawasaki 5 days 10 ml/kg shock bolus antipyretic' },
+      { title: 'Fig 1: Traffic Light System & HR/RR Cutoffs', tag: '§1.2 Tbl 2', anchor: '#traffic-light', kw: 'traffic light red amber green colour activity respiratory circulation hydration heart rate 160 150 140 rr 60 50 40 crt 3 spo2 95 turgor grunting' },
+      { title: 'Tool 1A & 1B: Traffic Light & Specialist LP/IV Tools', tag: 'Tools', anchor: '#calculators', kw: 'calculator tool 1a 1b triage vitals wbc 5 15 20 lumbar puncture lp cefotaxime amoxicillin listeria aciclovir' },
+      { title: 'Fig 2: Remote & Non-Paediatric Triage Algorithm', tag: '§1.3–1.4', anchor: '#algorithm', kw: 'remote non-paediatric 2 hours 999 safety net benzylpenicillin oral antibiotics cxr pneumonia' },
+      { title: 'Fig 3: Parenteral Antibiotics, 10 ml/kg Fluid & Antipyretics', tag: '§1.5–1.6', anchor: '#pharmacology', kw: 'cefotaxime ceftriaxone amoxicillin ampicillin listeria benzylpenicillin aciclovir 10 ml/kg saline oxygen 92 paracetamol ibuprofen distress' },
+      { title: 'Fig 4A & 4B: Specific Illnesses & Kawasaki Disease', tag: '§1.2 Tbl 3', anchor: '#specific-illnesses', kw: 'meningococcal meningitis ng240 purpura 2 mm hsv encephalitis pneumonia uti ng224 septic arthritis osteomyelitis travel malaria kawasaki 5 days conjunctival strawberry tongue coronary under 1 year' },
+      { title: 'Fig 5: Hospital Work-Up by Age (<3m & ≥3m)', tag: '§1.5', anchor: '#specialist-workup', kw: 'under 3 months 1 month wbc 5 15 20 lumbar puncture fbc crp blood culture urine cxr stool observe reassess 1 2 hours admission' },
+      { title: 'Table 1: Thermometers, Cooling & Home Care Advice', tag: '§1.1/1.6/1.7', anchor: '#home-care', kw: 'thermometer axilla electronic chemical dot tympanic 4 weeks tepid sponging wrap fluids dehydration glass test vaccination menb dark skin oximetry' },
+      { title: 'Table 2: Emergency, Paediatric & Primary Referral Triage', tag: '§1.3–1.5', anchor: '#referrals', kw: 'referral 999 resus urgent 2 hours sepsis ng254 status epilepticus safety net home care' }
+    ];
+
+    function highlightPath(path) {
+      document.querySelectorAll('.path-tab').forEach(btn => {
+        const active = btn.dataset.path === path;
+        btn.classList.toggle('bg-ink-900', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('border-ink-900', active);
+        btn.classList.toggle('font-medium', active);
+        btn.classList.toggle('border-slate-300', !active);
+        btn.classList.toggle('dark:border-slate-700', !active);
+        btn.classList.toggle('text-slate-600', !active);
+        btn.classList.toggle('dark:text-slate-300', !active);
+        btn.classList.toggle('hover:bg-slate-100', !active);
+        btn.classList.toggle('dark:hover:bg-slate-800', !active);
+      });
+
+      document.querySelectorAll('.algo-branch').forEach(card => {
+        const match = path === 'all' || card.id === `branch-${path}`;
+        card.classList.toggle('opacity-25', !match);
+        card.classList.toggle('ring-2', path !== 'all' && match);
+        card.classList.toggle('ring-ink-900', path !== 'all' && match);
+        card.classList.toggle('dark:ring-sky-400', path !== 'all' && match);
+      });
+    }
+
+    function bindSearchInput(inputId, boxId, isMobile) {
+      const input = document.getElementById(inputId);
+      const box = document.getElementById(boxId);
+      if (!input || !box) return;
+
+      input.addEventListener('input', () => {
+        const q = input.value.trim().toLowerCase();
+        if (!q) { box.classList.add('hidden'); return; }
+        const matches = searchIndex.filter(i =>
+          i.title.toLowerCase().includes(q) || i.tag.toLowerCase().includes(q) || i.kw.includes(q)
+        );
+        box.innerHTML = matches.length
+          ? matches.map(m => `
+              <a href="${m.anchor}" onclick="clearAllSearches()" class="flex items-center justify-between px-3 py-2.5 sm:py-2 text-xs hover:bg-slate-50 dark:hover:bg-slate-800 border-b border-slate-100 dark:border-slate-800 last:border-0">
+                <span class="font-medium text-slate-800 dark:text-slate-100">${m.title}</span>
+                <span class="font-mono text-[10px] text-slate-500 ml-2 shrink-0">${m.tag}</span>
+              </a>`).join('')
+          : `<div class="p-3 text-xs text-slate-500">No matches for "${q}"</div>`;
+        box.classList.remove('hidden');
+      });
+
+      document.addEventListener('click', e => {
+        if (!input.contains(e.target) && !box.contains(e.target) && !(isMobile && e.target.closest('[aria-label="Toggle search"]'))) {
+          box.classList.add('hidden');
+        }
+      });
+    }
+
+    function clearAllSearches() {
+      ['search-results', 'search-results-mobile'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
+      });
+      ['quick-search', 'quick-search-mobile'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      const mobileBar = document.getElementById('mobile-search-bar');
+      if (mobileBar) mobileBar.classList.add('hidden');
+    }
+
+    function toggleMobileSearch() {
+      const bar = document.getElementById('mobile-search-bar');
+      const input = document.getElementById('quick-search-mobile');
+      if (!bar) return;
+      if (bar.classList.contains('hidden')) {
+        bar.classList.remove('hidden');
+        if (input) setTimeout(() => input.focus(), 50);
+      } else {
+        bar.classList.add('hidden');
+        const res = document.getElementById('search-results-mobile');
+        if (res) res.classList.add('hidden');
+      }
+    }
+
+    function initQuickSearch() {
+      bindSearchInput('quick-search', 'search-results', false);
+      bindSearchInput('quick-search-mobile', 'search-results-mobile', true);
+
+      document.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement.tagName !== 'INPUT') {
+          e.preventDefault();
+          if (window.innerWidth < 768) {
+            toggleMobileSearch();
+          } else {
+            const el = document.getElementById('quick-search');
+            if (el) el.focus();
+          }
+        }
+        if (e.key === 'Escape') {
+          clearAllSearches();
+          closeEvidenceModal();
+        }
+      });
+    }
+
+    function openEvidenceModal() {
+      const m = document.getElementById('evidence-modal');
+      if (!m) return;
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeEvidenceModal() {
+      const m = document.getElementById('evidence-modal');
+      if (!m) return;
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('nice-ng143-theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light'); } catch (e) {}
+    }
+    function initTheme() {
+      try {
+        const s = localStorage.getItem('nice-ng143-theme');
+        if (s === 'dark') document.documentElement.classList.add('dark');
+      } catch (e) {}
+    }
+
+    function toggleMobileNav() {
+      const n = document.getElementById('sidebar-nav');
+      const b = document.getElementById('mobile-backdrop');
+      if (!n || !b) return;
+      if (n.classList.contains('-translate-x-full')) {
+        n.classList.remove('-translate-x-full'); b.classList.remove('hidden');
+      } else { closeMobileNav(); }
+    }
+    function closeMobileNav() {
+      const n = document.getElementById('sidebar-nav');
+      const b = document.getElementById('mobile-backdrop');
+      if (n) n.classList.add('-translate-x-full');
+      if (b) b.classList.add('hidden');
+    }
+
+    function initScrollSpy() {
+      const sections = document.querySelectorAll('main section[id]');
+      const links = document.querySelectorAll('.toc-link');
+      if (!sections.length || !('IntersectionObserver' in window)) return;
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            const id = e.target.getAttribute('id');
+            links.forEach(l => {
+              const active = l.getAttribute('href') === `#${id}`;
+              l.classList.toggle('border-ink-900', active);
+              l.classList.toggle('dark:border-sky-400', active);
+              l.classList.toggle('text-ink-900', active);
+              l.classList.toggle('dark:text-white', active);
+              l.classList.toggle('font-semibold', active);
+              l.classList.toggle('border-transparent', !active);
+            });
+          }
+        });
+      }, { rootMargin: '-15% 0px -70% 0px' });
+      sections.forEach(s => obs.observe(s));
+    }
+
+    function initApp() {
+      try { initTheme(); } catch (e) {}
+      try { renderTrafficCalc(); } catch (e) {}
+      try { renderSpecCalc(); } catch (e) {}
+      try { renderDrugMatrix(); } catch (e) {}
+      try { initQuickSearch(); } catch (e) {}
+      try { initScrollSpy(); } catch (e) {}
+    }
+
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>

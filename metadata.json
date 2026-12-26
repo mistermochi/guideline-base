@@ -1,0 +1,6 @@
+{
+  "name": "Clinical Reference Suite",
+  "description": "Unified editorial clinical guideline suite combining 8 condensed point-of-care references with interactive calculators, flowcharts, dark mode, A4 print layout, and reusable infographic components.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

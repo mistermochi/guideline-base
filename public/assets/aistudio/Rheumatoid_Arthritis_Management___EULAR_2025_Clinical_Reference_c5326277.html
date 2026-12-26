@@ -1,0 +1,1641 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rheumatoid Arthritis Management — EULAR 2025 Clinical Reference</title>
+  <!-- Crisp editorial clinical typography: Inter + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            ink: {
+              900: '#0f2942',
+              800: '#163a5c',
+              700: '#1e4e79',
+              50:  '#f0f4f8',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Tabular numerals for clinical precision */
+    body { font-feature-settings: "cv02", "cv03", "cv04", "cv11"; }
+    .num { font-variant-numeric: tabular-nums; }
+
+    /* Minimal hairline scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.45); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.7); }
+
+    /* Subtle hatch pattern for caution / transitional clinical chart bands */
+    .bg-hatch-amber {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(217, 119, 6, 0.16),
+        rgba(217, 119, 6, 0.16) 4px,
+        rgba(245, 158, 11, 0.05) 4px,
+        rgba(245, 158, 11, 0.05) 8px
+      );
+    }
+    .dark .bg-hatch-amber {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(245, 158, 11, 0.24),
+        rgba(245, 158, 11, 0.24) 4px,
+        rgba(245, 158, 11, 0.08) 4px,
+        rgba(245, 158, 11, 0.08) 8px
+      );
+    }
+
+    /* Crisp clinical range slider for interactive tools */
+    input[type="range"].clinical-range {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 5px;
+      border-radius: 2px;
+      outline: none;
+    }
+    input[type="range"].clinical-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 2px;
+      background: #0f2942;
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 1px 2px rgba(15, 41, 66, 0.35);
+      cursor: pointer;
+    }
+    .dark input[type="range"].clinical-range::-webkit-slider-thumb {
+      background: #38bdf8;
+      border-color: #0f172a;
+    }
+    input[type="range"].clinical-range::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 2px;
+      background: #0f2942;
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 1px 2px rgba(15, 41, 66, 0.35);
+      cursor: pointer;
+    }
+
+    /* Clean details accordion chevron */
+    details > summary { list-style: none; }
+    details > summary::-webkit-details-marker { display: none; }
+    details[open] .summary-chevron { transform: rotate(90deg); }
+
+    /* Publication-grade print styling (A4 clinic reference sheet) */
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; color: #0f172a !important; font-size: 10px !important; }
+      main { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
+      section { break-inside: avoid; page-break-inside: avoid; margin-bottom: 14px !important; }
+      details { display: block !important; }
+      .border { border-color: #cbd5e1 !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-[#0b1120] dark:text-slate-100 font-sans antialiased">
+
+  <!-- EULAR OXFORD EVIDENCE LEVELS & 2025 REVISION KEY MODAL -->
+  <div id="evidence-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/50 p-4" role="dialog" aria-modal="true" aria-labelledby="ev-title">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-md border border-slate-300 dark:border-slate-700 shadow-lg overflow-hidden">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/70">
+        <h3 id="ev-title" class="text-sm font-semibold text-slate-900 dark:text-white">EULAR Oxford Evidence Levels &amp; 2025 Revision Key</h3>
+        <button type="button" onclick="closeEvidenceModal()" class="p-1 rounded text-slate-500 hover:text-slate-900 dark:hover:text-white" aria-label="Close">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-4 divide-y divide-slate-100 dark:divide-slate-800 text-xs">
+        <div class="pb-3 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[11px] font-semibold bg-emerald-50 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800 rounded shrink-0">1a / A</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>Systematic Reviews of RCTs / Strong Recommendation:</strong> Immediate DMARD start on diagnosis, treat-to-target, MTX anchor, short-term GC bridging, bDMARD post-csDMARD failure, combo w/ csDMARD, and IL-6Ri/JAKi monotherapy advantage.</p>
+        </div>
+        <div class="py-3 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[11px] font-semibold bg-sky-50 dark:bg-sky-950 text-sky-800 dark:text-sky-300 border border-sky-300 dark:border-sky-800 rounded shrink-0">1b–2b / A–B</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>Individual RCTs or Cohort Evidence:</strong> Frequent q1–3m monitoring, JAKi safety risk considerations [2a/B], and DMARD dose reduction/interval spacing in sustained remission [1b/A].</p>
+        </div>
+        <div class="py-3 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-600 rounded shrink-0">3–5 / C–D</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>Observational / Expert Consensus:</strong> 3-month improvement &amp; 6-month target cutoffs [5/D], switching within the same bDMARD class (2nd TNFi or 2nd IL-6Ri) [3/C].</p>
+        </div>
+        <div class="pt-3 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[11px] font-semibold bg-amber-50 dark:bg-amber-950 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-800 rounded shrink-0">2025 Δ</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>Major EULAR 2025 Paradigm Shifts (ARD 2026):</strong> Streamlined from 11 → <strong>9 recommendations</strong> (5 Overarching Principles); <strong>poor prognostic factor (PPF) stratification removed</strong> after MTX/csDMARD failure (failure itself is a poor prognostic factor → add bDMARD directly for all); <strong>tsDMARD replaced with JAK inhibitors</strong> (must weigh MACE, malignancy &amp; VTE risks); <strong>GC must be stopped before DMARD tapering</strong> and continue DMARDs with dose reduction/interval spacing rather than full cessation; Boolean 2.0 remission (PGA ≤2).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ULTRA-CLEAN STICKY HEADER (DYNAMED EDITORIAL BAR) -->
+  <header class="no-print sticky top-0 z-40 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-[1440px] mx-auto px-4 h-12 flex items-center justify-between gap-4">
+      <!-- Left: Mobile Drawer Button + Clinical Title -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <button type="button" onclick="toggleMobileNav()" class="lg:hidden p-1.5 -ml-1.5 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Contents">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="inline-block w-2 h-5 bg-ink-900 dark:bg-sky-400 rounded-xs shrink-0"></span>
+          <span class="font-semibold text-sm text-ink-900 dark:text-white tracking-tight truncate">EULAR Clinical Reference</span>
+          <span class="hidden sm:inline text-slate-300 dark:text-slate-700">|</span>
+          <span class="hidden sm:inline text-xs text-slate-500 dark:text-slate-400 truncate">Rheumatoid Arthritis (2025 Update)</span>
+        </div>
+      </div>
+
+      <!-- Center: Minimal Jump Search -->
+      <div class="flex-1 max-w-sm hidden md:block relative">
+        <div class="relative">
+          <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <input id="quick-search" type="text" placeholder="Jump to MTX, CDAI, Phase II, JAKi, Boolean 2.0, taper, D2T... (/)" class="w-full pl-8 pr-8 py-1 text-xs rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-ink-700 focus:bg-white dark:focus:bg-slate-900 transition" />
+        </div>
+        <div id="search-results" class="hidden absolute left-0 right-0 mt-1 bg-white dark:bg-slate-900 rounded border border-slate-300 dark:border-slate-700 shadow-lg max-h-72 overflow-y-auto z-50"></div>
+      </div>
+
+      <!-- Right: Concise Utility Actions -->
+      <div class="flex items-center gap-1 shrink-0">
+        <button type="button" onclick="toggleMobileSearch()" class="md:hidden p-1.5 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="Search" aria-label="Toggle search">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </button>
+        <button type="button" onclick="openEvidenceModal()" class="px-2 py-1 sm:px-2.5 text-[11px] sm:text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded transition"><span class="hidden sm:inline">EULAR </span>Key</button>
+        <button type="button" onclick="window.print()" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded transition" title="Print A4 Sheet">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+          Print
+        </button>
+        <button type="button" onclick="toggleTheme()" class="p-1.5 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="Toggle theme" aria-label="Toggle dark mode">
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          <svg class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Mobile Jump Search Bar -->
+    <div id="mobile-search-bar" class="hidden md:hidden px-3 py-2 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 relative">
+      <div class="relative">
+        <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        <input id="quick-search-mobile" type="text" placeholder="Jump to MTX, CDAI, Phase II, JAKi, Boolean 2.0..." class="w-full pl-8 pr-8 py-1.5 text-xs rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-ink-700" />
+        <button type="button" onclick="toggleMobileSearch()" class="p-1 absolute right-1.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 dark:hover:text-white" aria-label="Close search">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="search-results-mobile" class="hidden absolute left-3 right-3 mt-1 bg-white dark:bg-slate-900 rounded border border-slate-300 dark:border-slate-700 shadow-lg max-h-64 overflow-y-auto z-50"></div>
+    </div>
+  </header>
+
+  <!-- Mobile Backdrop -->
+  <div id="mobile-backdrop" onclick="toggleMobileNav()" class="no-print fixed inset-0 bg-slate-950/40 z-40 hidden lg:hidden"></div>
+
+  <!-- MAIN EDITORIAL LAYOUT -->
+  <div class="max-w-[1440px] mx-auto flex items-start">
+
+    <!-- LEFT STICKY CONTENTS RAIL (DYNAMED STYLE) -->
+    <aside id="sidebar-nav" class="no-print fixed lg:sticky top-0 lg:top-12 left-0 z-50 lg:z-30 h-screen lg:h-[calc(100vh-3rem)] w-60 shrink-0 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 transform -translate-x-full lg:translate-x-0 transition-transform duration-150 flex flex-col">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-slate-800 lg:hidden">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Contents</span>
+        <button type="button" onclick="closeMobileNav()" class="p-1 text-slate-500 hover:text-slate-900 dark:hover:text-white">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <nav class="flex-1 overflow-y-auto py-4 px-2 space-y-0.5 text-[12.5px]" aria-label="Contents">
+        <div class="px-3 pb-2 text-[10px] font-semibold uppercase tracking-widest text-slate-400">On This Page</div>
+        <a href="#overview" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Core Rules &amp; 2025 Shifts</a>
+        <a href="#targets-scores" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Disease Activity &amp; Targets</a>
+        <a href="#calculators" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">CDAI/SDAI &amp; Phase Selector</a>
+        <a href="#algorithm" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Phase I–III Algorithm</a>
+        <a href="#pharmacology" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">DMARD &amp; Biologic Matrix</a>
+        <a href="#safety-special" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">JAKi Risks, ILD &amp; Screening</a>
+        <a href="#d2t-flares" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">D2T RA, Flares &amp; Tapering</a>
+        <a href="#prevention-lifestyle" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Vaccines, CV &amp; Lifestyle</a>
+        <a href="#referrals" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Urgent &amp; MDT Triage</a>
+
+        <!-- Compact Suite Index -->
+        <div class="mt-6 pt-4 mx-3 border-t border-slate-200 dark:border-slate-800">
+          <div class="text-[10px] font-semibold uppercase tracking-widest text-slate-400 mb-2">EULAR 2025 Index</div>
+          <div class="grid grid-cols-2 gap-y-1 text-[10.5px] font-mono text-slate-500 dark:text-slate-400">
+            <span>Principles A–E</span><span>Rec 1–3 T2T</span>
+            <span>Rec 4–5 Ph I</span><span>Rec 6–7 Ph II</span>
+            <span>Rec 8 Ph III</span><span>Rec 9 Taper</span>
+            <span>D2T RA</span><span>Screening</span>
+          </div>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- MAIN CLINICAL DOCUMENT COLUMN -->
+    <main class="flex-1 min-w-0 max-w-5xl px-3 sm:px-7 lg:px-10 py-4 sm:py-6 space-y-5 sm:space-y-8">
+
+      <!-- =================================================================== -->
+      <!-- SECTION 1: TOPIC HEADER + CORE PARAMETERS STRIP                     -->
+      <!-- =================================================================== -->
+      <section id="overview" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <!-- Editorial Header -->
+        <div class="px-4 sm:px-5 py-3.5 sm:py-4 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <div class="text-[10.5px] sm:text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">European Alliance of Associations for Rheumatology (EULAR) · 2025 Update (ARD 2026)</div>
+            <h1 class="text-lg sm:text-2xl font-bold text-ink-900 dark:text-white tracking-tight mt-0.5 leading-snug">Rheumatoid Arthritis Management — EULAR 2025 Clinical Reference Guide</h1>
+          </div>
+          <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400 shrink-0">Adults · 5 Principles · 9 Recs</span>
+        </div>
+
+        <!-- Mobile-First Core Numbers Grid (Zero horizontal scroll) -->
+        <div class="md:hidden print:hidden grid grid-cols-2 text-xs num border-b border-slate-200 dark:border-slate-800 bg-slate-200/70 dark:bg-slate-800 gap-px">
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Anchor DMARD</div>
+            <div class="font-mono font-bold text-sm text-ink-900 dark:text-sky-300 mt-0.5">MTX 15→25 mg/wk</div>
+            <div class="text-[10px] text-emerald-700 dark:text-emerald-400">PO/SC + Folic ≥5 mg/wk</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Treat-to-Target</div>
+            <div class="font-mono font-bold text-sm text-emerald-700 dark:text-emerald-400 mt-0.5">Remission / LDA</div>
+            <div class="text-[10px] text-slate-500">CDAI ≤2.8 / SDAI ≤3.3</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">T2T Cadence</div>
+            <div class="font-mono font-semibold text-xs text-slate-800 dark:text-slate-200 mt-1">q1–3 mo</div>
+            <div class="text-[10px] text-slate-500">Imp ≤3m; Target ≤6m</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Bridging GC</div>
+            <div class="font-mono font-semibold text-xs text-amber-800 dark:text-amber-300 mt-1">Short-Term, Stop</div>
+            <div class="text-[10px] text-slate-500">Taper &amp; stop ≤3 mo</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Phase II ('25 Δ)</div>
+            <div class="font-mono font-semibold text-xs text-sky-800 dark:text-sky-300 mt-1">Add bDMARD (All)</div>
+            <div class="text-[10px] text-slate-500">No PPF stratification</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">JAKi Safety Gate</div>
+            <div class="font-mono font-semibold text-xs text-red-700 dark:text-red-400 mt-1">MACE / Ca / VTE</div>
+            <div class="text-[10px] text-slate-500">Risk check required</div>
+          </div>
+        </div>
+
+        <!-- Desktop Core Parameters Table -->
+        <div class="hidden md:block print:block overflow-x-auto border-b border-slate-200 dark:border-slate-800">
+          <table class="w-full text-xs text-left border-collapse num">
+            <thead class="bg-slate-50 dark:bg-slate-800/70 text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-700">
+              <tr>
+                <th class="py-2 px-4 font-semibold">EULAR 2025 Core</th>
+                <th class="py-2 px-3 font-semibold">Anchor DMARD</th>
+                <th class="py-2 px-3 font-semibold">Treat-to-Target</th>
+                <th class="py-2 px-3 font-semibold">T2T Cadence</th>
+                <th class="py-2 px-3 font-semibold">Bridging GC</th>
+                <th class="py-2 px-3 font-semibold">Phase II ('25 Δ)</th>
+                <th class="py-2 px-4 font-semibold">JAKi Safety Gate</th>
+              </tr>
+            </thead>
+            <tbody class="divide-x divide-slate-100 dark:divide-slate-800 font-mono">
+              <tr class="bg-white dark:bg-slate-900">
+                <td class="py-2.5 px-4 font-sans font-semibold text-slate-600 dark:text-slate-300">Standard Rule</td>
+                <td class="py-2.5 px-3 font-bold text-ink-900 dark:text-sky-300">MTX 15→25 mg/wk</td>
+                <td class="py-2.5 px-3 font-bold text-emerald-700 dark:text-emerald-400">CDAI ≤2.8 / LDA</td>
+                <td class="py-2.5 px-3 text-slate-800 dark:text-slate-200">q1–3m (3m/6m)</td>
+                <td class="py-2.5 px-3 font-bold text-amber-800 dark:text-amber-300">Short-Term ≤3m</td>
+                <td class="py-2.5 px-3 font-bold text-sky-700 dark:text-sky-400">Add bDMARD (All)</td>
+                <td class="py-2.5 px-4 font-bold text-red-700 dark:text-red-400">MACE / Ca / VTE</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Bottom-Line Clinical Summary -->
+        <div class="px-4 sm:px-5 py-3.5 grid sm:grid-cols-2 gap-x-8 gap-y-2 text-[12.5px] text-slate-700 dark:text-slate-300">
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-amber-700 dark:text-amber-400 mt-0.5 shrink-0">[25 Δ]</span>
+            <span><strong>Direct bDMARD After csDMARD Failure:</strong> EULAR 2025 removes poor prognostic factor stratification — failing MTX/csDMARD itself mandates adding a <strong>bDMARD</strong> (or JAKi after CV/malignancy/VTE risk review) [1a/A].</span>
+          </div>
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-emerald-700 dark:text-emerald-400 mt-0.5 shrink-0">[Rec 1–5]</span>
+            <span><strong>MTX + Rapid-Stop Bridging GC:</strong> Start DMARDs immediately on diagnosis with <strong>MTX first</strong> (or LEF/SSZ if contraindicated) + short-term GCs tapered and discontinued as rapidly as clinically feasible [1a/A].</span>
+          </div>
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-sky-700 dark:text-sky-400 mt-0.5 shrink-0">[Rec 6–7]</span>
+            <span><strong>Combine w/ csDMARD &amp; Monotherapy Rule:</strong> Combine bDMARDs/JAKi with a csDMARD (MTX ≥7.5–10 mg/wk). If csDMARD cannot be used, <strong>IL-6R inhibitors</strong> (tocilizumab/sarilumab) and <strong>JAKi</strong> hold efficacy advantages [1a/A].</span>
+          </div>
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-red-700 dark:text-red-400 mt-0.5 shrink-0">[Rec 9]</span>
+            <span><strong>Taper Carefully, Rarely Stop:</strong> Only after <strong>GCs are stopped</strong> and remission is sustained (≥6 mo), continue DMARDs and consider dose reduction or interval spacing — complete cessation triggers frequent flares [1b/A].</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 2: FIG 1 — DISEASE ACTIVITY INDICES & PRINCIPLES            -->
+      <!-- =================================================================== -->
+      <section id="targets-scores" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 1</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Disease Activity Indices, Remission &amp; Principles <span class="font-normal text-slate-500 text-xs">(Rec 1–3)</span></h2>
+          </div>
+          <span class="text-[10.5px] sm:text-[11px] font-mono text-slate-500">Treat-to-Target · CDAI/SDAI Preferred Over DAS28</span>
+        </div>
+
+        <div class="p-4 sm:p-5 space-y-5">
+          <!-- Visual Spectrum Bars -->
+          <div class="space-y-4 text-xs num">
+            <!-- Bar 1: CDAI -->
+            <div class="flex flex-col sm:grid sm:grid-cols-12 gap-1 sm:gap-3 sm:items-center">
+              <div class="sm:col-span-3 flex items-baseline justify-between sm:block gap-2">
+                <div>
+                  <div class="font-semibold text-slate-900 dark:text-white leading-tight">CDAI (0–76)</div>
+                  <div class="text-[10px] sm:text-[10.5px] text-slate-500 font-mono">TJC28+SJC28+PGA+EGA</div>
+                </div>
+                <span class="sm:hidden font-mono text-[9.5px] font-bold px-1.5 py-0.5 rounded-xs bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-900 shrink-0">Rem ≤2.8</span>
+              </div>
+              <div class="sm:col-span-9">
+                <div class="relative h-7 flex rounded-xs overflow-hidden border border-slate-300 dark:border-slate-700 font-mono text-[9.5px] sm:text-[10px] font-bold">
+                  <div class="h-full bg-emerald-600/90 text-white flex items-center justify-center px-1 text-center" style="width: 22%">Remission ≤2.8</div>
+                  <div class="h-full bg-sky-600/85 border-l border-white/60 text-white flex items-center justify-center px-1 text-center" style="width: 26%">LDA &gt;2.8–10</div>
+                  <div class="h-full bg-hatch-amber border-l-2 border-amber-600 text-amber-950 dark:text-amber-200 flex items-center justify-center px-1 text-center" style="width: 26%">Moderate &gt;10–22</div>
+                  <div class="h-full bg-red-700/90 border-l border-white/60 text-white flex items-center justify-center px-1 text-center" style="width: 26%">High &gt;22</div>
+                </div>
+                <div class="relative h-4 mt-0.5 text-[9.5px] sm:text-[10px] font-mono text-slate-500">
+                  <span class="absolute left-0">0</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-emerald-700 dark:text-emerald-400" style="left: 22%">2.8</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-sky-700 dark:text-sky-400" style="left: 48%">10</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-amber-700 dark:text-amber-400" style="left: 74%">22</span>
+                  <span class="absolute right-0">76 · Goal ≤2.8</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bar 2: SDAI -->
+            <div class="flex flex-col sm:grid sm:grid-cols-12 gap-1 sm:gap-3 sm:items-center">
+              <div class="sm:col-span-3">
+                <div class="font-semibold text-slate-900 dark:text-white leading-tight">SDAI (0–86)</div>
+                <div class="text-[10px] sm:text-[10.5px] text-slate-500 font-mono">CDAI + CRP (mg/dL)</div>
+              </div>
+              <div class="sm:col-span-9">
+                <div class="relative h-7 flex rounded-xs overflow-hidden border border-slate-300 dark:border-slate-700 font-mono text-[9.5px] sm:text-[10px] font-bold">
+                  <div class="h-full bg-emerald-600/90 text-white flex items-center justify-center px-1 text-center" style="width: 22%">Remission ≤3.3</div>
+                  <div class="h-full bg-hatch-amber border-l-2 border-amber-600 text-amber-950 dark:text-amber-200 flex items-center justify-center px-1 text-center" style="width: 26%">LDA &gt;3.3–11</div>
+                  <div class="h-full bg-orange-600/90 border-l border-white/60 text-white flex items-center justify-center px-1 text-center" style="width: 26%">Moderate &gt;11–26</div>
+                  <div class="h-full bg-red-700/90 border-l border-white/60 text-white flex items-center justify-center px-1 text-center" style="width: 26%">High &gt;26</div>
+                </div>
+                <div class="relative h-4 mt-0.5 text-[9.5px] sm:text-[10px] font-mono text-slate-500">
+                  <span class="absolute left-0">0</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-emerald-700 dark:text-emerald-400" style="left: 22%">3.3</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-amber-700 dark:text-amber-400" style="left: 48%">11</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-orange-700 dark:text-orange-400" style="left: 74%">26</span>
+                  <span class="absolute right-0">Avoid DAS28 alone</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2-Column Assessment Grid -->
+          <div class="grid md:grid-cols-2 gap-4 pt-3 border-t border-slate-200 dark:border-slate-800 text-[11px] num">
+            <!-- Box A: ACR/EULAR Boolean 2.0 & T2T Milestones -->
+            <div class="border border-slate-200 dark:border-slate-700 rounded-xs overflow-hidden flex flex-col">
+              <div class="px-3 py-1.5 bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-700 font-semibold text-[10.5px] uppercase tracking-wider text-slate-600 dark:text-slate-300 flex justify-between">
+                <span>ACR/EULAR Boolean 2.0 &amp; T2T Milestones</span>
+                <span class="font-mono text-emerald-700 dark:text-emerald-400">Rec 2–3</span>
+              </div>
+              <div class="p-2.5 space-y-2 flex-1 flex flex-col justify-between">
+                <div class="p-2.5 rounded-xs bg-emerald-50/60 dark:bg-emerald-950/25 border border-emerald-300 dark:border-emerald-800">
+                  <div class="font-mono font-bold text-xs text-emerald-800 dark:text-emerald-300">Boolean 2.0 Remission (All 4 Required)</div>
+                  <div class="text-[10.5px] text-slate-700 dark:text-slate-300 mt-1"><strong>TJC28 ≤1</strong>, <strong>SJC28 ≤1</strong>, <strong>CRP ≤1 mg/dL</strong>, and <strong>PGA ≤2</strong> (0–10 cm; updated from ≤1 in 2022). CDAI/SDAI are preferred over DAS28, especially on <strong>IL-6i / JAKi</strong> which suppress CRP independently of synovitis.</div>
+                </div>
+                <div class="p-2.5 rounded-xs bg-sky-50/60 dark:bg-sky-950/25 border border-sky-300 dark:border-sky-800">
+                  <div class="font-mono font-bold text-xs text-sky-800 dark:text-sky-300">T2T Decision Checkpoints [5/D]</div>
+                  <div class="text-[10.5px] text-slate-700 dark:text-slate-300 mt-1">Monitor <strong>q1–3 mo</strong> in active RA. Require <strong>≥50% improvement by 3 months</strong> and <strong>target achieved (Remission/LDA) by 6 months</strong> — otherwise adjust therapy immediately.</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Box B: Overarching Principles (A-E) & Pre-RA Note -->
+            <div class="border border-slate-200 dark:border-slate-700 rounded-xs overflow-hidden">
+              <div class="px-3 py-1.5 bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-700 font-semibold text-[10.5px] uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                EULAR 2025 Overarching Principles (A–E) &amp; Pre-RA Note
+              </div>
+              <ul class="p-3 space-y-1.5 text-slate-700 dark:text-slate-300 leading-snug">
+                <li>• <strong>A (Shared Care):</strong> Aim for best care via shared decision-making between patient &amp; rheumatologist.</li>
+                <li>• <strong>B (Holistic):</strong> Base decisions on disease activity, safety, comorbidities, and structural damage progression.</li>
+                <li>• <strong>C (Specialist):</strong> Rheumatologists are the primary specialists caring for patients with RA.</li>
+                <li>• <strong>D (Access):</strong> Patients require access to multiple drug MoAs across their lifetime; <strong>E (Costs):</strong> Consider individual, medical &amp; societal costs (endorse biosimilars).</li>
+                <li>• <strong>Pre-RA Note (2025):</strong> Prevention trials in ACPA+ arthralgia remain immature for a formal DMARD recommendation.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 3: INTERACTIVE CLINICAL TOOLS — TOOL 1A & TOOL 1B           -->
+      <!-- =================================================================== -->
+      <section id="calculators" class="scroll-mt-16 grid lg:grid-cols-2 gap-5">
+        <!-- Tool 1A: CDAI / SDAI & Boolean 2.0 Remission Calculator -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Tool 1A</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white truncate">CDAI / SDAI &amp; Boolean 2.0 Calculator <span class="text-xs font-normal text-slate-500">(Rec 2–3)</span></h2>
+            </div>
+            <button type="button" onclick="resetCdaiCalc()" class="no-print px-2 py-0.5 text-[10.5px] font-mono text-slate-600 dark:text-slate-300 border border-slate-300 dark:border-slate-700 rounded-xs hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0 transition">Reset</button>
+          </div>
+
+          <div class="p-4 space-y-2.5 text-xs flex-1 flex flex-col justify-between num">
+            <div id="cdai-sliders" class="space-y-2"></div>
+
+            <!-- Live CDAI / SDAI / Boolean 2.0 Output Box -->
+            <div id="cdai-output" class="p-3 rounded-xs border transition-colors"></div>
+          </div>
+        </div>
+
+        <!-- Tool 1B: EULAR 2025 Phase I–III & JAKi Risk-Gate Selector -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-red-700 text-white rounded-xs shrink-0">Tool 1B</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white truncate">Phase I–III &amp; JAKi Risk-Gate Selector <span class="text-xs font-normal text-slate-500">(Rec 4–9)</span></h2>
+            </div>
+            <button type="button" onclick="resetPhaseTool()" class="no-print px-2 py-0.5 text-[10.5px] font-mono text-slate-600 dark:text-slate-300 border border-slate-300 dark:border-slate-700 rounded-xs hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0 transition">Reset</button>
+          </div>
+
+          <div class="p-4 space-y-3 text-xs flex-1 flex flex-col justify-between num">
+            <div class="space-y-2.5">
+              <!-- 1. Treatment Phase -->
+              <div>
+                <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">1. Treatment Phase</div>
+                <div id="phase-btns" class="grid grid-cols-2 sm:grid-cols-4 gap-1"></div>
+              </div>
+
+              <!-- 2. csDMARD / MTX Tolerance -->
+              <div>
+                <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">2. csDMARD / MTX Tolerance</div>
+                <div id="mtx-tol-btns" class="grid grid-cols-3 gap-1"></div>
+              </div>
+
+              <!-- 3. JAKi Safety Risk Factors (ORAL Surveillance / EMA) -->
+              <div>
+                <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">3. JAKi Safety Risk Factors (ORAL Surveillance / EMA)</div>
+                <div id="jaki-risk-btns" class="grid grid-cols-2 gap-1.5"></div>
+              </div>
+
+              <!-- 4. Special Context -->
+              <div>
+                <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">4. Special Context</div>
+                <div id="special-ctx-btns" class="grid grid-cols-2 gap-1.5"></div>
+              </div>
+            </div>
+
+            <!-- Live Phase & JAKi Gate Output Box -->
+            <div id="phase-output" class="p-3 rounded-xs border transition-colors"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 4: FIG 2 — EULAR 2025 3-PHASE TREATMENT ALGORITHM           -->
+      <!-- =================================================================== -->
+      <section id="algorithm" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 2</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">EULAR 2025 3-Phase Treatment Algorithm <span class="font-normal text-slate-500 text-xs">(Rec 1–9)</span></h2>
+          </div>
+          <!-- Touch-friendly Highlight Tabs -->
+          <div class="no-print flex flex-wrap items-center gap-1 text-[11px]">
+            <span class="text-slate-400 mr-1 hidden sm:inline">Highlight:</span>
+            <button type="button" onclick="highlightPath('all')" data-path="all" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-ink-900 bg-ink-900 text-white font-medium">All</button>
+            <button type="button" onclick="highlightPath('phase1')" data-path="phase1" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Phase I (MTX+GC)</button>
+            <button type="button" onclick="highlightPath('phase2')" data-path="phase2" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Phase II (bDMARD)</button>
+            <button type="button" onclick="highlightPath('phase3')" data-path="phase3" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Phase III (Switch)</button>
+            <button type="button" onclick="highlightPath('taper')" data-path="taper" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Remission Taper</button>
+          </div>
+        </div>
+
+        <div class="p-4 sm:p-5">
+          <div class="flex flex-col items-center gap-0">
+            <!-- Step 1: Root Bar -->
+            <div class="w-full md:max-w-2xl bg-ink-900 text-white rounded-xs px-4 sm:px-5 py-2.5 text-center">
+              <div class="text-[10px] font-mono uppercase tracking-wider text-sky-200">Diagnosis of RA → Start DMARD Immediately (Rec 1 · 1a/A)</div>
+              <div class="text-xs font-semibold mt-0.5 leading-snug">Monitor q1–3 Months · Target: Sustained Remission (CDAI ≤2.8 / Boolean 2.0) or LDA</div>
+            </div>
+
+            <!-- Side Callout Connector -->
+            <div class="w-full md:max-w-2xl flex flex-col md:flex-row items-center justify-center relative py-2 gap-1.5">
+              <div class="w-px h-4 md:h-5 bg-slate-400 dark:bg-slate-600"></div>
+              <div class="w-full md:w-auto md:absolute md:right-0 md:top-1/2 md:-translate-y-1/2 bg-red-50 dark:bg-red-950/60 border border-red-300 dark:border-red-800 px-2.5 py-1.5 md:py-1 rounded-xs text-[10.5px] text-center md:text-left text-red-900 dark:text-red-200">
+                <strong>No ≥50% Improvement at 3 Mo OR Target Not Met at 6 Mo?</strong> → Advance Phase Immediately!
+              </div>
+              <div class="md:hidden text-[10px] font-mono uppercase tracking-wider text-slate-400 pt-1">Phase I–III &amp; Remission Pathways ↓</div>
+            </div>
+
+            <!-- Horizontal Distribution Bracket (Desktop only) -->
+            <div class="hidden md:block print:block w-[88%] h-3 border-t border-l border-r border-slate-400 dark:border-slate-600"></div>
+
+            <!-- 4 Parallel Branch Nodes -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 print:grid-cols-4 gap-2.5 md:gap-3 w-full">
+              <!-- Branch 1: Phase I -->
+              <div id="branch-phase1" class="algo-branch border border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-emerald-800 dark:text-emerald-300 pb-1.5 mb-2 border-b border-emerald-200 dark:border-emerald-900">Phase I · Initial (Rec 4–5)</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">MTX + Short-Term GC</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• <strong>MTX 15→25 mg/wk</strong> (+ folic acid ≥5 mg/wk)</li>
+                    <li>• <strong>LEF</strong> or <strong>SSZ</strong> if MTX contraindicated/intolerant</li>
+                    <li>• Short-term GC bridge → taper &amp; stop ≤3 mo</li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-emerald-200/70 dark:border-emerald-900/60 text-[10px] font-mono text-emerald-800 dark:text-emerald-300">Switch PO→SC MTX if GI/subopt</div>
+              </div>
+
+              <!-- Branch 2: Phase II -->
+              <div id="branch-phase2" class="algo-branch border border-sky-300 dark:border-sky-800 bg-sky-50/40 dark:bg-sky-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-sky-800 dark:text-sky-300 pb-1.5 mb-2 border-b border-sky-200 dark:border-sky-900">Phase II · '25 Δ (Rec 6–7)</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">Add bDMARD (All Patients)</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• <strong>PPF stratification removed</strong> — add bDMARD directly</li>
+                    <li>• <strong>JAKi</strong> only after MACE/malignancy/VTE risk check</li>
+                    <li>• Combine w/ csDMARD (if none → IL-6Ri or JAKi)</li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-sky-200/70 dark:border-sky-900/60 text-[10px] font-mono text-sky-800 dark:text-sky-300">TNFi · IL-6Ri · ABA · RTX</div>
+              </div>
+
+              <!-- Branch 3: Phase III -->
+              <div id="branch-phase3" class="algo-branch border border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-amber-800 dark:text-amber-300 pb-1.5 mb-2 border-b border-amber-200 dark:border-amber-900">Phase III · Switch (Rec 8)</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">Switch bDMARD or JAKi</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• Switch to <strong>different MoA</strong> OR 2nd TNFi / 2nd IL-6Ri [3/C]</li>
+                    <li>• Or switch to <strong>JAKi</strong> (risk-checked)</li>
+                    <li>• Re-verify diagnosis, adherence &amp; D2T RA factors</li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-amber-200/70 dark:border-amber-900/60 text-[10px] font-mono text-amber-800 dark:text-amber-300">Screen for D2T RA if ≥2 MoAs fail</div>
+              </div>
+
+              <!-- Branch 4: Sustained Remission & Taper Guard -->
+              <div id="branch-taper" class="algo-branch border border-red-300 dark:border-red-800 bg-red-50/40 dark:bg-red-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-red-800 dark:text-red-300 pb-1.5 mb-2 border-b border-red-200 dark:border-red-900">Remission Taper (Rec 9)</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">Stop GC First → Reduce Dose</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• <strong>GC must be stopped</strong> before any DMARD taper</li>
+                    <li>• Sustained remission ≥6 mo → reduce dose / space interval</li>
+                    <li>• <strong>Avoid full cessation</strong> (&gt;50% flare rate)</li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-red-200/70 dark:border-red-900/60 text-[10px] font-mono text-red-700 dark:text-red-400">Re-escalate promptly if flare</div>
+              </div>
+            </div>
+
+            <!-- Converging Bracket -->
+            <div class="hidden md:block print:block w-[88%] h-3 border-b border-l border-r border-slate-400 dark:border-slate-600"></div>
+            <div class="w-px h-4 md:h-3 bg-slate-400 dark:bg-slate-600"></div>
+
+            <!-- Two Converging Summary Strips -->
+            <div class="w-full md:max-w-3xl space-y-2">
+              <div class="border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 rounded-xs px-4 py-2.5 text-[11.5px]">
+                <span class="font-mono text-[10px] font-bold uppercase text-amber-800 dark:text-amber-300 mr-1.5">2025 Major Change — No PPF Stratification (Rec 6)</span>
+                Failing an initial csDMARD strategy is itself a poor prognostic factor. Second csDMARD cycling is no longer standard — add a <strong>bDMARD directly</strong> (second csDMARD only if b/tsDMARDs are unavailable/unaffordable).
+              </div>
+              <div class="border border-emerald-200 dark:border-emerald-900 bg-emerald-50/50 dark:bg-emerald-950/25 rounded-xs px-4 py-2 text-[11px] text-slate-700 dark:text-slate-300">
+                <span class="font-mono text-[10px] font-bold uppercase text-emerald-800 dark:text-emerald-300 mr-1.5">Monotherapy &amp; Combination Rule (Rec 7 · 1a/A)</span>
+                Always combine bDMARDs/JAKi with a csDMARD (MTX ≥7.5–10 mg/wk boosts efficacy &amp; cuts anti-drug antibodies); if csDMARD is contraindicated/intolerant, <strong>IL-6R inhibitors</strong> and <strong>JAKi</strong> show superiority over TNFi monotherapy.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 5: FIG 3 — RA DMARD, BIOLOGIC & JAK INHIBITOR MATRIX        -->
+      <!-- =================================================================== -->
+      <section id="pharmacology" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 3</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">RA DMARD, Biologic &amp; JAK Inhibitor Matrix <span class="font-normal text-slate-500 text-xs">(EULAR 2025)</span></h2>
+          </div>
+          <div class="flex items-center gap-2.5 text-[10.5px] text-slate-600 dark:text-slate-300">
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 bg-emerald-600 rounded-xs"></span>1st-Line csDMARD</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 bg-sky-600 rounded-xs"></span>bDMARD</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 bg-amber-500 rounded-xs"></span>JAKi / Adjunct</span>
+          </div>
+        </div>
+
+        <!-- Mobile-First Stacked Drug Cards -->
+        <div id="drug-mobile" class="md:hidden print:hidden divide-y divide-slate-200 dark:divide-slate-800"></div>
+
+        <!-- Desktop Editorial Pharmacology Table -->
+        <div class="hidden md:block print:block overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse num min-w-[760px]">
+            <thead class="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-700 text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <tr>
+                <th class="py-2.5 px-4 font-semibold w-52">Agent / Standard Dose</th>
+                <th class="py-2.5 px-3 font-semibold w-32">EULAR Role</th>
+                <th class="py-2.5 px-3 font-semibold w-36">Key Target / Gate</th>
+                <th class="py-2.5 px-3 font-semibold">Clinical Pearls &amp; Safety Monitoring</th>
+              </tr>
+            </thead>
+            <tbody id="drug-body" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+          </table>
+        </div>
+
+        <!-- Footer Callout Boxes -->
+        <div class="px-4 sm:px-5 py-3 bg-slate-50/80 dark:bg-slate-800/40 border-t border-slate-200 dark:border-slate-800 grid sm:grid-cols-2 gap-3 text-[11px] num">
+          <div class="p-2.5 rounded-xs bg-white dark:bg-slate-900 border border-red-200 dark:border-red-900">
+            <div class="font-mono text-[10px] font-bold uppercase text-red-700 dark:text-red-400">ORAL Surveillance &amp; EMA JAKi Safety Gate (Rec 6 · 2a/B)</div>
+            <p class="text-slate-700 dark:text-slate-300 mt-0.5 leading-snug">Age <strong>≥65y</strong>, current/past long-term smoker, CV risk/MACE, VTE risk, or malignancy history → use <strong>JAKi only if no suitable bDMARD alternative</strong> exists.</p>
+          </div>
+          <div class="p-2.5 rounded-xs bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-900">
+            <div class="font-mono text-[10px] font-bold uppercase text-emerald-800 dark:text-emerald-300">Biosimilars &amp; Cost Stewardship (Principle E)</div>
+            <p class="text-slate-700 dark:text-slate-300 mt-0.5 leading-snug">Approved biosimilars (adalimumab, etanercept, infliximab, rituximab, tocilizumab) are clinically equivalent to originators and strongly endorsed to expand Phase II bDMARD access.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 6: FIG 4A & 4B — JAKi SAFETY, RA-ILD & SCREENING MATRIX     -->
+      <!-- =================================================================== -->
+      <section id="safety-special" class="scroll-mt-16 grid lg:grid-cols-2 gap-5">
+        <!-- Fig 4A: JAKi Safety Gate, RA-ILD & Extra-Articular RA -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 4A</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white">JAKi Safety Gate, RA-ILD &amp; Extra-Articular RA</h2>
+            </div>
+            <span class="font-mono text-[10.5px] font-bold text-red-700 dark:text-red-400">Risk &amp; Organ</span>
+          </div>
+          <div class="p-4 space-y-2.5 text-xs flex-1 flex flex-col justify-between">
+            <div class="space-y-2">
+              <div class="p-2.5 rounded-xs border border-red-200 dark:border-red-900 bg-red-50/40 dark:bg-red-950/25 flex items-start gap-2.5">
+                <span class="font-mono text-[10px] font-bold text-red-700 dark:text-red-400 mt-0.5 shrink-0">01</span>
+                <div><strong class="text-slate-900 dark:text-white">JAKi Risk Stratification (Rec 6):</strong> Screen age ≥65, smoking, ASCVD/CV risk factors, VTE history, malignancy; vaccinate with <strong>RZV (Shingrix)</strong> due to ↑herpes zoster risk.</div>
+              </div>
+              <div class="p-2.5 rounded-xs border border-sky-200 dark:border-sky-900 bg-sky-50/40 dark:bg-sky-950/25 flex items-start gap-2.5">
+                <span class="font-mono text-[10px] font-bold text-sky-800 dark:text-sky-300 mt-0.5 shrink-0">02</span>
+                <div><strong class="text-slate-900 dark:text-white">RA-Associated ILD (RA-ILD):</strong> Screen symptomatic/high-risk patients with HRCT + PFTs. <strong>MTX does NOT cause fibrotic RA-ILD</strong> and may be protective (continue if stable); prefer <strong>Abatacept, Rituximab, Tocilizumab, or JAKi</strong> (avoid LEF/TNFi in progressive ILD); coordinate antifibrotics (nintedanib) w/ pulmonology.</div>
+              </div>
+              <div class="p-2.5 rounded-xs border border-slate-200 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/40 flex items-start gap-2.5">
+                <span class="font-mono text-[10px] font-bold text-ink-800 dark:text-sky-300 mt-0.5 shrink-0">03</span>
+                <div><strong class="text-slate-900 dark:text-white">Accelerated Cardiovascular Risk:</strong> Apply EULAR <strong>1.5× multiplier</strong> to standard CV risk calculators (SCORE2); tight RA inflammation control itself lowers MACE.</div>
+              </div>
+              <div class="p-2.5 rounded-xs border border-slate-200 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/40 flex items-start gap-2.5">
+                <span class="font-mono text-[10px] font-bold text-ink-800 dark:text-sky-300 mt-0.5 shrink-0">04</span>
+                <div><strong class="text-slate-900 dark:text-white">Extra-Articular &amp; Structural:</strong> Cervical spine atlantoaxial subluxation (flex/ext X-ray pre-intubation if neck pain/neuropathy), rheumatoid nodules, scleritis/vasculitis, Felty syndrome.</div>
+              </div>
+            </div>
+            <div class="px-3 py-2 rounded-xs bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900 text-[10.5px] text-amber-900 dark:text-amber-200">
+              <strong>IL-6i Infection Alert:</strong> Tocilizumab &amp; sarilumab normalize CRP even during severe bacterial sepsis — rely on clinical exam, WBC, and procalcitonin.
+            </div>
+          </div>
+        </div>
+
+        <!-- Fig 4B: Pre-Treatment Screening, Labs & Pregnancy Matrix -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 4B</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white">Pre-Treatment Screening, Labs &amp; Pregnancy</h2>
+            </div>
+            <span class="font-mono text-[10.5px] font-bold text-ink-800 dark:text-sky-300">Safety Matrix</span>
+          </div>
+          <div class="p-3 sm:p-4 flex-1 flex flex-col justify-between space-y-2.5">
+            <table class="w-full table-fixed text-[10px] sm:text-[10.5px] border-collapse text-left num">
+              <thead>
+                <tr class="bg-slate-50 dark:bg-slate-800/70 font-mono font-bold text-slate-700 dark:text-slate-200">
+                  <th class="w-[92px] sm:w-[110px] border border-slate-300 dark:border-slate-700 py-1.5 px-1.5">Domain</th>
+                  <th class="border border-slate-300 dark:border-slate-700 py-1.5 px-1.5">Mandatory Check / Cadence</th>
+                  <th class="border border-slate-300 dark:border-slate-700 py-1.5 px-1.5">Actionable Gate</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-red-50/40 dark:bg-red-950/25 px-1.5 py-2 align-top font-bold text-slate-900 dark:text-white">Pre-b/tsDMARD Screen</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-700 dark:text-slate-300">IGRA + CXR (latent TB), HBsAg + anti-HBc + anti-HBs, HCV, HIV, baseline CBC/LFT/lipids</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-600 dark:text-slate-300">Treat LTBI before start; HBV antiviral prophylaxis if HBsAg+ or anti-HBc+ on RTX.</td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-emerald-50/40 dark:bg-emerald-950/25 px-1.5 py-2 align-top font-bold text-slate-900 dark:text-white">csDMARD Labs (MTX/LEF)</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-700 dark:text-slate-300">CBC, ALT/AST, Cr q2–4 wks ×3m, then q8–12 wks</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-600 dark:text-slate-300">Hold MTX if ALT &gt;3× ULN or ANC &lt;1.0; avoid full-dose TMP-SMX.</td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-sky-50/40 dark:bg-sky-950/25 px-1.5 py-2 align-top font-bold text-slate-900 dark:text-white">b/tsDMARD Labs</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-700 dark:text-slate-300">IL-6i/JAKi: CBC, LFT, lipids at 4–8 wks; RTX: IgG pre-cycle</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-600 dark:text-slate-300">Note IL-6i blunts CRP; manage ↑LDL per CV risk; watch hypogammaglobulinemia on RTX.</td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-amber-50/40 dark:bg-amber-950/25 px-1.5 py-2 align-top font-bold text-slate-900 dark:text-white">Pregnancy &amp; Lactation</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-700 dark:text-slate-300"><strong>Compatible:</strong> HCQ, SSZ (+ folate 5 mg/d), low-dose GC, TNFi (esp. Certolizumab)</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-600 dark:text-slate-300"><strong>STOP:</strong> MTX (1–3m pre-conc), LEF (cholestyramine washout &lt;0.02 mg/L), JAKi, IL-6i/RTX.</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="text-[10px] text-slate-500"><strong>Certolizumab Pegol:</strong> Minimal-to-no placental transfer (Fc-free) — preferred TNFi throughout all trimesters &amp; lactation if active RA.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 7: FIG 5 — D2T RA, FLARES & TAPERING BUNDLE                 -->
+      <!-- =================================================================== -->
+      <section id="d2t-flares" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-red-700 text-white rounded-xs shrink-0">Fig 5</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Difficult-to-Treat (D2T) RA, Flares &amp; Tapering Bundle <span class="font-normal text-slate-500 text-xs">(EULAR D2T / Rec 9)</span></h2>
+          </div>
+          <span class="font-mono text-[10.5px] font-bold text-amber-800 dark:text-amber-300">Verify True Synovitis Before Escalating</span>
+        </div>
+
+        <div class="p-4 sm:p-5 space-y-4">
+          <!-- 3-Tier Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs num">
+            <!-- Card 1: Acute RA Flare -->
+            <div class="border border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/25 rounded-xs p-3 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between border-b border-emerald-200 dark:border-emerald-900 pb-1.5 mb-2">
+                  <span class="font-mono text-[10px] font-bold uppercase text-emerald-800 dark:text-emerald-300">Acute RA Flare Management</span>
+                  <span class="font-mono text-[10px] font-bold text-slate-700 dark:text-slate-200">Short Bridge</span>
+                </div>
+                <ul class="text-[11px] text-slate-800 dark:text-slate-200 space-y-1 leading-snug">
+                  <li>• Confirm true inflammatory flare (exclude <strong>septic arthritis</strong>, gout, trauma).</li>
+                  <li>• Single <strong>IA steroid injection</strong> (1–2 joints) or brief oral/IM GC bridge.</li>
+                  <li>• Optimize MTX route (<strong>PO→SC</strong>); never leave on chronic GC.</li>
+                </ul>
+              </div>
+              <div class="mt-2.5 pt-2 border-t border-emerald-200/70 dark:border-emerald-900/60 text-[10px] font-mono text-emerald-800 dark:text-emerald-300">Recurrent flares → advance DMARD phase</div>
+            </div>
+
+            <!-- Card 2: EULAR D2T RA Definition -->
+            <div class="border border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/25 rounded-xs p-3 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between border-b border-amber-200 dark:border-amber-900 pb-1.5 mb-2">
+                  <span class="font-mono text-[10px] font-bold uppercase text-amber-800 dark:text-amber-300">EULAR D2T RA Definition</span>
+                  <span class="font-mono text-[10px] font-bold text-amber-800 dark:text-amber-300">All 3 Required</span>
+                </div>
+                <ul class="text-[11px] text-slate-800 dark:text-slate-200 space-y-1 leading-snug">
+                  <li>• <strong>1.</strong> Failure of <strong>≥2 b/tsDMARDs with different MoAs</strong> after csDMARD failure.</li>
+                  <li>• <strong>2.</strong> Active/progressive disease (DAS28 &gt;3.2, CDAI &gt;10, GC ≥7.5 mg/d, rapid X-ray damage, or QoL-impairing symptoms).</li>
+                  <li>• <strong>3.</strong> Management perceived as problematic by rheumatologist and/or patient.</li>
+                </ul>
+              </div>
+              <div class="mt-2.5 pt-2 border-t border-amber-200/70 dark:border-amber-900/60 text-[10px] font-mono text-amber-800 dark:text-amber-300">Triggers structured D2T workup</div>
+            </div>
+
+            <!-- Card 3: Systematic D2T RA Workup -->
+            <div class="border border-red-300 dark:border-red-800 bg-red-50/50 dark:bg-red-950/35 rounded-xs p-3 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between border-b border-red-200 dark:border-red-900 pb-1.5 mb-2">
+                  <span class="font-mono text-[10px] font-bold uppercase text-red-800 dark:text-red-300">Systematic D2T RA Workup</span>
+                  <span class="font-mono text-[10px] font-bold text-red-700 dark:text-red-400">MSK US + MoA</span>
+                </div>
+                <ul class="text-[11px] text-slate-800 dark:text-slate-200 space-y-1 leading-snug">
+                  <li>• Re-verify RA diagnosis (exclude PsA, crystal arthropathy, PMR, erosive OA).</li>
+                  <li>• Use <strong>MSK ultrasound</strong> to separate true synovitis from fibromyalgia / central pain.</li>
+                  <li>• Check adherence &amp; smoking; switch to unused MoA + holistic non-pharm care.</li>
+                </ul>
+              </div>
+              <div class="mt-2.5 pt-2 border-t border-red-200/70 dark:border-red-900/60 text-[10px] font-mono text-red-800 dark:text-red-300">Treat comorbidities &amp; non-inflam pain</div>
+            </div>
+          </div>
+
+          <!-- Bottom Navy/Sky Bundle Strip: DMARD Tapering Protocol -->
+          <div class="border border-ink-700/30 dark:border-sky-800 bg-ink-50/70 dark:bg-slate-800/60 rounded-xs p-3.5 text-xs">
+            <div class="font-mono text-[10px] font-bold uppercase text-ink-900 dark:text-sky-300 mb-1.5">EULAR 2025 DMARD Tapering Protocol in Sustained Remission (Rec 9 · 1b/A)</div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-[11px] text-slate-700 dark:text-slate-300">
+              <div><strong>1. Stop GCs First:</strong> Complete glucocorticoid withdrawal is mandatory before any DMARD tapering.</div>
+              <div><strong>2. Sustained Remission ≥6 Mo:</strong> Confirm stable remission (CDAI ≤2.8 / Boolean 2.0) on consecutive visits.</div>
+              <div><strong>3. Reduce Dose / Space Interval:</strong> Taper bDMARD, JAKi, or csDMARD gradually (e.g., extend interval 50% or step down dose) via shared decision-making.</div>
+              <div><strong>4. Avoid Full Stopping:</strong> Complete DMARD cessation causes flare in &gt;50% of patients; if flare occurs, immediately re-escalate to prior effective dose (most regain remission).</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 8: TABLE 1 — VACCINES, CV PREVENTION & LIFESTYLE            -->
+      <!-- =================================================================== -->
+      <section id="prevention-lifestyle" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Tbl 1</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Vaccines, CV Prevention &amp; Non-Pharmacological Care <span class="font-normal text-slate-500 text-xs">(EULAR Standards)</span></h2>
+          </div>
+        </div>
+
+        <!-- Mobile-First List -->
+        <div class="md:hidden print:hidden divide-y divide-slate-100 dark:divide-slate-800 text-xs">
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Smoking Cessation</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-ink-900 text-white shrink-0">All RA</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Drives ACPA positivity, erodes MTX/TNFi efficacy, and elevates JAKi MACE &amp; cancer risk.</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">EULAR Vaccinations</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-emerald-100 dark:bg-emerald-950 text-emerald-900 dark:text-emerald-200 border border-emerald-200 dark:border-emerald-800 shrink-0">RZV / PCV20–21</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Annual Flu, PCV20/21, <strong>RZV (Shingrix)</strong> esp. before/on JAKi, RSV ≥50–60y, COVID-19; avoid live vaccines on b/tsDMARD; time pre-RTX or ≥6m post-RTX.</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">CV Risk &amp; Lipids</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-sky-100 dark:bg-sky-950 text-sky-900 dark:text-sky-200 border border-sky-200 dark:border-sky-800 shrink-0">SCORE2 ×1.5</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Apply 1.5× multiplier to CV risk calculators; statins/BP per general guidelines; note lipid paradox (LDL rises as inflammation resolves).</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Bone Health / Osteoporosis</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-amber-100 dark:bg-amber-950 text-amber-900 dark:text-amber-200 border border-amber-200 dark:border-amber-800 shrink-0">DEXA + FRAX</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">DEXA + FRAX; Ca/Vit D + bisphosphonate if GC ≥2.5–7.5 mg/d for ≥3 months.</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Exercise, Physio &amp; Self-Management</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 shrink-0">Aerobic + Resist</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Dynamic aerobic + resistance training is safe &amp; anti-inflammatory; hand OT/splints; psychological &amp; fatigue support.</p>
+          </div>
+        </div>
+
+        <!-- Desktop Matrix Table -->
+        <div class="hidden md:block print:block overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse min-w-[600px]">
+            <thead class="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-700 text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <tr>
+                <th class="py-2 px-4 font-semibold w-52">Domain</th>
+                <th class="py-2 px-3 font-semibold text-center w-20">Early RA</th>
+                <th class="py-2 px-3 font-semibold text-center w-24">Active / b/ts</th>
+                <th class="py-2 px-3 font-semibold text-center w-24">Remission</th>
+                <th class="py-2 px-4 font-semibold">Actionable EULAR Standard</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800 text-[11.5px]">
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Smoking Cessation</td>
+                <td class="py-2 px-3 text-center font-bold text-ink-900 dark:text-sky-300">●</td>
+                <td class="py-2 px-3 text-center font-bold text-ink-900 dark:text-sky-300">●</td>
+                <td class="py-2 px-3 text-center font-bold text-ink-900 dark:text-sky-300">●</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Drives ACPA positivity, erodes MTX/TNFi efficacy, and increases JAKi MACE/cancer risk.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">EULAR Vaccinations</td>
+                <td class="py-2 px-3 text-center font-bold text-ink-900 dark:text-sky-300">●</td>
+                <td class="py-2 px-3 text-center font-mono text-[10px] font-bold text-emerald-700 dark:text-emerald-400">No Live</td>
+                <td class="py-2 px-3 text-center font-bold text-ink-900 dark:text-sky-300">●</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Annual Flu, PCV20/21, <strong>RZV (Shingrix)</strong> esp. before/on JAKi, RSV ≥50–60y, COVID-19; time pre-RTX or ≥6m post-RTX.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">CV Risk &amp; Lipids</td>
+                <td class="py-2 px-3 text-center font-bold text-ink-900 dark:text-sky-300">●</td>
+                <td class="py-2 px-3 text-center font-mono text-[10px] font-bold text-sky-700 dark:text-sky-400">×1.5 Mult</td>
+                <td class="py-2 px-3 text-center font-bold text-ink-900 dark:text-sky-300">●</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">SCORE2 ×1.5 multiplier; statins &amp; BP per general guidelines; note lipid paradox (LDL rises as inflammation resolves).</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Bone Health / Osteoporosis</td>
+                <td class="py-2 px-3 text-center font-bold text-ink-900 dark:text-sky-300">FRAX</td>
+                <td class="py-2 px-3 text-center font-bold text-ink-900 dark:text-sky-300">DEXA</td>
+                <td class="py-2 px-3 text-center font-bold text-ink-900 dark:text-sky-300">●</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">DEXA + FRAX; Ca/Vit D + bisphosphonate if GC ≥2.5–7.5 mg/d for ≥3 months.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Exercise, Physio &amp; OT</td>
+                <td class="py-2 px-3 text-center font-bold text-ink-900 dark:text-sky-300">●</td>
+                <td class="py-2 px-3 text-center font-bold text-ink-900 dark:text-sky-300">●</td>
+                <td class="py-2 px-3 text-center font-bold text-ink-900 dark:text-sky-300">●</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Dynamic aerobic + resistance training is safe &amp; anti-inflammatory; hand OT/splints; psychological &amp; fatigue support.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Collapsible Practical Pearls -->
+        <div class="divide-y divide-slate-200 dark:divide-slate-800 border-t border-slate-200 dark:border-slate-800 text-xs">
+          <details class="group px-4 sm:px-5 py-2.5">
+            <summary class="flex items-center justify-between cursor-pointer font-semibold text-slate-800 dark:text-slate-200">
+              <span>Methotrexate Optimization: Oral vs Subcutaneous Switching &amp; Rescue Pearls</span>
+              <svg class="summary-chevron w-3.5 h-3.5 text-slate-400 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <p class="pt-2 pb-1 text-slate-600 dark:text-slate-300 leading-relaxed">
+              Split oral MTX dose or switch to <strong>subcutaneous (SC) MTX</strong> when ≥15–20 mg/wk fails or causes GI nausea — SC administration increases bioavailability by ~25–30%. Co-prescribe <strong>folic acid 5–10 mg/wk</strong> (not on MTX day) or folinic acid for mucositis/toxicity. <strong>Avoid full-dose TMP-SMX</strong> due to severe pancytopenia risk.
+            </p>
+          </details>
+          <details class="group px-4 sm:px-5 py-2.5">
+            <summary class="flex items-center justify-between cursor-pointer font-semibold text-slate-800 dark:text-slate-200">
+              <span>Perioperative DMARD &amp; Biologic Holding Guidance (ACR/EULAR Aligned)</span>
+              <svg class="summary-chevron w-3.5 h-3.5 text-slate-400 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <p class="pt-2 pb-1 text-slate-600 dark:text-slate-300 leading-relaxed">
+              <strong>Continue</strong> MTX, LEF, SSZ, and HCQ through elective arthroplasty. <strong>Hold bDMARDs</strong> for 1 dosing cycle pre-op and restart ~14 days post-op once the wound is healed. <strong>Hold JAKi</strong> 3–4 days pre-op. Avoid routine supraphysiologic stress-dose steroids if chronic prednisone is ≤5–10 mg/d.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 9: TABLE 2 — EMERGENCY, EARLY ARTHRITIS & MDT TRIAGE        -->
+      <!-- =================================================================== -->
+      <section id="referrals" class="scroll-mt-16 pb-10">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+          <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-red-700 text-white rounded-xs shrink-0">Tbl 2</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Emergency, Early Arthritis &amp; MDT Referral Triage Matrix <span class="font-normal text-slate-500 text-xs">(EULAR 2025)</span></h2>
+            </div>
+          </div>
+
+          <div class="divide-y divide-slate-200 dark:divide-slate-800 text-xs">
+            <div class="flex flex-col md:flex-row">
+              <div class="md:w-44 shrink-0 px-4 py-2.5 md:py-3 bg-red-50 dark:bg-red-950/50 border-b md:border-b-0 md:border-r border-red-200 dark:border-red-900 flex md:block items-baseline justify-between gap-2">
+                <div class="font-mono text-[10px] font-bold uppercase text-red-700 dark:text-red-400">Priority 1</div>
+                <div class="font-bold text-red-950 dark:text-red-200 md:mt-0.5">Same-Day ED / Emergency</div>
+              </div>
+              <div class="flex-1 px-4 py-3 text-slate-700 dark:text-slate-200">
+                <ul class="grid sm:grid-cols-2 gap-x-6 gap-y-1.5">
+                  <li>• <strong>Suspected Septic Arthritis:</strong> Hot monoarthritis → <strong>arthrocentesis before antibiotics!</strong></li>
+                  <li>• <strong>Acute Cervical Myelopathy:</strong> Atlantoaxial subluxation (gait instability, hyperreflexia, Lhermitte sign)</li>
+                  <li>• <strong>Systemic Rheumatoid Vasculitis:</strong> Scleritis, digital infarcts, or mononeuritis multiplex</li>
+                  <li>• <strong>Severe DMARD Toxicity:</strong> Acute pancytopenia / febrile neutropenia or acute MTX pneumonitis</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row">
+              <div class="md:w-44 shrink-0 px-4 py-2.5 md:py-3 bg-amber-50 dark:bg-amber-950/40 border-b md:border-b-0 md:border-r border-amber-200 dark:border-amber-900 flex md:block items-baseline justify-between gap-2">
+                <div class="font-mono text-[10px] font-bold uppercase text-amber-700 dark:text-amber-400">Priority 2</div>
+                <div class="font-bold text-amber-950 dark:text-amber-200 md:mt-0.5">Urgent Rheum (≤6 Wks)</div>
+              </div>
+              <div class="flex-1 px-4 py-3 text-slate-700 dark:text-slate-200">
+                <ul class="grid sm:grid-cols-2 gap-x-6 gap-y-1.5">
+                  <li>• <strong>Suspected Early Inflammatory Arthritis:</strong> Window of opportunity for immediate DMARD start</li>
+                  <li>• <strong>T2T Checkpoint Failure:</strong> &lt;50% improvement at 3m or target not met at 6m</li>
+                  <li>• <strong>D2T RA / Progressive RA-ILD:</strong> MoA switch or joint rheumatology–pulmonology MDT</li>
+                  <li>• <strong>Pregnancy Planning:</strong> Patients on teratogenic DMARDs (MTX, LEF, JAKi) needing safe switch</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row">
+              <div class="md:w-44 shrink-0 px-4 py-2.5 md:py-3 bg-slate-50 dark:bg-slate-800/60 border-b md:border-b-0 md:border-r border-slate-200 dark:border-slate-700 flex md:block items-baseline justify-between gap-2">
+                <div class="font-mono text-[10px] font-bold uppercase text-slate-500">Routine / MDT</div>
+                <div class="font-bold text-slate-900 dark:text-white md:mt-0.5">Integrated RA Care</div>
+              </div>
+              <div class="flex-1 px-4 py-3 text-slate-700 dark:text-slate-200">
+                Rheumatologist-led shared care (Principle C) with specialist nurses, physiotherapists, occupational therapists, clinical pharmacists (DMARD lab monitoring &amp; adherence), podiatry, and cardiology.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="mt-5 text-[10.5px] text-slate-500 dark:text-slate-400 flex flex-col sm:flex-row justify-between gap-1 px-1">
+          <span>Source: <em>Smolen JS, Edwards CJ, Konzett V, et al. EULAR recommendations for the management of rheumatoid arthritis with synthetic and biologic disease-modifying antirheumatic drugs: 2025 update. Ann Rheum Dis. 2026;85(6):991–1009 (DOI: 10.1016/j.ard.2026.01.023).</em></span>
+          <span>For licensed clinicians — apply independent judgment &amp; local formulary.</span>
+        </footer>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CLIPBOARD FALLBACK (IFRAME-SAFE)
+    // =========================================================================
+    function copyTextFallback(text, btnId) {
+      const btn = document.getElementById(btnId);
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        if (btn) {
+          const orig = btn.textContent;
+          btn.textContent = 'Copied';
+          setTimeout(() => { btn.textContent = orig; }, 1500);
+        }
+      } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    // =========================================================================
+    // TOOL 1A: CDAI / SDAI & BOOLEAN 2.0 REMISSION CALCULATOR
+    // =========================================================================
+    const cdaiState = {
+      tjc: 1,
+      sjc: 0,
+      pga: 1.5,
+      ega: 1.0,
+      crp: 0.4
+    };
+    let lastCdaiSummary = '';
+
+    const cdaiConfig = [
+      { key: 'tjc', label: 'TJC28 (Tender Joints)', min: 0, max: 28, step: 1, unit: '' },
+      { key: 'sjc', label: 'SJC28 (Swollen Joints)', min: 0, max: 28, step: 1, unit: '' },
+      { key: 'pga', label: 'Patient Global (PGA 0–10)', min: 0, max: 10, step: 0.5, unit: 'cm' },
+      { key: 'ega', label: 'Evaluator Global (EGA 0–10)', min: 0, max: 10, step: 0.5, unit: 'cm' },
+      { key: 'crp', label: 'CRP (mg/dL · Opt. for CDAI)', min: 0, max: 10, step: 0.1, unit: 'mg/dL' }
+    ];
+
+    function setCdaiVal(key, val) {
+      const cfg = cdaiConfig.find(c => c.key === key);
+      if (!cfg) return;
+      let num = parseFloat(val);
+      if (isNaN(num)) num = cfg.min;
+      num = Math.max(cfg.min, Math.min(cfg.max, num));
+      cdaiState[key] = Math.round(num * 10) / 10;
+      renderCdaiCalc();
+    }
+
+    function stepCdaiVal(key, delta) {
+      setCdaiVal(key, (cdaiState[key] || 0) + delta);
+    }
+
+    function resetCdaiCalc() {
+      cdaiState.tjc = 1; cdaiState.sjc = 0; cdaiState.pga = 1.5; cdaiState.ega = 1.0; cdaiState.crp = 0.4;
+      renderCdaiCalc();
+    }
+
+    function getCdaiCat(v) {
+      if (v <= 2.8) return { label: 'Remission', cls: 'bg-emerald-700 text-white' };
+      if (v <= 10.0) return { label: 'LDA', cls: 'bg-sky-700 text-white' };
+      if (v <= 22.0) return { label: 'Moderate', cls: 'bg-amber-600 text-white' };
+      return { label: 'High', cls: 'bg-red-700 text-white' };
+    }
+
+    function getSdaiCat(v) {
+      if (v <= 3.3) return { label: 'Remission', cls: 'bg-emerald-700 text-white' };
+      if (v <= 11.0) return { label: 'LDA', cls: 'bg-sky-700 text-white' };
+      if (v <= 26.0) return { label: 'Moderate', cls: 'bg-amber-600 text-white' };
+      return { label: 'High', cls: 'bg-red-700 text-white' };
+    }
+
+    function renderCdaiCalc() {
+      const box = document.getElementById('cdai-sliders');
+      const out = document.getElementById('cdai-output');
+      if (!box || !out) return;
+
+      box.innerHTML = cdaiConfig.map(c => {
+        const val = cdaiState[c.key];
+        const disp = c.step === 1 ? `${val}` : val.toFixed(1);
+        return `
+          <div class="p-2 rounded-xs border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/40 space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-[11px] text-slate-900 dark:text-white">${c.label}</span>
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" onclick="stepCdaiVal('${c.key}', -${c.step})" aria-label="Decrease ${c.label}" class="w-5 h-5 rounded-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-800 dark:text-white font-mono font-bold hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center">&minus;</button>
+                <span class="w-12 text-center font-mono font-bold text-[11px] text-ink-900 dark:text-white">${disp}${c.unit ? ' ' + c.unit : ''}</span>
+                <button type="button" onclick="stepCdaiVal('${c.key}', ${c.step})" aria-label="Increase ${c.label}" class="w-5 h-5 rounded-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-800 dark:text-white font-mono font-bold hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center">+</button>
+              </div>
+            </div>
+            <input type="range" min="${c.min}" max="${c.max}" step="${c.step}" value="${val}" oninput="setCdaiVal('${c.key}', this.value)" class="clinical-range w-full bg-slate-200 dark:bg-slate-700" />
+          </div>`;
+      }).join('');
+
+      const cdai = Math.round((cdaiState.tjc + cdaiState.sjc + cdaiState.pga + cdaiState.ega) * 10) / 10;
+      const sdai = Math.round((cdai + cdaiState.crp) * 10) / 10;
+      const cdaiCat = getCdaiCat(cdai);
+      const sdaiCat = getSdaiCat(sdai);
+
+      const failed = [];
+      if (cdaiState.tjc > 1) failed.push(`TJC ${cdaiState.tjc}>1`);
+      if (cdaiState.sjc > 1) failed.push(`SJC ${cdaiState.sjc}>1`);
+      if (cdaiState.pga > 2) failed.push(`PGA ${cdaiState.pga}>2`);
+      if (cdaiState.crp > 1) failed.push(`CRP ${cdaiState.crp}>1`);
+      const boolPass = failed.length === 0;
+
+      let boxCls = 'bg-emerald-50/60 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800';
+      let t2t = 'Target met (Remission). Maintain therapy; if sustained ≥6 mo off glucocorticoids, consider gradual DMARD dose reduction/interval spacing (Rec 9).';
+      if (cdai > 22) {
+        boxCls = 'bg-red-50/75 dark:bg-red-950/40 border-red-400 dark:border-red-700';
+        t2t = 'High Disease Activity: Escalate DMARD phase immediately if ≥3m without ≥50% improvement or ≥6m off target; consider short-term GC bridge.';
+      } else if (cdai > 10) {
+        boxCls = 'bg-amber-50/75 dark:bg-amber-950/35 border-amber-300 dark:border-amber-800';
+        t2t = 'Moderate Disease Activity: Target not met — optimize MTX (15→25 mg/wk PO/SC) or advance to Phase II bDMARD / Phase III switch per 3m/6m T2T rules.';
+      } else if (cdai > 2.8) {
+        boxCls = 'bg-sky-50/70 dark:bg-sky-950/30 border-sky-300 dark:border-sky-800';
+        t2t = 'Low Disease Activity (LDA): Acceptable alternative in long-standing RA; continue monitoring q3–6m and aim for remission if feasible.';
+      }
+
+      lastCdaiSummary = `RA Activity (TJC ${cdaiState.tjc}, SJC ${cdaiState.sjc}, PGA ${cdaiState.pga}, EGA ${cdaiState.ega}, CRP ${cdaiState.crp}): CDAI ${cdai.toFixed(1)} (${cdaiCat.label}), SDAI ${sdai.toFixed(1)} (${sdaiCat.label}), Boolean 2.0: ${boolPass ? 'PASS' : 'FAIL (' + failed.join(', ') + ')'}. ${t2t}`;
+
+      out.className = `p-3 rounded-xs border space-y-1.5 transition-colors ${boxCls}`;
+      out.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-1.5">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="px-1.5 py-0.5 rounded-xs font-mono text-[10px] font-bold ${cdaiCat.cls}">CDAI ${cdai.toFixed(1)} · ${cdaiCat.label}</span>
+            <span class="px-1.5 py-0.5 rounded-xs font-mono text-[10px] font-bold ${sdaiCat.cls}">SDAI ${sdai.toFixed(1)} · ${sdaiCat.label}</span>
+          </div>
+          <button id="cdai-copy-btn" type="button" onclick="copyTextFallback(lastCdaiSummary, 'cdai-copy-btn')"
+            class="no-print px-2 py-0.5 rounded-xs bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono text-[10px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            Copy Note
+          </button>
+        </div>
+        <div class="font-mono text-[10.5px] font-bold ${boolPass ? 'text-emerald-800 dark:text-emerald-300' : 'text-red-700 dark:text-red-300'}">
+          Boolean 2.0: ${boolPass ? 'PASS (Remission)' : 'FAIL — ' + failed.join(', ')}
+        </div>
+        <p class="text-[10.5px] text-slate-700 dark:text-slate-200 leading-snug">${t2t}</p>
+      `;
+    }
+
+    // =========================================================================
+    // TOOL 1B: EULAR 2025 PHASE I–III & JAKI RISK-GATE SELECTOR
+    // =========================================================================
+    const phaseState = {
+      phase: 'phase2',     // 'phase1' | 'phase2' | 'phase3' | 'remission'
+      mtxTol: 'eligible',  // 'eligible' | 'intol' | 'none'
+      age65: false,
+      smoker: false,
+      cvVte: false,
+      malignancy: false,
+      pregnancy: false,
+      ildLymphoma: false
+    };
+    let lastPhaseSummary = '';
+
+    function setPhase(val) { phaseState.phase = val; renderPhaseTool(); }
+    function setMtxTol(val) { phaseState.mtxTol = val; renderPhaseTool(); }
+    function togglePhaseFlag(key) { phaseState[key] = !phaseState[key]; renderPhaseTool(); }
+    function resetPhaseTool() {
+      phaseState.phase = 'phase2'; phaseState.mtxTol = 'eligible';
+      phaseState.age65 = false; phaseState.smoker = false; phaseState.cvVte = false; phaseState.malignancy = false;
+      phaseState.pregnancy = false; phaseState.ildLymphoma = false;
+      renderPhaseTool();
+    }
+
+    function renderPhaseTool() {
+      const pBox = document.getElementById('phase-btns');
+      const mBox = document.getElementById('mtx-tol-btns');
+      const jBox = document.getElementById('jaki-risk-btns');
+      const sBox = document.getElementById('special-ctx-btns');
+      const out = document.getElementById('phase-output');
+      if (!pBox || !mBox || !jBox || !sBox || !out) return;
+
+      const phases = [
+        { id: 'phase1', label: 'Phase I (Naive)' },
+        { id: 'phase2', label: 'Phase II (MTX-IR)' },
+        { id: 'phase3', label: 'Phase III (b/ts-IR)' },
+        { id: 'remission', label: 'Sustained Rem.' }
+      ];
+      pBox.innerHTML = phases.map(p => {
+        const act = phaseState.phase === p.id;
+        return `<button type="button" onclick="setPhase('${p.id}')" class="py-1.5 px-1 rounded-xs border text-[10px] font-semibold transition text-center ${act ? 'bg-ink-900 text-white border-ink-900 dark:bg-sky-700 dark:border-sky-700' : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">${p.label}</button>`;
+      }).join('');
+
+      const mtxOpts = [
+        { id: 'eligible', label: 'MTX Eligible' },
+        { id: 'intol', label: 'MTX Intol / CI' },
+        { id: 'none', label: 'No csDMARD' }
+      ];
+      mBox.innerHTML = mtxOpts.map(m => {
+        const act = phaseState.mtxTol === m.id;
+        return `<button type="button" onclick="setMtxTol('${m.id}')" class="py-1.5 px-1 rounded-xs border text-[10px] font-semibold transition text-center ${act ? 'bg-ink-900 text-white border-ink-900 dark:bg-sky-700 dark:border-sky-700' : 'bg-slate-50/70 dark:bg-slate-800/50 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">${m.label}</button>`;
+      }).join('');
+
+      const jakiRisks = [
+        { id: 'age65', label: 'Age ≥65 years' },
+        { id: 'smoker', label: 'Current / Past Smoker' },
+        { id: 'cvVte', label: 'CV / MACE / VTE Risk' },
+        { id: 'malignancy', label: 'Malignancy Risk / Hx' }
+      ];
+      jBox.innerHTML = jakiRisks.map(r => {
+        const act = phaseState[r.id];
+        return `
+          <button type="button" onclick="togglePhaseFlag('${r.id}')" class="text-left px-2 py-1.5 rounded-xs border transition flex items-center gap-1.5 ${act ? 'bg-red-50 dark:bg-red-950/50 border-red-400 dark:border-red-700' : 'bg-slate-50/70 dark:bg-slate-800/40 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">
+            <span class="w-3.5 h-3.5 rounded-xs border flex items-center justify-center shrink-0 font-mono text-[9px] font-bold ${act ? 'bg-red-700 border-red-700 text-white' : 'border-slate-400 dark:border-slate-600 text-transparent'}">&#10003;</span>
+            <span class="text-[10.5px] font-semibold text-slate-900 dark:text-white leading-tight">${r.label}</span>
+          </button>`;
+      }).join('');
+
+      const specials = [
+        { id: 'pregnancy', label: 'Pregnancy / Planning' },
+        { id: 'ildLymphoma', label: 'RA-ILD / Prior Lymphoma' }
+      ];
+      sBox.innerHTML = specials.map(s => {
+        const act = phaseState[s.id];
+        return `<button type="button" onclick="togglePhaseFlag('${s.id}')" class="px-2 py-1.5 rounded-xs border text-[10.5px] font-semibold transition text-center ${act ? 'bg-amber-600 text-white border-amber-600' : 'bg-slate-50/70 dark:bg-slate-800/50 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">${act ? '✓ ' : ''}${s.label}</button>`;
+      }).join('');
+
+      // Evaluate JAKi Gate & Regimen
+      const jakiRestricted = phaseState.age65 || phaseState.smoker || phaseState.cvVte || phaseState.malignancy || phaseState.pregnancy;
+      const jakiGateLabel = jakiRestricted ? 'JAKi Restricted' : 'JAKi Cleared';
+      const jakiGateCls = jakiRestricted ? 'bg-red-700 text-white' : 'bg-emerald-700 text-white';
+
+      let badge = '';
+      let badgeCls = 'bg-sky-700 text-white';
+      let boxCls = 'bg-sky-50/70 dark:bg-sky-950/30 border-sky-300 dark:border-sky-800';
+      let rx = '';
+      let detail = '';
+
+      if (phaseState.pregnancy) {
+        badge = 'Pregnancy-Safe Pathway';
+        badgeCls = 'bg-amber-600 text-white';
+        boxCls = 'bg-amber-50/75 dark:bg-amber-950/35 border-amber-300 dark:border-amber-800';
+        rx = phaseState.phase === 'phase1'
+          ? 'Sulfasalazine (+ Folate 5 mg/d) and/or HCQ + Low-Dose Prednisone'
+          : 'Certolizumab Pegol (minimal placental transfer) ± SSZ / HCQ';
+        detail = 'STOP MTX (1–3m pre-conception), LEF (cholestyramine washout <0.02 mg/L), JAKi, and IL-6i/RTX. Monitor tightly q1–3m.';
+      } else if (phaseState.phase === 'phase1') {
+        badge = 'Phase I · Initial (Rec 4–5)';
+        badgeCls = 'bg-emerald-700 text-white';
+        boxCls = 'bg-emerald-50/60 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800';
+        rx = phaseState.mtxTol === 'eligible'
+          ? 'MTX 15→25 mg/wk (PO/SC) + Folic Acid ≥5 mg/wk + Short-Term GC Bridge'
+          : 'Leflunomide 20 mg/d OR Sulfasalazine 2–3 g/d + Short-Term GC Bridge';
+        detail = 'Taper & discontinue GCs as rapidly as feasible (≤3m). Reassess at 3m (≥50% imp) & 6m (target).';
+      } else if (phaseState.phase === 'phase2') {
+        badge = 'Phase II · 2025 Δ (Rec 6–7)';
+        if (phaseState.ildLymphoma) {
+          rx = 'Add Rituximab, Abatacept, or Tocilizumab (avoid TNFi/LEF in progressive ILD; RTX preferred if prior lymphoma)';
+          detail = 'Continue MTX if stable RA-ILD; coordinate HRCT/PFTs & antifibrotics w/ pulmonology.';
+        } else if (phaseState.mtxTol === 'none') {
+          rx = jakiRestricted
+            ? 'IL-6R Inhibitor Monotherapy (Tocilizumab / Sarilumab) — JAKi restricted by risk factors'
+            : 'IL-6R Inhibitor (Tocilizumab / Sarilumab) OR JAKi Monotherapy (superior to TNFi mono)';
+          detail = 'EULAR 2025 removes PPF gating — add bDMARD directly after csDMARD failure.';
+        } else {
+          rx = jakiRestricted
+            ? 'Add bDMARD (TNFi, IL-6Ri, Abatacept, or Rituximab) + csDMARD (avoid JAKi unless no bDMARD option)'
+            : 'Add bDMARD (TNFi, IL-6Ri, Abatacept, RTX) OR JAKi + csDMARD (MTX ≥7.5–10 mg/wk)';
+          detail = 'PPF stratification removed in 2025. Endorse biosimilars for cost-effective Phase II access.';
+        }
+      } else if (phaseState.phase === 'phase3') {
+        badge = 'Phase III · Switch (Rec 8)';
+        badgeCls = 'bg-amber-600 text-white';
+        boxCls = 'bg-amber-50/75 dark:bg-amber-950/35 border-amber-300 dark:border-amber-800';
+        rx = jakiRestricted
+          ? 'Switch to Another bDMARD (Different MoA or 2nd TNFi/IL-6Ri) — JAKi restricted'
+          : 'Switch to Another bDMARD (Different MoA or 2nd TNFi/IL-6Ri) OR JAKi';
+        detail = 'Re-verify RA diagnosis, adherence, smoking, and screen for D2T RA (MSK US to confirm true synovitis).';
+      } else {
+        badge = 'Sustained Remission (Rec 9)';
+        badgeCls = 'bg-emerald-700 text-white';
+        boxCls = 'bg-emerald-50/60 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800';
+        rx = 'Ensure GCs Stopped First → Continue DMARDs w/ Gradual Dose Reduction or Interval Spacing';
+        detail = 'Requires ≥6 mo sustained remission off GCs. Avoid full DMARD cessation (>50% flare rate); re-escalate promptly if flare.';
+      }
+
+      lastPhaseSummary = `EULAR 2025 Selector (${badge} | ${jakiGateLabel}): ${rx}. ${detail}`;
+
+      out.className = `p-3 rounded-xs border space-y-1.5 transition-colors ${boxCls}`;
+      out.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-1.5">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="px-1.5 py-0.5 rounded-xs font-mono text-[10px] font-bold uppercase ${badgeCls}">${badge}</span>
+            <span class="px-1.5 py-0.5 rounded-xs font-mono text-[10px] font-bold uppercase ${jakiGateCls}">${jakiGateLabel}</span>
+          </div>
+          <button id="phase-copy-btn" type="button" onclick="copyTextFallback(lastPhaseSummary, 'phase-copy-btn')"
+            class="no-print px-2 py-0.5 rounded-xs bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono text-[10px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            Copy Note
+          </button>
+        </div>
+        <div class="font-semibold text-[11.5px] text-slate-900 dark:text-white leading-snug">${rx}</div>
+        <p class="text-[10.5px] text-slate-700 dark:text-slate-200 leading-snug">${detail}</p>
+      `;
+    }
+
+    // =========================================================================
+    // DATA-DRIVEN RA DMARD, BIOLOGIC & JAK INHIBITOR MATRIX (10 AGENTS)
+    // =========================================================================
+    const drugData = [
+      {
+        name: 'Methotrexate (MTX)',
+        examples: '15→25 mg/wk PO/SC + Folic Acid ≥5 mg/wk',
+        tag: '1st-Line csDMARD',
+        role: '1st-Line Anchor [1a/A]',
+        target: 'Phase I & Combo Backbone',
+        note: 'Switch PO→SC if GI nausea or suboptimal response. Monitor CBC/LFT/Cr. Teratogenic (stop 1–3m pre-conc); avoid full-dose TMP-SMX.'
+      },
+      {
+        name: 'Leflunomide (LEF)',
+        examples: '10–20 mg PO daily',
+        tag: '1st-Line csDMARD',
+        role: '1st-Line Alt [1a/A]',
+        target: 'MTX Contraindicated',
+        note: 'Monitor CBC, LFTs, and BP. Highly teratogenic (requires cholestyramine washout to <0.02 mg/L). Avoid in progressive RA-ILD.'
+      },
+      {
+        name: 'Sulfasalazine (SSZ)',
+        examples: '2–3 g/day PO (divided)',
+        tag: '1st-Line csDMARD',
+        role: '1st-Line Alt [1a/A]',
+        target: 'MTX CI · Pregnancy-Safe',
+        note: 'Compatible with pregnancy & lactation (+ folate 5 mg/d). Monitor CBC/LFTs; caution in sulfa allergy or G6PD deficiency.'
+      },
+      {
+        name: 'Short-Term Glucocorticoids',
+        examples: 'Low–mod PO / IM / IA; taper ≤3m',
+        tag: 'JAKi / Adjunct',
+        role: 'Bridging Only [1a/A]',
+        target: 'Phase I / Acute Flares',
+        note: 'Taper & discontinue as rapidly as clinically feasible. Must be fully stopped before any DMARD tapering in remission (Rec 9).'
+      },
+      {
+        name: 'TNF Inhibitors (TNFi)',
+        examples: 'ADA, ETN, IFX, GOL, CZP (+ Biosimilars)',
+        tag: 'bDMARD',
+        role: 'Phase II/III [1a/A]',
+        target: 'Combine w/ csDMARD',
+        note: 'Screen LTBI & HBV. Certolizumab preferred in pregnancy. Avoid in NYHA III–IV HF or demyelinating disease. Biosimilars endorsed.'
+      },
+      {
+        name: 'IL-6R Inhibitors',
+        examples: 'Tocilizumab (IV/SC), Sarilumab (SC)',
+        tag: 'bDMARD',
+        role: 'Phase II/III [1a/A]',
+        target: 'Monotherapy Advantage',
+        note: 'Superior to TNFi when csDMARD cannot be used. Normalizes CRP even during sepsis! Monitor CBC, LFTs, lipids; caution in diverticulitis.'
+      },
+      {
+        name: 'Abatacept (CTLA4-Ig)',
+        examples: '125 mg SC/wk or IV q4w',
+        tag: 'bDMARD',
+        role: 'Phase II/III [1a/A]',
+        target: 'RA-ILD · High Infection Risk',
+        note: 'Favorable infection safety profile & preferred option in RA-ILD. Screen LTBI/HBV; avoid live vaccines.'
+      },
+      {
+        name: 'Rituximab (Anti-CD20)',
+        examples: '1000 mg IV D1 & D15 (q6m PRN)',
+        tag: 'bDMARD',
+        role: 'Phase II/III [1a/A]',
+        target: 'RF/ACPA+ · ILD · Lymphoma',
+        note: 'Preferred in seropositive RA, RA-ILD, or prior lymphoma. Check HBsAg/anti-HBc (reactivation risk) & baseline IgG; vaccinate pre-infusion.'
+      },
+      {
+        name: 'JAK Inhibitors (JAKi)',
+        examples: 'Bari, Tofa, Upa, Filgo (PO daily)',
+        tag: 'JAKi / Adjunct',
+        role: 'Risk-Gated [2a/B]',
+        target: 'Mono Adv · Low CV/Ca Risk',
+        note: 'Weigh age ≥65, smoking, MACE, malignancy & VTE before use. Give RZV vaccine (↑zoster). Monitor CBC, LFTs, lipids; avoid in pregnancy.'
+      },
+      {
+        name: 'Hydroxychloroquine (HCQ)',
+        examples: '5 mg/kg real BW/d (max 400 mg)',
+        tag: 'JAKi / Adjunct',
+        role: 'Adjunct Only [1b/B]',
+        target: 'Mild / Pregnancy / Combo',
+        note: 'Weak structural protection alone — not a standalone substitute for MTX in moderate–severe RA. Baseline & yr-5 SD-OCT/VF retinal screen.'
+      }
+    ];
+
+    function renderDrugMatrix() {
+      const tbody = document.getElementById('drug-body');
+      const mobile = document.getElementById('drug-mobile');
+      if (!tbody || !mobile) return;
+
+      const tagCls = tag => {
+        if (tag.includes('1st-Line')) return 'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-200 dark:border-emerald-900 text-emerald-700 dark:text-emerald-300';
+        if (tag.includes('bDMARD')) return 'bg-sky-50 dark:bg-sky-950/60 border-sky-200 dark:border-sky-900 text-sky-800 dark:text-sky-300';
+        return 'bg-amber-50 dark:bg-amber-950/60 border-amber-200 dark:border-amber-900 text-amber-800 dark:text-amber-300';
+      };
+
+      tbody.innerHTML = drugData.map(item => `
+        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+          <td class="py-2.5 px-4 align-top">
+            <div class="font-semibold text-slate-900 dark:text-white leading-tight">${item.name}</div>
+            <div class="text-[10px] font-mono text-slate-500 dark:text-slate-400 mt-0.5">${item.examples}</div>
+            <span class="inline-block mt-1 px-1.5 py-0.5 rounded-xs border font-mono text-[9.5px] font-semibold ${tagCls(item.tag)}">${item.tag}</span>
+          </td>
+          <td class="py-2.5 px-3 font-semibold text-slate-800 dark:text-slate-200 align-top">${item.role}</td>
+          <td class="py-2.5 px-3 font-mono text-[10.5px] text-ink-800 dark:text-sky-300 align-top">${item.target}</td>
+          <td class="py-2.5 px-3 text-[11px] text-slate-600 dark:text-slate-300 leading-snug align-top">${item.note}</td>
+        </tr>
+      `).join('');
+
+      mobile.innerHTML = drugData.map(item => `
+        <div class="px-4 py-3 space-y-1.5 text-xs num">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="font-semibold text-slate-900 dark:text-white leading-tight">${item.name}</div>
+              <div class="text-[10px] font-mono text-slate-500 dark:text-slate-400">${item.examples}</div>
+            </div>
+            <span class="px-1.5 py-0.5 rounded-xs border font-mono text-[9.5px] font-semibold shrink-0 ${tagCls(item.tag)}">${item.tag}</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5 font-mono text-[10px]">
+            <span class="px-1.5 py-0.5 rounded-xs bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200"><strong>Role:</strong> ${item.role}</span>
+            <span class="px-1.5 py-0.5 rounded-xs bg-sky-50 dark:bg-sky-950/50 text-sky-800 dark:text-sky-300"><strong>Gate:</strong> ${item.target}</span>
+          </div>
+          <p class="text-[10.5px] text-slate-600 dark:text-slate-300 leading-snug">${item.note}</p>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // PATHWAY HIGHLIGHTING, QUICK SEARCH, MODAL, THEME, MOBILE NAV & SCROLLSPY
+    // =========================================================================
+    const searchIndex = [
+      { title: 'Core EULAR 2025 Rules & Paradigm Shifts', tag: 'Overview', anchor: '#overview', kw: 'mtx 25 mg cdai sdai t2t bridging gc phase ii bdmard ppf jaki mace vte taper' },
+      { title: 'Fig 1: CDAI, SDAI, Boolean 2.0 & Principles A–E', tag: 'Targets', anchor: '#targets-scores', kw: 'cdai 2.8 sdai 3.3 boolean 2.0 pga 2 das28 il-6i principles pre-ra' },
+      { title: 'Tool 1A & 1B: CDAI/SDAI & Phase I–III Selector', tag: 'Tools', anchor: '#calculators', kw: 'calculator tool 1a 1b tjc sjc pga ega crp phase i ii iii jaki risk oral surveillance' },
+      { title: 'Fig 2: EULAR 2025 3-Phase Treatment Algorithm', tag: 'Algorithm', anchor: '#algorithm', kw: 'phase 1 2 3 mtx gc bdmard switch moa remission taper ppf monotherapy' },
+      { title: 'Fig 3: RA DMARD, Biologic & JAK Inhibitor Matrix', tag: 'Drugs', anchor: '#pharmacology', kw: 'methotrexate leflunomide sulfasalazine glucocorticoids tnfi adalimumab etanercept tocilizumab sarilumab abatacept rituximab jaki tofacitinib upadacitinib hcq biosimilars' },
+      { title: 'Fig 4A & 4B: JAKi Safety, RA-ILD & Screening Matrix', tag: 'Safety', anchor: '#safety-special', kw: 'jaki ra-ild hrct pft score2 1.5 cervical atlantoaxial igg igra tb hbv pregnancy certolizumab' },
+      { title: 'Fig 5: D2T RA, Flares & DMARD Tapering Bundle', tag: 'D2T / Taper', anchor: '#d2t-flares', kw: 'd2t difficult to treat flare ultrasound fibromyalgia taper stop gc interval spacing' },
+      { title: 'Table 1: Vaccines, CV, Bone & Perioperative Care', tag: 'Prevent', anchor: '#prevention-lifestyle', kw: 'smoking rzv shingrix pcv20 rsv lipid paradox dexa frax exercise sc mtx perioperative arthroplasty' },
+      { title: 'Table 2: Emergency, Early Arthritis & MDT Triage', tag: 'Triage', anchor: '#referrals', kw: 'septic arthritis arthrocentesis myelopathy vasculitis pneumonitis early arthritis 6 weeks mdt' }
+    ];
+
+    function highlightPath(path) {
+      document.querySelectorAll('.path-tab').forEach(btn => {
+        const active = btn.dataset.path === path;
+        btn.classList.toggle('bg-ink-900', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('border-ink-900', active);
+        btn.classList.toggle('font-medium', active);
+        btn.classList.toggle('border-slate-300', !active);
+        btn.classList.toggle('dark:border-slate-700', !active);
+        btn.classList.toggle('text-slate-600', !active);
+        btn.classList.toggle('dark:text-slate-300', !active);
+        btn.classList.toggle('hover:bg-slate-100', !active);
+        btn.classList.toggle('dark:hover:bg-slate-800', !active);
+      });
+
+      document.querySelectorAll('.algo-branch').forEach(card => {
+        const match = path === 'all' || card.id === `branch-${path}`;
+        card.classList.toggle('opacity-25', !match);
+        card.classList.toggle('ring-2', path !== 'all' && match);
+        card.classList.toggle('ring-ink-900', path !== 'all' && match);
+        card.classList.toggle('dark:ring-sky-400', path !== 'all' && match);
+      });
+    }
+
+    function bindSearchInput(inputId, boxId, isMobile) {
+      const input = document.getElementById(inputId);
+      const box = document.getElementById(boxId);
+      if (!input || !box) return;
+
+      input.addEventListener('input', () => {
+        const q = input.value.trim().toLowerCase();
+        if (!q) { box.classList.add('hidden'); return; }
+        const matches = searchIndex.filter(i =>
+          i.title.toLowerCase().includes(q) || i.tag.toLowerCase().includes(q) || i.kw.includes(q)
+        );
+        box.innerHTML = matches.length
+          ? matches.map(m => `
+              <a href="${m.anchor}" onclick="clearAllSearches()" class="flex items-center justify-between px-3 py-2.5 sm:py-2 text-xs hover:bg-slate-50 dark:hover:bg-slate-800 border-b border-slate-100 dark:border-slate-800 last:border-0">
+                <span class="font-medium text-slate-800 dark:text-slate-100">${m.title}</span>
+                <span class="font-mono text-[10px] text-slate-500 ml-2 shrink-0">${m.tag}</span>
+              </a>`).join('')
+          : `<div class="p-3 text-xs text-slate-500">No matches for "${q}"</div>`;
+        box.classList.remove('hidden');
+      });
+
+      document.addEventListener('click', e => {
+        if (!input.contains(e.target) && !box.contains(e.target) && !(isMobile && e.target.closest('[aria-label="Toggle search"]'))) {
+          box.classList.add('hidden');
+        }
+      });
+    }
+
+    function clearAllSearches() {
+      ['search-results', 'search-results-mobile'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
+      });
+      ['quick-search', 'quick-search-mobile'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      const mobileBar = document.getElementById('mobile-search-bar');
+      if (mobileBar) mobileBar.classList.add('hidden');
+    }
+
+    function toggleMobileSearch() {
+      const bar = document.getElementById('mobile-search-bar');
+      const input = document.getElementById('quick-search-mobile');
+      if (!bar) return;
+      if (bar.classList.contains('hidden')) {
+        bar.classList.remove('hidden');
+        if (input) setTimeout(() => input.focus(), 50);
+      } else {
+        bar.classList.add('hidden');
+        const res = document.getElementById('search-results-mobile');
+        if (res) res.classList.add('hidden');
+      }
+    }
+
+    function initQuickSearch() {
+      bindSearchInput('quick-search', 'search-results', false);
+      bindSearchInput('quick-search-mobile', 'search-results-mobile', true);
+
+      document.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement.tagName !== 'INPUT') {
+          e.preventDefault();
+          if (window.innerWidth < 768) {
+            toggleMobileSearch();
+          } else {
+            const el = document.getElementById('quick-search');
+            if (el) el.focus();
+          }
+        }
+        if (e.key === 'Escape') {
+          clearAllSearches();
+          closeEvidenceModal();
+        }
+      });
+    }
+
+    function openEvidenceModal() {
+      const m = document.getElementById('evidence-modal');
+      if (!m) return;
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeEvidenceModal() {
+      const m = document.getElementById('evidence-modal');
+      if (!m) return;
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('eular-ra-2025-theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light'); } catch (e) {}
+    }
+    function initTheme() {
+      try {
+        const s = localStorage.getItem('eular-ra-2025-theme');
+        if (s === 'dark') document.documentElement.classList.add('dark');
+      } catch (e) {}
+    }
+
+    function toggleMobileNav() {
+      const n = document.getElementById('sidebar-nav');
+      const b = document.getElementById('mobile-backdrop');
+      if (!n || !b) return;
+      if (n.classList.contains('-translate-x-full')) {
+        n.classList.remove('-translate-x-full'); b.classList.remove('hidden');
+      } else { closeMobileNav(); }
+    }
+    function closeMobileNav() {
+      const n = document.getElementById('sidebar-nav');
+      const b = document.getElementById('mobile-backdrop');
+      if (n) n.classList.add('-translate-x-full');
+      if (b) b.classList.add('hidden');
+    }
+
+    function initScrollSpy() {
+      const sections = document.querySelectorAll('main section[id]');
+      const links = document.querySelectorAll('.toc-link');
+      if (!sections.length || !('IntersectionObserver' in window)) return;
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            const id = e.target.getAttribute('id');
+            links.forEach(l => {
+              const active = l.getAttribute('href') === `#${id}`;
+              l.classList.toggle('border-ink-900', active);
+              l.classList.toggle('dark:border-sky-400', active);
+              l.classList.toggle('text-ink-900', active);
+              l.classList.toggle('dark:text-white', active);
+              l.classList.toggle('font-semibold', active);
+              l.classList.toggle('border-transparent', !active);
+            });
+          }
+        });
+      }, { rootMargin: '-15% 0px -70% 0px' });
+      sections.forEach(s => obs.observe(s));
+    }
+
+    function initApp() {
+      try { initTheme(); } catch (e) {}
+      try { renderCdaiCalc(); } catch (e) {}
+      try { renderPhaseTool(); } catch (e) {}
+      try { renderDrugMatrix(); } catch (e) {}
+      try { initQuickSearch(); } catch (e) {}
+      try { initScrollSpy(); } catch (e) {}
+    }
+
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>

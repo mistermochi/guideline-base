@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Acne Vulgaris (NICE NG198) — Clinical Reference</title>
+  <!-- Crisp editorial clinical typography: Inter + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            ink: {
+              900: '#0f2942',
+              800: '#163a5c',
+              700: '#1e4e79',
+              50:  '#f0f4f8',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Tabular numerals for clinical precision */
+    body { font-feature-settings: "cv02", "cv03", "cv04", "cv11"; }
+    .num { font-variant-numeric: tabular-nums; }
+
+    /* Minimal hairline scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.45); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.7); }
+
+    /* Subtle hatch pattern for caution / transitional clinical chart bands */
+    .bg-hatch-amber {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(217, 119, 6, 0.16),
+        rgba(217, 119, 6, 0.16) 4px,
+        rgba(245, 158, 11, 0.05) 4px,
+        rgba(245, 158, 11, 0.05) 8px
+      );
+    }
+    .dark .bg-hatch-amber {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(245, 158, 11, 0.24),
+        rgba(245, 158, 11, 0.24) 4px,
+        rgba(245, 158, 11, 0.08) 4px,
+        rgba(245, 158, 11, 0.08) 8px
+      );
+    }
+
+    /* Clean details accordion chevron */
+    details > summary { list-style: none; }
+    details > summary::-webkit-details-marker { display: none; }
+    details[open] .summary-chevron { transform: rotate(90deg); }
+
+    /* Publication-grade print styling (A4 clinic reference sheet) */
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; color: #0f172a !important; font-size: 10px !important; }
+      main { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
+      section { break-inside: avoid; page-break-inside: avoid; margin-bottom: 14px !important; }
+      details { display: block !important; }
+      .border { border-color: #cbd5e1 !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-[#0b1120] dark:text-slate-100 font-sans antialiased">
+
+  <!-- NICE RECOMMENDATION STRENGTH KEY MODAL -->
+  <div id="evidence-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/50 p-4" role="dialog" aria-modal="true" aria-labelledby="ev-title">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-md border border-slate-300 dark:border-slate-700 shadow-lg overflow-hidden">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/70">
+        <h3 id="ev-title" class="text-sm font-semibold text-slate-900 dark:text-white">NICE Wording &amp; Update Key (NG198)</h3>
+        <button onclick="closeEvidenceModal()" class="p-1 rounded text-slate-500 hover:text-slate-900 dark:hover:text-white" aria-label="Close">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-4 divide-y divide-slate-100 dark:divide-slate-800 text-xs">
+        <div class="pb-3 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[11px] font-semibold bg-emerald-50 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800 rounded shrink-0">Offer</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>Strong recommendation:</strong> Clear net clinical &amp; cost-effectiveness benefit for the vast majority of patients.</p>
+        </div>
+        <div class="py-3 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[11px] font-semibold bg-sky-50 dark:bg-sky-950 text-sky-800 dark:text-sky-300 border border-sky-300 dark:border-sky-800 rounded shrink-0">Consider</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>Conditional recommendation:</strong> Closer balance of benefit/harm; depends on patient preference, contraindications, or local pathway.</p>
+        </div>
+        <div class="py-3 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[11px] font-semibold bg-red-50 dark:bg-red-950 text-red-800 dark:text-red-300 border border-red-300 dark:border-red-800 rounded shrink-0">Do Not</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>Strong recommendation against:</strong> Clear harm (e.g., antimicrobial resistance) or lack of benefit.</p>
+        </div>
+        <div class="pt-3 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[11px] font-semibold bg-amber-50 dark:bg-amber-950 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-800 rounded shrink-0">2026 Δ</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>Recent NG198 Updates:</strong> Apr 2026 removed two-independent-HCP U18 isotretinoin approval (replaced by updated MHRA risk minimisation); Aug 2026 withdrew intralesional triamcinolone injections &amp; updated PCOS to <strong>PMOS</strong>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ULTRA-CLEAN STICKY HEADER (DYNAMED EDITORIAL BAR) -->
+  <header class="no-print sticky top-0 z-40 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-[1440px] mx-auto px-4 h-12 flex items-center justify-between gap-4">
+      <!-- Left: Mobile Drawer Button + Clinical Title -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <button onclick="toggleMobileNav()" class="lg:hidden p-1.5 -ml-1.5 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Contents">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="inline-block w-2 h-5 bg-ink-900 dark:bg-sky-400 rounded-xs shrink-0"></span>
+          <span class="font-semibold text-sm text-ink-900 dark:text-white tracking-tight truncate">NICE Clinical Reference</span>
+          <span class="hidden sm:inline text-slate-300 dark:text-slate-700">|</span>
+          <span class="hidden sm:inline text-xs text-slate-500 dark:text-slate-400 truncate">Acne Vulgaris (NG198 · Aug 2026)</span>
+        </div>
+      </div>
+
+      <!-- Center: Minimal Jump Search -->
+      <div class="flex-1 max-w-sm hidden md:block relative">
+        <div class="relative">
+          <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <input id="quick-search" type="text" placeholder="Jump to regimen, isotretinoin, pregnancy, PMOS... (/)" class="w-full pl-8 pr-8 py-1 text-xs rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-ink-700 focus:bg-white dark:focus:bg-slate-900 transition" />
+        </div>
+        <div id="search-results" class="hidden absolute left-0 right-0 mt-1 bg-white dark:bg-slate-900 rounded border border-slate-300 dark:border-slate-700 shadow-lg max-h-72 overflow-y-auto z-50"></div>
+      </div>
+
+      <!-- Right: Concise Utility Actions -->
+      <div class="flex items-center gap-1 shrink-0">
+        <button onclick="toggleMobileSearch()" class="md:hidden p-1.5 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="Search" aria-label="Toggle search">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </button>
+        <button onclick="openEvidenceModal()" class="px-2 py-1 sm:px-2.5 text-[11px] sm:text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded transition"><span class="hidden sm:inline">NICE </span>Key</button>
+        <button onclick="window.print()" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded transition" title="Print A4 Sheet">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+          Print
+        </button>
+        <button onclick="toggleTheme()" class="p-1.5 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="Toggle theme" aria-label="Toggle dark mode">
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          <svg class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Mobile Jump Search Bar -->
+    <div id="mobile-search-bar" class="hidden md:hidden px-3 py-2 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 relative">
+      <div class="relative">
+        <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        <input id="quick-search-mobile" type="text" placeholder="Jump to regimen, isotretinoin, pregnancy..." class="w-full pl-8 pr-8 py-1.5 text-xs rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-ink-700" />
+        <button onclick="toggleMobileSearch()" class="p-1 absolute right-1.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 dark:hover:text-white" aria-label="Close search">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="search-results-mobile" class="hidden absolute left-3 right-3 mt-1 bg-white dark:bg-slate-900 rounded border border-slate-300 dark:border-slate-700 shadow-lg max-h-64 overflow-y-auto z-50"></div>
+    </div>
+  </header>
+
+  <!-- Mobile Backdrop -->
+  <div id="mobile-backdrop" onclick="toggleMobileNav()" class="no-print fixed inset-0 bg-slate-950/40 z-40 hidden lg:hidden"></div>
+
+  <!-- MAIN EDITORIAL LAYOUT -->
+  <div class="max-w-[1440px] mx-auto flex items-start">
+
+    <!-- LEFT STICKY CONTENTS RAIL (DYNAMED STYLE) -->
+    <aside id="sidebar-nav" class="no-print fixed lg:sticky top-0 lg:top-12 left-0 z-50 lg:z-30 h-screen lg:h-[calc(100vh-3rem)] w-60 shrink-0 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 transform -translate-x-full lg:translate-x-0 transition-transform duration-150 flex flex-col">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-slate-800 lg:hidden">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Contents</span>
+        <button onclick="closeMobileNav()" class="p-1 text-slate-500 hover:text-slate-900 dark:hover:text-white">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <nav class="flex-1 overflow-y-auto py-4 px-2 space-y-0.5 text-[12.5px]" aria-label="Contents">
+        <div class="px-3 pb-2 text-[10px] font-semibold uppercase tracking-widest text-slate-400">On This Page</div>
+        <a href="#overview" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Key Rules &amp; Red Flags</a>
+        <a href="#severity-spectrum" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Severity &amp; Course Timeline</a>
+        <a href="#algorithm" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Management Flowchart</a>
+        <a href="#firstline-matrix" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">1st-Line Regimen Matrix</a>
+        <a href="#stewardship-safety" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Abx Rules &amp; Pregnancy Safety</a>
+        <a href="#isotretinoin-relapse" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Isotretinoin, Relapse &amp; Scars</a>
+        <a href="#skincare-monitoring" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Skincare, Review &amp; PMOS</a>
+        <a href="#referrals" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Referral Triage Matrix</a>
+
+        <!-- Compact Section Index -->
+        <div class="mt-6 pt-4 mx-3 border-t border-slate-200 dark:border-slate-800">
+          <div class="text-[10px] font-semibold uppercase tracking-widest text-slate-400 mb-2">NG198 Sections</div>
+          <div class="grid grid-cols-2 gap-y-1 text-[10.5px] font-mono text-slate-500 dark:text-slate-400">
+            <span>1.1 Info</span><span>1.5 Drug Rx</span>
+            <span>1.2 Skincare</span><span>1.6 Relapse</span>
+            <span>1.3 Diet</span><span>1.7 Maint</span>
+            <span>1.4 Referral</span><span>1.8 Scarring</span>
+          </div>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- MAIN CLINICAL DOCUMENT COLUMN -->
+    <main class="flex-1 min-w-0 max-w-5xl px-3 sm:px-7 lg:px-10 py-4 sm:py-6 space-y-5 sm:space-y-8">
+
+      <!-- =================================================================== -->
+      <!-- SECTION 1: TOPIC HEADER + CORE PARAMETERS STRIP                     -->
+      <!-- =================================================================== -->
+      <section id="overview" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <!-- Editorial Header -->
+        <div class="px-4 sm:px-5 py-3.5 sm:py-4 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <div class="text-[10.5px] sm:text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">NICE Guideline NG198 · Published Jun 2021 · Updated Aug 2026</div>
+            <h1 class="text-lg sm:text-2xl font-bold text-ink-900 dark:text-white tracking-tight mt-0.5 leading-snug">Acne Vulgaris — Primary &amp; Specialist Management Guide</h1>
+          </div>
+          <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400 shrink-0">NICE / BAD / RCOG</span>
+        </div>
+
+        <!-- Mobile-First Core Numbers Grid (Zero horizontal scroll) -->
+        <div class="md:hidden print:hidden grid grid-cols-2 text-xs num border-b border-slate-200 dark:border-slate-800 bg-slate-200/70 dark:bg-slate-800 gap-px">
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">1st-Line Course</div>
+            <div class="font-mono font-bold text-sm text-ink-900 dark:text-sky-300 mt-0.5">12 weeks</div>
+            <div class="text-[10px] text-slate-500">Effect takes 6–8 wks</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Mod–Sev Threshold</div>
+            <div class="font-mono font-bold text-sm text-ink-900 dark:text-sky-300 mt-0.5">≥35 inf / ≥3 nod</div>
+            <div class="text-[10px] text-slate-500">Or scarring / distress</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Oral Abx Limit</div>
+            <div class="font-mono font-semibold text-xs text-amber-800 dark:text-amber-300 mt-1">Max 6 mo (stop if clear)</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Do Not Prescribe</div>
+            <div class="font-mono font-bold text-xs text-red-700 dark:text-red-400 mt-1">Abx mono / Top+Oral Abx</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Isotretinoin Target</div>
+            <div class="font-mono font-semibold text-xs text-slate-800 dark:text-slate-200 mt-1">0.5–1 mg/kg · 120–150</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Same-Day Urgent</div>
+            <div class="font-mono font-bold text-xs text-red-700 dark:text-red-400 mt-1">Acne fulminans (≤24h)</div>
+          </div>
+        </div>
+
+        <!-- Desktop Core Parameters Table -->
+        <div class="hidden md:block print:block overflow-x-auto border-b border-slate-200 dark:border-slate-800">
+          <table class="w-full text-xs text-left border-collapse num">
+            <thead class="bg-slate-50 dark:bg-slate-800/70 text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-700">
+              <tr>
+                <th class="py-2 px-4 font-semibold">NG198 Parameter</th>
+                <th class="py-2 px-3 font-semibold">1st-Line Course</th>
+                <th class="py-2 px-3 font-semibold">Mod–Sev Cutoff</th>
+                <th class="py-2 px-3 font-semibold">Oral Abx Cap</th>
+                <th class="py-2 px-3 font-semibold">Never Prescribe</th>
+                <th class="py-2 px-3 font-semibold">Isotretinoin Cum.</th>
+                <th class="py-2 px-4 font-semibold">Same-Day Red Flag</th>
+              </tr>
+            </thead>
+            <tbody class="divide-x divide-slate-100 dark:divide-slate-800 font-mono">
+              <tr class="bg-white dark:bg-slate-900">
+                <td class="py-2.5 px-4 font-sans font-semibold text-slate-600 dark:text-slate-300">Standard Rule</td>
+                <td class="py-2.5 px-3 font-bold text-ink-900 dark:text-sky-300">12 wks <span class="font-normal text-[10px] text-slate-500">(6–8w onset)</span></td>
+                <td class="py-2.5 px-3 font-bold text-ink-900 dark:text-sky-300">≥35 inf / ≥3 nod</td>
+                <td class="py-2.5 px-3 text-amber-800 dark:text-amber-300">≤ 6 mo <span class="text-[10px] text-slate-500">(12w rev.)</span></td>
+                <td class="py-2.5 px-3 font-bold text-red-700 dark:text-red-400">Abx mono / Top+Oral</td>
+                <td class="py-2.5 px-3 text-slate-800 dark:text-slate-200">120–150 mg/kg</td>
+                <td class="py-2.5 px-4 font-bold text-red-700 dark:text-red-400">Acne fulminans</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Bottom-Line Clinical Summary -->
+        <div class="px-4 sm:px-5 py-3.5 grid sm:grid-cols-2 gap-x-8 gap-y-2 text-[12.5px] text-slate-700 dark:text-slate-300">
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-emerald-700 dark:text-emerald-400 mt-0.5 shrink-0">[Offer]</span>
+            <span><strong>Fixed-Combo 1st-Line (1.5.1):</strong> Prescribe a 12-week fixed topical combo (or non-abx topical + oral lymecycline/doxycycline for moderate–severe).</span>
+          </div>
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-red-700 dark:text-red-400 mt-0.5 shrink-0">[Do Not]</span>
+            <span><strong>Stewardship (1.5.10):</strong> Never use topical or oral antibiotic monotherapy, and never combine a topical antibiotic with an oral antibiotic.</span>
+          </div>
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-sky-700 dark:text-sky-400 mt-0.5 shrink-0">[1.5.4]</span>
+            <span><strong>Mental Health Check:</strong> Acne of <em>any</em> severity can cause severe distress, depression, anxiety, BDD, or self-harm — assess at every review.</span>
+          </div>
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-amber-700 dark:text-amber-400 mt-0.5 shrink-0">[2026 Δ]</span>
+            <span><strong>Latest NG198 Changes:</strong> Intralesional triamcinolone withdrawn (Aug 2026); PCOS renamed <strong>PMOS</strong>; U18 two-prescriber isotretinoin rule replaced by MHRA risk measures.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 2: FIG 1 — SEVERITY CONTINUUM & 24-WEEK COURSE TIMELINE     -->
+      <!-- =================================================================== -->
+      <section id="severity-spectrum" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 1</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Severity Classification &amp; Course Timeline <span class="font-normal text-slate-500 text-xs">(NG198 Terms · 1.5)</span></h2>
+          </div>
+          <span class="text-[10.5px] sm:text-[11px] font-mono text-slate-500">Severity is a continuum · Higher band governs</span>
+        </div>
+
+        <div class="p-4 sm:p-5 space-y-5">
+          <!-- Legend -->
+          <div class="flex flex-wrap items-center gap-x-3.5 gap-y-1.5 text-[10.5px] sm:text-[11px] text-slate-600 dark:text-slate-300">
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-2.5 bg-emerald-600/85 rounded-xs inline-block"></span>Comedonal only</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-2.5 bg-amber-500/90 rounded-xs inline-block"></span>Mild to Moderate</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-2.5 bg-orange-600/90 rounded-xs inline-block"></span>Moderate to Severe</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-2.5 bg-red-700/95 rounded-xs inline-block"></span>Severe / Specialist / Urgent</span>
+          </div>
+
+          <!-- Severity Threshold Bars (100% phone width) -->
+          <div class="space-y-4 text-xs num">
+            <!-- Bar 1: Inflammatory Lesions (Scale 0 to 60) -->
+            <div class="flex flex-col sm:grid sm:grid-cols-12 gap-1 sm:gap-3 sm:items-center">
+              <div class="sm:col-span-3">
+                <div class="font-semibold text-slate-900 dark:text-white leading-tight">Inflammatory Lesions</div>
+                <div class="text-[10px] sm:text-[10.5px] text-slate-500 font-mono">Papules &amp; pustules (± comedones)</div>
+              </div>
+              <div class="sm:col-span-9">
+                <div class="relative h-7 flex rounded-xs overflow-hidden border border-slate-300 dark:border-slate-700">
+                  <!-- 0 (12%) | 1-34 (46%) | >=35 (42%) -->
+                  <div class="h-full bg-emerald-600/85 text-white flex items-center justify-center font-mono text-[9.5px] sm:text-[10px] font-semibold" style="width: 14%">0</div>
+                  <div class="h-full bg-amber-500/90 border-l border-white/50 text-white flex items-center justify-center font-mono text-[9.5px] sm:text-[10.5px] font-semibold" style="width: 44%">1–34 <span class="hidden sm:inline ml-1">(Mild–Mod)</span></div>
+                  <div class="h-full bg-orange-600/90 border-l-2 border-white text-white flex items-center justify-center font-mono text-[9.5px] sm:text-[10.5px] font-semibold" style="width: 42%">≥ 35 <span class="hidden sm:inline ml-1">(Mod–Severe)</span></div>
+                </div>
+                <div class="relative h-4 mt-0.5 text-[9.5px] sm:text-[10px] font-mono text-slate-500">
+                  <span class="absolute left-0">Comedones only</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-orange-700 dark:text-orange-400" style="left: 58%">35 lesions</span>
+                  <span class="absolute right-0">Extensive</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bar 2: Nodules / Cysts / Systemic -->
+            <div class="flex flex-col sm:grid sm:grid-cols-12 gap-1 sm:gap-3 sm:items-center">
+              <div class="sm:col-span-3 flex items-baseline justify-between sm:block gap-2">
+                <div>
+                  <div class="font-semibold text-slate-900 dark:text-white leading-tight">Deep Nodules / Variants</div>
+                  <div class="text-[10px] sm:text-[10.5px] text-slate-500 font-mono">Scarring risk indicator</div>
+                </div>
+                <span class="sm:hidden font-mono text-[9.5px] font-bold px-1.5 py-0.5 rounded-xs bg-red-100 dark:bg-red-950/70 text-red-800 dark:text-red-300 border border-red-200 dark:border-red-900 shrink-0">Fulminans → ≤24h</span>
+              </div>
+              <div class="sm:col-span-9">
+                <div class="relative h-7 flex rounded-xs overflow-hidden border border-slate-300 dark:border-slate-700">
+                  <div class="h-full bg-emerald-600/85 text-white flex items-center justify-center font-mono text-[9.5px] sm:text-[10px] font-semibold" style="width: 14%">0</div>
+                  <div class="h-full bg-amber-500/90 border-l border-white/50 text-white flex items-center justify-center font-mono text-[9.5px] sm:text-[10px] font-semibold" style="width: 24%">1–2 <span class="hidden sm:inline ml-1">(Mild–Mod)</span></div>
+                  <div class="h-full bg-orange-600/90 border-l-2 border-white text-white flex items-center justify-center font-mono text-[9.5px] sm:text-[10px] font-semibold" style="width: 32%">≥ 3 <span class="hidden sm:inline ml-1">(Mod–Sev)</span></div>
+                  <div class="h-full bg-red-700/95 border-l-2 border-white text-white flex items-center justify-center font-mono text-[9px] sm:text-[10px] font-semibold px-1 text-center" style="width: 30%">Conglobata / Fulminans</div>
+                </div>
+                <div class="relative h-4 mt-0.5 text-[9.5px] sm:text-[10px] font-mono text-slate-500">
+                  <span class="absolute left-0">None</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-orange-700 dark:text-orange-400" style="left: 38%">3 nodules</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-red-700 dark:text-red-400" style="left: 70%">Refer Derm</span>
+                  <span class="absolute right-0">Systemic ill</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Treatment Course & Review Timeline Chart -->
+          <div class="pt-3 border-t border-slate-200 dark:border-slate-800">
+            <div class="text-[10.5px] font-mono uppercase tracking-wider font-bold text-slate-500 mb-2">Standard Treatment &amp; Oral Antibiotic Course Timeline (Weeks 0–24)</div>
+            <div class="grid grid-cols-4 gap-1 sm:gap-1.5 text-center num">
+              <div class="p-2 rounded-xs bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700">
+                <div class="font-mono text-[10px] font-bold text-ink-900 dark:text-sky-300">Wk 0–2</div>
+                <div class="text-[10px] sm:text-[11px] font-semibold text-slate-800 dark:text-slate-200 mt-0.5">Initiate</div>
+                <div class="text-[9.5px] text-slate-500 leading-tight mt-0.5">Alt-day / 1h short-contact if irritated</div>
+              </div>
+              <div class="p-2 rounded-xs bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800">
+                <div class="font-mono text-[10px] font-bold text-sky-800 dark:text-sky-300">Wk 6–8</div>
+                <div class="text-[10px] sm:text-[11px] font-semibold text-slate-800 dark:text-slate-200 mt-0.5">Visible Onset</div>
+                <div class="text-[9.5px] text-slate-500 leading-tight mt-0.5">Counsel upfront so patient persists</div>
+              </div>
+              <div class="p-2 rounded-xs bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-300 dark:border-emerald-800">
+                <div class="font-mono text-[10px] font-bold text-emerald-800 dark:text-emerald-300">Wk 12 ★</div>
+                <div class="text-[10px] sm:text-[11px] font-semibold text-slate-800 dark:text-slate-200 mt-0.5">1st Review</div>
+                <div class="text-[9.5px] text-slate-500 leading-tight mt-0.5">Clear → stop oral abx; keep topical</div>
+              </div>
+              <div class="p-2 rounded-xs bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-800">
+                <div class="font-mono text-[10px] font-bold text-amber-800 dark:text-amber-300">Wk 24 MAX</div>
+                <div class="text-[10px] sm:text-[11px] font-semibold text-slate-800 dark:text-slate-200 mt-0.5">Abx Stop Cap</div>
+                <div class="text-[9.5px] text-slate-500 leading-tight mt-0.5">Rarely &gt;6 mo oral abx; review q3m if so</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 3: FIG 2 — MANAGEMENT & ESCALATION FLOWCHART (1.5)          -->
+      <!-- =================================================================== -->
+      <section id="algorithm" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 2</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Acne Vulgaris Treatment Algorithm <span class="font-normal text-slate-500 text-xs">(1.5)</span></h2>
+          </div>
+          <!-- Touch-friendly Highlight Tabs -->
+          <div class="no-print flex flex-wrap items-center gap-1 text-[11px]">
+            <span class="text-slate-400 mr-1 hidden sm:inline">Highlight:</span>
+            <button onclick="highlightPath('all')" data-path="all" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-ink-900 bg-ink-900 text-white font-medium">All</button>
+            <button onclick="highlightPath('mild')" data-path="mild" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Mild–Mod</button>
+            <button onclick="highlightPath('modsev')" data-path="modsev" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Mod–Sev</button>
+            <button onclick="highlightPath('special')" data-path="special" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Alt / PMOS</button>
+            <button onclick="highlightPath('severe')" data-path="severe" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Specialist</button>
+          </div>
+        </div>
+
+        <div class="p-4 sm:p-5">
+          <div class="flex flex-col items-center gap-0">
+            <!-- Step 1: Root Box -->
+            <div class="w-full md:max-w-2xl bg-ink-900 text-white rounded-xs px-4 sm:px-5 py-2.5 text-center">
+              <div class="text-[10px] font-mono uppercase tracking-wider text-sky-200">Foundation — All Patients [Offer]</div>
+              <div class="text-xs font-semibold mt-0.5 leading-snug">Syndet pH-Neutral Cleanser BD + Non-Comedogenic Skincare (1.2) + Assess Mental Health &amp; Scarring Risk</div>
+            </div>
+
+            <!-- Acute Red Flag Side Note Connector -->
+            <div class="w-full md:max-w-2xl flex flex-col md:flex-row items-center justify-center relative py-2 gap-1.5">
+              <div class="w-px h-4 md:h-5 bg-slate-400 dark:bg-slate-600"></div>
+              <div class="w-full md:w-auto md:absolute md:right-0 md:top-1/2 md:-translate-y-1/2 bg-red-50 dark:bg-red-950/60 border border-red-300 dark:border-red-800 px-2.5 py-1.5 md:py-1 rounded-xs text-[10.5px] text-center md:text-left text-red-900 dark:text-red-200">
+                <strong>Acne Fulminans?</strong> → Same-day On-Call Derm (≤24h)
+              </div>
+              <div class="md:hidden text-[10px] font-mono uppercase tracking-wider text-slate-400 pt-1">Select 12-week treatment pathway ↓</div>
+            </div>
+
+            <!-- Horizontal Distribution Bracket (Desktop only) -->
+            <div class="hidden md:block print:block w-[88%] h-3 border-t border-l border-r border-slate-400 dark:border-slate-600"></div>
+
+            <!-- 4 Parallel Branch Nodes -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 print:grid-cols-4 gap-2.5 md:gap-3 w-full">
+              <!-- Branch 1: Mild to Moderate -->
+              <div id="branch-mild" class="algo-branch border border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-amber-800 dark:text-amber-300 pb-1.5 mb-2 border-b border-amber-200 dark:border-amber-900">1. Mild–Moderate (12w)</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">Fixed Topical Combo OD Nocte</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• <strong>Adapalene + BPO</strong> (no abx)</li>
+                    <li>• <strong>Tretinoin + Clindamycin</strong></li>
+                    <li>• <strong>BPO + Clindamycin</strong></li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-amber-200/70 dark:border-amber-900/60 text-[10px] font-mono text-slate-500">Failed 2× 12w courses → Refer</div>
+              </div>
+
+              <!-- Branch 2: Moderate to Severe -->
+              <div id="branch-modsev" class="algo-branch border border-orange-300 dark:border-orange-800 bg-orange-50/40 dark:bg-orange-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-orange-800 dark:text-orange-300 pb-1.5 mb-2 border-b border-orange-200 dark:border-orange-900">2. Mod–Severe (12w)</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">Topical Combo ± Oral Abx</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• <strong>Adapalene + BPO</strong> (± Lymecyc/Doxy)</li>
+                    <li>• <strong>Azelaic acid BD</strong> + Lymecyc/Doxy</li>
+                    <li>• <strong>Tretinoin + Clindamycin</strong> (topical only)</li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-orange-200/70 dark:border-orange-900/60 text-[10px] font-mono text-red-700 dark:text-red-400">Oral abx needed pre-isotretinoin</div>
+              </div>
+
+              <!-- Branch 3: Alternatives / Contraindications / PMOS -->
+              <div id="branch-special" class="algo-branch border border-sky-300 dark:border-sky-800 bg-sky-50/40 dark:bg-sky-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-sky-800 dark:text-sky-300 pb-1.5 mb-2 border-b border-sky-200 dark:border-sky-900">3. Alternatives &amp; PMOS</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">Tailor to CI / Preference</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• <strong>Avoid retinoid/abx:</strong> BPO 5% mono</li>
+                    <li>• <strong>Tetracycline CI / &lt;12y:</strong> Trimethoprim or Macrolide</li>
+                    <li>• <strong>PMOS 2nd-line:</strong> + COCP / Co-cyprindiol</li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-sky-200/70 dark:border-sky-900/60 text-[10px] font-mono text-slate-500">Prefer COCP over POP if desired</div>
+              </div>
+
+              <!-- Branch 4: Specialist Care -->
+              <div id="branch-severe" class="algo-branch border border-red-300 dark:border-red-800 bg-red-50/40 dark:bg-red-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-red-800 dark:text-red-300 pb-1.5 mb-2 border-b border-red-200 dark:border-red-900">4. Specialist / Severe</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">Dermatologist-Led Team</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• <strong>Oral Isotretinoin</strong> (&gt;12y, resistant severe acne, MHRA PPP)</li>
+                    <li>• <strong>PDT</strong> (≥18y mod–sev if other Rx failed/CI)</li>
+                    <li>• <strong>Prednisolone</strong> if fulminans flare</li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-red-200/70 dark:border-red-900/60 text-[10px] font-mono text-slate-500">Triamcinolone inj. withdrawn '26</div>
+              </div>
+            </div>
+
+            <!-- Converging Bracket -->
+            <div class="hidden md:block print:block w-[88%] h-3 border-b border-l border-r border-slate-400 dark:border-slate-600"></div>
+            <div class="w-px h-4 md:h-3 bg-slate-400 dark:bg-slate-600"></div>
+
+            <!-- Step 2: 12-Week Review Gate -->
+            <div class="w-full md:max-w-3xl space-y-2">
+              <div class="border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 rounded-xs px-4 py-2.5 flex flex-col md:flex-row md:items-center justify-between gap-1 md:gap-2 text-[11.5px]">
+                <div>
+                  <span class="font-mono text-[10px] font-bold uppercase text-emerald-700 dark:text-emerald-400 mr-1.5">12-Wk Review: Clear / Improving</span>
+                  <strong class="text-slate-900 dark:text-white">Complete clearance</strong> → Stop oral abx; continue topical / maintenance. <strong class="text-slate-900 dark:text-white">Partial improvement</strong> → Continue up to +12 wks (max 6 mo oral abx).
+                </div>
+              </div>
+              <div class="border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 rounded-xs px-4 py-2.5 flex flex-col md:flex-row md:items-center justify-between gap-1 md:gap-2 text-[11.5px]">
+                <div>
+                  <span class="font-mono text-[10px] font-bold uppercase text-red-700 dark:text-red-400 mr-1.5">12-Wk Review: Inadequate</span>
+                  <strong class="text-slate-900 dark:text-white">Mild–Mod:</strong> Switch to alt 12-wk option (refer if 2nd course fails). <strong class="text-slate-900 dark:text-white">Mod–Sev:</strong> Add oral abx if not yet tried, or <strong class="text-slate-900 dark:text-white">Refer Derm / GPwER</strong> if oral abx failed.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 4: FIG 3 — NICE TABLE 1 FIRST-LINE REGIMENS MATRIX          -->
+      <!-- =================================================================== -->
+      <section id="firstline-matrix" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 3</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">First-Line &amp; Alternative Regimen Matrix <span class="font-normal text-slate-500 text-xs">(NG198 Table 1 · 12 Weeks)</span></h2>
+          </div>
+          <span class="text-[10.5px] sm:text-[11px] font-mono text-slate-500">● Recommended &nbsp; ○ Alt/Caution &nbsp; ✕ Avoid</span>
+        </div>
+
+        <!-- Mobile-First Stacked Cards (Zero horizontal scroll) -->
+        <div id="regimen-matrix-mobile" class="md:hidden print:hidden divide-y divide-slate-200 dark:divide-slate-800"></div>
+
+        <!-- Desktop Editorial Table -->
+        <div class="hidden md:block print:block overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse num min-w-[780px]">
+            <thead class="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-700 text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <tr>
+                <th class="py-2.5 px-4 font-semibold w-56">Regimen &amp; Standard Dose</th>
+                <th class="py-2.5 px-2 font-semibold text-center w-16">Mild–Mod</th>
+                <th class="py-2.5 px-2 font-semibold text-center w-16">Mod–Sev</th>
+                <th class="py-2.5 px-2 font-semibold text-center w-14">Preg</th>
+                <th class="py-2.5 px-2 font-semibold text-center w-14">&lt;12y</th>
+                <th class="py-2.5 px-3 font-semibold w-44">Key Advantage</th>
+                <th class="py-2.5 px-3 font-semibold">Key Cautions / Side Effects</th>
+              </tr>
+            </thead>
+            <tbody id="regimen-matrix-body" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 5: FIG 4 — STEWARDSHIP GRID & PREGNANCY/AGE SAFETY          -->
+      <!-- =================================================================== -->
+      <section id="stewardship-safety" class="scroll-mt-16 grid lg:grid-cols-2 gap-5">
+        <!-- Fig 4A: Antimicrobial Stewardship Compatibility Grid -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 4A</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white">Antibiotic Pairing Rules <span class="text-xs font-normal text-slate-500">(1.5.10)</span></h2>
+            </div>
+            <span class="font-mono text-[10.5px] font-bold text-red-700 dark:text-red-400">AMR Stewardship</span>
+          </div>
+          <div class="p-3 sm:p-4 flex-1 flex flex-col justify-between space-y-3">
+            <table class="w-full table-fixed text-[10px] sm:text-[11px] border-collapse text-center num">
+              <thead>
+                <tr class="bg-slate-50 dark:bg-slate-800/70 font-mono font-bold text-slate-700 dark:text-slate-200">
+                  <th class="w-[82px] sm:w-[105px] border border-slate-300 dark:border-slate-700 py-1.5 px-1 text-left">Pairing</th>
+                  <th class="border border-slate-300 dark:border-slate-700 py-1.5 px-0.5">Alone</th>
+                  <th class="border border-slate-300 dark:border-slate-700 py-1.5 px-0.5">+ BPO / Ret</th>
+                  <th class="border border-slate-300 dark:border-slate-700 py-1.5 px-0.5">+ Oral Abx</th>
+                </tr>
+              </thead>
+              <tbody class="font-mono font-semibold">
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 px-1.5 py-2 text-left font-bold text-slate-900 dark:text-white">Topical Abx</td>
+                  <td class="border border-red-800/30 bg-red-200/90 dark:bg-red-950/80 text-red-950 dark:text-red-200 py-2 px-0.5">✕ NEVER</td>
+                  <td class="border border-emerald-700/25 bg-emerald-100 dark:bg-emerald-950/60 text-emerald-900 dark:text-emerald-200 py-2 px-0.5">✓ Fixed</td>
+                  <td class="border border-red-800/30 bg-red-200/90 dark:bg-red-950/80 text-red-950 dark:text-red-200 py-2 px-0.5">✕ NEVER</td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 px-1.5 py-2 text-left font-bold text-slate-900 dark:text-white">Oral Abx</td>
+                  <td class="border border-red-800/30 bg-red-200/90 dark:bg-red-950/80 text-red-950 dark:text-red-200 py-2 px-0.5">✕ NEVER</td>
+                  <td class="border border-emerald-700/25 bg-emerald-100 dark:bg-emerald-950/60 text-emerald-900 dark:text-emerald-200 py-2 px-0.5">✓✓ Mod–Sev</td>
+                  <td class="border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-400">—</td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 px-1.5 py-2 text-left font-bold text-slate-900 dark:text-white">Adap+BPO / AzA</td>
+                  <td class="border border-emerald-700/25 bg-emerald-100 dark:bg-emerald-950/60 text-emerald-900 dark:text-emerald-200 py-2 px-0.5">✓✓ Safe</td>
+                  <td class="border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-400">—</td>
+                  <td class="border border-emerald-700/25 bg-emerald-100 dark:bg-emerald-950/60 text-emerald-900 dark:text-emerald-200 py-2 px-0.5">✓✓ Mod–Sev</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="px-3 py-2 rounded-xs bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900 text-[10.5px] text-red-900 dark:text-red-200 leading-relaxed">
+              <strong>Why?</strong> Co-prescribing a non-antibiotic topical (Adapalene+BPO or Azelaic acid) with oral lymecycline/doxycycline prevents <em>Cutibacterium acnes</em> resistance. Limit oral antibiotics to ≤6 months; stop at 12 wks if cleared.
+            </div>
+          </div>
+        </div>
+
+        <!-- Fig 4B: Pregnancy, Breastfeeding & Child (<12y) Safety Matrix -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 4B</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white">Special Group Safety Matrix <span class="text-xs font-normal text-slate-500">(1.5.8)</span></h2>
+            </div>
+            <span class="font-mono text-[10.5px] text-slate-500">✓ OK · ! Caution · ✕ Avoid</span>
+          </div>
+          <div class="p-3 sm:p-4 flex-1 flex flex-col justify-between space-y-2.5">
+            <table class="w-full table-fixed text-[10px] sm:text-[11px] border-collapse text-center num">
+              <thead>
+                <tr class="bg-slate-50 dark:bg-slate-800/70 font-mono font-bold text-slate-700 dark:text-slate-200">
+                  <th class="w-[105px] sm:w-[130px] border border-slate-300 dark:border-slate-700 py-1.5 px-1.5 text-left">Agent</th>
+                  <th class="border border-slate-300 dark:border-slate-700 py-1.5 px-0.5">Pregnancy</th>
+                  <th class="border border-slate-300 dark:border-slate-700 py-1.5 px-0.5">Breastfeed</th>
+                  <th class="border border-slate-300 dark:border-slate-700 py-1.5 px-0.5">Age &lt;12y</th>
+                </tr>
+              </thead>
+              <tbody class="font-mono font-semibold">
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 px-1.5 py-1.5 text-left font-bold text-slate-900 dark:text-white">Topical Retinoids</td>
+                  <td class="border border-red-800/30 bg-red-200/90 dark:bg-red-950/80 text-red-950 dark:text-red-200 py-1.5">✕ Avoid</td>
+                  <td class="border border-amber-700/25 bg-amber-100 dark:bg-amber-950/60 text-amber-900 dark:text-amber-200 py-1.5">! No chest</td>
+                  <td class="border border-amber-700/25 bg-amber-100 dark:bg-amber-950/60 text-amber-900 dark:text-amber-200 py-1.5">! Off-label*</td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 px-1.5 py-1.5 text-left font-bold text-slate-900 dark:text-white">Oral Tetracyclines</td>
+                  <td class="border border-red-800/30 bg-red-200/90 dark:bg-red-950/80 text-red-950 dark:text-red-200 py-1.5">✕ Avoid</td>
+                  <td class="border border-red-800/30 bg-red-200/90 dark:bg-red-950/80 text-red-950 dark:text-red-200 py-1.5">✕ Avoid</td>
+                  <td class="border border-red-800/30 bg-red-200/90 dark:bg-red-950/80 text-red-950 dark:text-red-200 py-1.5">✕ Avoid</td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 px-1.5 py-1.5 text-left font-bold text-slate-900 dark:text-white">BPO / Azelaic Acid</td>
+                  <td class="border border-emerald-700/25 bg-emerald-100 dark:bg-emerald-950/60 text-emerald-900 dark:text-emerald-200 py-1.5">✓ Option</td>
+                  <td class="border border-emerald-700/25 bg-emerald-100 dark:bg-emerald-950/60 text-emerald-900 dark:text-emerald-200 py-1.5">✓ Option</td>
+                  <td class="border border-emerald-700/25 bg-emerald-100 dark:bg-emerald-950/60 text-emerald-900 dark:text-emerald-200 py-1.5">✓ Option</td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 px-1.5 py-1.5 text-left font-bold text-slate-900 dark:text-white">BPO + Clindamycin</td>
+                  <td class="border border-amber-700/25 bg-amber-100 dark:bg-amber-950/60 text-amber-900 dark:text-amber-200 py-1.5">! Caution</td>
+                  <td class="border border-amber-700/25 bg-amber-100 dark:bg-amber-950/60 text-amber-900 dark:text-amber-200 py-1.5">! Caution</td>
+                  <td class="border border-emerald-700/25 bg-emerald-100 dark:bg-emerald-950/60 text-emerald-900 dark:text-emerald-200 py-1.5">✓ (≥12y lic)</td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 px-1.5 py-1.5 text-left font-bold text-slate-900 dark:text-white">Oral Erythromycin</td>
+                  <td class="border border-emerald-700/25 bg-emerald-100 dark:bg-emerald-950/60 text-emerald-900 dark:text-emerald-200 py-1.5">✓ Alt Abx</td>
+                  <td class="border border-emerald-700/25 bg-emerald-100 dark:bg-emerald-950/60 text-emerald-900 dark:text-emerald-200 py-1.5">✓ Alt Abx</td>
+                  <td class="border border-emerald-700/25 bg-emerald-100 dark:bg-emerald-950/60 text-emerald-900 dark:text-emerald-200 py-1.5">✓ 250mg BD</td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 px-1.5 py-1.5 text-left font-bold text-slate-900 dark:text-white">Oral Isotretinoin</td>
+                  <td class="border border-red-800/30 bg-red-300/90 dark:bg-red-900/80 text-red-950 dark:text-red-100 py-1.5">✕✕ PPP</td>
+                  <td class="border border-red-800/30 bg-red-300/90 dark:bg-red-900/80 text-red-950 dark:text-red-100 py-1.5">✕ Avoid</td>
+                  <td class="border border-red-800/30 bg-red-300/90 dark:bg-red-900/80 text-red-950 dark:text-red-100 py-1.5">✕ (&gt;12y)</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="text-[10px] text-slate-500"><strong>*Note:</strong> Adapalene 0.1%+BPO 2.5% is licensed from age ≥9 yrs in the UK; avoid chest application when breastfeeding. Trimethoprim is contraindicated in 1st-trimester pregnancy (folate antagonist).</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 6: FIG 5 — ISOTRETINOIN (MHRA '26) & RELAPSE / SCARRING     -->
+      <!-- =================================================================== -->
+      <section id="isotretinoin-relapse" class="scroll-mt-16 grid lg:grid-cols-2 gap-5">
+        <!-- Fig 5A: Oral Isotretinoin Protocol & MHRA Safety (1.5.18–1.5.28) -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-red-700 text-white rounded-xs shrink-0">Fig 5A</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white">Oral Isotretinoin &amp; MHRA Safety <span class="text-xs font-normal text-slate-500">(1.5.18–28)</span></h2>
+            </div>
+            <span class="font-mono text-[10px] font-bold text-red-700 dark:text-red-400">Consultant Derm Only</span>
+          </div>
+          <div class="p-4 space-y-3 text-xs num flex-1">
+            <!-- Dosing Target Visual Strip -->
+            <div class="grid grid-cols-2 gap-2">
+              <div class="p-2.5 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xs">
+                <div class="text-[10px] uppercase tracking-wider text-slate-500">Daily Dose (Age &gt;12y)</div>
+                <div class="font-mono font-bold text-sm text-ink-900 dark:text-sky-300 mt-0.5">0.5–1 mg/kg/d</div>
+                <div class="text-[10px] text-slate-500">&lt;0.5 mg/kg/d if intolerance</div>
+              </div>
+              <div class="p-2.5 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xs">
+                <div class="text-[10px] uppercase tracking-wider text-slate-500">Cumulative Endpoint</div>
+                <div class="font-mono font-bold text-sm text-ink-900 dark:text-sky-300 mt-0.5">120–150 mg/kg</div>
+                <div class="text-[10px] text-slate-500">Or stop 4–8w post-clearance</div>
+              </div>
+            </div>
+
+            <!-- MHRA 2023–2026 Mandatory Checklist -->
+            <div class="space-y-1.5 text-[11px] text-slate-700 dark:text-slate-300">
+              <div class="flex gap-2">
+                <span class="font-mono font-bold text-red-700 dark:text-red-400 shrink-0">1.</span>
+                <span><strong>Eligibility:</strong> Severe acne (nodular, conglobate, or scarring risk) resistant to adequate courses of systemic antibiotic + topical therapy.</span>
+              </div>
+              <div class="flex gap-2">
+                <span class="font-mono font-bold text-red-700 dark:text-red-400 shrink-0">2.</span>
+                <span><strong>Mental Health &amp; Sexual Function:</strong> Assess baseline &amp; monitor throughout; advise urgent stop/review if severe mood or sexual dysfunction emerges.</span>
+              </div>
+              <div class="flex gap-2">
+                <span class="font-mono font-bold text-red-700 dark:text-red-400 shrink-0">3.</span>
+                <span><strong>Pregnancy Prevention Programme (PPP):</strong> Mandatory effective contraception, Acknowledgement of Risk form &amp; pregnancy testing.</span>
+              </div>
+              <div class="flex gap-2">
+                <span class="font-mono font-bold text-amber-700 dark:text-amber-400 shrink-0">4.</span>
+                <span><strong>Flare / Fulminans:</strong> Consider adding oral <strong>prednisolone</strong> if acne flare occurs or at initiation in acne fulminans (follow NICE adrenal insufficiency withdrawal guidance).</span>
+              </div>
+            </div>
+
+            <div class="px-3 py-2 rounded-xs bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900 text-[10.5px] text-amber-950 dark:text-amber-200">
+              <strong>Apr 2026 Regulatory Update:</strong> MHRA &amp; NICE removed the mandatory 2-independent-HCP approval for under-18s; follow updated MHRA risk minimisation measures &amp; include full medical/mental health history in referral.
+            </div>
+          </div>
+        </div>
+
+        <!-- Fig 5B: Maintenance, Relapse & Scarring Pathway (1.6–1.8) -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 5B</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white">Maintenance, Relapse &amp; Scarring <span class="text-xs font-normal text-slate-500">(1.6–1.8)</span></h2>
+            </div>
+            <span class="font-mono text-[10.5px] text-slate-500">Long-term Care</span>
+          </div>
+          <div class="p-4 space-y-2.5 text-xs flex-1">
+            <!-- Maintenance -->
+            <div class="border border-emerald-200 dark:border-emerald-900/70 bg-emerald-50/50 dark:bg-emerald-950/25 rounded-xs p-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-[10px] font-bold uppercase text-emerald-800 dark:text-emerald-300">1.7 Maintenance (Not Always Needed)</span>
+                <span class="font-mono text-[10px] text-slate-500">Review at 12 wks</span>
+              </div>
+              <p class="text-[11px] text-slate-700 dark:text-slate-300 mt-1 leading-snug">
+                Offer if history of frequent relapse: <strong>1st-line Fixed Adapalene + BPO</strong>. If not tolerated/CI → monotherapy with <strong>Adapalene</strong>, <strong>Azelaic acid</strong>, or <strong>BPO</strong>. Never maintain on antibiotics.
+              </p>
+            </div>
+
+            <!-- Relapse -->
+            <div class="border border-sky-200 dark:border-sky-900/70 bg-sky-50/50 dark:bg-sky-950/25 rounded-xs p-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-[10px] font-bold uppercase text-sky-800 dark:text-sky-300">1.6 Relapse After Clearance</span>
+                <span class="font-mono text-[10px] text-slate-500">Repeat / Switch</span>
+              </div>
+              <p class="text-[11px] text-slate-700 dark:text-slate-300 mt-1 leading-snug">
+                <strong>After 1st-line clearance:</strong> Offer another 12-wk course of the same or an alternative Table 1 option. <strong>After oral isotretinoin:</strong> Mild–mod → Table 1 topical; Mod–sev → Table 1 or re-refer for 2nd isotretinoin course.
+              </p>
+            </div>
+
+            <!-- Scarring -->
+            <div class="border border-slate-200 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/50 rounded-xs p-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-[10px] font-bold uppercase text-slate-700 dark:text-slate-200">1.8 Acne-Related Scarring</span>
+                <span class="font-mono text-[10px] text-slate-500">&gt;1 yr post-clear</span>
+              </div>
+              <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1 leading-snug">
+                If severe scarring persists <strong>1 year after acne clears</strong>, refer to a consultant dermatologist-led team for <strong>CO₂ laser</strong> (alone or after punch elevation) or <strong>glycolic acid peel</strong>. <em>(Intralesional triamcinolone withdrawn Aug 2026.)</em>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 7: TABLE 1 — SKINCARE, REVIEW & COLLAPSIBLE PEARLS          -->
+      <!-- =================================================================== -->
+      <section id="skincare-monitoring" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Tbl 1</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Consultation Counselling &amp; Review Schedule <span class="font-normal text-slate-500 text-xs">(1.1–1.5)</span></h2>
+          </div>
+        </div>
+
+        <!-- Mobile-First List -->
+        <div class="md:hidden print:hidden divide-y divide-slate-100 dark:divide-slate-800 text-xs">
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Skincare &amp; Cosmetics (1.2)</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-ink-900 text-white shrink-0">Start + Ongoing</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Non-alkaline syndet cleanser BD; water-based non-comedogenic moisturiser/SPF/make-up; remove make-up at night; no picking.</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Diet Advice (1.3)</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 shrink-0">At Diagnosis</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Advise a healthy balanced diet; explain insufficient evidence to recommend any specific restrictive diet for acne.</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Mental Health &amp; Distress (1.5.4)</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-sky-100 dark:bg-sky-950 text-sky-900 dark:text-sky-200 border border-sky-200 dark:border-sky-800 shrink-0">Every Visit</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Screen mood, anxiety, BDD &amp; self-harm risk regardless of lesion count.</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Treatment Response Review (1.5.12)</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-emerald-100 dark:bg-emerald-950 text-emerald-900 dark:text-emerald-200 border border-emerald-200 dark:border-emerald-800 shrink-0">At 12 Weeks</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Assess improvement &amp; side effects; stop oral abx if clear; max 6 mo oral abx (review q3m if extended).</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Co-Cyprindiol Review (PMOS)</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-amber-100 dark:bg-amber-950 text-amber-900 dark:text-amber-200 border border-amber-200 dark:border-amber-800 shrink-0">At 6 Months</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Assess ongoing need &amp; VTE/meningioma risk; do not continue indefinitely if ineffective.</p>
+          </div>
+        </div>
+
+        <!-- Desktop Table -->
+        <div class="hidden md:block print:block overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse min-w-[600px]">
+            <thead class="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-700 text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <tr>
+                <th class="py-2 px-4 font-semibold w-48">Clinical Domain</th>
+                <th class="py-2 px-3 font-semibold text-center w-24">Baseline</th>
+                <th class="py-2 px-3 font-semibold text-center w-24">12 Weeks</th>
+                <th class="py-2 px-3 font-semibold text-center w-24">24 Weeks</th>
+                <th class="py-2 px-4 font-semibold">Actionable NG198 Guidance</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800 text-[11.5px]">
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Skincare &amp; Cosmetics (1.2)</td>
+                <td class="py-2 px-3 text-center font-bold text-ink-900 dark:text-sky-300">●</td>
+                <td class="py-2 px-3 text-center text-slate-500 text-[10px]">Reinforce</td>
+                <td class="py-2 px-3 text-center text-slate-500 text-[10px]">Ongoing</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">pH-neutral/slightly acidic syndet wash BD; water-based non-comedogenic moisturiser/SPF/make-up; avoid picking/scratching.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Diet Counselling (1.3)</td>
+                <td class="py-2 px-3 text-center font-bold text-ink-900 dark:text-sky-300">●</td>
+                <td class="py-2 px-3 text-center text-slate-300">—</td>
+                <td class="py-2 px-3 text-center text-slate-300">—</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Healthy balanced diet; advise insufficient evidence to support specific dietary elimination for acne.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Mental Health &amp; Distress (1.5.4)</td>
+                <td class="py-2 px-3 text-center font-bold text-ink-900 dark:text-sky-300">●</td>
+                <td class="py-2 px-3 text-center font-bold text-ink-900 dark:text-sky-300">●</td>
+                <td class="py-2 px-3 text-center font-bold text-ink-900 dark:text-sky-300">●</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Evaluate distress at any severity; screen depression, anxiety, BDD &amp; suicidal ideation/self-harm.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">1st-Line &amp; Oral Abx Review</td>
+                <td class="py-2 px-3 text-center text-slate-500 text-[10px]">Set expect.</td>
+                <td class="py-2 px-3 text-center font-bold text-ink-900 dark:text-sky-300">●</td>
+                <td class="py-2 px-3 text-center font-bold text-amber-700 dark:text-amber-400">Cap</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Effects take 6–8 wks. Stop oral abx at 12w if clear; max 6 mo oral abx (review q3m if exceptional extension).</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Maintenance / Co-Cyprindiol</td>
+                <td class="py-2 px-3 text-center text-slate-300">—</td>
+                <td class="py-2 px-3 text-center text-slate-500 text-[10px]">Maint rev.</td>
+                <td class="py-2 px-3 text-center font-bold text-ink-900 dark:text-sky-300">Co-cyp</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Review maintenance at 12 wks; review co-cyprindiol (PMOS) at 6 mo for efficacy &amp; VTE/meningioma safety.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Collapsible Practical Pearls -->
+        <div class="divide-y divide-slate-200 dark:divide-slate-800 border-t border-slate-200 dark:border-slate-800 text-xs">
+          <details class="group px-4 sm:px-5 py-2.5">
+            <summary class="flex items-center justify-between cursor-pointer font-semibold text-slate-800 dark:text-slate-200">
+              <span>Reducing Topical Irritation &amp; Bleaching (1.5.7)</span>
+              <svg class="summary-chevron w-3.5 h-3.5 text-slate-400 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <p class="pt-2 pb-1 text-slate-600 dark:text-slate-300 leading-relaxed">
+              For benzoyl peroxide or topical retinoids (adapalene, tretinoin), start with <strong>alternate-day application</strong> or <strong>short-contact therapy</strong> (apply thin layer, wash off after 1 hour), then progress to standard once-nightly leave-on use as tolerated. Pair with a non-comedogenic water-based moisturiser and broad-spectrum SPF. Warn patients that BPO bleaches hair, towels, and pillowcases.
+            </p>
+          </details>
+          <details class="group px-4 sm:px-5 py-2.5">
+            <summary class="flex items-center justify-between cursor-pointer font-semibold text-slate-800 dark:text-slate-200">
+              <span>PMOS (formerly PCOS) &amp; Hormonal Contraception Guidance (1.5.29–1.5.32)</span>
+              <svg class="summary-chevron w-3.5 h-3.5 text-slate-400 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <p class="pt-2 pb-1 text-slate-600 dark:text-slate-300 leading-relaxed">
+              <strong>General contraception (1.5.11):</strong> If a patient receiving acne treatment wants hormonal contraception, consider a <strong>combined oral contraceptive pill (COCP)</strong> in preference to a progestogen-only pill (unless CI). <strong>PMOS (polyendocrine metabolic ovarian syndrome):</strong> Treat 1st-line with standard Table 1 regimens without delay. If 1st-line fails, consider adding <strong>co-cyprindiol</strong> (review at 6 mo) or an alternative COCP to standard therapy; refer to a reproductive endocrinologist if prominent hyperandrogenism/hirsutism causes significant distress.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 8: TABLE 2 — REFERRAL TRIAGE MATRIX (SECTION 1.4)           -->
+      <!-- =================================================================== -->
+      <section id="referrals" class="scroll-mt-16 pb-10">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+          <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-red-700 text-white rounded-xs shrink-0">Tbl 2</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Specialist &amp; Urgent Referral Triage Matrix <span class="font-normal text-slate-500 text-xs">(Section 1.4)</span></h2>
+            </div>
+          </div>
+
+          <div class="divide-y divide-slate-200 dark:divide-slate-800 text-xs">
+            <!-- Priority 1: Same-Day Urgent -->
+            <div class="flex flex-col md:flex-row">
+              <div class="md:w-44 shrink-0 px-4 py-2.5 md:py-3 bg-red-50 dark:bg-red-950/50 border-b md:border-b-0 md:border-r border-red-200 dark:border-red-900 flex md:block items-baseline justify-between gap-2">
+                <div class="font-mono text-[10px] font-bold uppercase text-red-700 dark:text-red-400">Urgent (≤ 24h)</div>
+                <div class="font-bold text-red-950 dark:text-red-200 md:mt-0.5">On-Call Dermatology</div>
+              </div>
+              <div class="flex-1 px-4 py-3 text-slate-700 dark:text-slate-200">
+                <strong>Acne fulminans (1.4.1):</strong> Same-day urgent referral to on-call hospital dermatology team for assessment within 24 hours (abrupt ulcerating/haemorrhagic nodules ± fever, arthralgia, leukocytosis).
+              </div>
+            </div>
+
+            <!-- Priority 1B: Mental Health -->
+            <div class="flex flex-col md:flex-row">
+              <div class="md:w-44 shrink-0 px-4 py-2.5 md:py-3 bg-rose-50 dark:bg-rose-950/40 border-b md:border-b-0 md:border-r border-rose-200 dark:border-rose-900 flex md:block items-baseline justify-between gap-2">
+                <div class="font-mono text-[10px] font-bold uppercase text-rose-700 dark:text-rose-400">Mental Health</div>
+                <div class="font-bold text-rose-950 dark:text-rose-200 md:mt-0.5">Psychiatry / Crisis</div>
+              </div>
+              <div class="flex-1 px-4 py-3 text-slate-700 dark:text-slate-200">
+                <strong>Significant psychological distress (1.4.5):</strong> Refer to mental health services if current/past <strong>suicidal ideation or self-harm</strong>, severe depressive/anxiety disorder, or suspected <strong>body dysmorphic disorder (BDD)</strong>.
+              </div>
+            </div>
+
+            <!-- Priority 2: Consultant Derm / GPwER -->
+            <div class="flex flex-col md:flex-row">
+              <div class="md:w-44 shrink-0 px-4 py-2.5 md:py-3 bg-amber-50 dark:bg-amber-950/40 border-b md:border-b-0 md:border-r border-amber-200 dark:border-amber-900 flex md:block items-baseline justify-between gap-2">
+                <div class="font-mono text-[10px] font-bold uppercase text-amber-700 dark:text-amber-400">Specialist Derm</div>
+                <div class="font-bold text-amber-950 dark:text-amber-200 md:mt-0.5">Derm Team / GPwER</div>
+              </div>
+              <div class="flex-1 px-4 py-3 text-slate-700 dark:text-slate-200">
+                <ul class="grid sm:grid-cols-2 gap-x-6 gap-y-1.5">
+                  <li>• <strong>Mandatory (1.4.2):</strong> Diagnostic uncertainty, <strong>acne conglobata</strong>, or <strong>nodulo-cystic acne</strong></li>
+                  <li>• <strong>Treatment failure (1.4.3):</strong> Mild–mod unresponsive to <strong>2 completed 12w courses</strong>, or mod–sev unresponsive to an <strong>oral antibiotic</strong> course</li>
+                  <li>• <strong>Complications:</strong> Acne leading to <strong>scarring</strong> or <strong>persistent pigmentary changes</strong></li>
+                  <li>• <strong>Distress (1.4.4):</strong> Any severity causing persistent psychological distress despite primary care Rx</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Priority 3: Condition-Specific / Endocrine -->
+            <div class="flex flex-col md:flex-row">
+              <div class="md:w-44 shrink-0 px-4 py-2.5 md:py-3 bg-slate-50 dark:bg-slate-800/60 border-b md:border-b-0 md:border-r border-slate-200 dark:border-slate-700 flex md:block items-baseline justify-between gap-2">
+                <div class="font-mono text-[10px] font-bold uppercase text-slate-500">Underlying Cause</div>
+                <div class="font-bold text-slate-900 dark:text-white md:mt-0.5">Endocrine / Med Review</div>
+              </div>
+              <div class="flex-1 px-4 py-3 text-slate-700 dark:text-slate-200">
+                <strong>Condition-specific referral (1.4.6):</strong> Consider reproductive endocrinology or targeted management if an underlying medical disorder (e.g., severe <strong>PMOS</strong>, CAH, Cushing's) or medication (including self-administered <strong>anabolic steroids</strong>, lithium, systemic steroids) is driving acne.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="mt-5 text-[10.5px] text-slate-500 dark:text-slate-400 flex flex-col sm:flex-row justify-between gap-1 px-1">
+          <span>Source: <em>NICE Guideline NG198 — Acne vulgaris: management</em> (Published 25 June 2021; last updated 3 August 2026), NICE / BAD / RCOG.</span>
+          <span>For licensed clinicians — apply independent judgment &amp; local formulary.</span>
+        </footer>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    // =========================================================================
+    // DATA-DRIVEN CLINICAL MATRIX (NG198 TABLE 1 — ZERO EXTERNAL DEPS)
+    // =========================================================================
+
+    const regimenData = [
+      {
+        name: 'Adapalene + Benzoyl Peroxide',
+        dose: '0.1% or 0.3% / 2.5% gel · OD nocte',
+        tag: 'Table 1 · Any',
+        mild: 'pref', modsev: 'pref', preg: 'contra', u12: 'opt',
+        adv: 'Topical only; contains NO antibiotic (zero AMR risk). Also 1st-line maintenance.',
+        caut: 'Not for pregnancy; caution breastfeeding. Skin irritation, photosensitivity, fabric bleaching.'
+      },
+      {
+        name: 'Tretinoin + Clindamycin',
+        dose: '0.025% / 1% gel · OD nocte',
+        tag: 'Table 1 · Any',
+        mild: 'pref', modsev: 'pref', preg: 'contra', u12: 'contra',
+        adv: 'Topical fixed combo without BPO (no fabric bleaching).',
+        caut: 'Not for pregnancy; caution breastfeeding. Contains topical antibiotic; irritation & photosensitivity.'
+      },
+      {
+        name: 'Benzoyl Peroxide + Clindamycin',
+        dose: '3% or 5% / 1% gel · OD nocte',
+        tag: 'Table 1 · Mild–Mod',
+        mild: 'pref', modsev: 'contra', preg: 'opt', u12: 'contra',
+        adv: 'Retinoid-free option; usable with caution in pregnancy/breastfeeding.',
+        caut: 'Mild–mod only. Contains topical antibiotic; irritation, photosensitivity, fabric bleaching.'
+      },
+      {
+        name: 'Adapalene + BPO + Oral Tetracycline',
+        dose: 'Gel OD nocte + Lymecycline 408mg OR Doxycycline 100mg OD',
+        tag: 'Table 1 · Mod–Sev',
+        mild: 'contra', modsev: 'pref', preg: 'contra', u12: 'contra',
+        adv: 'Oral component treats hard-to-reach trunk/back; meets MHRA prerequisite for isotretinoin.',
+        caut: 'No pregnancy, breastfeeding, or <12y. Systemic ADRs, AMR, photosensitivity (doxy), max 6 mo.'
+      },
+      {
+        name: 'Azelaic Acid + Oral Tetracycline',
+        dose: '15% gel / 20% cream BD + Lymecycline 408mg OR Doxycycline 100mg OD',
+        tag: 'Table 1 · Mod–Sev',
+        mild: 'contra', modsev: 'pref', preg: 'contra', u12: 'contra',
+        adv: 'No retinoid or BPO bleaching; good for hyperpigmentation-prone skin; meets isotretinoin prereq.',
+        caut: 'Oral tetracycline CI in pregnancy, breastfeeding & <12y. Mild topical stinging/irritation.'
+      },
+      {
+        name: 'Benzoyl Peroxide Monotherapy',
+        dose: '5% gel/wash · OD–BD (Alternative)',
+        tag: 'Alt · Non-Abx',
+        mild: 'opt', modsev: 'opt', preg: 'pref', u12: 'pref',
+        adv: 'Option if Table 1 contraindicated or patient declines retinoids & antibiotics. OTC available.',
+        caut: 'Skin dryness/irritation (use short-contact start); bleaches hair, towels & bedding.'
+      },
+      {
+        name: 'Alt Oral Abx (+ Non-Abx Topical)',
+        dose: 'Erythromycin 500mg BD (250mg <12y) OR Trimethoprim 200–300mg BD',
+        tag: 'Alt · Mod–Sev',
+        mild: 'contra', modsev: 'opt', preg: 'opt', u12: 'opt',
+        adv: 'Replaces lymecycline/doxycycline when tetracyclines are contraindicated or not tolerated.',
+        caut: 'Always pair with non-abx topical. Avoid trimethoprim in 1st trimester; erythromycin GI/QT risk.'
+      }
+    ];
+
+    function renderRegimenMatrix() {
+      const tbody = document.getElementById('regimen-matrix-body');
+      const mobile = document.getElementById('regimen-matrix-mobile');
+      if (!tbody || !mobile) return;
+
+      const iconLg = {
+        pref:   '<span class="inline-block w-3 h-3 rounded-full bg-emerald-600" title="Recommended"></span>',
+        opt:    '<span class="inline-block w-3 h-3 rounded-full border-2 border-amber-500" title="Alternative / Use with Caution"></span>',
+        contra: '<span class="font-bold text-red-700 dark:text-red-400 text-xs" title="Not Recommended / Contraindicated">✕</span>'
+      };
+      const iconSm = {
+        pref:   '<span class="inline-block w-2 h-2 rounded-full bg-emerald-600"></span>',
+        opt:    '<span class="inline-block w-2 h-2 rounded-full border border-amber-500"></span>',
+        contra: '<span class="font-bold text-red-700 dark:text-red-400 leading-none">✕</span>'
+      };
+
+      tbody.innerHTML = regimenData.map(r => `
+        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+          <td class="py-2.5 px-4">
+            <div class="font-semibold text-slate-900 dark:text-white leading-tight">${r.name}</div>
+            <div class="text-[10px] font-mono text-slate-500 mt-0.5">${r.dose}</div>
+          </td>
+          <td class="py-2.5 px-2 text-center">${iconLg[r.mild]}</td>
+          <td class="py-2.5 px-2 text-center">${iconLg[r.modsev]}</td>
+          <td class="py-2.5 px-2 text-center">${iconLg[r.preg]}</td>
+          <td class="py-2.5 px-2 text-center">${iconLg[r.u12]}</td>
+          <td class="py-2.5 px-3 text-[11px] text-slate-600 dark:text-slate-300 leading-snug">${r.adv}</td>
+          <td class="py-2.5 px-3 text-[11px] text-red-900/90 dark:text-red-300/90 leading-snug">${r.caut}</td>
+        </tr>
+      `).join('');
+
+      mobile.innerHTML = regimenData.map(r => {
+        const isTable1 = r.tag.startsWith('Table 1');
+        const badge = isTable1
+          ? `<span class="px-1.5 py-0.5 rounded-xs bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-900 font-mono text-[9.5px] font-bold text-emerald-700 dark:text-emerald-300 shrink-0">${r.tag}</span>`
+          : `<span class="px-1.5 py-0.5 rounded-xs bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono text-[9.5px] font-semibold text-slate-600 dark:text-slate-300 shrink-0">${r.tag}</span>`;
+        return `
+          <div class="px-4 py-3 space-y-2 text-xs num">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="font-semibold text-slate-900 dark:text-white leading-tight">${r.name}</div>
+                <div class="text-[10px] font-mono text-slate-500 mt-0.5">${r.dose}</div>
+              </div>
+              ${badge}
+            </div>
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[10px] text-slate-700 dark:text-slate-300 bg-slate-50 dark:bg-slate-800/60 px-2.5 py-1.5 rounded-xs border border-slate-200 dark:border-slate-700">
+              <span class="inline-flex items-center gap-1">${iconSm[r.mild]} Mild–Mod</span>
+              <span class="inline-flex items-center gap-1">${iconSm[r.modsev]} Mod–Sev</span>
+              <span class="inline-flex items-center gap-1">${iconSm[r.preg]} Preg</span>
+              <span class="inline-flex items-center gap-1">${iconSm[r.u12]} &lt;12y</span>
+            </div>
+            <div class="space-y-1 text-[10.5px] leading-snug">
+              <div class="text-slate-600 dark:text-slate-300"><strong class="text-slate-800 dark:text-slate-200">Pro:</strong> ${r.adv}</div>
+              <div class="text-red-800 dark:text-red-300"><strong>Caution:</strong> ${r.caut}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // PATHWAY HIGHLIGHTING, QUICK SEARCH, MODAL, THEME, MOBILE NAV & SCROLLSPY
+    // =========================================================================
+    const searchIndex = [
+      { title: 'Core NG198 Rules & 2026 Updates', tag: 'Overview', anchor: '#overview', kw: '12 weeks 6 months oral antibiotic fulminans triamcinolone pmos 2026' },
+      { title: 'Fig 1: Severity Continuum & 24-Wk Timeline', tag: 'Terms', anchor: '#severity-spectrum', kw: '35 inflammatory 3 nodules mild moderate severe comedones conglobata fulminans 6 8 weeks' },
+      { title: 'Fig 2: Acne Management Flowchart', tag: '1.5', anchor: '#algorithm', kw: 'adapalene bpo tretinoin clindamycin azelaic acid lymecycline doxycycline pdt isotretinoin' },
+      { title: 'Fig 3: First-Line Regimens & Doses (Table 1)', tag: 'Table 1', anchor: '#firstline-matrix', kw: '0.1 0.3 2.5 0.025 15 20 408 100 erythromycin trimethoprim monotherapy' },
+      { title: 'Fig 4A & 4B: Abx Rules & Pregnancy/Age Safety', tag: '1.5.8–10', anchor: '#stewardship-safety', kw: 'stewardship monotherapy resistance pregnancy breastfeeding child 12 tetracycline retinoid' },
+      { title: 'Fig 5A & 5B: Isotretinoin (MHRA) & Relapse/Scars', tag: '1.5–1.8', anchor: '#isotretinoin-relapse', kw: 'isotretinoin 0.5 1 120 150 ppp mental health sexual prednisolone maintenance relapse scarring co2 laser glycolic' },
+      { title: 'Table 1: Skincare, Diet, Irritation & PMOS', tag: '1.1–1.5', anchor: '#skincare-monitoring', kw: 'syndet cleanser non-comedogenic short-contact irritation diet pmos pcos cocp co-cyprindiol' },
+      { title: 'Table 2: Urgent & Specialist Referral Matrix', tag: '1.4', anchor: '#referrals', kw: 'referral fulminans 24h bdd suicide mental health gpwer scarring pigment steroids' }
+    ];
+
+    function highlightPath(path) {
+      document.querySelectorAll('.path-tab').forEach(btn => {
+        const active = btn.dataset.path === path;
+        btn.classList.toggle('bg-ink-900', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('border-ink-900', active);
+        btn.classList.toggle('font-medium', active);
+        btn.classList.toggle('border-slate-300', !active);
+        btn.classList.toggle('dark:border-slate-700', !active);
+        btn.classList.toggle('text-slate-600', !active);
+        btn.classList.toggle('dark:text-slate-300', !active);
+        btn.classList.toggle('hover:bg-slate-100', !active);
+        btn.classList.toggle('dark:hover:bg-slate-800', !active);
+      });
+
+      document.querySelectorAll('.algo-branch').forEach(card => {
+        const match = path === 'all' || card.id === `branch-${path}`;
+        card.classList.toggle('opacity-25', !match);
+        card.classList.toggle('ring-2', path !== 'all' && match);
+        card.classList.toggle('ring-ink-900', path !== 'all' && match);
+        card.classList.toggle('dark:ring-sky-400', path !== 'all' && match);
+      });
+    }
+
+    function bindSearchInput(inputId, boxId, isMobile) {
+      const input = document.getElementById(inputId);
+      const box = document.getElementById(boxId);
+      if (!input || !box) return;
+
+      input.addEventListener('input', () => {
+        const q = input.value.trim().toLowerCase();
+        if (!q) { box.classList.add('hidden'); return; }
+        const matches = searchIndex.filter(i =>
+          i.title.toLowerCase().includes(q) || i.tag.toLowerCase().includes(q) || i.kw.includes(q)
+        );
+        box.innerHTML = matches.length
+          ? matches.map(m => `
+              <a href="${m.anchor}" onclick="clearAllSearches()" class="flex items-center justify-between px-3 py-2.5 sm:py-2 text-xs hover:bg-slate-50 dark:hover:bg-slate-800 border-b border-slate-100 dark:border-slate-800 last:border-0">
+                <span class="font-medium text-slate-800 dark:text-slate-100">${m.title}</span>
+                <span class="font-mono text-[10px] text-slate-500 ml-2 shrink-0">${m.tag}</span>
+              </a>`).join('')
+          : `<div class="p-3 text-xs text-slate-500">No matches for "${q}"</div>`;
+        box.classList.remove('hidden');
+      });
+
+      document.addEventListener('click', e => {
+        if (!input.contains(e.target) && !box.contains(e.target) && !(isMobile && e.target.closest('[aria-label="Toggle search"]'))) {
+          box.classList.add('hidden');
+        }
+      });
+    }
+
+    function clearAllSearches() {
+      ['search-results', 'search-results-mobile'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
+      });
+      ['quick-search', 'quick-search-mobile'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      const mobileBar = document.getElementById('mobile-search-bar');
+      if (mobileBar) mobileBar.classList.add('hidden');
+    }
+
+    function toggleMobileSearch() {
+      const bar = document.getElementById('mobile-search-bar');
+      const input = document.getElementById('quick-search-mobile');
+      if (bar.classList.contains('hidden')) {
+        bar.classList.remove('hidden');
+        setTimeout(() => input.focus(), 50);
+      } else {
+        bar.classList.add('hidden');
+        document.getElementById('search-results-mobile').classList.add('hidden');
+      }
+    }
+
+    function initQuickSearch() {
+      bindSearchInput('quick-search', 'search-results', false);
+      bindSearchInput('quick-search-mobile', 'search-results-mobile', true);
+
+      document.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement.tagName !== 'INPUT') {
+          e.preventDefault();
+          if (window.innerWidth < 768) {
+            toggleMobileSearch();
+          } else {
+            document.getElementById('quick-search').focus();
+          }
+        }
+        if (e.key === 'Escape') {
+          clearAllSearches();
+          closeEvidenceModal();
+        }
+      });
+    }
+
+    function openEvidenceModal() {
+      const m = document.getElementById('evidence-modal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeEvidenceModal() {
+      const m = document.getElementById('evidence-modal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('nice-ng198-theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light'); } catch (e) {}
+    }
+    function initTheme() {
+      try {
+        const s = localStorage.getItem('nice-ng198-theme');
+        if (s === 'dark') document.documentElement.classList.add('dark');
+      } catch (e) {}
+    }
+
+    function toggleMobileNav() {
+      const n = document.getElementById('sidebar-nav');
+      const b = document.getElementById('mobile-backdrop');
+      if (n.classList.contains('-translate-x-full')) {
+        n.classList.remove('-translate-x-full'); b.classList.remove('hidden');
+      } else { closeMobileNav(); }
+    }
+    function closeMobileNav() {
+      document.getElementById('sidebar-nav').classList.add('-translate-x-full');
+      document.getElementById('mobile-backdrop').classList.add('hidden');
+    }
+
+    function initScrollSpy() {
+      const sections = document.querySelectorAll('main section[id]');
+      const links = document.querySelectorAll('.toc-link');
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            const id = e.target.getAttribute('id');
+            links.forEach(l => {
+              const active = l.getAttribute('href') === `#${id}`;
+              l.classList.toggle('border-ink-900', active);
+              l.classList.toggle('dark:border-sky-400', active);
+              l.classList.toggle('text-ink-900', active);
+              l.classList.toggle('dark:text-white', active);
+              l.classList.toggle('font-semibold', active);
+              l.classList.toggle('border-transparent', !active);
+            });
+          }
+        });
+      }, { rootMargin: '-15% 0px -70% 0px' });
+      sections.forEach(s => obs.observe(s));
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      renderRegimenMatrix();
+      initQuickSearch();
+      initScrollSpy();
+    });
+  </script>
+</body>
+</html>

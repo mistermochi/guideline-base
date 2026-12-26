@@ -1,0 +1,168 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-ink-900: #0f2942;
+  --color-ink-800: #163a5c;
+  --color-ink-700: #1e4e79;
+  --color-ink-50: #f0f4f8;
+}
+
+/* Tabular numerals for clinical precision */
+body {
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Minimal hairline scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.45);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.7);
+}
+
+/* Subtle hatch pattern for caution / transitional clinical chart bands */
+.bg-hatch-amber {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(217, 119, 6, 0.16),
+    rgba(217, 119, 6, 0.16) 4px,
+    rgba(245, 158, 11, 0.05) 4px,
+    rgba(245, 158, 11, 0.05) 8px
+  );
+}
+.dark .bg-hatch-amber {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(245, 158, 11, 0.24),
+    rgba(245, 158, 11, 0.24) 4px,
+    rgba(245, 158, 11, 0.08) 4px,
+    rgba(245, 158, 11, 0.08) 8px
+  );
+}
+
+/* Hatch pattern for severe / avoid / hold chart bands */
+.bg-hatch-red {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(185, 28, 28, 0.14),
+    rgba(185, 28, 28, 0.14) 4px,
+    rgba(239, 68, 68, 0.04) 4px,
+    rgba(239, 68, 68, 0.04) 8px
+  );
+}
+.dark .bg-hatch-red {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(248, 113, 113, 0.22),
+    rgba(248, 113, 113, 0.22) 4px,
+    rgba(239, 68, 68, 0.06) 4px,
+    rgba(239, 68, 68, 0.06) 8px
+  );
+}
+
+/* Crisp clinical range slider for interactive tools */
+input[type="range"].clinical-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 5px;
+  border-radius: 2px;
+  outline: none;
+}
+input[type="range"].clinical-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 2px;
+  background: #0f2942;
+  border: 1.5px solid #ffffff;
+  box-shadow: 0 1px 2px rgba(15, 41, 66, 0.35);
+  cursor: pointer;
+}
+.dark input[type="range"].clinical-range::-webkit-slider-thumb {
+  background: #38bdf8;
+  border-color: #0f172a;
+}
+input[type="range"].clinical-range::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 2px;
+  background: #0f2942;
+  border: 1.5px solid #ffffff;
+  box-shadow: 0 1px 2px rgba(15, 41, 66, 0.35);
+  cursor: pointer;
+}
+.dark input[type="range"].clinical-range::-moz-range-thumb {
+  background: #38bdf8;
+  border-color: #0f172a;
+}
+
+/* Clean details accordion chevron */
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+details[open] .summary-chevron {
+  transform: rotate(90deg);
+}
+
+/* Publication-grade print styling (A4 clinic reference sheet) */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff !important;
+    color: #0f172a !important;
+    font-size: 10px !important;
+  }
+  main {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  section {
+    margin-bottom: 14px !important;
+  }
+  article,
+  tr,
+  .print-keep {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  thead {
+    display: table-header-group;
+  }
+  h2,
+  h3,
+  h4 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  details {
+    display: block !important;
+  }
+  details > div {
+    display: block !important;
+  }
+  .border {
+    border-color: #cbd5e1 !important;
+  }
+}

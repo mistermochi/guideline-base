@@ -1,0 +1,1668 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Investigations of Premenopausal Women with Abnormal Uterine Bleeding (AUB) — HKCOG Clinical Reference</title>
+  <!-- Crisp editorial clinical typography: Inter + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            ink: {
+              900: '#0f2942',
+              800: '#163a5c',
+              700: '#1e4e79',
+              50:  '#f0f4f8',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Tabular numerals for clinical precision */
+    body { font-feature-settings: "cv02", "cv03", "cv04", "cv11"; }
+    .num { font-variant-numeric: tabular-nums; }
+
+    /* Minimal hairline scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.45); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.7); }
+
+    /* Subtle hatch pattern for transitional / risk-gated clinical bands */
+    .bg-hatch-amber {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(217, 119, 6, 0.16),
+        rgba(217, 119, 6, 0.16) 4px,
+        rgba(245, 158, 11, 0.05) 4px,
+        rgba(245, 158, 11, 0.05) 8px
+      );
+    }
+    .dark .bg-hatch-amber {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(245, 158, 11, 0.24),
+        rgba(245, 158, 11, 0.24) 4px,
+        rgba(245, 158, 11, 0.08) 4px,
+        rgba(245, 158, 11, 0.08) 8px
+      );
+    }
+
+    /* Crisp clinical range slider for interactive tools */
+    input[type="range"].clinical-range {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 5px;
+      border-radius: 2px;
+      outline: none;
+    }
+    input[type="range"].clinical-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 2px;
+      background: #0f2942;
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 1px 2px rgba(15, 41, 66, 0.35);
+      cursor: pointer;
+    }
+    .dark input[type="range"].clinical-range::-webkit-slider-thumb {
+      background: #38bdf8;
+      border-color: #0f172a;
+    }
+    input[type="range"].clinical-range::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 2px;
+      background: #0f2942;
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 1px 2px rgba(15, 41, 66, 0.35);
+      cursor: pointer;
+    }
+
+    /* Clean details accordion chevron */
+    details > summary { list-style: none; }
+    details > summary::-webkit-details-marker { display: none; }
+    details[open] .summary-chevron { transform: rotate(90deg); }
+
+    /* Publication-grade print styling (A4 clinic reference sheet) */
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; color: #0f172a !important; font-size: 10px !important; }
+      main { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
+      section { break-inside: avoid; page-break-inside: avoid; margin-bottom: 14px !important; }
+      details { display: block !important; }
+      .border { border-color: #cbd5e1 !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-[#0b1120] dark:text-slate-100 font-sans antialiased">
+
+  <!-- HKCOG GUIDELINE NO. 5 EVIDENCE & LOCAL DATA KEY MODAL -->
+  <div id="evidence-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/50 p-4" role="dialog" aria-modal="true" aria-labelledby="ev-title">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-md border border-slate-300 dark:border-slate-700 shadow-lg overflow-hidden">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/70">
+        <h3 id="ev-title" class="text-sm font-semibold text-slate-900 dark:text-white">HKCOG Guideline No. 5 — Scope, Citations &amp; Local Audit Key</h3>
+        <button type="button" onclick="closeEvidenceModal()" class="p-1 rounded text-slate-500 hover:text-slate-900 dark:hover:text-white" aria-label="Close">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-4 divide-y divide-slate-100 dark:divide-slate-800 text-xs">
+        <div class="pb-3 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[11px] font-semibold bg-emerald-50 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800 rounded shrink-0">HKCOG No. 5</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>Revised July 2020 (replaces May 2001):</strong> Published by The Hong Kong College of Obstetricians and Gynaecologists &amp; <em>Hong Kong Med J</em> 2020;26(6):520–525. Targets <strong>premenopausal women</strong> with AUB (postmenopausal bleeding excluded).</p>
+        </div>
+        <div class="py-3 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[11px] font-semibold bg-amber-50 dark:bg-amber-950 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-800 rounded shrink-0">HKCR 2017</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>Hong Kong Cancer Registry:</strong> Only <strong>47 / 1,076 (4.4%)</strong> corpus cancers occurred at age &lt;40, but incidence doubled in 30s (2007→2017: 2→4 at 30y; 6→9 at 35y), rising to <strong>18/100k at 40y</strong> and peaking at <strong>66/100k at 50–54y</strong>.</p>
+        </div>
+        <div class="py-3 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[11px] font-semibold bg-sky-50 dark:bg-sky-950 text-sky-800 dark:text-sky-300 border border-sky-300 dark:border-sky-800 rounded shrink-0">HK Audit '14</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>HKCOG Territory-Wide Audit:</strong> 4,080 admissions for menorrhagia, 3,806 for DUB; <strong>6,455</strong> diagnostic hysteroscopies &amp; <strong>3,075</strong> operative hysteroscopies (<strong>80% polypectomy</strong> [2,468], <strong>12% myomectomy</strong> [380]).</p>
+        </div>
+        <div class="pt-3 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-600 rounded shrink-0">FIGO / NICE</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>Harmonised Definitions:</strong> Adopts FIGO System 1 chronic (&gt;6m) vs acute nongestational AUB symptom parameters and NICE NG88 QoL definition of Heavy Menstrual Bleeding (HMB).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ULTRA-CLEAN STICKY HEADER (DYNAMED EDITORIAL BAR) -->
+  <header class="no-print sticky top-0 z-40 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-[1440px] mx-auto px-4 h-12 flex items-center justify-between gap-4">
+      <!-- Left: Mobile Drawer Button + Clinical Title -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <button type="button" onclick="toggleMobileNav()" class="lg:hidden p-1.5 -ml-1.5 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Contents">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="inline-block w-2 h-5 bg-ink-900 dark:bg-sky-400 rounded-xs shrink-0"></span>
+          <span class="font-semibold text-sm text-ink-900 dark:text-white tracking-tight truncate">HKCOG Clinical Reference</span>
+          <span class="hidden sm:inline text-slate-300 dark:text-slate-700">|</span>
+          <span class="hidden sm:inline text-xs text-slate-500 dark:text-slate-400 truncate">Premenopausal AUB — Guideline No. 5 (Jul 2020)</span>
+        </div>
+      </div>
+
+      <!-- Center: Minimal Jump Search -->
+      <div class="flex-1 max-w-sm hidden md:block relative">
+        <div class="relative">
+          <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <input id="quick-search" type="text" placeholder="Jump to Age 40, Pipelle, OPH, SIS, TRS, MRI, FIGO, D&amp;C... (/)" class="w-full pl-8 pr-8 py-1 text-xs rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-ink-700 focus:bg-white dark:focus:bg-slate-900 transition" />
+        </div>
+        <div id="search-results" class="hidden absolute left-0 right-0 mt-1 bg-white dark:bg-slate-900 rounded border border-slate-300 dark:border-slate-700 shadow-lg max-h-72 overflow-y-auto z-50"></div>
+      </div>
+
+      <!-- Right: Concise Utility Actions -->
+      <div class="flex items-center gap-1 shrink-0">
+        <button type="button" onclick="toggleMobileSearch()" class="md:hidden p-1.5 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="Search" aria-label="Toggle search">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </button>
+        <button type="button" onclick="openEvidenceModal()" class="px-2 py-1 sm:px-2.5 text-[11px] sm:text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded transition"><span class="hidden sm:inline">HKCOG </span>Key</button>
+        <button type="button" onclick="window.print()" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded transition" title="Print A4 Sheet">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+          Print
+        </button>
+        <button type="button" onclick="toggleTheme()" class="p-1.5 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="Toggle theme" aria-label="Toggle dark mode">
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          <svg class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Mobile Jump Search Bar -->
+    <div id="mobile-search-bar" class="hidden md:hidden px-3 py-2 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 relative">
+      <div class="relative">
+        <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        <input id="quick-search-mobile" type="text" placeholder="Jump to Age 40, Pipelle, OPH, SIS, TRS, MRI, FIGO..." class="w-full pl-8 pr-8 py-1.5 text-xs rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-ink-700" />
+        <button type="button" onclick="toggleMobileSearch()" class="p-1 absolute right-1.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 dark:hover:text-white" aria-label="Close search">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="search-results-mobile" class="hidden absolute left-3 right-3 mt-1 bg-white dark:bg-slate-900 rounded border border-slate-300 dark:border-slate-700 shadow-lg max-h-64 overflow-y-auto z-50"></div>
+    </div>
+  </header>
+
+  <!-- Mobile Backdrop -->
+  <div id="mobile-backdrop" onclick="toggleMobileNav()" class="no-print fixed inset-0 bg-slate-950/40 z-40 hidden lg:hidden"></div>
+
+  <!-- MAIN EDITORIAL LAYOUT -->
+  <div class="max-w-[1440px] mx-auto flex items-start">
+
+    <!-- LEFT STICKY CONTENTS RAIL (DYNAMED STYLE) -->
+    <aside id="sidebar-nav" class="no-print fixed lg:sticky top-0 lg:top-12 left-0 z-50 lg:z-30 h-screen lg:h-[calc(100vh-3rem)] w-60 shrink-0 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 transform -translate-x-full lg:translate-x-0 transition-transform duration-150 flex flex-col">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-slate-800 lg:hidden">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Contents</span>
+        <button type="button" onclick="closeMobileNav()" class="p-1 text-slate-500 hover:text-slate-900 dark:hover:text-white">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <nav class="flex-1 overflow-y-auto py-4 px-2 space-y-0.5 text-[12.5px]" aria-label="Contents">
+        <div class="px-3 pb-2 text-[10px] font-semibold uppercase tracking-widest text-slate-400">On This Page</div>
+        <a href="#overview" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Core Rules &amp; HK Data</a>
+        <a href="#figo-incidence" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">FIGO Criteria &amp; Age Gate</a>
+        <a href="#calculators" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Interactive Workup Tools</a>
+        <a href="#algorithm" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Evaluation Flowchart</a>
+        <a href="#modalities" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Endometrial Modalities</a>
+        <a href="#special-groups" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Special Groups &amp; Risk List</a>
+        <a href="#acute-aub" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Acute vs Chronic Triage</a>
+        <a href="#recommendations" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Summary Recs (4.1–4.4)</a>
+        <a href="#referrals" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Escalation &amp; Clinic Triage</a>
+
+        <!-- Compact Suite Index -->
+        <div class="mt-6 pt-4 mx-3 border-t border-slate-200 dark:border-slate-800">
+          <div class="text-[10px] font-semibold uppercase tracking-widest text-slate-400 mb-2">HKCOG No. 5 Sections</div>
+          <div class="grid grid-cols-2 gap-y-1 text-[10.5px] font-mono text-slate-500 dark:text-slate-400">
+            <span>§1 HK Audit</span><span>§2 FIGO Dx</span>
+            <span>§3.1 TVS/SIS</span><span>§3.2 MRI</span>
+            <span>§3.3 Pipelle</span><span>§3.4 OPH</span>
+            <span>§3.5 D&amp;C</span><span>§4 Recs / App</span>
+          </div>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- MAIN CLINICAL DOCUMENT COLUMN -->
+    <main class="flex-1 min-w-0 max-w-5xl px-3 sm:px-7 lg:px-10 py-4 sm:py-6 space-y-5 sm:space-y-8">
+
+      <!-- =================================================================== -->
+      <!-- SECTION 1: TOPIC HEADER + CORE PARAMETERS STRIP                     -->
+      <!-- =================================================================== -->
+      <section id="overview" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <!-- Editorial Header -->
+        <div class="px-4 sm:px-5 py-3.5 sm:py-4 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <div class="text-[10.5px] sm:text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">The Hong Kong College of Obstetricians and Gynaecologists (HKCOG) · Guideline No. 5 (Revised July 2020) · HKMJ 2020;26(6):520–525</div>
+            <h1 class="text-lg sm:text-2xl font-bold text-ink-900 dark:text-white tracking-tight mt-0.5 leading-snug">Investigations of Premenopausal Women with Abnormal Uterine Bleeding (AUB) — Clinical Reference Guide</h1>
+          </div>
+          <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400 shrink-0">Premenopausal · Non-Gestational</span>
+        </div>
+
+        <!-- Mobile-First Core Numbers Grid -->
+        <div class="md:hidden print:hidden grid grid-cols-2 text-xs num border-b border-slate-200 dark:border-slate-800 bg-slate-200/70 dark:bg-slate-800 gap-px">
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Biopsy Age Gate</div>
+            <div class="font-mono font-bold text-sm text-ink-900 dark:text-sky-300 mt-0.5">All AUB ≥40 yr</div>
+            <div class="text-[10px] text-amber-700 dark:text-amber-400">&lt;40 if risk / failed Rx</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">1st-Line Sampler</div>
+            <div class="font-mono font-bold text-sm text-emerald-700 dark:text-emerald-400 mt-0.5">Pipelle (98% Ca)</div>
+            <div class="text-[10px] text-slate-500">&gt;85% sample adequacy</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Cavity Gold Std</div>
+            <div class="font-mono font-semibold text-xs text-slate-800 dark:text-slate-200 mt-1">Outpatient OPH</div>
+            <div class="text-[10px] text-slate-500">97% Sens / 92% Spec</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">2D Saline SIS</div>
+            <div class="font-mono font-semibold text-xs text-sky-800 dark:text-sky-300 mt-1">5–15 mL Saline</div>
+            <div class="text-[10px] text-slate-500">93–94% Polyp/Fibroid</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">D&amp;C Mandate</div>
+            <div class="font-mono font-semibold text-xs text-red-700 dark:text-red-400 mt-1">No Routine 1st-Line</div>
+            <div class="text-[10px] text-slate-500">GA only if OPH fails</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Lab Stewardship</div>
+            <div class="font-mono font-semibold text-xs text-slate-800 dark:text-slate-200 mt-1">No Routine TFT/Coag</div>
+            <div class="text-[10px] text-slate-500">Order by history/exam</div>
+          </div>
+        </div>
+
+        <!-- Desktop Core Parameters Table -->
+        <div class="hidden md:block print:block overflow-x-auto border-b border-slate-200 dark:border-slate-800">
+          <table class="w-full text-xs text-left border-collapse num">
+            <thead class="bg-slate-50 dark:bg-slate-800/70 text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-700">
+              <tr>
+                <th class="py-2 px-4 font-semibold">HKCOG No. 5 Core</th>
+                <th class="py-2 px-3 font-semibold">Biopsy Age Gate</th>
+                <th class="py-2 px-3 font-semibold">1st-Line Sampler</th>
+                <th class="py-2 px-3 font-semibold">Cavity Gold Std</th>
+                <th class="py-2 px-3 font-semibold">2D Saline SIS</th>
+                <th class="py-2 px-3 font-semibold">D&amp;C Rule</th>
+                <th class="py-2 px-4 font-semibold">Lab Stewardship</th>
+              </tr>
+            </thead>
+            <tbody class="divide-x divide-slate-100 dark:divide-slate-800 font-mono">
+              <tr class="bg-white dark:bg-slate-900">
+                <td class="py-2.5 px-4 font-sans font-semibold text-slate-600 dark:text-slate-300">Standard Rule</td>
+                <td class="py-2.5 px-3 font-bold text-ink-900 dark:text-sky-300">All AUB ≥40 yr</td>
+                <td class="py-2.5 px-3 font-bold text-emerald-700 dark:text-emerald-400">Pipelle (98% Ca)</td>
+                <td class="py-2.5 px-3 text-slate-800 dark:text-slate-200">OPH (97% / 92%)</td>
+                <td class="py-2.5 px-3 font-bold text-sky-800 dark:text-sky-300">93–94% Sens</td>
+                <td class="py-2.5 px-3 font-bold text-red-700 dark:text-red-400">Avoid 1st-Line D&amp;C</td>
+                <td class="py-2.5 px-4 text-slate-800 dark:text-slate-200">Targeted TFT / Coag</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Bottom-Line Clinical Summary -->
+        <div class="px-4 sm:px-5 py-3.5 grid sm:grid-cols-2 gap-x-8 gap-y-2 text-[12.5px] text-slate-700 dark:text-slate-300">
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-amber-700 dark:text-amber-400 mt-0.5 shrink-0">[REC 4.1]</span>
+            <span><strong>Risk-Based Endometrial Biopsy:</strong> Mandatory in <strong>all women ≥40y with AUB</strong>, and in women <strong>&lt;40y</strong> with any endometrial cancer risk factor (Table 2), persistent AUB, or failure to respond to medical therapy.</span>
+          </div>
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-emerald-700 dark:text-emerald-400 mt-0.5 shrink-0">[REC 4.2]</span>
+            <span><strong>TVS + Pipelle First-Line:</strong> Pelvic ultrasound (preferably TVS; TRS if virginal/adolescent) detects fibroids/adenomyosis but <strong>never replaces endometrial biopsy</strong>; premenopausal ET cutoffs are unreliable.</span>
+          </div>
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-sky-700 dark:text-sky-400 mt-0.5 shrink-0">[REC 4.3]</span>
+            <span><strong>Outpatient Hysteroscopy (OPH) Preferred:</strong> Indicated whenever uterine cavity pathology is suspected (97% sens / 92% spec; 92% HK clinic success). Use <strong>minihysteroscopy + "no-touch" vaginoscopy</strong> to reduce pain.</span>
+          </div>
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-red-700 dark:text-red-400 mt-0.5 shrink-0">[REC 4.4]</span>
+            <span><strong>Discourage Routine First-Line D&amp;C:</strong> Blind D&amp;C is no better than Pipelle, requires GA, and has <strong>no long-term therapeutic value</strong> in AUB (only temporary arrest of acute heavy bleeding).</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 2: FIG 1 — HK CANCER CURVE, FIGO CRITERIA & INITIAL WORKUP  -->
+      <!-- =================================================================== -->
+      <section id="figo-incidence" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 1</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">HK Endometrial Cancer Age Curve, FIGO AUB Parameters &amp; Initial Workup <span class="font-normal text-slate-500 text-xs">(HKCR 2017 / Table 1)</span></h2>
+          </div>
+          <span class="text-[10.5px] sm:text-[11px] font-mono text-slate-500">4.4% Corpus Ca &lt;40y · Peak 50–54y</span>
+        </div>
+
+        <div class="p-4 sm:p-5 space-y-5">
+          <!-- Visual Age-Risk & Cycle Threshold Spectrum Bars -->
+          <div class="space-y-4 text-xs num">
+            <!-- Bar 1: HK Endometrial Cancer Age-Specific Incidence & Biopsy Gate -->
+            <div class="flex flex-col sm:grid sm:grid-cols-12 gap-1 sm:gap-3 sm:items-center">
+              <div class="sm:col-span-3 flex items-baseline justify-between sm:block gap-2">
+                <div>
+                  <div class="font-semibold text-slate-900 dark:text-white leading-tight">Biopsy Age Gate (HKCR)</div>
+                  <div class="text-[10px] sm:text-[10.5px] text-slate-500 font-mono">Incidence / 100,000 (2017)</div>
+                </div>
+                <span class="sm:hidden font-mono text-[9.5px] font-bold px-1.5 py-0.5 rounded-xs bg-red-100 dark:bg-red-950/70 text-red-800 dark:text-red-300 border border-red-200 dark:border-red-900 shrink-0">≥40y Biopsy</span>
+              </div>
+              <div class="sm:col-span-9">
+                <div class="relative h-7 flex rounded-xs overflow-hidden border border-slate-300 dark:border-slate-700 font-mono text-[9.5px] sm:text-[10px] font-bold">
+                  <div class="h-full bg-emerald-600/90 text-white flex items-center justify-center px-1 text-center" style="width: 24%">&lt;35y: 4/100k (Risk-Only)</div>
+                  <div class="h-full bg-hatch-amber border-l-2 border-amber-600 text-amber-950 dark:text-amber-200 flex items-center justify-center px-1 text-center" style="width: 22%">35–39y: 9/100k ↑</div>
+                  <div class="h-full bg-red-700/90 border-l-2 border-white text-white flex items-center justify-center px-1 text-center" style="width: 54%">≥40y: 18 → 66/100k (ALL AUB Biopsy)</div>
+                </div>
+                <div class="relative h-4 mt-0.5 text-[9.5px] sm:text-[10px] font-mono text-slate-500">
+                  <span class="absolute left-0">Age 30 (4)</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-amber-700 dark:text-amber-400" style="left: 24%">35 (9)</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-red-700 dark:text-red-400" style="left: 46%">40 yr Gate (18)</span>
+                  <span class="absolute right-0">Peak 50–54y (66/100k)</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bar 2: FIGO Normal vs Abnormal Cycle Frequency (Days) -->
+            <div class="flex flex-col sm:grid sm:grid-cols-12 gap-1 sm:gap-3 sm:items-center">
+              <div class="sm:col-span-3">
+                <div class="font-semibold text-slate-900 dark:text-white leading-tight">FIGO Cycle Frequency</div>
+                <div class="text-[10px] sm:text-[10.5px] text-slate-500 font-mono">Table 1 (Days)</div>
+              </div>
+              <div class="sm:col-span-9">
+                <div class="relative h-7 flex rounded-xs overflow-hidden border border-slate-300 dark:border-slate-700 font-mono text-[9.5px] sm:text-[10px] font-bold">
+                  <div class="h-full bg-amber-500/85 text-amber-950 flex items-center justify-center px-1 text-center" style="width: 28%">Frequent: &lt;24d</div>
+                  <div class="h-full bg-emerald-600/90 border-l-2 border-white text-white flex items-center justify-center px-1 text-center" style="width: 44%">Normal: 24 – 38 days</div>
+                  <div class="h-full bg-sky-700/90 border-l-2 border-white text-white flex items-center justify-center px-1 text-center" style="width: 28%">Infrequent: &gt;38d / Absent</div>
+                </div>
+                <div class="relative h-4 mt-0.5 text-[9.5px] sm:text-[10px] font-mono text-slate-500">
+                  <span class="absolute left-0">Short</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-emerald-700 dark:text-emerald-400" style="left: 28%">24 d</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-sky-700 dark:text-sky-400" style="left: 72%">38 d</span>
+                  <span class="absolute right-0">Duration normal ≤8d</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2-Column Assessment Grid: FIGO Table 1 + Targeted Initial Workup -->
+          <div class="grid md:grid-cols-2 gap-4 pt-3 border-t border-slate-200 dark:border-slate-800 text-[11px] num">
+            <!-- Box A: FIGO AUB Symptom Parameters (Table 1) -->
+            <div class="border border-slate-200 dark:border-slate-700 rounded-xs overflow-hidden flex flex-col">
+              <div class="px-3 py-1.5 bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-700 font-semibold text-[10.5px] uppercase tracking-wider text-slate-600 dark:text-slate-300 flex justify-between">
+                <span>FIGO AUB Symptom Criteria (Table 1)</span>
+                <span class="font-mono text-ink-800 dark:text-sky-300">Chronic = ≥6 mo</span>
+              </div>
+              <div class="p-2.5 grid grid-cols-2 gap-2 flex-1">
+                <div class="p-2 rounded-xs bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
+                  <div class="font-mono font-bold text-[10.5px] text-ink-900 dark:text-sky-300">Frequency</div>
+                  <div class="text-[10.5px] text-slate-700 dark:text-slate-300 mt-0.5 leading-snug">Absent (amenorrhoea) · Frequent &lt;24d · <strong>Normal 24–38d</strong> · Infrequent &gt;38d</div>
+                </div>
+                <div class="p-2 rounded-xs bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
+                  <div class="font-mono font-bold text-[10.5px] text-ink-900 dark:text-sky-300">Duration</div>
+                  <div class="text-[10.5px] text-slate-700 dark:text-slate-300 mt-0.5 leading-snug"><strong>Normal ≤8 days</strong> · Prolonged &gt;8 days</div>
+                </div>
+                <div class="p-2 rounded-xs bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
+                  <div class="font-mono font-bold text-[10.5px] text-ink-900 dark:text-sky-300">Regularity (Variation*)</div>
+                  <div class="text-[10.5px] text-slate-700 dark:text-slate-300 mt-0.5 leading-snug"><strong>Normal:</strong> 18–25y ≤9d; 26–41y ≤7d; 42–45y ≤9d · Irregular ≥8–10d</div>
+                </div>
+                <div class="p-2 rounded-xs bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
+                  <div class="font-mono font-bold text-[10.5px] text-ink-900 dark:text-sky-300">Flow Volume</div>
+                  <div class="text-[10.5px] text-slate-700 dark:text-slate-300 mt-0.5 leading-snug">Patient-determined: Light · Normal · <strong>Heavy</strong> (impacts QoL — NICE)</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Box B: Targeted Initial Investigations & Stewardship -->
+            <div class="border border-slate-200 dark:border-slate-700 rounded-xs overflow-hidden">
+              <div class="px-3 py-1.5 bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-700 font-semibold text-[10.5px] uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                Targeted Initial Workup (HKCOG §2 &amp; Appendix 1)
+              </div>
+              <ul class="p-3 space-y-1.5 text-slate-700 dark:text-slate-300 leading-snug">
+                <li>• <strong>Core Tests (as clinically indicated):</strong> <strong>(1) CBC</strong> for anaemia, <strong>(2) Pregnancy test</strong>, <strong>(3) Pelvic US</strong> (mass / unsatisfactory exam / failed Rx), <strong>(4) Endometrial assessment</strong>, <strong>(5) Cervical smear</strong> if due.</li>
+                <li>• <strong>Chlamydia Screening:</strong> Specifically arrange in women presenting with <strong>postcoital bleeding (PCB)</strong> or <strong>intermenstrual bleeding (IMB)</strong>.</li>
+                <li>• <strong>NO Routine TFT or Coagulopathy Screen:</strong> Order TFT only if thyroid symptoms/goitre; order clotting screen only if <strong>HMB since menarche, FHx coagulopathy, easy bruising, gum bleeding, or epistaxis</strong>.</li>
+                <li>• <strong>Mandatory Speculum + Bimanual Exam:</strong> Identifies cervical polyp, cervical carcinoma, uterine fibroids, adenomyosis, or ovarian masses.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 3: INTERACTIVE CLINICAL TOOLS — TOOL 1A & TOOL 1B           -->
+      <!-- =================================================================== -->
+      <section id="calculators" class="scroll-mt-16 grid lg:grid-cols-2 gap-5">
+        <!-- Tool 1A: HKCOG Premenopausal AUB Workup & Biopsy Selector -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Tool 1A</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white truncate">AUB Investigation &amp; Biopsy Selector <span class="text-xs font-normal text-slate-500">(HKCOG No. 5)</span></h2>
+            </div>
+            <button type="button" onclick="resetWorkupCalc()" class="no-print px-2 py-0.5 text-[10.5px] font-mono text-slate-600 dark:text-slate-300 border border-slate-300 dark:border-slate-700 rounded-xs hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0 transition">Reset</button>
+          </div>
+
+          <div class="p-4 space-y-3 text-xs flex-1 flex flex-col justify-between num">
+            <div class="space-y-2.5">
+              <!-- 1. Patient Age Slider -->
+              <div class="p-2.5 rounded-xs border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/40 space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <div class="font-semibold text-slate-900 dark:text-white leading-tight">1. Patient Age (Premenopausal)</div>
+                    <div id="aub-age-hint" class="text-[10px] font-mono text-slate-500 dark:text-slate-400">HKCR: 9/100k — Risk-gated biopsy</div>
+                  </div>
+                  <div class="flex items-center gap-1 shrink-0">
+                    <button type="button" onclick="adjustAge(-1)" aria-label="Decrease Age" class="w-6 h-6 rounded-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-800 dark:text-white font-mono font-bold hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center">&minus;</button>
+                    <span id="aub-age-val" class="w-10 text-center font-mono font-bold text-sm text-ink-900 dark:text-white">36</span>
+                    <button type="button" onclick="adjustAge(1)" aria-label="Increase Age" class="w-6 h-6 rounded-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-800 dark:text-white font-mono font-bold hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center">+</button>
+                  </div>
+                </div>
+                <input id="aub-age-slider" type="range" min="18" max="55" value="36" oninput="setAubAge(this.value)" class="clinical-range w-full bg-slate-200 dark:bg-slate-700" />
+              </div>
+
+              <!-- 2. Bleeding Presentation -->
+              <div>
+                <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">2. Bleeding Pattern</div>
+                <div id="aub-pattern-btns" class="grid grid-cols-3 gap-1.5"></div>
+              </div>
+
+              <!-- 3. Endometrial Ca Risk Factors (Table 2) -->
+              <div>
+                <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">3. Endometrial Ca Risk Factors (Table 2)</div>
+                <div id="aub-risk-btns" class="grid grid-cols-2 gap-1.5"></div>
+              </div>
+
+              <!-- 4. Exam & Access Modifiers -->
+              <div>
+                <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">4. Exam &amp; Access Modifiers</div>
+                <div id="aub-mod-btns" class="grid grid-cols-2 gap-1.5"></div>
+              </div>
+            </div>
+
+            <!-- Live Workup Recommendation Output -->
+            <div id="aub-output" class="p-3 rounded-xs border transition-colors"></div>
+          </div>
+        </div>
+
+        <!-- Tool 1B: FIGO AUB Symptom & Coagulopathy Screen Classifier -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-red-700 text-white rounded-xs shrink-0">Tool 1B</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white truncate">FIGO Symptom &amp; Coagulopathy Classifier <span class="text-xs font-normal text-slate-500">(Table 1 / §2)</span></h2>
+            </div>
+            <button type="button" onclick="resetFigoCalc()" class="no-print px-2 py-0.5 text-[10.5px] font-mono text-slate-600 dark:text-slate-300 border border-slate-300 dark:border-slate-700 rounded-xs hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0 transition">Reset</button>
+          </div>
+
+          <div class="p-4 space-y-3 text-xs flex-1 flex flex-col justify-between num">
+            <div class="space-y-2.5">
+              <!-- Age band for FIGO Regularity threshold -->
+              <div>
+                <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Age Band (Sets Normal Regularity Variation*)</div>
+                <div id="figo-age-btns" class="grid grid-cols-3 gap-1.5"></div>
+              </div>
+
+              <!-- 3 Compact Cycle Sliders -->
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <div class="p-2 rounded-xs border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/40">
+                  <div class="flex justify-between text-[10.5px]">
+                    <span class="font-semibold text-slate-700 dark:text-slate-200">Cycle (d)</span>
+                    <span id="figo-freq-val" class="font-mono font-bold text-ink-900 dark:text-sky-300">28 d</span>
+                  </div>
+                  <input id="figo-freq-slider" type="range" min="14" max="60" value="28" oninput="setFigoNum('freq', this.value)" class="clinical-range w-full mt-1.5 bg-slate-200 dark:bg-slate-700" />
+                </div>
+                <div class="p-2 rounded-xs border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/40">
+                  <div class="flex justify-between text-[10.5px]">
+                    <span class="font-semibold text-slate-700 dark:text-slate-200">Duration</span>
+                    <span id="figo-dur-val" class="font-mono font-bold text-ink-900 dark:text-sky-300">5 d</span>
+                  </div>
+                  <input id="figo-dur-slider" type="range" min="1" max="16" value="5" oninput="setFigoNum('dur', this.value)" class="clinical-range w-full mt-1.5 bg-slate-200 dark:bg-slate-700" />
+                </div>
+                <div class="p-2 rounded-xs border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/40">
+                  <div class="flex justify-between text-[10.5px]">
+                    <span class="font-semibold text-slate-700 dark:text-slate-200">Variation</span>
+                    <span id="figo-var-val" class="font-mono font-bold text-ink-900 dark:text-sky-300">4 d</span>
+                  </div>
+                  <input id="figo-var-slider" type="range" min="0" max="20" value="4" oninput="setFigoNum('variation', this.value)" class="clinical-range w-full mt-1.5 bg-slate-200 dark:bg-slate-700" />
+                </div>
+              </div>
+
+              <!-- Coagulopathy & QoL Checklist -->
+              <div id="figo-checks" class="divide-y divide-slate-100 dark:divide-slate-800 border border-slate-200 dark:border-slate-700 rounded-xs overflow-hidden"></div>
+            </div>
+
+            <!-- Live FIGO & Coag Output -->
+            <div id="figo-output" class="p-3 rounded-xs border transition-colors"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 4: FIG 2 — HKCOG PREMENOPAUSAL AUB EVALUATION FLOWCHART     -->
+      <!-- =================================================================== -->
+      <section id="algorithm" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 2</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Clinical Evaluation of Premenopausal AUB Flowchart <span class="font-normal text-slate-500 text-xs">(HKCOG Appendix 2)</span></h2>
+          </div>
+          <!-- Touch-friendly Highlight Tabs -->
+          <div class="no-print flex flex-wrap items-center gap-1 text-[11px]">
+            <span class="text-slate-400 mr-1 hidden sm:inline">Highlight:</span>
+            <button type="button" onclick="highlightPath('all')" data-path="all" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-ink-900 bg-ink-900 text-white font-medium">All</button>
+            <button type="button" onclick="highlightPath('lowrisk')" data-path="lowrisk" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">&lt;40 Low-Risk</button>
+            <button type="button" onclick="highlightPath('highrisk')" data-path="highrisk" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">≥40 / Risk</button>
+            <button type="button" onclick="highlightPath('cavity')" data-path="cavity" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Cavity Lesion</button>
+            <button type="button" onclick="highlightPath('inpatient')" data-path="inpatient" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">GA / Failed OP</button>
+          </div>
+        </div>
+
+        <div class="p-4 sm:p-5">
+          <div class="flex flex-col items-center gap-0">
+            <!-- Step 1: Root Assessment -->
+            <div class="w-full md:max-w-2xl bg-ink-900 text-white rounded-xs px-4 sm:px-5 py-2.5 text-center">
+              <div class="text-[10px] font-mono uppercase tracking-wider text-sky-200">Mandatory Initial Evaluation (All Premenopausal AUB)</div>
+              <div class="text-xs font-semibold mt-0.5 leading-snug">Menstrual History · General, Abdominal, Speculum &amp; Bimanual Exam · Pregnancy Test · CBC · Smear (if due) · Chlamydia (if IMB/PCB)</div>
+            </div>
+
+            <!-- Side Callout Connector -->
+            <div class="w-full md:max-w-2xl flex flex-col md:flex-row items-center justify-center relative py-2 gap-1.5">
+              <div class="w-px h-4 md:h-5 bg-slate-400 dark:bg-slate-600"></div>
+              <div class="w-full md:w-auto md:absolute md:right-0 md:top-1/2 md:-translate-y-1/2 bg-red-50 dark:bg-red-950/60 border border-red-300 dark:border-red-800 px-2.5 py-1.5 md:py-1 rounded-xs text-[10.5px] text-center md:text-left text-red-900 dark:text-red-200">
+                <strong>Acute Severe AUB / Unstable / Positive UPT?</strong> → Immediate Acute Stabilisation / Early Pregnancy Pathway
+              </div>
+              <div class="md:hidden text-[10px] font-mono uppercase tracking-wider text-slate-400 pt-1">Stratified Investigation Pathways ↓</div>
+            </div>
+
+            <!-- Horizontal Distribution Bracket (Desktop only) -->
+            <div class="hidden md:block print:block w-[88%] h-3 border-t border-l border-r border-slate-400 dark:border-slate-600"></div>
+
+            <!-- 4 Parallel Branch Nodes -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 print:grid-cols-4 gap-2.5 md:gap-3 w-full">
+              <!-- Branch 1: <40y Low-Risk -->
+              <div id="branch-lowrisk" class="algo-branch border border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-emerald-800 dark:text-emerald-300 pb-1.5 mb-2 border-b border-emerald-200 dark:border-emerald-900">Age &lt;40 · No Risk Factors</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">Trial Medical Therapy</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• Routine endometrial biopsy <strong>NOT required</strong> if normal exam &amp; no Table 2 risk factors</li>
+                    <li>• Arrange <strong>TVS / TRS</strong> if pelvic mass or exam unsatisfactory</li>
+                    <li>• Targeted TFT / coag screen only if clinically indicated</li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-emerald-200/70 dark:border-emerald-900/60 text-[10px] font-mono text-emerald-800 dark:text-emerald-300">If persistent / fails Rx → Biopsy + US</div>
+              </div>
+
+              <!-- Branch 2: ≥40y or Any Risk Factor -->
+              <div id="branch-highrisk" class="algo-branch border border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-amber-800 dark:text-amber-300 pb-1.5 mb-2 border-b border-amber-200 dark:border-amber-900">Age ≥40 OR High-Risk</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">TVS + Outpatient Pipelle</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• Mandatory for <strong>all AUB ≥40y</strong></li>
+                    <li>• Mandatory &lt;40y if obesity, PCOS, Lynch, FHx, unopposed E2, tamoxifen, persistent AUB, or failed Rx</li>
+                    <li>• <strong>Pipelle</strong> detects <strong>98%</strong> of endometrial cancers</li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-amber-200/70 dark:border-amber-900/60 text-[10px] font-mono text-amber-800 dark:text-amber-300">US does NOT replace biopsy</div>
+              </div>
+
+              <!-- Branch 3: Suspected Uterine Cavity Lesion -->
+              <div id="branch-cavity" class="algo-branch border border-sky-300 dark:border-sky-800 bg-sky-50/40 dark:bg-sky-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-sky-800 dark:text-sky-300 pb-1.5 mb-2 border-b border-sky-200 dark:border-sky-900">Suspected Cavity Lesion</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">Outpatient Hysteroscopy</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• Suspected polyp, submucosal fibroid, or focal endometrial lesion</li>
+                    <li>• <strong>OPH:</strong> 97% sens / 92% spec; direct visualisation + biopsy</li>
+                    <li>• <strong>2D SIS (5–15 mL):</strong> alternative if further lesion mapping needed</li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-sky-200/70 dark:border-sky-900/60 text-[10px] font-mono text-sky-800 dark:text-sky-300">Prefer vaginoscopy / minihysteroscopy</div>
+              </div>
+
+              <!-- Branch 4: Failed / Impossible Outpatient -->
+              <div id="branch-inpatient" class="algo-branch border border-red-300 dark:border-red-800 bg-red-50/40 dark:bg-red-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-red-800 dark:text-red-300 pb-1.5 mb-2 border-b border-red-200 dark:border-red-900">OP Impossible / GA Needed</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">Inpatient Hysteroscopy + D&amp;C</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• Tight cervical os, severe pain, distorted cavity, or inadequate OP biopsy</li>
+                    <li>• Patients already requiring GA for operative polypectomy / myomectomy</li>
+                    <li>• Virginal/adolescent: consider <strong>TRS</strong> or <strong>Pelvic MRI</strong> first</li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-red-200/70 dark:border-red-900/60 text-[10px] font-mono text-red-700 dark:text-red-400">Never routine 1st-line blind D&amp;C</div>
+              </div>
+            </div>
+
+            <!-- Converging Bracket -->
+            <div class="hidden md:block print:block w-[88%] h-3 border-b border-l border-r border-slate-400 dark:border-slate-600"></div>
+            <div class="w-px h-4 md:h-3 bg-slate-400 dark:bg-slate-600"></div>
+
+            <!-- Equivalence & Stewardship Banners -->
+            <div class="w-full md:max-w-3xl space-y-2">
+              <div class="border border-emerald-200 dark:border-emerald-900 bg-emerald-50/50 dark:bg-emerald-950/25 rounded-xs px-4 py-2.5 text-[11.5px]">
+                <span class="font-mono text-[10px] font-bold uppercase text-emerald-800 dark:text-emerald-300 mr-1.5">Outpatient Triple-Assessment Equivalence</span>
+                A combined outpatient strategy of <strong>TVS + Pipelle endometrial biopsy + Outpatient Hysteroscopy</strong> achieves equivalent diagnostic efficacy to inpatient hysteroscopy and D&amp;C under general anaesthesia — with faster recovery and lower cost.
+              </div>
+              <div class="border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 rounded-xs px-4 py-2 text-[11px] text-slate-700 dark:text-slate-300">
+                <span class="font-mono text-[10px] font-bold uppercase text-red-700 dark:text-red-400 mr-1.5">Histology &amp; Persistent Bleeding Safety-Net</span>
+                Benign biopsy with persistent/worsening AUB or focal cavity suspicion warrants <strong>direct hysteroscopic visualisation</strong> (blind Pipelle samples ~4% of surface area and can miss focal polyps/lesions). Manage endometrial hyperplasia per <strong>HKCOG Guideline No. 16</strong>.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 5: FIG 3 — ENDOMETRIAL ASSESSMENT MODALITIES MATRIX         -->
+      <!-- =================================================================== -->
+      <section id="modalities" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 3</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Five Endometrial Assessment Modalities &amp; Diagnostic Accuracy <span class="font-normal text-slate-500 text-xs">(HKCOG §3.1–3.5)</span></h2>
+          </div>
+          <div class="flex items-center gap-2.5 text-[10.5px] text-slate-600 dark:text-slate-300">
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 bg-emerald-600 rounded-xs"></span>1st-Line OP</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 bg-sky-600 rounded-xs"></span>2nd-Line / Targeted</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 bg-red-600 rounded-xs"></span>Reserved (GA)</span>
+          </div>
+        </div>
+
+        <!-- Mobile-First Stacked Modality Cards -->
+        <div id="modality-mobile" class="md:hidden print:hidden divide-y divide-slate-200 dark:divide-slate-800"></div>
+
+        <!-- Desktop Editorial Comparison Table -->
+        <div class="hidden md:block print:block overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse num min-w-[780px]">
+            <thead class="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-700 text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <tr>
+                <th class="py-2.5 px-4 font-semibold w-52">Modality / Technique</th>
+                <th class="py-2.5 px-3 font-semibold w-44">Diagnostic Performance</th>
+                <th class="py-2.5 px-3 font-semibold w-44">HKCOG Indication</th>
+                <th class="py-2.5 px-3 font-semibold">Clinical Pearls &amp; Limitations</th>
+              </tr>
+            </thead>
+            <tbody id="modality-body" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+          </table>
+        </div>
+
+        <!-- ET Postmenopausal vs Premenopausal Warning & Audit Footer -->
+        <div class="px-4 sm:px-5 py-3 bg-slate-50/80 dark:bg-slate-800/40 border-t border-slate-200 dark:border-slate-800 grid sm:grid-cols-2 gap-3 text-[11px] num">
+          <div class="p-2.5 rounded-xs bg-white dark:bg-slate-900 border border-amber-200 dark:border-amber-900">
+            <div class="font-mono text-[10px] font-bold uppercase text-amber-800 dark:text-amber-300">Why Endometrial Thickness (ET) Cutoffs Fail in Premenopausal Women</div>
+            <p class="text-slate-700 dark:text-slate-300 mt-0.5 leading-snug">While postmenopausal ET averages separate pathology (Smith-Bindman: normal <strong>4 mm</strong>, polyp <strong>10 mm</strong>, hyperplasia <strong>14 mm</strong>, cancer <strong>20 mm</strong>), premenopausal cyclical thickness overlaps extensively with pathology — <strong>never rely on ET alone to exclude malignancy</strong>.</p>
+          </div>
+          <div class="p-2.5 rounded-xs bg-white dark:bg-slate-900 border border-sky-200 dark:border-sky-900">
+            <div class="font-mono text-[10px] font-bold uppercase text-sky-800 dark:text-sky-300">HK 2014 Audit Context &amp; Alternative Samplers</div>
+            <p class="text-slate-700 dark:text-slate-300 mt-0.5 leading-snug">Of 3,075 operative hysteroscopies in HK, <strong>80% (2,468)</strong> were polypectomies and <strong>12% (380)</strong> myomectomies. Alternative biopsy devices (Novak, Tis-u-Trap, Vabra [42% vs 4% surface], Endorette, Tao Brush, Cytospat, Accurette, Explora, Z-sampler) show no overall adequacy superiority over <strong>Pipelle</strong>.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 6: FIG 4A & 4B — SPECIAL SCENARIOS & TABLE 2 / APPENDIX 1   -->
+      <!-- =================================================================== -->
+      <section id="special-groups" class="scroll-mt-16 grid lg:grid-cols-2 gap-5">
+        <!-- Fig 4A: Special Clinical Scenarios -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 4A</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white">Special Clinical Scenarios <span class="text-xs font-normal text-slate-500">(§2–3.4)</span></h2>
+            </div>
+            <span class="font-mono text-[10.5px] font-bold text-ink-800 dark:text-sky-300">Tailored Access</span>
+          </div>
+          <div class="p-4 space-y-2.5 text-xs flex-1 flex flex-col justify-between">
+            <div class="space-y-2">
+              <div class="p-2.5 rounded-xs border border-sky-200 dark:border-sky-900 bg-sky-50/40 dark:bg-sky-950/25 flex items-start gap-2.5">
+                <span class="font-mono text-[10px] font-bold text-sky-800 dark:text-sky-300 mt-0.5 shrink-0">01</span>
+                <div><strong class="text-slate-900 dark:text-white">Adolescents &amp; Virginal Women:</strong> When vaginal access is difficult or impossible, offer <strong>transrectal ultrasonography (TRS)</strong> (better image resolution than TAS without significant discomfort) or <strong>Pelvic MRI</strong>.</div>
+              </div>
+              <div class="p-2.5 rounded-xs border border-slate-200 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/40 flex items-start gap-2.5">
+                <span class="font-mono text-[10px] font-bold text-ink-800 dark:text-sky-300 mt-0.5 shrink-0">02</span>
+                <div><strong class="text-slate-900 dark:text-white">Nulliparous / Tight Cervical Os:</strong> Reduce outpatient hysteroscopy failure by using a smaller-diameter <strong>minihysteroscope</strong> and a <strong>"no-touch" vaginoscopic approach</strong> (quicker, less painful, higher completion).</div>
+              </div>
+              <div class="p-2.5 rounded-xs border border-amber-200 dark:border-amber-900 bg-amber-50/40 dark:bg-amber-950/25 flex items-start gap-2.5">
+                <span class="font-mono text-[10px] font-bold text-amber-800 dark:text-amber-300 mt-0.5 shrink-0">03</span>
+                <div><strong class="text-slate-900 dark:text-white">Postcoital (PCB) &amp; Intermenstrual Bleeding (IMB):</strong> Perform speculum exam to exclude cervical polyp/carcinoma, check <strong>cervical smear if due</strong>, and arrange <strong>Chlamydia screening</strong>.</div>
+              </div>
+              <div class="p-2.5 rounded-xs border border-slate-200 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/40 flex items-start gap-2.5">
+                <span class="font-mono text-[10px] font-bold text-ink-800 dark:text-sky-300 mt-0.5 shrink-0">04</span>
+                <div><strong class="text-slate-900 dark:text-white">Fibroid vs Adenomyosis Ambiguity:</strong> When TVS cannot clearly differentiate uterine fibroid from adenomyosis or map submucosal intracavitary growth, <strong>Pelvic MRI</strong> (adenomyosis sens 77% vs TVS 72%) adds targeted value.</div>
+              </div>
+            </div>
+            <div class="px-3 py-2 rounded-xs bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900 text-[10.5px] text-red-900 dark:text-red-200">
+              <strong>Exclusion Scope:</strong> Postmenopausal bleeding carries a markedly higher malignancy risk and different diagnostic thresholds — manage under dedicated PMB guidelines.
+            </div>
+          </div>
+        </div>
+
+        <!-- Fig 4B: Table 2 Risk Factors & Appendix 1 Examination Checklist -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 4B</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white">Table 2 Risk Factors &amp; Appendix 1 Exam <span class="text-xs font-normal text-slate-500">(Biopsy Triggers)</span></h2>
+            </div>
+            <span class="font-mono text-[10.5px] font-bold text-red-700 dark:text-red-400">Any Age Biopsy</span>
+          </div>
+          <div class="p-3 sm:p-4 flex-1 flex flex-col justify-between space-y-3 text-xs">
+            <!-- Table 2 Grid -->
+            <div>
+              <div class="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-500 mb-1.5">Table 2 — Endometrial Cancer Risk Factors (Biopsy Irrespective of Age)</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[11px]">
+                <div class="px-2.5 py-1.5 rounded-xs bg-red-50/50 dark:bg-red-950/25 border border-red-200 dark:border-red-900"><span class="font-mono font-bold text-red-700 dark:text-red-400 mr-1">a.</span>Obesity</div>
+                <div class="px-2.5 py-1.5 rounded-xs bg-red-50/50 dark:bg-red-950/25 border border-red-200 dark:border-red-900"><span class="font-mono font-bold text-red-700 dark:text-red-400 mr-1">b.</span>Polycystic ovarian syndrome (PCOS)</div>
+                <div class="px-2.5 py-1.5 rounded-xs bg-red-50/50 dark:bg-red-950/25 border border-red-200 dark:border-red-900"><span class="font-mono font-bold text-red-700 dark:text-red-400 mr-1">c.</span>Lynch syndrome (HNPCC)</div>
+                <div class="px-2.5 py-1.5 rounded-xs bg-red-50/50 dark:bg-red-950/25 border border-red-200 dark:border-red-900"><span class="font-mono font-bold text-red-700 dark:text-red-400 mr-1">d.</span>Family Hx of Gyn &amp; GI malignancy</div>
+                <div class="px-2.5 py-1.5 rounded-xs bg-amber-50/60 dark:bg-amber-950/25 border border-amber-200 dark:border-amber-900"><span class="font-mono font-bold text-amber-800 dark:text-amber-300 mr-1">e.</span>Unopposed oestrogen therapy</div>
+                <div class="px-2.5 py-1.5 rounded-xs bg-amber-50/60 dark:bg-amber-950/25 border border-amber-200 dark:border-amber-900"><span class="font-mono font-bold text-amber-800 dark:text-amber-300 mr-1">f.</span>Tamoxifen therapy</div>
+                <div class="px-2.5 py-1.5 rounded-xs bg-amber-50/60 dark:bg-amber-950/25 border border-amber-200 dark:border-amber-900"><span class="font-mono font-bold text-amber-800 dark:text-amber-300 mr-1">g.</span>Persistent or long-standing AUB</div>
+                <div class="px-2.5 py-1.5 rounded-xs bg-amber-50/60 dark:bg-amber-950/25 border border-amber-200 dark:border-amber-900"><span class="font-mono font-bold text-amber-800 dark:text-amber-300 mr-1">h.</span>Not responding to medical treatment</div>
+              </div>
+            </div>
+
+            <!-- Appendix 1 Structured Clinical Examination -->
+            <div class="border border-slate-200 dark:border-slate-700 rounded-xs overflow-hidden">
+              <div class="px-2.5 py-1.5 bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-700 font-mono text-[10px] font-bold uppercase text-slate-600 dark:text-slate-300">Appendix 1 — Structured Physical Examination</div>
+              <div class="p-2.5 grid grid-cols-1 sm:grid-cols-3 gap-2 text-[10.5px] text-slate-700 dark:text-slate-300">
+                <div><strong>General:</strong> Pallor, thyroid enlargement / goitre, bleeding signs (bruising, petechiae), BMI.</div>
+                <div><strong>Abdominal:</strong> Palpable abdominal or pelvic mass (large fibroid / ovarian tumour).</div>
+                <div><strong>Pelvic (Speculum + Bimanual):</strong> Cervical polyp/Ca, uterine size/contour (fibroid/adenomyosis), adnexal mass.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 7: FIG 5 — ACUTE VS CHRONIC AUB TRIAGE                      -->
+      <!-- =================================================================== -->
+      <section id="acute-aub" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-red-700 text-white rounded-xs shrink-0">Fig 5</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Chronic vs Acute AUB Triage &amp; Diagnostic Sequencing <span class="font-normal text-slate-500 text-xs">(FIGO / HKCOG §2–3)</span></h2>
+          </div>
+          <span class="font-mono text-[10.5px] font-bold text-amber-800 dark:text-amber-300">Exclude Pregnancy · Assess Haemodynamics</span>
+        </div>
+
+        <div class="p-4 sm:p-5 space-y-4">
+          <!-- 3-Tier Triage Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs num">
+            <!-- Tier 1: Chronic Low-Risk -->
+            <div class="border border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/25 rounded-xs p-3 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between border-b border-emerald-200 dark:border-emerald-900 pb-1.5 mb-2">
+                  <span class="font-mono text-[10px] font-bold uppercase text-emerald-800 dark:text-emerald-300">Chronic AUB (&lt;40 Low-Risk)</span>
+                  <span class="font-mono text-[10px] font-bold text-slate-700 dark:text-slate-200">Outpatient</span>
+                </div>
+                <p class="text-[11px] text-slate-600 dark:text-slate-300 mb-2">Normal pelvic exam, no Table 2 risk factors, negative pregnancy test, stable.</p>
+                <ul class="text-[11px] text-slate-800 dark:text-slate-200 space-y-1 leading-snug">
+                  <li>• Check <strong>CBC</strong>; cervical smear if due; Chlamydia if IMB/PCB.</li>
+                  <li>• Endometrial biopsy <strong>not routinely required</strong> initially.</li>
+                  <li>• Initiate medical therapy &amp; review QoL response.</li>
+                </ul>
+              </div>
+              <div class="mt-2.5 pt-2 border-t border-emerald-200/70 dark:border-emerald-900/60 text-[10px] font-mono text-emerald-800 dark:text-emerald-300">Escalate to TVS + Pipelle if fails Rx</div>
+            </div>
+
+            <!-- Tier 2: Chronic ≥40 / High-Risk / Structural -->
+            <div class="border border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/25 rounded-xs p-3 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between border-b border-amber-200 dark:border-amber-900 pb-1.5 mb-2">
+                  <span class="font-mono text-[10px] font-bold uppercase text-amber-800 dark:text-amber-300">Chronic ≥40 / High-Risk</span>
+                  <span class="font-mono text-[10px] font-bold text-amber-800 dark:text-amber-300">One-Stop Clinic</span>
+                </div>
+                <p class="text-[11px] text-slate-600 dark:text-slate-300 mb-2">Age ≥40y, Table 2 risk factors, pelvic mass, persistent AUB, or failed medical therapy.</p>
+                <ul class="text-[11px] text-slate-800 dark:text-slate-200 space-y-1 leading-snug">
+                  <li>• <strong>1st-Line:</strong> <strong>TVS</strong> (or TRS if virginal) + <strong>Pipelle biopsy</strong>.</li>
+                  <li>• <strong>Cavity Suspicion:</strong> <strong>Outpatient hysteroscopy</strong> (97%/92%) or 2D SIS.</li>
+                  <li>• <strong>MRI</strong> only if fibroid vs adenomyosis unclear or vaginal access impossible.</li>
+                </ul>
+              </div>
+              <div class="mt-2.5 pt-2 border-t border-amber-200/70 dark:border-amber-900/60 text-[10px] font-mono text-amber-800 dark:text-amber-300">Triple OP assessment = Inpatient GA</div>
+            </div>
+
+            <!-- Tier 3: Acute Nongestational AUB -->
+            <div class="border border-red-300 dark:border-red-800 bg-red-50/50 dark:bg-red-950/35 rounded-xs p-3 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between border-b border-red-200 dark:border-red-900 pb-1.5 mb-2">
+                  <span class="font-mono text-[10px] font-bold uppercase text-red-800 dark:text-red-300">Acute Severe AUB</span>
+                  <span class="font-mono text-[10px] font-bold text-red-700 dark:text-red-400">Immediate Care</span>
+                </div>
+                <p class="text-[11px] text-red-950 dark:text-red-200 mb-2">Heavy bleeding requiring immediate intervention to minimise or prevent further blood loss.</p>
+                <ul class="text-[11px] text-slate-800 dark:text-slate-200 space-y-1 leading-snug">
+                  <li>• Immediate <strong>UPT</strong> (exclude ectopic/miscarriage), CBC, group &amp; save, clotting if indicated.</li>
+                  <li>• Haemodynamic resuscitation + acute medical haemostasis.</li>
+                  <li>• <strong>D&amp;C Role:</strong> Stops acute heavy bleeding <em>temporarily</em> only if medical/OP measures fail (no long-term cure).</li>
+                </ul>
+              </div>
+              <div class="mt-2.5 pt-2 border-t border-red-200/70 dark:border-red-900/60 text-[10px] font-mono text-red-800 dark:text-red-300">Arrange full chronic workup once stable</div>
+            </div>
+          </div>
+
+          <!-- Quality-of-Life & Follow-Up Bundle -->
+          <div class="border border-ink-700/30 dark:border-sky-800 bg-ink-50/70 dark:bg-slate-800/60 rounded-xs p-3.5 text-xs">
+            <div class="font-mono text-[10px] font-bold uppercase text-ink-900 dark:text-sky-300 mb-1.5">HKCOG Practical Clinic Quality Bundle</div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-[11px] text-slate-700 dark:text-slate-300">
+              <div><strong>1. QoL-Centred HMB Assessment:</strong> Judge HMB by physical, social, emotional, and material impact rather than objective mL measurement.</div>
+              <div><strong>2. Avoid Over-Testing:</strong> Do not order routine TFT, clotting profiles, or MRI in unselected uncomplicated menorrhagia.</div>
+              <div><strong>3. Optimise OP Comfort:</strong> Adopt "no-touch" vaginoscopic minihysteroscopy to achieve &gt;90% outpatient completion without GA.</div>
+              <div><strong>4. Track Histology &amp; Recurrence:</strong> Always verify adequate Pipelle tissue; if inadequate or bleeding persists, proceed to hysteroscopy.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 8: TABLE 1 — HKCOG SUMMARY OF RECOMMENDATIONS (4.1–4.4)     -->
+      <!-- =================================================================== -->
+      <section id="recommendations" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Tbl 1</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Summary of Official HKCOG Guideline No. 5 Recommendations <span class="font-normal text-slate-500 text-xs">(§4.1–4.4)</span></h2>
+          </div>
+        </div>
+
+        <!-- Mobile-First Recommendations List -->
+        <div class="md:hidden print:hidden divide-y divide-slate-100 dark:divide-slate-800 text-xs">
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">4.1 Endometrial Biopsy Threshold</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-ink-900 text-white shrink-0">Age ≥40 / Risk</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Endometrial Ca risk is low &lt;40y, but biopsy is recommended in <strong>all AUB ≥40y</strong> and in <strong>&lt;40y</strong> with Table 2 risk factors, persistent symptoms, or failed medical therapy.</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">4.2 First-Line Imaging &amp; Sampling</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-emerald-100 dark:bg-emerald-950 text-emerald-900 dark:text-emerald-200 border border-emerald-200 dark:border-emerald-800 shrink-0">TVS + Pipelle</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Pelvic US (preferably TVS) and outpatient endometrial biopsy (Pipelle) are 1st-line investigations; hysteroscopy is indicated if uterine cavity abnormality is suspected.</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">4.3 Outpatient Hysteroscopy Setting</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-sky-100 dark:bg-sky-950 text-sky-900 dark:text-sky-200 border border-sky-200 dark:border-sky-800 shrink-0">Preferred OPH</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Outpatient hysteroscopy is safe and reliable (92% local HK success; 97% sens / 92% spec) and should be the preferred setting for diagnostic hysteroscopy.</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">4.4 Role of D&amp;C</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-red-100 dark:bg-red-950 text-red-900 dark:text-red-200 border border-red-200 dark:border-red-800 shrink-0">Avoid 1st-Line</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Routine 1st-line D&amp;C should be discouraged. Reserve inpatient hysteroscopy &amp; D&amp;C for women requiring GA for other indications or where OP assessment fails.</p>
+          </div>
+        </div>
+
+        <!-- Desktop Recommendations Table -->
+        <div class="hidden md:block print:block overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse min-w-[640px]">
+            <thead class="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-700 text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <tr>
+                <th class="py-2 px-4 font-semibold w-20">Clause</th>
+                <th class="py-2 px-3 font-semibold w-44">Domain</th>
+                <th class="py-2 px-4 font-semibold">HKCOG Guideline No. 5 (Revised July 2020) Recommendation</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800 text-[11.5px]">
+              <tr>
+                <td class="py-2.5 px-4 font-mono font-bold text-ink-900 dark:text-sky-300">§4.1</td>
+                <td class="py-2.5 px-3 font-semibold text-slate-900 dark:text-white">Biopsy Age &amp; Risk Gate</td>
+                <td class="py-2.5 px-4 text-slate-600 dark:text-slate-300">Chance of endometrial carcinoma in women &lt;40y is low (4.4% of HK corpus cancers); however, perform endometrial biopsy in <strong>all AUB ≥40y</strong>, and in <strong>&lt;40y with cancer risk factors (Table 2), persistent AUB, or failed medical treatment</strong>.</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-4 font-mono font-bold text-emerald-700 dark:text-emerald-400">§4.2</td>
+                <td class="py-2.5 px-3 font-semibold text-slate-900 dark:text-white">1st-Line Imaging &amp; Sampling</td>
+                <td class="py-2.5 px-4 text-slate-600 dark:text-slate-300"><strong>Pelvic ultrasound (preferably transvaginal)</strong> and <strong>endometrial biopsy (Pipelle)</strong> are first-line investigations when indicated. <strong>Hysteroscopy</strong> (or 2D SIS) is indicated whenever uterine cavity abnormality is suspected.</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-4 font-mono font-bold text-sky-700 dark:text-sky-400">§4.3</td>
+                <td class="py-2.5 px-3 font-semibold text-slate-900 dark:text-white">Outpatient Hysteroscopy</td>
+                <td class="py-2.5 px-4 text-slate-600 dark:text-slate-300"><strong>Outpatient hysteroscopy</strong> is safe, accurate (97% sensitivity / 92% specificity), and reliable (92% HK clinic success) and should be the <strong>preferred setting</strong> for diagnostic hysteroscopy.</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-4 font-mono font-bold text-red-700 dark:text-red-400">§4.4</td>
+                <td class="py-2.5 px-3 font-semibold text-slate-900 dark:text-white">Discourage Routine D&amp;C</td>
+                <td class="py-2.5 px-4 text-slate-600 dark:text-slate-300"><strong>Routine first-line D&amp;C should be discouraged.</strong> Reserve D&amp;C (with hysteroscopy under GA) for women requiring GA for other indications or where outpatient hysteroscopy/biopsy is impossible.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Collapsible Evidence Deep-Dives -->
+        <div class="divide-y divide-slate-200 dark:divide-slate-800 border-t border-slate-200 dark:border-slate-800 text-xs">
+          <details class="group px-4 sm:px-5 py-2.5">
+            <summary class="flex items-center justify-between cursor-pointer font-semibold text-slate-800 dark:text-slate-200">
+              <span>Hong Kong Cancer Registry Trend (2007 vs 2017): Why HKCOG Set the Age Gate at 40 Years</span>
+              <svg class="summary-chevron w-3.5 h-3.5 text-slate-400 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <p class="pt-2 pb-1 text-slate-600 dark:text-slate-300 leading-relaxed">
+              Unlike the 2001 HKCOG edition (which focused exclusively on women &lt;40) or NICE's 45-year threshold, the revised July 2020 HKCOG guideline reflects rising local incidence among younger Hong Kong women. Between 2007 and 2017, age-specific corpus cancer incidence doubled at age 30 (<strong>2 → 4 per 100,000</strong>) and rose 50% at age 35 (<strong>6 → 9 per 100,000</strong>), reaching <strong>18 per 100,000 at age 40</strong> before surging to <strong>66 per 100,000 at age 50</strong> (peak 50–54y). Consequently, HKCOG sets a clear <strong>≥40-year universal biopsy threshold</strong> for AUB, paired with strict risk-factor screening below age 40.
+            </p>
+          </details>
+          <details class="group px-4 sm:px-5 py-2.5">
+            <summary class="flex items-center justify-between cursor-pointer font-semibold text-slate-800 dark:text-slate-200">
+              <span>Pipelle vs Vabra vs D&amp;C &amp; Vaginoscopic Minihysteroscopy Evidence</span>
+              <svg class="summary-chevron w-3.5 h-3.5 text-slate-400 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <p class="pt-2 pb-1 text-slate-600 dark:text-slate-300 leading-relaxed">
+              A 60-study meta-analysis confirmed <strong>Pipelle</strong> performs as well as D&amp;C and equal/superior to alternative samplers in adequacy (<strong>&gt;85%</strong> vs 98% for D&amp;C) and carcinoma detection (<strong>98%</strong>), with less pain and lower cost. Although one classic study showed Vabra sampled 42% of the endometrial surface versus 4% for Pipelle, subsequent studies found no overall specimen adequacy advantage for Vabra over Pipelle. For cavity evaluation, a <strong>"no-touch" vaginoscopic approach</strong> with a smaller-diameter <strong>minihysteroscope</strong> avoids speculum/tenaculum trauma, proving quicker, less painful, and more successful—especially in nulliparous women.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 9: TABLE 2 — ESCALATION & CLINIC TRIAGE MATRIX              -->
+      <!-- =================================================================== -->
+      <section id="referrals" class="scroll-mt-16 pb-10">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+          <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-red-700 text-white rounded-xs shrink-0">Tbl 2</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Gynaecology Escalation, One-Stop OPH &amp; Inpatient Triage Matrix <span class="font-normal text-slate-500 text-xs">(HKCOG No. 5)</span></h2>
+            </div>
+          </div>
+
+          <div class="divide-y divide-slate-200 dark:divide-slate-800 text-xs">
+            <div class="flex flex-col md:flex-row">
+              <div class="md:w-44 shrink-0 px-4 py-2.5 md:py-3 bg-red-50 dark:bg-red-950/50 border-b md:border-b-0 md:border-r border-red-200 dark:border-red-900 flex md:block items-baseline justify-between gap-2">
+                <div class="font-mono text-[10px] font-bold uppercase text-red-700 dark:text-red-400">Priority 1</div>
+                <div class="font-bold text-red-950 dark:text-red-200 md:mt-0.5">Immediate ED / Acute Gynae</div>
+              </div>
+              <div class="flex-1 px-4 py-3 text-slate-700 dark:text-slate-200">
+                <ul class="grid sm:grid-cols-2 gap-x-6 gap-y-1.5">
+                  <li>• <strong>Acute Severe AUB:</strong> Haemodynamic instability, severe symptomatic anaemia, or flooding requiring urgent haemostasis</li>
+                  <li>• <strong>Positive Pregnancy Test + Bleeding:</strong> Suspected ectopic pregnancy, miscarriage, or gestational trophoblastic disease</li>
+                  <li>• <strong>Suspected Cervical Malignancy:</strong> Visible friable/ulcerated cervical mass on speculum exam (urgent colposcopy/gynae-oncology)</li>
+                  <li>• <strong>Acute Pelvic Mass Complication:</strong> Suspected ovarian torsion, rupture, or acute degenerating fibroid</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row">
+              <div class="md:w-44 shrink-0 px-4 py-2.5 md:py-3 bg-amber-50 dark:bg-amber-950/40 border-b md:border-b-0 md:border-r border-amber-200 dark:border-amber-900 flex md:block items-baseline justify-between gap-2">
+                <div class="font-mono text-[10px] font-bold uppercase text-amber-700 dark:text-amber-400">Priority 2</div>
+                <div class="font-bold text-amber-950 dark:text-amber-200 md:mt-0.5">Gynae / One-Stop OPH Clinic</div>
+              </div>
+              <div class="flex-1 px-4 py-3 text-slate-700 dark:text-slate-200">
+                <ul class="grid sm:grid-cols-2 gap-x-6 gap-y-1.5">
+                  <li>• <strong>All AUB ≥40y or Table 2 Risk Factors:</strong> Arrange prompt Pipelle endometrial biopsy + pelvic ultrasound</li>
+                  <li>• <strong>Suspected Cavity Lesion:</strong> Endometrial polyp, submucosal fibroid, or abnormal TVS → <strong>Outpatient Hysteroscopy</strong></li>
+                  <li>• <strong>Inadequate Biopsy / Failed OP OPH:</strong> Schedule inpatient day-case hysteroscopy ± D&amp;C under GA</li>
+                  <li>• <strong>Hyperplasia / Malignancy Histology:</strong> Urgent gynaecology/oncology pathway (Hyperplasia per HKCOG Guideline No. 16)</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row">
+              <div class="md:w-44 shrink-0 px-4 py-2.5 md:py-3 bg-slate-50 dark:bg-slate-800/60 border-b md:border-b-0 md:border-r border-slate-200 dark:border-slate-700 flex md:block items-baseline justify-between gap-2">
+                <div class="font-mono text-[10px] font-bold uppercase text-slate-500">Routine / Primary</div>
+                <div class="font-bold text-slate-900 dark:text-white md:mt-0.5">Medical Trial &amp; Safety-Net</div>
+              </div>
+              <div class="flex-1 px-4 py-3 text-slate-700 dark:text-slate-200">
+                Women <strong>&lt;40y with low risk and normal pelvic examination</strong> may start medical treatment with iron replacement if anaemic; re-evaluate with <strong>pelvic US + endometrial biopsy</strong> if symptoms persist or fail to respond.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="mt-5 text-[10.5px] text-slate-500 dark:text-slate-400 flex flex-col sm:flex-row justify-between gap-1 px-1">
+          <span>Source: <em>HKCOG Guidelines Number 5 (Revised July 2020): Guideline on investigations of premenopausal women with abnormal uterine bleeding</em> (HKMJ 2020;26(6):520–525).</span>
+          <span>Educational aid for licensed clinicians — adapt to individual patient context &amp; local HA/hospital protocols.</span>
+        </footer>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CLIPBOARD FALLBACK (IFRAME-SAFE)
+    // =========================================================================
+    function copyTextFallback(text, btnId) {
+      const btn = document.getElementById(btnId);
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        if (btn) {
+          const orig = btn.textContent;
+          btn.textContent = 'Copied';
+          setTimeout(() => { btn.textContent = orig; }, 1500);
+        }
+      } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    // =========================================================================
+    // TOOL 1A: PREMENOPAUSAL AUB WORKUP & BIOPSY SELECTOR (HKCOG NO. 5)
+    // =========================================================================
+    const aubState = {
+      age: 36,
+      pattern: 'hmb',      // 'hmb' | 'imb_pcb' | 'acute'
+      obesityPcos: false,
+      lynchFHx: false,
+      hormoneTamox: false,
+      persistFail: false,
+      massUnsat: false,
+      cavitySusp: false,
+      virginal: false,
+      coagThyroid: false
+    };
+    let lastAubSummary = '';
+
+    function setAubAge(val) {
+      aubState.age = Math.max(18, Math.min(55, parseInt(val, 10) || 18));
+      renderWorkupCalc();
+    }
+    function adjustAge(delta) { setAubAge(aubState.age + delta); }
+    function setAubPattern(val) { aubState.pattern = val; renderWorkupCalc(); }
+    function toggleAubFlag(key) { aubState[key] = !aubState[key]; renderWorkupCalc(); }
+    function resetWorkupCalc() {
+      aubState.age = 36;
+      aubState.pattern = 'hmb';
+      ['obesityPcos', 'lynchFHx', 'hormoneTamox', 'persistFail', 'massUnsat', 'cavitySusp', 'virginal', 'coagThyroid']
+        .forEach(k => { aubState[k] = false; });
+      renderWorkupCalc();
+    }
+
+    function getHkcrRateText(age) {
+      if (age < 30) return 'HKCR: <4/100k — Low baseline risk';
+      if (age < 35) return 'HKCR: ~4/100k (2017) — Risk-gated biopsy';
+      if (age < 40) return 'HKCR: ~9/100k (2017) — Rising; check Table 2';
+      if (age < 45) return 'HKCR: ~18/100k — ≥40y MANDATORY BIOPSY GATE';
+      if (age < 50) return 'HKCR: Rising sharply — ≥40y MANDATORY BIOPSY';
+      return 'HKCR: Peak ~64–66/100k (50–54y) — MANDATORY BIOPSY';
+    }
+
+    function renderWorkupCalc() {
+      const ageVal = document.getElementById('aub-age-val');
+      const ageSlider = document.getElementById('aub-age-slider');
+      const ageHint = document.getElementById('aub-age-hint');
+      const patBox = document.getElementById('aub-pattern-btns');
+      const riskBox = document.getElementById('aub-risk-btns');
+      const modBox = document.getElementById('aub-mod-btns');
+      const outBox = document.getElementById('aub-output');
+      if (!patBox || !riskBox || !modBox || !outBox) return;
+
+      if (ageVal) ageVal.textContent = aubState.age;
+      if (ageSlider) ageSlider.value = aubState.age;
+      if (ageHint) {
+        ageHint.textContent = getHkcrRateText(aubState.age);
+        ageHint.className = aubState.age >= 40
+          ? 'text-[10px] font-mono font-bold text-red-700 dark:text-red-400'
+          : (aubState.age >= 35 ? 'text-[10px] font-mono font-bold text-amber-700 dark:text-amber-400' : 'text-[10px] font-mono text-emerald-700 dark:text-emerald-400');
+      }
+
+      const patOpts = [
+        { id: 'hmb', label: 'Cyclical HMB', sub: 'No IMB/PCB' },
+        { id: 'imb_pcb', label: 'IMB / PCB', sub: 'Spotting/Coital' },
+        { id: 'acute', label: 'Acute Heavy', sub: 'Urgent Care' }
+      ];
+      patBox.innerHTML = patOpts.map(o => {
+        const act = aubState.pattern === o.id;
+        return `
+          <button type="button" onclick="setAubPattern('${o.id}')" class="px-2 py-1.5 rounded-xs border text-center transition ${act ? (o.id === 'acute' ? 'bg-red-700 text-white border-red-700' : 'bg-ink-900 text-white border-ink-900 dark:bg-sky-700 dark:border-sky-700') : 'bg-slate-50/70 dark:bg-slate-800/50 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">
+            <div class="font-semibold text-[10.5px] leading-tight">${o.label}</div>
+            <div class="font-mono text-[9px] ${act ? 'text-sky-100' : 'text-slate-500 dark:text-slate-400'} mt-0.5">${o.sub}</div>
+          </button>`;
+      }).join('');
+
+      const riskOpts = [
+        { id: 'obesityPcos', label: 'Obesity / PCOS' },
+        { id: 'lynchFHx', label: 'Lynch / FHx Gyn-GI Ca' },
+        { id: 'hormoneTamox', label: 'Unopposed E2 / Tamoxifen' },
+        { id: 'persistFail', label: 'Persistent / Failed Med Rx' }
+      ];
+      riskBox.innerHTML = riskOpts.map(r => {
+        const act = aubState[r.id];
+        return `<button type="button" onclick="toggleAubFlag('${r.id}')" class="px-2 py-1.5 rounded-xs border text-[10.5px] font-semibold transition text-center ${act ? 'bg-red-700 text-white border-red-700' : 'bg-slate-50/70 dark:bg-slate-800/50 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">${act ? '✓ ' : ''}${r.label}</button>`;
+      }).join('');
+
+      const modOpts = [
+        { id: 'massUnsat', label: 'Pelvic Mass / Unsat Exam' },
+        { id: 'cavitySusp', label: 'Suspected Polyp / Cavity Lesion' },
+        { id: 'virginal', label: 'Virginal / Difficult Vaginal Access' },
+        { id: 'coagThyroid', label: 'Coagulopathy / Thyroid Sx' }
+      ];
+      modBox.innerHTML = modOpts.map(m => {
+        const act = aubState[m.id];
+        return `<button type="button" onclick="toggleAubFlag('${m.id}')" class="px-2 py-1.5 rounded-xs border text-[10.5px] font-semibold transition text-center ${act ? 'bg-amber-600 text-white border-amber-600' : 'bg-slate-50/70 dark:bg-slate-800/50 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">${act ? '✓ ' : ''}${m.label}</button>`;
+      }).join('');
+
+      // Compute HKCOG Recommendation
+      const hasRisk = aubState.obesityPcos || aubState.lynchFHx || aubState.hormoneTamox || aubState.persistFail;
+      const needsBiopsy = aubState.age >= 40 || hasRisk;
+      const needsUs = needsBiopsy || aubState.massUnsat || aubState.cavitySusp || aubState.persistFail || aubState.pattern === 'acute';
+
+      let badge = 'LOW-RISK (<40y)';
+      let badgeCls = 'bg-emerald-700 text-white';
+      let boxCls = 'bg-emerald-50/60 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800';
+      let headline = '';
+      let tests = ['Pregnancy test (UPT)', 'CBC (anaemia)', 'Cervical smear if due'];
+      let imaging = '';
+      let biopsyPlan = '';
+      let notes = [];
+
+      if (aubState.pattern === 'imb_pcb') tests.push('Chlamydia screen (IMB/PCB)');
+      if (aubState.coagThyroid) tests.push('Targeted TFT / Coagulopathy screen');
+      else notes.push('Do NOT order routine TFT or coagulopathy screen without suggestive features.');
+
+      if (aubState.virginal) {
+        imaging = needsUs
+          ? 'Transrectal US (TRS) preferred over TAS (or Pelvic MRI if equivocal/access impossible).'
+          : 'If imaging later needed: offer Transrectal US (TRS) rather than TVS.';
+      } else {
+        imaging = needsUs
+          ? 'Pelvic Ultrasound (preferably Transvaginal US; add TAS if enlarged uterus).'
+          : 'Pelvic US optional initially if normal bimanual exam; arrange if symptoms persist.';
+      }
+
+      if (aubState.pattern === 'acute') {
+        badge = 'ACUTE AUB — IMMEDIATE CARE';
+        badgeCls = 'bg-red-700 text-white';
+        boxCls = 'bg-red-50/80 dark:bg-red-950/40 border-red-400 dark:border-red-700';
+        headline = 'Haemodynamic Stabilisation + Exclude Pregnancy + Acute Medical Haemostasis';
+        biopsyPlan = needsBiopsy
+          ? (aubState.virginal ? 'Once stable: EUA / inpatient hysteroscopy + biopsy under GA if OP impossible.' : 'Once stable: Outpatient Pipelle biopsy mandatory (age ≥40 or risk factors).')
+          : 'Routine D&C discouraged (only temporary arrest of acute bleeding if medical Rx fails).';
+      } else if (needsBiopsy || aubState.cavitySusp) {
+        badge = needsBiopsy ? (aubState.age >= 40 ? 'BIOPSY MANDATORY (≥40y)' : 'BIOPSY MANDATORY (TABLE 2 RISK)') : 'CAVITY WORKUP INDICATED';
+        badgeCls = needsBiopsy ? 'bg-amber-600 text-white' : 'bg-sky-700 text-white';
+        boxCls = needsBiopsy ? 'bg-amber-50/75 dark:bg-amber-950/35 border-amber-300 dark:border-amber-800' : 'bg-sky-50/70 dark:bg-sky-950/30 border-sky-300 dark:border-sky-800';
+        if (aubState.virginal) {
+          headline = needsBiopsy
+            ? 'TRS / Pelvic MRI + Consider Inpatient Hysteroscopy & Biopsy under GA (if OP impossible)'
+            : 'Transrectal US (TRS) / Pelvic MRI for Cavity Mapping';
+          biopsyPlan = 'Virginal / difficult vaginal access: avoid traumatic blind outpatient sampling; discuss GA hysteroscopy if biopsy essential.';
+        } else {
+          headline = aubState.cavitySusp
+            ? 'TVS + Outpatient Hysteroscopy (97%/92%) + Directed / Pipelle Biopsy'
+            : 'TVS + Outpatient Pipelle Endometrial Biopsy (98% Ca Sensitivity)';
+          biopsyPlan = aubState.cavitySusp
+            ? 'OPH preferred (vaginoscopy / minihysteroscopy); 2D SIS (5–15 mL) is an alternative for polyp/fibroid mapping.'
+            : 'Pelvic US does NOT replace biopsy (premenopausal ET unreliable). Escalate to OPH if cavity lesion suspected.';
+        }
+      } else {
+        headline = 'History + Speculum/Bimanual Exam + Trial Medical Therapy (No Routine Biopsy)';
+        biopsyPlan = 'Endometrial biopsy NOT routinely needed (<40y, no Table 2 risk). Perform TVS + Pipelle if persistent AUB or failed medical Rx.';
+      }
+
+      lastAubSummary = `HKCOG No. 5 AUB Workup (Age ${aubState.age}, ${badge}): ${headline}. Labs: ${tests.join(', ')}. Imaging: ${imaging} Biopsy/Cavity: ${biopsyPlan}`;
+
+      outBox.className = `p-3 rounded-xs border space-y-1.5 transition-colors ${boxCls}`;
+      outBox.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="px-1.5 py-0.5 rounded-xs font-mono text-[10px] font-bold uppercase ${badgeCls}">${badge}</span>
+          <button id="aub-copy-btn" type="button" onclick="copyTextFallback(lastAubSummary, 'aub-copy-btn')"
+            class="no-print px-2 py-0.5 rounded-xs bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono text-[10px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            Copy Note
+          </button>
+        </div>
+        <div class="font-semibold text-[11.5px] text-slate-900 dark:text-white leading-snug">${headline}</div>
+        <div class="text-[10.5px] text-slate-700 dark:text-slate-200 leading-snug"><strong>Initial Tests:</strong> ${tests.join(' · ')}</div>
+        <div class="text-[10.5px] text-slate-700 dark:text-slate-200 leading-snug"><strong>Imaging:</strong> ${imaging}</div>
+        <div class="pt-1 border-t border-slate-200/70 dark:border-slate-700/70 text-[10px] font-mono text-ink-800 dark:text-sky-300 leading-snug">${biopsyPlan}${notes.length ? ' · ' + notes[0] : ''}</div>
+      `;
+    }
+
+    // =========================================================================
+    // TOOL 1B: FIGO AUB SYMPTOM & COAGULOPATHY SCREEN CLASSIFIER
+    // =========================================================================
+    const figoCheckItems = [
+      { id: 'heavyQol', label: 'Heavy flow impairing QoL (NICE HMB)', sub: 'Physical, social, emotional, or material impact' },
+      { id: 'chronic6m', label: 'Present majority of preceding ≥6 months', sub: 'Defines Chronic nongestational AUB (FIGO)' },
+      { id: 'menarcheHmb', label: 'HMB since menarche', sub: 'HKCOG coagulopathy red flag' },
+      { id: 'coagSigns', label: 'FHx coagulopathy / bruising / gum bleed / epistaxis', sub: 'Triggers targeted clotting profile' }
+    ];
+
+    const figoState = {
+      ageBand: '26to41',   // '18to25' | '26to41' | '42to45'
+      freq: 28,
+      dur: 5,
+      variation: 4,
+      heavyQol: false,
+      chronic6m: true,
+      menarcheHmb: false,
+      coagSigns: false
+    };
+    let lastFigoSummary = '';
+
+    function setFigoAgeBand(val) { figoState.ageBand = val; renderFigoCalc(); }
+    function setFigoNum(key, val) { figoState[key] = parseInt(val, 10) || 0; renderFigoCalc(); }
+    function toggleFigoCheck(id, val) { figoState[id] = val; renderFigoCalc(); }
+    function resetFigoCalc() {
+      figoState.ageBand = '26to41'; figoState.freq = 28; figoState.dur = 5; figoState.variation = 4;
+      figoState.heavyQol = false; figoState.chronic6m = true; figoState.menarcheHmb = false; figoState.coagSigns = false;
+      renderFigoCalc();
+    }
+
+    function renderFigoCalc() {
+      const bandBox = document.getElementById('figo-age-btns');
+      const chkBox = document.getElementById('figo-checks');
+      const outBox = document.getElementById('figo-output');
+      if (!bandBox || !chkBox || !outBox) return;
+
+      const bands = [
+        { id: '18to25', label: '18–25 yr (≤9d)' },
+        { id: '26to41', label: '26–41 yr (≤7d)' },
+        { id: '42to45', label: '42–45 yr (≤9d)' }
+      ];
+      bandBox.innerHTML = bands.map(b => {
+        const act = figoState.ageBand === b.id;
+        return `<button type="button" onclick="setFigoAgeBand('${b.id}')" class="py-1.5 px-1 rounded-xs border font-mono text-[10px] font-bold transition ${act ? 'bg-ink-900 text-white border-ink-900 dark:bg-sky-700 dark:border-sky-700' : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">${b.label}</button>`;
+      }).join('');
+
+      document.getElementById('figo-freq-val').textContent = `${figoState.freq} d`;
+      document.getElementById('figo-dur-val').textContent = `${figoState.dur} d`;
+      document.getElementById('figo-var-val').textContent = `${figoState.variation} d`;
+      document.getElementById('figo-freq-slider').value = figoState.freq;
+      document.getElementById('figo-dur-slider').value = figoState.dur;
+      document.getElementById('figo-var-slider').value = figoState.variation;
+
+      chkBox.innerHTML = figoCheckItems.map((item, i) => {
+        const isYes = figoState[item.id];
+        return `
+          <div class="px-3 py-1.5 flex items-center justify-between gap-2 bg-white dark:bg-slate-900">
+            <div class="min-w-0">
+              <div class="font-semibold text-[11px] text-slate-900 dark:text-white leading-snug">
+                <span class="font-mono text-ink-700 dark:text-sky-400 mr-1">${i + 1}.</span>${item.label}
+              </div>
+              <div class="text-[9.5px] text-slate-500 dark:text-slate-400 leading-tight">${item.sub}</div>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" onclick="toggleFigoCheck('${item.id}', false)"
+                class="px-2 py-1 rounded-xs font-mono text-[10px] font-semibold border transition ${!isYes ? 'bg-emerald-700 text-white border-emerald-700' : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700'}">
+                No
+              </button>
+              <button type="button" onclick="toggleFigoCheck('${item.id}', true)"
+                class="px-2 py-1 rounded-xs font-mono text-[10px] font-semibold border transition ${isYes ? 'bg-red-700 text-white border-red-700' : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700'}">
+                Yes
+              </button>
+            </div>
+          </div>`;
+      }).join('');
+
+      // Evaluate FIGO Table 1
+      const freqStatus = figoState.freq < 24 ? 'Frequent (<24d)' : (figoState.freq > 38 ? 'Infrequent (>38d)' : 'Normal (24–38d)');
+      const durStatus = figoState.dur > 8 ? 'Prolonged (>8d)' : 'Normal (≤8d)';
+      const maxVar = figoState.ageBand === '26to41' ? 7 : 9;
+      const regStatus = figoState.variation > maxVar ? `Irregular (>${maxVar}d)` : `Regular (≤${maxVar}d)`;
+      const volStatus = figoState.heavyQol ? 'Heavy (HMB — impairs QoL)' : 'Normal / Light';
+
+      const abnormals = [];
+      if (figoState.freq < 24 || figoState.freq > 38) abnormals.push(freqStatus);
+      if (figoState.dur > 8) abnormals.push(durStatus);
+      if (figoState.variation > maxVar) abnormals.push(regStatus);
+      if (figoState.heavyQol) abnormals.push('Heavy Menstrual Bleeding');
+
+      const needsCoag = figoState.menarcheHmb || figoState.coagSigns;
+      const isAub = abnormals.length > 0;
+
+      let badge = isAub ? (figoState.chronic6m ? 'CHRONIC AUB (FIGO)' : 'AUB (<6m DURATION)') : 'NORMAL MENSTRUAL PATTERN';
+      let badgeCls = isAub ? (needsCoag ? 'bg-red-700 text-white' : 'bg-amber-600 text-white') : 'bg-emerald-700 text-white';
+      let boxCls = isAub
+        ? (needsCoag ? 'bg-red-50/75 dark:bg-red-950/35 border-red-400 dark:border-red-700' : 'bg-amber-50/75 dark:bg-amber-950/35 border-amber-300 dark:border-amber-800')
+        : 'bg-emerald-50/60 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800';
+
+      const summaryLine = isAub ? `Abnormal domains: ${abnormals.join(' · ')}` : `Frequency: ${freqStatus} · Duration: ${durStatus} · Regularity: ${regStatus} · Volume: ${volStatus}`;
+      const coagLine = needsCoag
+        ? 'COAGULOPATHY SCREEN INDICATED: Positive bleeding-disorder history (order targeted clotting profile / vWD workup per HKCOG §2).'
+        : 'Coagulopathy screen NOT routinely indicated (negative bleeding history).';
+
+      lastFigoSummary = `FIGO AUB Classifier: ${badge}. ${summaryLine}. ${coagLine}`;
+
+      outBox.className = `p-3 rounded-xs border space-y-1.5 transition-colors ${boxCls}`;
+      outBox.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="px-1.5 py-0.5 rounded-xs font-mono text-[10px] font-bold uppercase ${badgeCls}">${badge}</span>
+          <button id="figo-copy-btn" type="button" onclick="copyTextFallback(lastFigoSummary, 'figo-copy-btn')"
+            class="no-print px-2 py-0.5 rounded-xs bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono text-[10px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            Copy Note
+          </button>
+        </div>
+        <div class="font-semibold text-[11px] text-slate-900 dark:text-white leading-snug">${summaryLine}</div>
+        <div class="pt-1 border-t border-slate-200/70 dark:border-slate-700/70 text-[10px] font-mono ${needsCoag ? 'text-red-700 dark:text-red-300 font-bold' : 'text-slate-600 dark:text-slate-300'} leading-snug">${coagLine}</div>
+      `;
+    }
+
+    // =========================================================================
+    // DATA-DRIVEN ENDOMETRIAL ASSESSMENT MODALITIES MATRIX (§3.1–3.5)
+    // =========================================================================
+    const modalityData = [
+      {
+        name: 'Transvaginal Ultrasound (TVS)',
+        sub: 'TAS if large fibroid uterus',
+        tag: '1st-Line OP',
+        metricLabel: 'Any Uterine Abn: 89% Sens / 56% Spec',
+        pct: 89,
+        indication: 'Pelvic mass, unsatisfactory exam, persistent AUB, or failed medical Rx',
+        note: 'Higher resolution than TAS. Detects gross fibroids & adenomyosis (72% sens). Premenopausal ET is unreliable — NEVER replaces endometrial biopsy.'
+      },
+      {
+        name: 'Transrectal Ultrasound (TRS)',
+        sub: 'Alternative to TVS',
+        tag: '2nd-Line / Targeted',
+        metricLabel: 'Superior resolution vs TAS',
+        pct: 84,
+        indication: 'Adolescents & virginal women where vaginal access is difficult/impossible',
+        note: 'Significantly better pelvic image quality than transabdominal ultrasound without causing significant patient discomfort.'
+      },
+      {
+        name: '2D Saline Infusion Sonohysterography (SIS)',
+        sub: 'Instil 5–15 mL normal saline',
+        tag: '2nd-Line / Targeted',
+        metricLabel: 'Polyp 93%/81% · Fibroid 94%/81%',
+        pct: 93,
+        indication: 'Further evaluation of suspected endometrial polyp or submucosal fibroid',
+        note: 'Any uterine abnormality: 92% sens / 60% spec (outperforms TVS). Consider when focal cavity lesion needs clarification prior to intervention.'
+      },
+      {
+        name: 'Pelvic MRI',
+        sub: 'High-resolution soft tissue',
+        tag: '2nd-Line / Targeted',
+        metricLabel: 'Adenomyosis 77% (vs TVS 72%)',
+        pct: 77,
+        indication: 'Fibroid vs adenomyosis differentiation; difficult vaginal access',
+        note: 'More sensitive than TVS for mapping submucosal intracavitary fibroids. NOT routine for all AUB due to cost and waiting times.'
+      },
+      {
+        name: 'Outpatient Pipelle Biopsy',
+        sub: 'Disposable office aspirator',
+        tag: '1st-Line OP',
+        metricLabel: '98% Ca Sens · >85% Adequacy',
+        pct: 98,
+        indication: 'All AUB ≥40y; <40y w/ Table 2 risk, persistent AUB, or failed Rx',
+        note: 'Simple, quick, safe, low cost, no anaesthesia. Equivalent concordance to D&C on hysterectomy histology; may miss focal polyps (samples ~4% surface).'
+      },
+      {
+        name: 'Outpatient Hysteroscopy (OPH)',
+        sub: 'Minihysteroscopy + Vaginoscopy',
+        tag: '1st-Line OP',
+        metricLabel: '97% Sens / 92% Spec · 92% HK Success',
+        pct: 97,
+        indication: 'Suspected uterine cavity lesion or focal endometrial pathology',
+        note: 'Direct view of cavity, lower segment & cervical canal + directed biopsy without GA. "No-touch" vaginoscopy is quicker, less painful, and higher success.'
+      },
+      {
+        name: 'Inpatient Hysteroscopy + D&C (GA)',
+        sub: 'General anaesthesia day-case',
+        tag: 'Reserved (GA)',
+        metricLabel: '98% Tissue Adequacy (GA req)',
+        pct: 98,
+        indication: 'Failed/impossible OP OPH or biopsy; concomitant GA procedure',
+        note: 'Routine 1st-line blind D&C DISCOURAGED. Not superior to Pipelle, requires GA, and has NO long-term therapeutic value (only temporary arrest of acute HMB).'
+      }
+    ];
+
+    function renderModalityMatrix() {
+      const tbody = document.getElementById('modality-body');
+      const mobile = document.getElementById('modality-mobile');
+      if (!tbody || !mobile) return;
+
+      const tagCls = tag => {
+        if (tag.includes('1st-Line')) return 'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-200 dark:border-emerald-900 text-emerald-700 dark:text-emerald-300';
+        if (tag.includes('2nd-Line')) return 'bg-sky-50 dark:bg-sky-950/60 border-sky-200 dark:border-sky-900 text-sky-800 dark:text-sky-300';
+        return 'bg-red-50 dark:bg-red-950/60 border-red-200 dark:border-red-900 text-red-700 dark:text-red-300';
+      };
+
+      const barCls = tag => {
+        if (tag.includes('1st-Line')) return 'bg-emerald-600';
+        if (tag.includes('2nd-Line')) return 'bg-sky-600';
+        return 'bg-red-600';
+      };
+
+      tbody.innerHTML = modalityData.map(item => `
+        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+          <td class="py-2.5 px-4 align-top">
+            <div class="font-semibold text-slate-900 dark:text-white leading-tight">${item.name}</div>
+            <div class="text-[10px] font-mono text-slate-500 dark:text-slate-400 mt-0.5">${item.sub}</div>
+            <span class="inline-block mt-1 px-1.5 py-0.5 rounded-xs border font-mono text-[9.5px] font-semibold ${tagCls(item.tag)}">${item.tag}</span>
+          </td>
+          <td class="py-2.5 px-3 align-top">
+            <div class="font-mono text-[10.5px] font-semibold text-ink-900 dark:text-sky-300 leading-snug">${item.metricLabel}</div>
+            <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-700 rounded-xs overflow-hidden mt-1.5">
+              <div class="h-full ${barCls(item.tag)}" style="width: ${item.pct}%"></div>
+            </div>
+          </td>
+          <td class="py-2.5 px-3 font-medium text-slate-800 dark:text-slate-200 align-top leading-snug">${item.indication}</td>
+          <td class="py-2.5 px-3 text-[11px] text-slate-600 dark:text-slate-300 leading-snug align-top">${item.note}</td>
+        </tr>
+      `).join('');
+
+      mobile.innerHTML = modalityData.map(item => `
+        <div class="px-4 py-3 space-y-1.5 text-xs num">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="font-semibold text-slate-900 dark:text-white leading-tight">${item.name}</div>
+              <div class="text-[10px] font-mono text-slate-500 dark:text-slate-400">${item.sub}</div>
+            </div>
+            <span class="px-1.5 py-0.5 rounded-xs border font-mono text-[9.5px] font-semibold shrink-0 ${tagCls(item.tag)}">${item.tag}</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5 font-mono text-[10px]">
+            <span class="px-1.5 py-0.5 rounded-xs bg-sky-50 dark:bg-sky-950/50 text-sky-800 dark:text-sky-300"><strong>Perf:</strong> ${item.metricLabel}</span>
+          </div>
+          <div class="text-[10.5px] text-slate-800 dark:text-slate-200"><strong>Use:</strong> ${item.indication}</div>
+          <p class="text-[10.5px] text-slate-600 dark:text-slate-300 leading-snug">${item.note}</p>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // PATHWAY HIGHLIGHTING, QUICK SEARCH, MODAL, THEME, MOBILE NAV & SCROLLSPY
+    // =========================================================================
+    const searchIndex = [
+      { title: 'Core HKCOG No. 5 Rules & Local Audit Data', tag: 'Overview', anchor: '#overview', kw: 'hkcog number 5 2020 hkmj audit 4080 6455 polypectomy 80 age 40 pipelle oph d&c' },
+      { title: 'Fig 1: HK Cancer Curve, FIGO Criteria & Initial Workup', tag: 'FIGO / HKCR', anchor: '#figo-incidence', kw: 'figo table 1 frequency 24 38 duration 8 regularity 7 9 cancer registry 2017 18 66 chlamydia pcb imb tft coagulopathy' },
+      { title: 'Tool 1A & 1B: AUB Workup Selector & FIGO Classifier', tag: 'Calculators', anchor: '#calculators', kw: 'tool calculator age 40 biopsy obesity pcos lynch tamoxifen virginal trs coagulopathy menarche' },
+      { title: 'Fig 2: Premenopausal AUB Evaluation Flowchart', tag: 'Appendix 2', anchor: '#algorithm', kw: 'flowchart pathway algorithm low risk high risk cavity lesion inpatient ga triple assessment' },
+      { title: 'Fig 3: Five Endometrial Modalities & Accuracy Matrix', tag: '§3.1–3.5', anchor: '#modalities', kw: 'tvs tas trs sis saline 5 15 ml mri adenomyosis 77 72 pipelle 98 vabra tao brush hysteroscopy 97 92 vaginoscopy d&c smith bindman et' },
+      { title: 'Fig 4A & 4B: Special Scenarios, Table 2 & Appendix 1', tag: 'Risk & Exam', anchor: '#special-groups', kw: 'adolescent virginal transrectal nulliparous tight os minihysteroscopy pcb imb table 2 obesity pcos lynch unopposed oestrogen tamoxifen appendix 1' },
+      { title: 'Fig 5: Acute vs Chronic AUB Triage', tag: 'Triage', anchor: '#acute-aub', kw: 'acute aub chronic haemodynamic ectopic miscarriage qol hmb nice temporary d&c' },
+      { title: 'Table 1: Official HKCOG Summary Recs (4.1–4.4)', tag: '§4.1–4.4', anchor: '#recommendations', kw: 'summary recommendations 4.1 4.2 4.3 4.4 cancer registry 2007 2017 pipelle vabra vaginoscopy' },
+      { title: 'Table 2: Escalation, OPH Clinic & Inpatient Triage', tag: 'Referrals', anchor: '#referrals', kw: 'emergency ed admission cervical cancer colposcopy one stop oph hyperplasia guideline 16' }
+    ];
+
+    function highlightPath(path) {
+      document.querySelectorAll('.path-tab').forEach(btn => {
+        const active = btn.dataset.path === path;
+        btn.classList.toggle('bg-ink-900', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('border-ink-900', active);
+        btn.classList.toggle('font-medium', active);
+        btn.classList.toggle('border-slate-300', !active);
+        btn.classList.toggle('dark:border-slate-700', !active);
+        btn.classList.toggle('text-slate-600', !active);
+        btn.classList.toggle('dark:text-slate-300', !active);
+        btn.classList.toggle('hover:bg-slate-100', !active);
+        btn.classList.toggle('dark:hover:bg-slate-800', !active);
+      });
+
+      document.querySelectorAll('.algo-branch').forEach(card => {
+        const match = path === 'all' || card.id === `branch-${path}`;
+        card.classList.toggle('opacity-25', !match);
+        card.classList.toggle('ring-2', path !== 'all' && match);
+        card.classList.toggle('ring-ink-900', path !== 'all' && match);
+        card.classList.toggle('dark:ring-sky-400', path !== 'all' && match);
+      });
+    }
+
+    function bindSearchInput(inputId, boxId, isMobile) {
+      const input = document.getElementById(inputId);
+      const box = document.getElementById(boxId);
+      if (!input || !box) return;
+
+      input.addEventListener('input', () => {
+        const q = input.value.trim().toLowerCase();
+        if (!q) { box.classList.add('hidden'); return; }
+        const matches = searchIndex.filter(i =>
+          i.title.toLowerCase().includes(q) || i.tag.toLowerCase().includes(q) || i.kw.includes(q)
+        );
+        box.innerHTML = matches.length
+          ? matches.map(m => `
+              <a href="${m.anchor}" onclick="clearAllSearches()" class="flex items-center justify-between px-3 py-2.5 sm:py-2 text-xs hover:bg-slate-50 dark:hover:bg-slate-800 border-b border-slate-100 dark:border-slate-800 last:border-0">
+                <span class="font-medium text-slate-800 dark:text-slate-100">${m.title}</span>
+                <span class="font-mono text-[10px] text-slate-500 ml-2 shrink-0">${m.tag}</span>
+              </a>`).join('')
+          : `<div class="p-3 text-xs text-slate-500">No matches for "${q}"</div>`;
+        box.classList.remove('hidden');
+      });
+
+      document.addEventListener('click', e => {
+        if (!input.contains(e.target) && !box.contains(e.target) && !(isMobile && e.target.closest('[aria-label="Toggle search"]'))) {
+          box.classList.add('hidden');
+        }
+      });
+    }
+
+    function clearAllSearches() {
+      ['search-results', 'search-results-mobile'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
+      });
+      ['quick-search', 'quick-search-mobile'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      const mobileBar = document.getElementById('mobile-search-bar');
+      if (mobileBar) mobileBar.classList.add('hidden');
+    }
+
+    function toggleMobileSearch() {
+      const bar = document.getElementById('mobile-search-bar');
+      const input = document.getElementById('quick-search-mobile');
+      if (!bar) return;
+      if (bar.classList.contains('hidden')) {
+        bar.classList.remove('hidden');
+        if (input) setTimeout(() => input.focus(), 50);
+      } else {
+        bar.classList.add('hidden');
+        const res = document.getElementById('search-results-mobile');
+        if (res) res.classList.add('hidden');
+      }
+    }
+
+    function initQuickSearch() {
+      bindSearchInput('quick-search', 'search-results', false);
+      bindSearchInput('quick-search-mobile', 'search-results-mobile', true);
+
+      document.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement.tagName !== 'INPUT') {
+          e.preventDefault();
+          if (window.innerWidth < 768) {
+            toggleMobileSearch();
+          } else {
+            const el = document.getElementById('quick-search');
+            if (el) el.focus();
+          }
+        }
+        if (e.key === 'Escape') {
+          clearAllSearches();
+          closeEvidenceModal();
+        }
+      });
+    }
+
+    function openEvidenceModal() {
+      const m = document.getElementById('evidence-modal');
+      if (!m) return;
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeEvidenceModal() {
+      const m = document.getElementById('evidence-modal');
+      if (!m) return;
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('hkcog-aub-theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light'); } catch (e) {}
+    }
+    function initTheme() {
+      try {
+        const s = localStorage.getItem('hkcog-aub-theme');
+        if (s === 'dark') document.documentElement.classList.add('dark');
+      } catch (e) {}
+    }
+
+    function toggleMobileNav() {
+      const n = document.getElementById('sidebar-nav');
+      const b = document.getElementById('mobile-backdrop');
+      if (!n || !b) return;
+      if (n.classList.contains('-translate-x-full')) {
+        n.classList.remove('-translate-x-full'); b.classList.remove('hidden');
+      } else { closeMobileNav(); }
+    }
+    function closeMobileNav() {
+      const n = document.getElementById('sidebar-nav');
+      const b = document.getElementById('mobile-backdrop');
+      if (n) n.classList.add('-translate-x-full');
+      if (b) b.classList.add('hidden');
+    }
+
+    function initScrollSpy() {
+      const sections = document.querySelectorAll('main section[id]');
+      const links = document.querySelectorAll('.toc-link');
+      if (!sections.length || !('IntersectionObserver' in window)) return;
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            const id = e.target.getAttribute('id');
+            links.forEach(l => {
+              const active = l.getAttribute('href') === `#${id}`;
+              l.classList.toggle('border-ink-900', active);
+              l.classList.toggle('dark:border-sky-400', active);
+              l.classList.toggle('text-ink-900', active);
+              l.classList.toggle('dark:text-white', active);
+              l.classList.toggle('font-semibold', active);
+              l.classList.toggle('border-transparent', !active);
+            });
+          }
+        });
+      }, { rootMargin: '-15% 0px -70% 0px' });
+      sections.forEach(s => obs.observe(s));
+    }
+
+    function initApp() {
+      try { initTheme(); } catch (e) {}
+      try { renderWorkupCalc(); } catch (e) {}
+      try { renderFigoCalc(); } catch (e) {}
+      try { renderModalityMatrix(); } catch (e) {}
+      try { initQuickSearch(); } catch (e) {}
+      try { initScrollSpy(); } catch (e) {}
+    }
+
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>

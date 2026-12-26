@@ -1,0 +1,1679 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Common Musculoskeletal Problems in Primary Care — Hong Kong Reference Framework (Dec 2022)</title>
+  <!-- Crisp editorial clinical typography: Inter + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            ink: {
+              900: '#0f2942',
+              800: '#163a5c',
+              700: '#1e4e79',
+              50:  '#f0f4f8',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Tabular numerals for clinical precision */
+    body { font-feature-settings: "cv02", "cv03", "cv04", "cv11"; }
+    .num { font-variant-numeric: tabular-nums; }
+
+    /* Minimal hairline scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.45); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.7); }
+
+    /* Subtle hatch pattern for caution / transitional clinical chart bands */
+    .bg-hatch-amber {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(217, 119, 6, 0.16),
+        rgba(217, 119, 6, 0.16) 4px,
+        rgba(245, 158, 11, 0.05) 4px,
+        rgba(245, 158, 11, 0.05) 8px
+      );
+    }
+    .dark .bg-hatch-amber {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(245, 158, 11, 0.24),
+        rgba(245, 158, 11, 0.24) 4px,
+        rgba(245, 158, 11, 0.08) 4px,
+        rgba(245, 158, 11, 0.08) 8px
+      );
+    }
+
+    /* Crisp clinical range slider for interactive tools */
+    input[type="range"].clinical-range {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 5px;
+      border-radius: 2px;
+      outline: none;
+    }
+    input[type="range"].clinical-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 2px;
+      background: #0f2942;
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 1px 2px rgba(15, 41, 66, 0.35);
+      cursor: pointer;
+    }
+    .dark input[type="range"].clinical-range::-webkit-slider-thumb {
+      background: #38bdf8;
+      border-color: #0f172a;
+    }
+    input[type="range"].clinical-range::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 2px;
+      background: #0f2942;
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 1px 2px rgba(15, 41, 66, 0.35);
+      cursor: pointer;
+    }
+
+    /* Clean details accordion chevron */
+    details > summary { list-style: none; }
+    details > summary::-webkit-details-marker { display: none; }
+    details[open] .summary-chevron { transform: rotate(90deg); }
+
+    /* Publication-grade print styling (A4 clinic reference sheet) */
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; color: #0f172a !important; font-size: 10px !important; }
+      main { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
+      section { break-inside: avoid; page-break-inside: avoid; margin-bottom: 14px !important; }
+      details { display: block !important; }
+      .border { border-color: #cbd5e1 !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-[#0b1120] dark:text-slate-100 font-sans antialiased">
+
+  <!-- SIGN EVIDENCE LEVELS & HKRF GRADE KEY MODAL -->
+  <div id="evidence-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/50 p-4" role="dialog" aria-modal="true" aria-labelledby="ev-title">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-md border border-slate-300 dark:border-slate-700 shadow-lg overflow-hidden">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/70">
+        <h3 id="ev-title" class="text-sm font-semibold text-slate-900 dark:text-white">SIGN Evidence Levels &amp; HKRF Recommendation Grades</h3>
+        <button type="button" onclick="closeEvidenceModal()" class="p-1 rounded text-slate-500 hover:text-slate-900 dark:hover:text-white" aria-label="Close">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-4 divide-y divide-slate-100 dark:divide-slate-800 text-xs">
+        <div class="pb-3 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[11px] font-semibold bg-emerald-50 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800 rounded shrink-0">Grade A</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>Levels 1++ / 1+ RCTs &amp; Meta-Analyses:</strong> At least one meta-analysis, systematic review, or RCT rated <strong>1++</strong> (very low risk of bias) directly applicable, or body of consistent <strong>1+</strong> studies (e.g., staying active &amp; avoiding routine imaging in LBP, chronic LBP &amp; OA knee exercise, weight loss in OA knee, oral NSAIDs in LBP, Ca/Vit D &amp; anti-osteoporosis therapy).</p>
+        </div>
+        <div class="py-3 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[11px] font-semibold bg-sky-50 dark:bg-sky-950 text-sky-800 dark:text-sky-300 border border-sky-300 dark:border-sky-800 rounded shrink-0">Grade B</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>Level 2++ Observational or Extrapolated 1++/1+:</strong> High-quality systematic reviews of case-control/cohort studies with very low bias and high probability of causality (e.g., weight control &amp; injury avoidance for OA knee prevention, avoiding routine OA knee imaging, exercise for bone strength in osteoporosis).</p>
+        </div>
+        <div class="py-3 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-600 rounded shrink-0">Grade C / D</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>Levels 2+ (C) or 3 / 4 (D):</strong> Well-conducted cohort/case-control studies with moderate causal probability (<strong>2+</strong>), non-analytic studies such as case series/reports (<strong>3</strong>), or expert panel opinion (<strong>4</strong>).</p>
+        </div>
+        <div class="pt-3 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[11px] font-semibold bg-amber-50 dark:bg-amber-950 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-800 rounded shrink-0">HKRF '22</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>Core Document Scope (Health Bureau, HKSAR · Dec 2022):</strong> Evidence-based primary care guidance across <strong>Low Back Pain (Ch. 5)</strong>, <strong>Osteoarthritis of Knee (Ch. 6)</strong>, and <strong>Osteoporosis (Ch. 7)</strong>, emphasizing first-contact primary care, patient/carer empowerment (Ch. 3), and multidisciplinary coordination (Ch. 2 &amp; 8).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ULTRA-CLEAN STICKY HEADER (DYNAMED EDITORIAL BAR) -->
+  <header class="no-print sticky top-0 z-40 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-[1440px] mx-auto px-4 h-12 flex items-center justify-between gap-4">
+      <!-- Left: Mobile Drawer Button + Clinical Title -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <button type="button" onclick="toggleMobileNav()" class="lg:hidden p-1.5 -ml-1.5 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Contents">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="inline-block w-2 h-5 bg-ink-900 dark:bg-sky-400 rounded-xs shrink-0"></span>
+          <span class="font-semibold text-sm text-ink-900 dark:text-white tracking-tight truncate">HKRF Clinical Reference</span>
+          <span class="hidden sm:inline text-slate-300 dark:text-slate-700">|</span>
+          <span class="hidden sm:inline text-xs text-slate-500 dark:text-slate-400 truncate">Common MSK Problems (Dec 2022)</span>
+        </div>
+      </div>
+
+      <!-- Center: Minimal Jump Search -->
+      <div class="flex-1 max-w-sm hidden md:block relative">
+        <div class="relative">
+          <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <input id="quick-search" type="text" placeholder="Jump to LBP, red flags, OA knee, T-score, OSTA, NSAIDs, bisphosph... (/)" class="w-full pl-8 pr-8 py-1 text-xs rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-ink-700 focus:bg-white dark:focus:bg-slate-900 transition" />
+        </div>
+        <div id="search-results" class="hidden absolute left-0 right-0 mt-1 bg-white dark:bg-slate-900 rounded border border-slate-300 dark:border-slate-700 shadow-lg max-h-72 overflow-y-auto z-50"></div>
+      </div>
+
+      <!-- Right: Concise Utility Actions -->
+      <div class="flex items-center gap-1 shrink-0">
+        <button type="button" onclick="toggleMobileSearch()" class="md:hidden p-1.5 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="Search" aria-label="Toggle search">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </button>
+        <button type="button" onclick="openEvidenceModal()" class="px-2 py-1 sm:px-2.5 text-[11px] sm:text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded transition"><span class="hidden sm:inline">SIGN </span>Key</button>
+        <button type="button" onclick="window.print()" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded transition" title="Print A4 Sheet">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+          Print
+        </button>
+        <button type="button" onclick="toggleTheme()" class="p-1.5 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="Toggle theme" aria-label="Toggle dark mode">
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          <svg class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Mobile Jump Search Bar -->
+    <div id="mobile-search-bar" class="hidden md:hidden px-3 py-2 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 relative">
+      <div class="relative">
+        <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        <input id="quick-search-mobile" type="text" placeholder="Jump to LBP, OA knee, T-score, OSTA, NSAIDs..." class="w-full pl-8 pr-8 py-1.5 text-xs rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-ink-700" />
+        <button type="button" onclick="toggleMobileSearch()" class="p-1 absolute right-1.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 dark:hover:text-white" aria-label="Close search">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="search-results-mobile" class="hidden absolute left-3 right-3 mt-1 bg-white dark:bg-slate-900 rounded border border-slate-300 dark:border-slate-700 shadow-lg max-h-64 overflow-y-auto z-50"></div>
+    </div>
+  </header>
+
+  <!-- Mobile Backdrop -->
+  <div id="mobile-backdrop" onclick="toggleMobileNav()" class="no-print fixed inset-0 bg-slate-950/40 z-40 hidden lg:hidden"></div>
+
+  <!-- MAIN EDITORIAL LAYOUT -->
+  <div class="max-w-[1440px] mx-auto flex items-start">
+
+    <!-- LEFT STICKY CONTENTS RAIL (DYNAMED STYLE) -->
+    <aside id="sidebar-nav" class="no-print fixed lg:sticky top-0 lg:top-12 left-0 z-50 lg:z-30 h-screen lg:h-[calc(100vh-3rem)] w-60 shrink-0 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 transform -translate-x-full lg:translate-x-0 transition-transform duration-150 flex flex-col">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-slate-800 lg:hidden">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Contents</span>
+        <button type="button" onclick="closeMobileNav()" class="p-1 text-slate-500 hover:text-slate-900 dark:hover:text-white">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <nav class="flex-1 overflow-y-auto py-4 px-2 space-y-0.5 text-[12.5px]" aria-label="Contents">
+        <div class="px-3 pb-2 text-[10px] font-semibold uppercase tracking-widest text-slate-400">On This Page</div>
+        <a href="#overview" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Core Rules &amp; HK Burden</a>
+        <a href="#diagnostics" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">DXA T-Score, OSTA &amp; Dx</a>
+        <a href="#calculators" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">OSTA &amp; LBP Triage Tools</a>
+        <a href="#algorithm" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Primary Care Pathways</a>
+        <a href="#pharmacology" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Analgesics &amp; Bone Drugs</a>
+        <a href="#nonpharm-empower" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Exercise, Rehab &amp; Carers</a>
+        <a href="#assessment-redflags" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Assessment &amp; Red Flags</a>
+        <a href="#prevention" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Prevention &amp; Lifestyle</a>
+        <a href="#referrals" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Surgery &amp; Specialist Triage</a>
+
+        <!-- Compact Chapter Index -->
+        <div class="mt-6 pt-4 mx-3 border-t border-slate-200 dark:border-slate-800">
+          <div class="text-[10px] font-semibold uppercase tracking-widest text-slate-400 mb-2">HKRF Core Chapters</div>
+          <div class="grid grid-cols-2 gap-y-1 text-[10.5px] font-mono text-slate-500 dark:text-slate-400">
+            <span>Ch.1 Epi</span><span>Ch.5 LBP</span>
+            <span>Ch.2 Care</span><span>Ch.6 OA Knee</span>
+            <span>Ch.3 Carer</span><span>Ch.7 Osteo</span>
+            <span>Ch.4 Aim</span><span>Ch.8 Future</span>
+          </div>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- MAIN CLINICAL DOCUMENT COLUMN -->
+    <main class="flex-1 min-w-0 max-w-5xl px-3 sm:px-7 lg:px-10 py-4 sm:py-6 space-y-5 sm:space-y-8">
+
+      <!-- =================================================================== -->
+      <!-- SECTION 1: TOPIC HEADER + CORE PARAMETERS STRIP                     -->
+      <!-- =================================================================== -->
+      <section id="overview" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <!-- Editorial Header -->
+        <div class="px-4 sm:px-5 py-3.5 sm:py-4 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <div class="text-[10.5px] sm:text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">Health Bureau, HKSAR · Hong Kong Reference Framework (First Edition, Dec 2022)</div>
+            <h1 class="text-lg sm:text-2xl font-bold text-ink-900 dark:text-white tracking-tight mt-0.5 leading-snug">Common Musculoskeletal Problems in Primary Care — Clinical Reference Guide</h1>
+          </div>
+          <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400 shrink-0">LBP · OA Knee · Osteoporosis</span>
+        </div>
+
+        <!-- Mobile-First Core Numbers Grid (Zero horizontal scroll) -->
+        <div class="md:hidden print:hidden grid grid-cols-2 text-xs num border-b border-slate-200 dark:border-slate-800 bg-slate-200/70 dark:bg-slate-800 gap-px">
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">LBP 1st-Line</div>
+            <div class="font-mono font-bold text-sm text-emerald-700 dark:text-emerald-400 mt-0.5">Stay Active [A]</div>
+            <div class="text-[10px] text-slate-500">Avoid bed rest / X-ray</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">LBP 1st-Line Drug</div>
+            <div class="font-mono font-bold text-sm text-ink-900 dark:text-sky-300 mt-0.5">Oral NSAID [A]</div>
+            <div class="text-[10px] text-slate-500">Lowest dose, shortest</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">OA Knee Core</div>
+            <div class="font-mono font-semibold text-xs text-emerald-800 dark:text-emerald-300 mt-1">Exercise + ≥7.7–10% ↓Wt</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Routine Imaging</div>
+            <div class="font-mono font-semibold text-xs text-red-700 dark:text-red-400 mt-1">Avoid LBP [A] / OA [B]</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Osteoporosis Dx</div>
+            <div class="font-mono font-semibold text-xs text-amber-800 dark:text-amber-300 mt-1">DXA T ≤−2.5 / Fx</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Bisphosph. Gate</div>
+            <div class="font-mono font-semibold text-xs text-slate-800 dark:text-slate-200 mt-1">eGFR ≥30 mL/min</div>
+          </div>
+        </div>
+
+        <!-- Desktop Core Parameters Table -->
+        <div class="hidden md:block print:block overflow-x-auto border-b border-slate-200 dark:border-slate-800">
+          <table class="w-full text-xs text-left border-collapse num">
+            <thead class="bg-slate-50 dark:bg-slate-800/70 text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-700">
+              <tr>
+                <th class="py-2 px-4 font-semibold">HKRF 2022 Core</th>
+                <th class="py-2 px-3 font-semibold">LBP 1st-Line</th>
+                <th class="py-2 px-3 font-semibold">Routine Imaging</th>
+                <th class="py-2 px-3 font-semibold">LBP 1st-Line Drug</th>
+                <th class="py-2 px-3 font-semibold">OA Knee Core</th>
+                <th class="py-2 px-3 font-semibold">Osteoporosis Dx</th>
+                <th class="py-2 px-4 font-semibold">Bisphosph. Gate</th>
+              </tr>
+            </thead>
+            <tbody class="divide-x divide-slate-100 dark:divide-slate-800 font-mono">
+              <tr class="bg-white dark:bg-slate-900">
+                <td class="py-2.5 px-4 font-sans font-semibold text-slate-600 dark:text-slate-300">Primary Care Rule</td>
+                <td class="py-2.5 px-3 font-bold text-emerald-700 dark:text-emerald-400">Stay Active [A]</td>
+                <td class="py-2.5 px-3 font-bold text-red-700 dark:text-red-400">Avoid LBP/OA</td>
+                <td class="py-2.5 px-3 font-bold text-ink-900 dark:text-sky-300">Oral NSAID [A]</td>
+                <td class="py-2.5 px-3 text-slate-800 dark:text-slate-200">Ex + ≥7.7% ↓Wt</td>
+                <td class="py-2.5 px-3 font-bold text-amber-800 dark:text-amber-300">DXA T ≤−2.5 / Fx</td>
+                <td class="py-2.5 px-4 text-slate-800 dark:text-slate-200">eGFR ≥30 mL/min</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Bottom-Line Clinical Summary -->
+        <div class="px-4 sm:px-5 py-3.5 grid sm:grid-cols-2 gap-x-8 gap-y-2 text-[12.5px] text-slate-700 dark:text-slate-300">
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-emerald-700 dark:text-emerald-400 mt-0.5 shrink-0">[Ch 5]</span>
+            <span><strong>Low Back Pain (21.5% HK 30d prev; 52.4% in ≥85y):</strong> Reassure &amp; advise staying active/self-managing [A]; add structured exercise for chronic LBP [A]; oral NSAIDs 1st-line at lowest dose/shortest duration [A]. Do <em>not</em> routinely image [A].</span>
+          </div>
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-sky-700 dark:text-sky-400 mt-0.5 shrink-0">[Ch 6]</span>
+            <span><strong>OA Knee (Higher in Chinese women; 13% F / 7% M ≥80y in HK):</strong> Diagnose clinically — avoid routine X-rays [B]. Recommend physical exercise [A] &amp; weight loss (≥7.7–10%) if overweight/obese [A]; prevent via optimal weight &amp; avoiding knee injury [B].</span>
+          </div>
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-amber-700 dark:text-amber-400 mt-0.5 shrink-0">[Ch 7]</span>
+            <span><strong>Osteoporosis (45% F &amp; 13% M ≥65y in HK):</strong> Diagnose via DXA T ≤−2.5 or fragility fracture. Optimize Ca + Vit D [A], resistance/impact exercise [B], &amp; fall prevention; treat high fracture risk pharmacologically [A].</span>
+          </div>
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-red-700 dark:text-red-400 mt-0.5 shrink-0">[Ch 1–3]</span>
+            <span><strong>Ageing HK &amp; Carer Care:</strong> 33.3% of HK will be ≥65y by 2039 (vs 18.4% in 2019). Shift from specialist-heavy care to empowered primary care, multidisciplinary teams, and proactive carer burnout prevention.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 2: FIG 1 — DIAGNOSTIC CUTOFFS, DXA T-SCORE & OSTA           -->
+      <!-- =================================================================== -->
+      <section id="diagnostics" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 1</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">WHO Bone Density (DXA), OSTA Screening &amp; Clinical Diagnosis Rules <span class="font-normal text-slate-500 text-xs">(Ch. 5–7)</span></h2>
+          </div>
+          <span class="text-[10.5px] sm:text-[11px] font-mono text-slate-500">Lumbar Spine / Proximal Femur DXA · Clinical LBP &amp; OA</span>
+        </div>
+
+        <div class="p-4 sm:p-5 space-y-5">
+          <!-- Visual Diagnostic & Risk Spectrum Bars -->
+          <div class="space-y-4 text-xs num">
+            <!-- Bar 1: WHO DXA T-Score Categories -->
+            <div class="flex flex-col sm:grid sm:grid-cols-12 gap-1 sm:gap-3 sm:items-center">
+              <div class="sm:col-span-3 flex items-baseline justify-between sm:block gap-2">
+                <div>
+                  <div class="font-semibold text-slate-900 dark:text-white leading-tight">WHO DXA T-Score</div>
+                  <div class="text-[10px] sm:text-[10.5px] text-slate-500 font-mono">Spine / Proximal Femur</div>
+                </div>
+                <span class="sm:hidden font-mono text-[9.5px] font-bold px-1.5 py-0.5 rounded-xs bg-red-100 dark:bg-red-950/70 text-red-800 dark:text-red-300 border border-red-200 dark:border-red-900 shrink-0">Gold Standard</span>
+              </div>
+              <div class="sm:col-span-9">
+                <div class="relative h-7 flex rounded-xs overflow-hidden border border-slate-300 dark:border-slate-700 font-mono text-[9.5px] sm:text-[10px] font-bold">
+                  <div class="h-full bg-red-700/90 text-white flex items-center justify-center px-1 text-center" style="width: 36%">Osteoporosis ≤ −2.5</div>
+                  <div class="h-full bg-hatch-amber border-l-2 border-amber-600 text-amber-950 dark:text-amber-200 flex items-center justify-center px-1 text-center" style="width: 34%">Osteopenia −2.5 to −1.0</div>
+                  <div class="h-full bg-emerald-600/90 border-l border-white/60 text-white flex items-center justify-center px-1 text-center" style="width: 30%">Normal ≥ −1.0</div>
+                </div>
+                <div class="relative h-4 mt-0.5 text-[9.5px] sm:text-[10px] font-mono text-slate-500">
+                  <span class="absolute left-0">High Fx Risk</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-red-700 dark:text-red-400" style="left: 36%">−2.5 SD</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-amber-700 dark:text-amber-400" style="left: 70%">−1.0 SD</span>
+                  <span class="absolute right-0">Or Fragility Fx*</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bar 2: OSTA Risk Index for Asians -->
+            <div class="flex flex-col sm:grid sm:grid-cols-12 gap-1 sm:gap-3 sm:items-center">
+              <div class="sm:col-span-3">
+                <div class="font-semibold text-slate-900 dark:text-white leading-tight">OSTA Index (Asians)</div>
+                <div class="text-[10px] sm:text-[10.5px] text-slate-500 font-mono">0.2 × (Weight kg − Age)</div>
+              </div>
+              <div class="sm:col-span-9">
+                <div class="relative h-7 flex rounded-xs overflow-hidden border border-slate-300 dark:border-slate-700 font-mono text-[9.5px] sm:text-[10px] font-bold">
+                  <div class="h-full bg-red-700/90 text-white flex items-center justify-center px-1 text-center" style="width: 32%">High Risk &lt; −4 (DXA)</div>
+                  <div class="h-full bg-hatch-amber border-l-2 border-amber-600 text-amber-950 dark:text-amber-200 flex items-center justify-center px-1 text-center" style="width: 34%">Moderate −4 to −1</div>
+                  <div class="h-full bg-emerald-600/90 border-l-2 border-white text-white flex items-center justify-center px-1 text-center" style="width: 34%">Low Risk &gt; −1</div>
+                </div>
+                <div class="relative h-4 mt-0.5 text-[9.5px] sm:text-[10px] font-mono text-slate-500">
+                  <span class="absolute left-0">Older / &lt;45 kg</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-red-700 dark:text-red-400" style="left: 32%">−4</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-amber-700 dark:text-amber-400" style="left: 66%">−1</span>
+                  <span class="absolute right-0">Pair w/ FRAX</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2-Column Assessment Grid: Diagnostic Stewardship + HK Epidemiology & Risk -->
+          <div class="grid md:grid-cols-2 gap-4 pt-3 border-t border-slate-200 dark:border-slate-800 text-[11px] num">
+            <!-- Box A: Diagnostic & Imaging Stewardship -->
+            <div class="border border-slate-200 dark:border-slate-700 rounded-xs overflow-hidden flex flex-col">
+              <div class="px-3 py-1.5 bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-700 font-semibold text-[10.5px] uppercase tracking-wider text-slate-600 dark:text-slate-300 flex justify-between">
+                <span>Diagnostic &amp; Imaging Rules</span>
+                <span class="font-mono text-red-700 dark:text-red-400">Avoid Routine Scans</span>
+              </div>
+              <div class="p-2.5 space-y-2 flex-1 flex flex-col justify-between">
+                <div class="p-2.5 rounded-xs bg-red-50/70 dark:bg-red-950/35 border border-red-300 dark:border-red-800">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-mono font-bold text-xs text-red-800 dark:text-red-300">OSTEOPOROSIS (Ch. 7.2)</span>
+                    <span class="font-mono text-[10px] font-bold text-red-700 dark:text-red-400">DXA T ≤−2.5 or Fx</span>
+                  </div>
+                  <div class="text-[10.5px] text-slate-700 dark:text-slate-300 mt-1">Clinical diagnosis valid with <strong>fragility fracture</strong> (spine, hip, wrist, humerus, rib, pelvis). Use <strong>FRAX / OSTA</strong>; check labs (renal/liver; <strong>eGFR &lt;30</strong> precludes bisphosphonates).</div>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <div class="p-2.5 rounded-xs bg-emerald-50/60 dark:bg-emerald-950/25 border border-emerald-300 dark:border-emerald-800">
+                    <div class="font-mono font-bold text-xs text-emerald-800 dark:text-emerald-300">LBP [Grade A]</div>
+                    <div class="font-mono text-[9.5px] text-slate-500 dark:text-slate-400">No routine X-ray / MRI</div>
+                    <div class="text-[10.5px] text-slate-700 dark:text-slate-300 mt-1">Image <strong>only</strong> if red flags or likely to change management.</div>
+                  </div>
+                  <div class="p-2.5 rounded-xs bg-sky-50/60 dark:bg-sky-950/25 border border-sky-300 dark:border-sky-800">
+                    <div class="font-mono font-bold text-xs text-sky-800 dark:text-sky-300">OA KNEE [Grade B]</div>
+                    <div class="font-mono text-[9.5px] text-slate-500 dark:text-slate-400">Clinical diagnosis</div>
+                    <div class="text-[10.5px] text-slate-700 dark:text-slate-300 mt-1">Only 10% clinical–X-ray agreement; rule out atypical mimics.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Box B: HK Epidemiology & Core Risk Drivers -->
+            <div class="border border-slate-200 dark:border-slate-700 rounded-xs overflow-hidden">
+              <div class="px-3 py-1.5 bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-700 font-semibold text-[10.5px] uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                Hong Kong Epidemiology &amp; Risk Drivers (Ch. 1, 5–7)
+              </div>
+              <ul class="p-3 space-y-1.5 text-slate-700 dark:text-slate-300 leading-snug">
+                <li>• <strong>LBP (Ch. 1.2, 5.1):</strong> Lifetime 58–84%; HK 30d prev <strong>21.5%</strong> (≥15y) rising to <strong>52.4%</strong> (≥85y). Risks: smoking, obesity, occupation, psychological distress, low activity.</li>
+                <li>• <strong>OA Knee (Ch. 1.2, 6.1):</strong> HK ≥80y: <strong>13% F / 7% M</strong> (Chinese women higher than Caucasian). Risks: obesity (RR 4.55; +35%/5 BMI), ACL/meniscal tear (HR 8.2/7.6), squatting/kneeling.</li>
+                <li>• <strong>Osteoporosis (Ch. 1.2, 7.1):</strong> CUHK ≥65y: <strong>45% F / 13% M</strong> (+42%/47% osteopenia). Higher hip fx incidence in HK/East Asia than US/Europe.</li>
+                <li>• <strong>Bone Risks:</strong> Weight <strong>&lt;45 kg</strong>, menopause &lt;40/40–45y, smoking (hip fx RR 1.84), alcohol <strong>&gt;16 g/d</strong> (≥3 drinks/d, hip RR 1.68), prior falls (OR 4.0), steroids.</li>
+              </ul>
+            </div>
+          </div>
+          <p class="text-[10.5px] text-slate-500 dark:text-slate-400">
+            <strong>*Note:</strong> Fragility fracture (fall from standing height or less) establishes a clinical diagnosis of osteoporosis even prior to DXA. In OA knee, Kellgren–Lawrence ≥2 asymptomatic findings are frequent in middle-aged/elderly adults — always exclude sepsis, tumour, meniscal root tear, or SONK.
+          </p>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- INTERACTIVE CLINICAL TOOLS: TOOL 1A & TOOL 1B                       -->
+      <!-- =================================================================== -->
+      <section id="calculators" class="scroll-mt-16 grid lg:grid-cols-2 gap-5">
+        <!-- Tool 1A: OSTA Osteoporosis Risk & Treatment Triage Calculator -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Tool 1A</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white truncate">OSTA &amp; Osteoporosis Rx Triage <span class="text-xs font-normal text-slate-500">(Ch. 7)</span></h2>
+            </div>
+            <button type="button" onclick="resetOstaCalc()" class="no-print px-2 py-0.5 text-[10.5px] font-mono text-slate-600 dark:text-slate-300 border border-slate-300 dark:border-slate-700 rounded-xs hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0 transition">Reset</button>
+          </div>
+
+          <div class="p-4 space-y-3 text-xs flex-1 flex flex-col justify-between num">
+            <div class="space-y-2.5">
+              <!-- 1. Age Slider -->
+              <div class="p-2.5 rounded-xs border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/40 space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <div class="font-semibold text-slate-900 dark:text-white leading-tight">1. Patient Age (Years)</div>
+                    <div class="text-[10px] font-mono text-slate-500 dark:text-slate-400">OSTA validated for Asian adults</div>
+                  </div>
+                  <div class="flex items-center gap-1 shrink-0">
+                    <button type="button" onclick="adjustOstaAge(-1)" aria-label="Decrease Age" class="w-6 h-6 rounded-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-800 dark:text-white font-mono font-bold hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center">&minus;</button>
+                    <span id="osta-age-val" class="w-9 text-center font-mono font-bold text-sm text-ink-900 dark:text-white">68</span>
+                    <button type="button" onclick="adjustOstaAge(1)" aria-label="Increase Age" class="w-6 h-6 rounded-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-800 dark:text-white font-mono font-bold hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center">+</button>
+                  </div>
+                </div>
+                <input id="osta-age-slider" type="range" min="40" max="95" value="68" oninput="setOstaAge(this.value)" class="clinical-range w-full bg-slate-200 dark:bg-slate-700" />
+              </div>
+
+              <!-- 2. Weight Slider -->
+              <div class="p-2.5 rounded-xs border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/40 space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <div class="font-semibold text-slate-900 dark:text-white leading-tight">2. Body Weight (kg)</div>
+                    <div class="text-[10px] font-mono text-slate-500 dark:text-slate-400">HKRF risk factor if &lt;45 kg</div>
+                  </div>
+                  <div class="flex items-center gap-1 shrink-0">
+                    <button type="button" onclick="adjustOstaWt(-1)" aria-label="Decrease Weight" class="w-6 h-6 rounded-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-800 dark:text-white font-mono font-bold hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center">&minus;</button>
+                    <span id="osta-wt-val" class="w-9 text-center font-mono font-bold text-sm text-ink-900 dark:text-white">52</span>
+                    <button type="button" onclick="adjustOstaWt(1)" aria-label="Increase Weight" class="w-6 h-6 rounded-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-800 dark:text-white font-mono font-bold hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center">+</button>
+                  </div>
+                </div>
+                <input id="osta-wt-slider" type="range" min="30" max="110" value="52" oninput="setOstaWt(this.value)" class="clinical-range w-full bg-slate-200 dark:bg-slate-700" />
+              </div>
+
+              <!-- 3. DXA T-Score Selector -->
+              <div>
+                <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">3. DXA T-Score (If Available)</div>
+                <div id="osta-dxa-btns" class="grid grid-cols-4 gap-1"></div>
+              </div>
+
+              <!-- 4. Clinical Modifiers -->
+              <div class="grid grid-cols-3 gap-1.5">
+                <button id="osta-fx-btn" type="button" onclick="toggleOstaFlag('fx')" class="px-2 py-1.5 rounded-xs border text-[10.5px] font-semibold transition text-center"></button>
+                <button id="osta-ckd-btn" type="button" onclick="toggleOstaFlag('ckd')" class="px-2 py-1.5 rounded-xs border text-[10.5px] font-semibold transition text-center"></button>
+                <button id="osta-sec-btn" type="button" onclick="toggleOstaFlag('sec')" class="px-2 py-1.5 rounded-xs border text-[10.5px] font-semibold transition text-center"></button>
+              </div>
+            </div>
+
+            <!-- Live OSTA & Management Output Box -->
+            <div id="osta-output" class="p-3 rounded-xs border transition-colors"></div>
+          </div>
+        </div>
+
+        <!-- Tool 1B: Low Back Pain Red Flag & Primary Care Triage -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-red-700 text-white rounded-xs shrink-0">Tool 1B</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white truncate">LBP Red Flag &amp; Primary Care Triage <span class="text-xs font-normal text-slate-500">(Ch. 5)</span></h2>
+            </div>
+            <button type="button" onclick="resetLbpCalc()" class="no-print px-2 py-0.5 text-[10.5px] font-mono text-slate-600 dark:text-slate-300 border border-slate-300 dark:border-slate-700 rounded-xs hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0 transition">Reset</button>
+          </div>
+
+          <div class="p-4 space-y-3 text-xs flex-1 flex flex-col justify-between num">
+            <div class="space-y-2.5">
+              <!-- 5 Objective LBP Triage Thresholds -->
+              <div id="lbp-criteria" class="divide-y divide-slate-100 dark:divide-slate-800 border border-slate-200 dark:border-slate-700 rounded-xs overflow-hidden"></div>
+
+              <!-- Pharmacotherapy & Surgical Modifiers -->
+              <div class="grid sm:grid-cols-2 gap-1.5">
+                <button id="lbp-nsaid-btn" type="button" onclick="toggleLbpFlag('nsaidRisk')" class="text-left px-2.5 py-2 rounded-xs border transition flex items-start gap-2"></button>
+                <button id="lbp-refrac-btn" type="button" onclick="toggleLbpFlag('intractable')" class="text-left px-2.5 py-2 rounded-xs border transition flex items-start gap-2"></button>
+              </div>
+            </div>
+
+            <!-- Live LBP Triage & Plan Output -->
+            <div id="lbp-output" class="p-3 rounded-xs border transition-colors"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 3: FIG 2 — PRIMARY CARE MANAGEMENT ALGORITHM (CH 5–7)       -->
+      <!-- =================================================================== -->
+      <section id="algorithm" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 2</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Primary Care Management Algorithm — LBP, OA Knee &amp; Osteoporosis <span class="font-normal text-slate-500 text-xs">(Ch. 5–7)</span></h2>
+          </div>
+          <!-- Touch-friendly Highlight Tabs -->
+          <div class="no-print flex flex-wrap items-center gap-1 text-[11px]">
+            <span class="text-slate-400 mr-1 hidden sm:inline">Highlight:</span>
+            <button type="button" onclick="highlightPath('all')" data-path="all" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-ink-900 bg-ink-900 text-white font-medium">All</button>
+            <button type="button" onclick="highlightPath('lbpacute')" data-path="lbpacute" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Acute LBP</button>
+            <button type="button" onclick="highlightPath('lbpchronic')" data-path="lbpchronic" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Chronic LBP</button>
+            <button type="button" onclick="highlightPath('oaknee')" data-path="oaknee" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">OA Knee</button>
+            <button type="button" onclick="highlightPath('osteoporosis')" data-path="osteoporosis" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Osteoporosis</button>
+          </div>
+        </div>
+
+        <div class="p-4 sm:p-5">
+          <div class="flex flex-col items-center gap-0">
+            <!-- Step 1: Root Management Cycle -->
+            <div class="w-full md:max-w-2xl bg-ink-900 text-white rounded-xs px-4 sm:px-5 py-2.5 text-center">
+              <div class="text-[10px] font-mono uppercase tracking-wider text-sky-200">Patient-Centred Primary Care Foundation (All 3 Conditions)</div>
+              <div class="text-xs font-semibold mt-0.5 leading-snug">Holistic Assessment · Shared Decision-Making · Dispel Misconceptions · Non-Pharmacological First · Empower Carers</div>
+            </div>
+
+            <!-- Side Callout Connector -->
+            <div class="w-full md:max-w-2xl flex flex-col md:flex-row items-center justify-center relative py-2 gap-1.5">
+              <div class="w-px h-4 md:h-5 bg-slate-400 dark:bg-slate-600"></div>
+              <div class="w-full md:w-auto md:absolute md:right-0 md:top-1/2 md:-translate-y-1/2 bg-red-50 dark:bg-red-950/60 border border-red-300 dark:border-red-800 px-2.5 py-1.5 md:py-1 rounded-xs text-[10.5px] text-center md:text-left text-red-900 dark:text-red-200">
+                <strong>Red Flags / Sepsis / Cauda Equina?</strong> → Urgent Imaging / Specialist
+              </div>
+              <div class="md:hidden text-[10px] font-mono uppercase tracking-wider text-slate-400 pt-1">Condition-Specific Primary Care Pathways ↓</div>
+            </div>
+
+            <!-- Horizontal Distribution Bracket (Desktop only) -->
+            <div class="hidden md:block print:block w-[88%] h-3 border-t border-l border-r border-slate-400 dark:border-slate-600"></div>
+
+            <!-- 4 Parallel Branch Nodes -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 print:grid-cols-4 gap-2.5 md:gap-3 w-full">
+              <!-- Branch 1: Acute Non-Specific LBP -->
+              <div id="branch-lbpacute" class="algo-branch border border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-emerald-800 dark:text-emerald-300 pb-1.5 mb-2 border-b border-emerald-200 dark:border-emerald-900">Ch. 5 · Acute LBP</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">Reassure &amp; Stay Active [A]</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• Avoid bed rest; continue usual work/activity; heat wrap helps at 5d</li>
+                    <li>• Do <strong>not</strong> offer routine X-ray/MRI [A]</li>
+                    <li>• If inadequate: <strong>Oral NSAID [A]</strong> (lowest dose, shortest time)</li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-emerald-200/70 dark:border-emerald-900/60 text-[10px] font-mono text-emerald-800 dark:text-emerald-300">58% pain ↓ &amp; 82% RTW in 1 mo</div>
+              </div>
+
+              <!-- Branch 2: Chronic LBP -->
+              <div id="branch-lbpchronic" class="algo-branch border border-sky-300 dark:border-sky-800 bg-sky-50/40 dark:bg-sky-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-sky-800 dark:text-sky-300 pb-1.5 mb-2 border-b border-sky-200 dark:border-sky-900">Ch. 5 · Chronic LBP</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">Exercise + Self-Mgmt [A]</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• Staying active alone insufficient; add <strong>Pilates / McKenzie / core</strong> [A]</li>
+                    <li>• Self-mgmt (face-to-face or internet)</li>
+                    <li>• Yellow flags → <strong>CBT + physio</strong> or <strong>MDT rehab</strong>; oral NSAID if needed</li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-sky-200/70 dark:border-sky-900/60 text-[10px] font-mono text-sky-800 dark:text-sky-300">Avoid routine opioids / gabapentin</div>
+              </div>
+
+              <!-- Branch 3: OA Knee -->
+              <div id="branch-oaknee" class="algo-branch border border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-amber-800 dark:text-amber-300 pb-1.5 mb-2 border-b border-amber-200 dark:border-amber-900">Ch. 6 · OA Knee</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">Exercise [A] + ↓Weight [A]</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• Clinical Dx (no routine X-ray [B]); counter "exercise harms joint" myth</li>
+                    <li>• Target <strong>≥7.7–10% weight loss</strong> if overweight/obese</li>
+                    <li>• Meds: <strong>Topical/Oral NSAID</strong>, IA steroid (1–6 wk), or <strong>Duloxetine</strong></li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-amber-200/70 dark:border-amber-900/60 text-[10px] font-mono text-amber-800 dark:text-amber-300">Refer surgery if end-stage / failed Rx</div>
+              </div>
+
+              <!-- Branch 4: Osteoporosis -->
+              <div id="branch-osteoporosis" class="algo-branch border border-red-300 dark:border-red-800 bg-red-50/40 dark:bg-red-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-red-800 dark:text-red-300 pb-1.5 mb-2 border-b border-red-200 dark:border-red-900">Ch. 7 · Osteoporosis</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">Ca/Vit D + Bone Rx [A]</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• Lifestyle first: <strong>Ca + Vit D [A]</strong>, resistance/impact ex [B], fall prev</li>
+                    <li>• Stop smoking &amp; alcohol &gt;16 g/d; minimize glucocorticoids</li>
+                    <li>• High fx risk → <strong>Bisphosphonate</strong> (eGFR ≥30), <strong>Denosumab</strong>, or specialist Rx</li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-red-200/70 dark:border-red-900/60 text-[10px] font-mono text-red-700 dark:text-red-400">Always pair drug Rx w/ Ca + Vit D</div>
+              </div>
+            </div>
+
+            <!-- Converging Bracket -->
+            <div class="hidden md:block print:block w-[88%] h-3 border-b border-l border-r border-slate-400 dark:border-slate-600"></div>
+            <div class="w-px h-4 md:h-3 bg-slate-400 dark:bg-slate-600"></div>
+
+            <!-- Stewardship & Continuity Summary Strip -->
+            <div class="w-full md:max-w-3xl space-y-2">
+              <div class="border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 rounded-xs px-4 py-2.5 text-[11.5px]">
+                <span class="font-mono text-[10px] font-bold uppercase text-ink-700 dark:text-sky-400 mr-1.5">Imaging Stewardship Rule</span>
+                Routine imaging does <strong>not</strong> improve outcomes in non-specific LBP [Grade A] and has poor clinical–radiological concordance (10%) in typical OA knee [Grade B]. Order targeted imaging <strong>only</strong> for red flags, atypical knee mimics, or pre-operative planning.
+              </div>
+              <div class="border border-emerald-200 dark:border-emerald-900 bg-emerald-50/50 dark:bg-emerald-950/25 rounded-xs px-4 py-2 text-[11px] text-slate-700 dark:text-slate-300">
+                <span class="font-mono text-[10px] font-bold uppercase text-emerald-800 dark:text-emerald-300 mr-1.5">Grade A Core Evidence Summary</span>
+                <strong>Physical activity</strong> prevents LBP &amp; bone loss · <strong>Staying active + self-management</strong> (LBP) · <strong>Structured exercise</strong> (chronic LBP &amp; OA knee) · <strong>Weight loss</strong> (OA knee) · <strong>Oral NSAIDs</strong> (LBP 1st-line) · <strong>Ca/Vit D &amp; anti-osteoporosis therapy</strong> (high fracture risk).
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 4: FIG 3 — PHARMACOTHERAPY & EVIDENCE MATRIX (CH 5–7)       -->
+      <!-- =================================================================== -->
+      <section id="pharmacology" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 3</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">MSK Analgesics &amp; Anti-Osteoporosis Pharmacotherapy Matrix <span class="font-normal text-slate-500 text-xs">(Ch. 5.3.2, 6.3.2, 7.3.2)</span></h2>
+          </div>
+          <div class="flex items-center gap-2.5 text-[10.5px] text-slate-600 dark:text-slate-300">
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 bg-emerald-600 rounded-xs"></span>1st-Line</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 bg-sky-600 rounded-xs"></span>Osteoporosis Rx</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 bg-amber-500 rounded-xs"></span>2nd-Line / Caution</span>
+          </div>
+        </div>
+
+        <!-- Mobile-First Stacked Drug Cards (Zero horizontal scroll) -->
+        <div id="drug-mobile" class="md:hidden print:hidden divide-y divide-slate-200 dark:divide-slate-800"></div>
+
+        <!-- Desktop Editorial Pharmacology Table -->
+        <div class="hidden md:block print:block overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse num min-w-[760px]">
+            <thead class="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-700 text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <tr>
+                <th class="py-2.5 px-4 font-semibold w-52">Class / Prototype Agents</th>
+                <th class="py-2.5 px-3 font-semibold w-32">HKRF Role</th>
+                <th class="py-2.5 px-3 font-semibold w-36">Target / Threshold</th>
+                <th class="py-2.5 px-3 font-semibold">HKRF Evidence Metrics &amp; Safety Monitoring</th>
+              </tr>
+            </thead>
+            <tbody id="drug-body" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+          </table>
+        </div>
+
+        <!-- Evidence Caveats Footer Bar -->
+        <div class="px-4 sm:px-5 py-3 bg-slate-50/80 dark:bg-slate-800/40 border-t border-slate-200 dark:border-slate-800 grid sm:grid-cols-2 gap-3 text-[11px] num">
+          <div class="p-2.5 rounded-xs bg-white dark:bg-slate-900 border border-amber-200 dark:border-amber-900">
+            <div class="font-mono text-[10px] font-bold uppercase text-amber-800 dark:text-amber-300">Intra-Articular Hyaluronic Acid (OA Knee · Ch. 6.3.2f)</div>
+            <p class="text-slate-700 dark:text-slate-300 mt-0.5 leading-snug">RCT meta-analysis showed <strong>no clinically significant pain reduction</strong> (WMD −3.62, 95% CI −5.57 to −1.68) because even the lower bound failed to reach the minimum clinically important improvement (WMD −8.3).</p>
+          </div>
+          <div class="p-2.5 rounded-xs bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-900">
+            <div class="font-mono text-[10px] font-bold uppercase text-emerald-800 dark:text-emerald-300">Mandatory Calcium + Vitamin D Adjunct (Ch. 7.3.1–7.3.2)</div>
+            <p class="text-slate-700 dark:text-slate-300 mt-0.5 leading-snug"><strong>All</strong> patients receiving pharmacological osteoporosis therapy must receive Ca + Vit D supplementation if dietary intake is inadequate. Combined Ca+Vit D reduces total fractures (<strong>RR 0.74</strong>) and hip fractures (<strong>RR 0.61</strong>) [1++].</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 5: FIG 4 — EXERCISE, ADJUNCTS & PATIENT/CARER EMPOWERMENT   -->
+      <!-- =================================================================== -->
+      <section id="nonpharm-empower" class="scroll-mt-16 grid lg:grid-cols-2 gap-5">
+        <!-- Fig 4A: Non-Pharmacological Evidence (LBP & OA Knee) -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 4A</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white">LBP &amp; OA Knee Non-Pharm Evidence <span class="text-xs font-normal text-slate-500">(Ch. 5–6)</span></h2>
+            </div>
+            <span class="font-mono text-[10.5px] font-bold text-emerald-700 dark:text-emerald-400">Grade A Core</span>
+          </div>
+          <div class="p-4 space-y-2.5 text-xs flex-1 flex flex-col justify-between">
+            <div class="space-y-2">
+              <div class="p-2.5 rounded-xs border border-emerald-200 dark:border-emerald-900 bg-emerald-50/40 dark:bg-emerald-950/25 flex items-start gap-2.5">
+                <span class="font-mono text-[10px] font-bold text-emerald-700 dark:text-emerald-400 mt-0.5 shrink-0">01</span>
+                <div><strong class="text-slate-900 dark:text-white">Chronic LBP Exercise [A] &amp; Self-Mgmt:</strong> Exercise cuts pain <strong>−6.8 to −18.7/100</strong> (sustained 12 mo: −11.8); <strong>Pilates, McKenzie &amp; functional restoration</strong> perform best. Self-mgmt (face-to-face or internet) improves pain/disability &gt;26 wks. <em>Acute LBP:</em> stay active + heat wrap (specific exercise not superior to usual care).</div>
+              </div>
+              <div class="p-2.5 rounded-xs border border-slate-200 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/40 flex items-start gap-2.5">
+                <span class="font-mono text-[10px] font-bold text-ink-800 dark:text-sky-300 mt-0.5 shrink-0">02</span>
+                <div><strong class="text-slate-900 dark:text-white">LBP Adjuncts (Yellow Flags / Persistent):</strong> <strong>CBT + physio</strong> (pain SMD 0.92, function 1.01) &amp; <strong>MDT rehab</strong> (benefits ≥12 mo). Spinal manipulation (acute pain −9.95; transient soreness 50–67%), acupuncture (small pain relief), massage (chronic short-term), diet coaching (↓pain interference).</div>
+              </div>
+              <div class="p-2.5 rounded-xs border border-sky-200 dark:border-sky-900 bg-sky-50/40 dark:bg-sky-950/25 flex items-start gap-2.5">
+                <span class="font-mono text-[10px] font-bold text-sky-800 dark:text-sky-300 mt-0.5 shrink-0">03</span>
+                <div><strong class="text-slate-900 dark:text-white">OA Knee Exercise &amp; Weight Loss [A]:</strong> Exercise reduces pain <strong>12/100</strong> &amp; improves function <strong>10/100</strong> (safe 3–30 mo: walking, cycling, Tai Chi, strengthening — no ↑structural OA or ↑TKR). Weight loss <strong>≥7.7%</strong> meets WOMAC MCID; <strong>10% ↓weight</strong> improves function by <strong>28%</strong>.</div>
+              </div>
+              <div class="p-2.5 rounded-xs border border-slate-200 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/40 flex items-start gap-2.5">
+                <span class="font-mono text-[10px] font-bold text-ink-800 dark:text-sky-300 mt-0.5 shrink-0">04</span>
+                <div><strong class="text-slate-900 dark:text-white">OA Knee Conditional Adjuncts (Ch. 6.3.1c):</strong> Manual therapy (needs ≥4 wks), low-level laser (pain −14.2 to −23.2), ESWT, heat (pain), CBT (SMD −0.22), PEMF (function). <em>Weak/inconclusive:</em> knee braces, insoles, TENS (4%), walking aids (use if poor balance), ↓saturated fat diet.</div>
+              </div>
+            </div>
+            <div class="px-3 py-2 rounded-xs bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900 text-[10.5px] text-amber-900 dark:text-amber-200">
+              <strong>Counter Misconceptions (Ch. 6.3.1):</strong> Explicitly ask OA knee patients about their beliefs — address the common myth that "exercise wears out or worsens knee OA" to boost adherence to non-surgical care.
+            </div>
+          </div>
+        </div>
+
+        <!-- Fig 4B: Bone Exercise, Fall Prevention & Carer Empowerment -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 4B</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white">Bone Training &amp; Carer Empowerment <span class="text-xs font-normal text-slate-500">(Ch. 3, 7)</span></h2>
+            </div>
+            <span class="font-mono text-[10.5px] font-bold text-ink-800 dark:text-sky-300">Holistic Support</span>
+          </div>
+          <div class="p-3 sm:p-4 flex-1 flex flex-col justify-between space-y-2.5">
+            <table class="w-full table-fixed text-[10px] sm:text-[10.5px] border-collapse text-left num">
+              <thead>
+                <tr class="bg-slate-50 dark:bg-slate-800/70 font-mono font-bold text-slate-700 dark:text-slate-200">
+                  <th class="w-[94px] sm:w-[116px] border border-slate-300 dark:border-slate-700 py-1.5 px-1.5">Domain</th>
+                  <th class="border border-slate-300 dark:border-slate-700 py-1.5 px-1.5">HKRF Recommendation / Protocol</th>
+                  <th class="border border-slate-300 dark:border-slate-700 py-1.5 px-1.5">Evidence / Impact</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-emerald-50/40 dark:bg-emerald-950/25 px-1.5 py-2 align-top">
+                    <div class="font-bold text-slate-900 dark:text-white">Resistance &amp; Impact Ex</div>
+                    <div class="font-mono text-[9.5px] text-emerald-800 dark:text-emerald-300">Grade B [1+]</div>
+                  </td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-700 dark:text-slate-300">High-intensity resistance &amp; impact (deadlift, press, squat) or ≥60 min 2–3×/wk × ≥7 mo</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-600 dark:text-slate-300">LIFTMOR: <strong>+2.9% lumbar BMD</strong> (vs −1.2%) &amp; +0.3% femoral neck (vs −2.0%). Low-impact walking slows loss only.</td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-sky-50/50 dark:bg-sky-950/30 px-1.5 py-2 align-top">
+                    <div class="font-bold text-slate-900 dark:text-white">Fall Prevention</div>
+                    <div class="font-mono text-[9.5px] text-sky-800 dark:text-sky-300">Ch. 7.3.1c</div>
+                  </td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-700 dark:text-slate-300">Counsel all osteoporosis patients on fall risk, balance/home safety &amp; avoid bone-loss drugs (steroids)</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-600 dark:text-slate-300">Women with fractures have <strong>4× odds</strong> (OR 4.0, 95% CI 2.7–5.9) of prior fall history.</td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 px-1.5 py-2 align-top">
+                    <div class="font-bold text-slate-900 dark:text-white">Patient Education</div>
+                    <div class="font-mono text-[9.5px] text-slate-500">Ch. 3.1</div>
+                  </td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-700 dark:text-slate-300">Shared decision-making, pain coping skills, clear red-flag return advice, community leaflets</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-600 dark:text-slate-300">Sustains independence &amp; post-discharge rehab; bridges primary care, pharmacies &amp; NGOs.</td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-amber-50/40 dark:bg-amber-950/25 px-1.5 py-2 align-top">
+                    <div class="font-bold text-slate-900 dark:text-white">Carer Stress Relief</div>
+                    <div class="font-mono text-[9.5px] text-amber-800 dark:text-amber-300">Ch. 3.2</div>
+                  </td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-700 dark:text-slate-300">Screen for carer depression/burnout; train in care tasks; link to <strong>respite care</strong>, day programs, meal delivery &amp; support groups</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-600 dark:text-slate-300">Prevents premature ending of homecare &amp; avoids unnecessary institutionalization.</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="text-[10px] text-slate-500"><strong>Sex Difference in Bone Exercise:</strong> Postmenopausal women respond well to multi-component/resistance training; men show smaller BMD changes with exercise alone.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 6: FIG 5 — ASSESSMENT & RED FLAG DIFFERENTIAL (CH 5–7)      -->
+      <!-- =================================================================== -->
+      <section id="assessment-redflags" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-red-700 text-white rounded-xs shrink-0">Fig 5</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Structured Primary Care Assessment &amp; Red-Flag Differential <span class="font-normal text-slate-500 text-xs">(Ch. 5.2, 6.2, 7.2)</span></h2>
+          </div>
+          <span class="font-mono text-[10.5px] font-bold text-amber-800 dark:text-amber-300">Rule Out Serious Pathology Before Conservative Labelling</span>
+        </div>
+
+        <div class="p-4 sm:p-5 space-y-4">
+          <!-- 3-Tier Condition Assessment Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs num">
+            <!-- Low Back Pain Assessment -->
+            <div class="border border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/25 rounded-xs p-3 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between border-b border-emerald-200 dark:border-emerald-900 pb-1.5 mb-2">
+                  <span class="font-mono text-[10px] font-bold uppercase text-emerald-800 dark:text-emerald-300">Low Back Pain (Ch. 5.2)</span>
+                  <span class="font-mono text-[10px] font-bold text-slate-700 dark:text-slate-200">Red &amp; Yellow Flags</span>
+                </div>
+                <p class="text-[11px] text-slate-600 dark:text-slate-300 mb-2">Distinguish rare serious/nerve-root disease from non-specific mechanical LBP.</p>
+                <ul class="text-[11px] text-slate-800 dark:text-slate-200 space-y-1 leading-snug">
+                  <li>• <strong>History &amp; Exam:</strong> Clinical, disability &amp; work impact; inspect, palpate, ROM + neuro exam (SLR).</li>
+                  <li>• <strong>Systemic Red Flags:</strong> Cancer Hx, age &gt;65y, weight loss, &gt;1 mo / persistent / night pain, unresponsive Rx, fever, IVDU, bacteremia, spinal procedure.</li>
+                  <li>• <strong>Psychosocial:</strong> Nonorganic signs → screen distress &amp; obstacles to return to work.</li>
+                </ul>
+              </div>
+              <div class="mt-2.5 pt-2 border-t border-emerald-200/70 dark:border-emerald-900/60 text-[10px] font-mono text-emerald-800 dark:text-emerald-300">No routine imaging unless alters Rx [A]</div>
+            </div>
+
+            <!-- OA Knee Assessment -->
+            <div class="border border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/25 rounded-xs p-3 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between border-b border-amber-200 dark:border-amber-900 pb-1.5 mb-2">
+                  <span class="font-mono text-[10px] font-bold uppercase text-amber-800 dark:text-amber-300">OA Knee (Ch. 6.2)</span>
+                  <span class="font-mono text-[10px] font-bold text-amber-800 dark:text-amber-300">Exclude Mimics</span>
+                </div>
+                <p class="text-[11px] text-slate-600 dark:text-slate-300 mb-2">Middle-aged/older with pain, stiffness, weakness, poor balance, or deformity.</p>
+                <ul class="text-[11px] text-slate-800 dark:text-slate-200 space-y-1 leading-snug">
+                  <li>• <strong>Holistic Impact:</strong> Assess function, QoL, work, mood, sleep, relationships, leisure &amp; expectations.</li>
+                  <li>• <strong>Life / Limb Threatening:</strong> Rule out joint infection (septic arthritis), malignancy &amp; locally aggressive MSK tumour.</li>
+                  <li>• <strong>Joint Threatening (Rapid OA):</strong> Rule out meniscal root tear, full-thickness/width radial tear, and spontaneous osteonecrosis (SONK).</li>
+                </ul>
+              </div>
+              <div class="mt-2.5 pt-2 border-t border-amber-200/70 dark:border-amber-900/60 text-[10px] font-mono text-amber-800 dark:text-amber-300">Typical presentation = Clinical Dx [B]</div>
+            </div>
+
+            <!-- Osteoporosis Assessment -->
+            <div class="border border-red-300 dark:border-red-800 bg-red-50/50 dark:bg-red-950/35 rounded-xs p-3 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between border-b border-red-200 dark:border-red-900 pb-1.5 mb-2">
+                  <span class="font-mono text-[10px] font-bold uppercase text-red-800 dark:text-red-300">Osteoporosis (Ch. 7.2)</span>
+                  <span class="font-mono text-[10px] font-bold text-red-700 dark:text-red-400">Silent Until Fx</span>
+                </div>
+                <p class="text-[11px] text-red-950 dark:text-red-200 mb-2">Goal: identify high fracture risk, secondary causes, &amp; drug contraindications.</p>
+                <ul class="text-[11px] text-slate-800 dark:text-slate-200 space-y-1 leading-snug">
+                  <li>• <strong>Diagnosis:</strong> DXA lumbar spine/proximal femur T ≤−2.5 OR fragility fracture (spine, hip, wrist, humerus, rib, pelvis).</li>
+                  <li>• <strong>Risk Tools:</strong> Free online <strong>FRAX</strong> calculator or <strong>OSTA</strong> (age &amp; weight) + measure height/weight &amp; fall risk.</li>
+                  <li>• <strong>Lab Workup:</strong> Exclude secondary causes (renal/liver) &amp; verify <strong>eGFR ≥30 mL/min</strong> before bisphosphonates.</li>
+                </ul>
+              </div>
+              <div class="mt-2.5 pt-2 border-t border-red-200/70 dark:border-red-900/60 text-[10px] font-mono text-red-800 dark:text-red-300">Check comorbidities, smoking &amp; alcohol</div>
+            </div>
+          </div>
+
+          <!-- HKRF Integrated Primary Care Delivery Bundle (Ch. 2, 3, 8) -->
+          <div class="border border-ink-700/30 dark:border-sky-800 bg-ink-50/70 dark:bg-slate-800/60 rounded-xs p-3.5 text-xs">
+            <div class="font-mono text-[10px] font-bold uppercase text-ink-900 dark:text-sky-300 mb-1.5">HKRF Integrated Primary Care &amp; Continuity Bundle (Ch. 2, 3 &amp; 8)</div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-[11px] text-slate-700 dark:text-slate-300">
+              <div><strong>1. Family Doctor Continuity:</strong> First-contact, holistic management of MSK symptoms, mood/depression &amp; concurrent chronic diseases.</div>
+              <div><strong>2. Multidisciplinary Team:</strong> Coordinate nurses, physiotherapists, occupational therapists, dietitians &amp; pharmacists in the community.</div>
+              <div><strong>3. Early Functional Support:</strong> Address work obstacles &amp; disability early to prevent work loss, isolation &amp; chronicity.</div>
+              <div><strong>4. Primary–Secondary Interface:</strong> Use local triage protocols &amp; GPs with special MSK interest to ease specialist clinic queues.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 7: TABLE 1 — PREVENTION & LIFESTYLE MATRIX (CH 5.1, 6.1, 7.1)-->
+      <!-- =================================================================== -->
+      <section id="prevention" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Tbl 1</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Primary Prevention &amp; Modifiable Risk Matrix <span class="font-normal text-slate-500 text-xs">(Ch. 5.1, 6.1, 7.1)</span></h2>
+          </div>
+        </div>
+
+        <!-- Mobile-First List -->
+        <div class="md:hidden print:hidden divide-y divide-slate-100 dark:divide-slate-800 text-xs">
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Optimal Physical Activity</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-ink-900 text-white shrink-0">LBP / Osteo [A]</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">LBP: Exercise + education RR 0.55; exercise alone RR 0.65 (education alone, back belts, insoles = no effect). Osteoporosis: ≥60 min 2–3×/wk × ≥7 mo (resistance/multi-type).</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Body Weight Optimization</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-emerald-100 dark:bg-emerald-950 text-emerald-900 dark:text-emerald-200 border border-emerald-200 dark:border-emerald-800 shrink-0">OA Knee [B]</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">OA Knee: Overweight RR 2.45, obesity RR 4.55 (+35% per 5 BMI); losing ~5.1 kg (≥2 BMI) cuts women's symptomatic OA &gt;50% (OR 0.46). Avoid low weight (&lt;45 kg) for bone health.</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Knee Injury &amp; Ergonomic Protection</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-sky-100 dark:bg-sky-950 text-sky-900 dark:text-sky-200 border border-sky-200 dark:border-sky-800 shrink-0">OA Knee [B]</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Prior knee injury OR 3.8; ACL tear RR 3.89 (non-op 4.98 vs recon 3.62); cruciate HR 8.2 / meniscal HR 7.6. Avoid prolonged kneeling/squatting; maintain proper spinal posture.</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Bone Nutrients (Calcium &amp; Vit D)</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-amber-100 dark:bg-amber-950 text-amber-900 dark:text-amber-200 border border-amber-200 dark:border-amber-800 shrink-0">Osteoporosis [A]</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Ensure adequate dietary Ca + Vit D &amp; sun exposure; reduces total fractures (RR 0.74) &amp; hip fractures (RR 0.61).</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Smoking &amp; Alcohol Reduction</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 shrink-0">LBP &amp; Osteo</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Smoking ↑hip fx 84% (RR 1.84) &amp; any fx 25% (RR 1.25). Keep alcohol ≤16 g/day (&lt;3 standard drinks/d; above threshold hip fx RR 1.68).</p>
+          </div>
+        </div>
+
+        <!-- Desktop Matrix Table -->
+        <div class="hidden md:block print:block overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse min-w-[600px]">
+            <thead class="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-700 text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <tr>
+                <th class="py-2 px-4 font-semibold w-52">Prevention Domain</th>
+                <th class="py-2 px-3 font-semibold text-center w-20">LBP</th>
+                <th class="py-2 px-3 font-semibold text-center w-24">OA Knee</th>
+                <th class="py-2 px-3 font-semibold text-center w-24">Osteoporosis</th>
+                <th class="py-2 px-4 font-semibold">Actionable HKRF Standard &amp; Quantitative Evidence</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800 text-[11.5px]">
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Physical Activity / Exercise</td>
+                <td class="py-2 px-3 text-center font-mono text-[10px] font-bold text-emerald-700 dark:text-emerald-400">● [A]</td>
+                <td class="py-2 px-3 text-center font-mono text-[10px] font-bold text-emerald-700 dark:text-emerald-400">● [A] Rx</td>
+                <td class="py-2 px-3 text-center font-mono text-[10px] font-bold text-emerald-700 dark:text-emerald-400">● [A]</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">LBP: Exercise+ed <strong>RR 0.55</strong>, exercise alone <strong>RR 0.65</strong> (ed alone 1.03, belts 1.01, insoles 1.01 = ineffective). Bone: ≥60 min 2–3×/wk × ≥7 mo (ES 0.15).</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Optimal Body Weight</td>
+                <td class="py-2 px-3 text-center text-slate-500 text-[10px]">Modifiable</td>
+                <td class="py-2 px-3 text-center font-mono text-[10px] font-bold text-sky-700 dark:text-sky-400">● [B]</td>
+                <td class="py-2 px-3 text-center font-mono text-[10px] text-amber-700 dark:text-amber-400">Avoid &lt;45kg</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">OA Knee: Overweight <strong>RR 2.45</strong>, obese <strong>RR 4.55</strong> (+35% per 5 BMI; TKR RR 11.1 F / 6.2 M). Losing ~5.1 kg (≥2 BMI) cuts women's OA &gt;50% (<strong>OR 0.46</strong>).</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Joint Protection &amp; Posture</td>
+                <td class="py-2 px-3 text-center text-slate-500 text-[10px]">Posture</td>
+                <td class="py-2 px-3 text-center font-mono text-[10px] font-bold text-sky-700 dark:text-sky-400">● [B]</td>
+                <td class="py-2 px-3 text-center text-slate-500 text-[10px]">Fall Prev.</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Avoid sports knee injuries (injury <strong>OR 3.8</strong>; ACL <strong>RR 3.89</strong>; cruciate <strong>HR 8.2</strong>; meniscal <strong>HR 7.6</strong>); limit prolonged squatting/kneeling; ergonomic posture.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Diet, Calcium &amp; Vitamin D</td>
+                <td class="py-2 px-3 text-center text-slate-400">Balanced</td>
+                <td class="py-2 px-3 text-center text-slate-500 text-[10px]">↓Sat Fat</td>
+                <td class="py-2 px-3 text-center font-mono text-[10px] font-bold text-emerald-700 dark:text-emerald-400">● [A]</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Adequate Ca + Vit D + sunlight cuts total fx (<strong>RR 0.74</strong>) &amp; hip fx (<strong>RR 0.61</strong>). Excess saturated fat linked to faster OA knee joint space narrowing.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Smoking &amp; Alcohol Cessation</td>
+                <td class="py-2 px-3 text-center font-bold text-ink-900 dark:text-sky-300">●</td>
+                <td class="py-2 px-3 text-center text-slate-300">—</td>
+                <td class="py-2 px-3 text-center font-bold text-ink-900 dark:text-sky-300">●</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Smoking ↑hip fx <strong>84%</strong> (RR 1.84) &amp; any fx 25% (RR 1.25). Alcohol <strong>&gt;16 g/d</strong> (≥3 drinks/d) ↑hip fx (RR 1.68) &amp; osteoporotic fx (RR 1.38).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Collapsible Practical Pearls -->
+        <div class="divide-y divide-slate-200 dark:divide-slate-800 border-t border-slate-200 dark:border-slate-800 text-xs">
+          <details class="group px-4 sm:px-5 py-2.5">
+            <summary class="flex items-center justify-between cursor-pointer font-semibold text-slate-800 dark:text-slate-200">
+              <span>Prognosis &amp; Natural History: Acute vs Chronic Low Back Pain (Ch. 5.3.1)</span>
+              <svg class="summary-chevron w-3.5 h-3.5 text-slate-400 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <p class="pt-2 pb-1 text-slate-600 dark:text-slate-300 leading-relaxed">
+              <strong>Acute LBP:</strong> Rapid improvement occurs within 1 month — mean <strong>58% reduction in pain</strong>, <strong>58% reduction in disability</strong>, and <strong>82% return to work</strong> among those initially off work [2+]. Advising bed rest offers no pain advantage over staying active (SMD 0.0) and worsens function slightly; 7 vs 2 days bed rest increases work absence (5.6 vs 3.1 days, p=0.01) [1++]. <strong>Chronic LBP:</strong> Cumulative probability of being pain-free is 35% at 9 months and 42% at 12 months; 47% recover from pain-related disability by 12 months [2+].
+            </p>
+          </details>
+          <details class="group px-4 sm:px-5 py-2.5">
+            <summary class="flex items-center justify-between cursor-pointer font-semibold text-slate-800 dark:text-slate-200">
+              <span>Hong Kong Population Burden &amp; Global GBD Context (Ch. 1.1–1.2)</span>
+              <svg class="summary-chevron w-3.5 h-3.5 text-slate-400 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <p class="pt-2 pb-1 text-slate-600 dark:text-slate-300 leading-relaxed">
+              Globally, 1.71 billion people live with MSK conditions (149 million YLDs, 17% of all YLDs), with LBP as the single leading cause of disability. In Hong Kong, residents aged ≥65y are projected to jump from <strong>18.4% (2019) to 33.3% (2039)</strong>. Local data show 21.5% 30-day LBP prevalence (rising from 5.1% in ages 15–24 to 52.4% in ≥85y), higher symptomatic/radiographic OA knee in Chinese women than Caucasians (Beijing ≥60y: 42.8% radiographic / 15.0% symptomatic women vs 21.5% / 5.6% men), and <strong>45% osteoporosis / 42% osteopenia in HK women ≥65y</strong> (13% / 47% in men ≥65y).
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 8: TABLE 2 — SURGERY & SPECIALIST REFERRAL TRIAGE           -->
+      <!-- =================================================================== -->
+      <section id="referrals" class="scroll-mt-16 pb-10">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+          <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-red-700 text-white rounded-xs shrink-0">Tbl 2</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Emergency, Surgical &amp; Specialist Referral Triage Matrix <span class="font-normal text-slate-500 text-xs">(Ch. 5.3.3, 6.3.3, 7.3.3)</span></h2>
+            </div>
+          </div>
+
+          <div class="divide-y divide-slate-200 dark:divide-slate-800 text-xs">
+            <div class="flex flex-col md:flex-row">
+              <div class="md:w-44 shrink-0 px-4 py-2.5 md:py-3 bg-red-50 dark:bg-red-950/50 border-b md:border-b-0 md:border-r border-red-200 dark:border-red-900 flex md:block items-baseline justify-between gap-2">
+                <div class="font-mono text-[10px] font-bold uppercase text-red-700 dark:text-red-400">Priority 1</div>
+                <div class="font-bold text-red-950 dark:text-red-200 md:mt-0.5">Immediate / Urgent ED</div>
+              </div>
+              <div class="flex-1 px-4 py-3 text-slate-700 dark:text-slate-200">
+                <ul class="grid sm:grid-cols-2 gap-x-6 gap-y-1.5">
+                  <li>• <strong>LBP Surgical Emergencies:</strong> Suspected <strong>cauda equina syndrome</strong> or <strong>severe / worsening neurological deficits</strong> (immediate surgical evaluation)</li>
+                  <li>• <strong>Spinal Infection / Malignancy:</strong> Fever, IVDU, recent bacteremia/spinal procedure, or suspected spinal metastasis / unstable fracture</li>
+                  <li>• <strong>Life / Limb-Threatening Knee:</strong> Suspected <strong>septic arthritis</strong>, malignancy, or locally aggressive musculoskeletal tumour</li>
+                  <li>• <strong>Joint-Threatening Knee / Acute Fx:</strong> Meniscal root tear, full-thickness radial tear, <strong>SONK</strong>, or acute hip/pelvic/unstable fragility fracture</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row">
+              <div class="md:w-44 shrink-0 px-4 py-2.5 md:py-3 bg-amber-50 dark:bg-amber-950/40 border-b md:border-b-0 md:border-r border-amber-200 dark:border-amber-900 flex md:block items-baseline justify-between gap-2">
+                <div class="font-mono text-[10px] font-bold uppercase text-amber-700 dark:text-amber-400">Priority 2</div>
+                <div class="font-bold text-amber-950 dark:text-amber-200 md:mt-0.5">Orthopaedics / Endocrine</div>
+              </div>
+              <div class="flex-1 px-4 py-3 text-slate-700 dark:text-slate-200">
+                <ul class="grid sm:grid-cols-2 gap-x-6 gap-y-1.5">
+                  <li>• <strong>LBP Elective Surgery:</strong> Intractable LBP resistant to appropriate conservative &amp; multidisciplinary rehabilitation</li>
+                  <li>• <strong>OA Knee Surgery:</strong> Persistent symptoms despite non-operative care or <strong>end-stage OA knee</strong> for surgical/arthroplasty evaluation</li>
+                  <li>• <strong>Osteoporosis — Severe / Refractory:</strong> Unexpectedly severe/unusual features, <strong>inadequate response</strong> despite compliance, or <strong>fractures despite Rx / normal BMD</strong></li>
+                  <li>• <strong>Osteoporosis — Complex / Secondary:</strong> Secondary cause suspected/identified, contraindications to standard Rx (e.g. eGFR &lt;30), complex comorbidities, or serious AEs</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row">
+              <div class="md:w-44 shrink-0 px-4 py-2.5 md:py-3 bg-slate-50 dark:bg-slate-800/60 border-b md:border-b-0 md:border-r border-slate-200 dark:border-slate-700 flex md:block items-baseline justify-between gap-2">
+                <div class="font-mono text-[10px] font-bold uppercase text-slate-500">Routine / MDT</div>
+                <div class="font-bold text-slate-900 dark:text-white md:mt-0.5">Community Primary Care</div>
+              </div>
+              <div class="flex-1 px-4 py-3 text-slate-700 dark:text-slate-200">
+                Manage uncomplicated LBP, typical OA knee, and primary osteoporosis in primary care with physiotherapists, occupational therapists, dietitians, pharmacists, nurses, primary care doctors with special MSK interest, and NGO/charity carer support services.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="mt-5 text-[10.5px] text-slate-500 dark:text-slate-400 flex flex-col sm:flex-row justify-between gap-1 px-1">
+          <span>Source: <em>Health Bureau, HKSAR. Hong Kong Reference Framework for Common Musculoskeletal Problems in Primary Care Settings</em> (First Edition, December 2022).</span>
+          <span>Guidance for professional practice — apply independent clinical judgment &amp; shared decision-making.</span>
+        </footer>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    // =========================================================================
+    // SHARED CLIPBOARD FALLBACK (IFRAME-SAFE)
+    // =========================================================================
+    function copyTextFallback(text, btnId) {
+      const btn = document.getElementById(btnId);
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        if (btn) {
+          const orig = btn.textContent;
+          btn.textContent = 'Copied';
+          setTimeout(() => { btn.textContent = orig; }, 1500);
+        }
+      } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    // =========================================================================
+    // TOOL 1A: OSTA & OSTEOPOROSIS RISK / TREATMENT TRIAGE (CH. 7)
+    // =========================================================================
+    const ostaState = {
+      age: 68,
+      weight: 52,
+      dxa: 'none', // 'none' | 'normal' | 'osteopenia' | 'osteoporosis'
+      fx: false,
+      ckd: false,
+      sec: false
+    };
+    let lastOstaSummary = '';
+
+    function setOstaAge(val) {
+      ostaState.age = Math.max(40, Math.min(95, parseInt(val, 10) || 40));
+      renderOstaCalc();
+    }
+    function adjustOstaAge(delta) { setOstaAge(ostaState.age + delta); }
+
+    function setOstaWt(val) {
+      ostaState.weight = Math.max(30, Math.min(110, parseInt(val, 10) || 30));
+      renderOstaCalc();
+    }
+    function adjustOstaWt(delta) { setOstaWt(ostaState.weight + delta); }
+
+    function setOstaDxa(val) { ostaState.dxa = val; renderOstaCalc(); }
+    function toggleOstaFlag(k) { ostaState[k] = !ostaState[k]; renderOstaCalc(); }
+    function resetOstaCalc() {
+      ostaState.age = 68; ostaState.weight = 52; ostaState.dxa = 'none';
+      ostaState.fx = false; ostaState.ckd = false; ostaState.sec = false;
+      renderOstaCalc();
+    }
+
+    function renderOstaCalc() {
+      const ageVal = document.getElementById('osta-age-val');
+      const ageSlider = document.getElementById('osta-age-slider');
+      const wtVal = document.getElementById('osta-wt-val');
+      const wtSlider = document.getElementById('osta-wt-slider');
+      const dxaBox = document.getElementById('osta-dxa-btns');
+      const fxBtn = document.getElementById('osta-fx-btn');
+      const ckdBtn = document.getElementById('osta-ckd-btn');
+      const secBtn = document.getElementById('osta-sec-btn');
+      const outBox = document.getElementById('osta-output');
+      if (!dxaBox || !outBox) return;
+
+      if (ageVal) ageVal.textContent = ostaState.age;
+      if (ageSlider) ageSlider.value = ostaState.age;
+      if (wtVal) wtVal.textContent = ostaState.weight;
+      if (wtSlider) wtSlider.value = ostaState.weight;
+
+      const dxaOpts = [
+        { id: 'none', label: 'No DXA' },
+        { id: 'normal', label: 'T ≥−1.0' },
+        { id: 'osteopenia', label: '−1 to −2.5' },
+        { id: 'osteoporosis', label: 'T ≤−2.5' }
+      ];
+      dxaBox.innerHTML = dxaOpts.map(o => {
+        const act = ostaState.dxa === o.id;
+        const activeStyle = o.id === 'osteoporosis'
+          ? 'bg-red-700 text-white border-red-700'
+          : 'bg-ink-900 text-white border-ink-900 dark:bg-sky-700 dark:border-sky-700';
+        return `<button type="button" onclick="setOstaDxa('${o.id}')" class="py-1.5 px-1 rounded-xs border font-mono text-[10px] font-bold transition ${act ? activeStyle : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">${o.label}</button>`;
+      }).join('');
+
+      const flagStyle = (active, cls) => `px-2 py-1.5 rounded-xs border text-[10.5px] font-semibold transition text-center ${active ? cls : 'bg-slate-50/70 dark:bg-slate-800/50 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}`;
+      if (fxBtn) {
+        fxBtn.className = flagStyle(ostaState.fx, 'bg-red-700 text-white border-red-700');
+        fxBtn.textContent = ostaState.fx ? '✓ Fragility Fx' : '+Fragility Fx';
+      }
+      if (ckdBtn) {
+        ckdBtn.className = flagStyle(ostaState.ckd, 'bg-amber-600 text-white border-amber-600');
+        ckdBtn.textContent = ostaState.ckd ? '✓ eGFR <30' : 'eGFR <30?';
+      }
+      if (secBtn) {
+        secBtn.className = flagStyle(ostaState.sec, 'bg-sky-700 text-white border-sky-700');
+        secBtn.textContent = ostaState.sec ? '✓ 2° Cause' : '2° Cause?';
+      }
+
+      // Compute OSTA = 0.2 * (Weight - Age)
+      const ostaRaw = 0.2 * (ostaState.weight - ostaState.age);
+      const ostaDisp = ostaRaw.toFixed(1);
+      const ostaTier = ostaRaw < -4 ? 'High Risk' : (ostaRaw <= -1 ? 'Moderate Risk' : 'Low Risk');
+      const lowWtNote = ostaState.weight < 45 ? ' Low body weight (<45 kg) risk factor present.' : '';
+
+      let badge = `OSTA ${ostaDisp} (${ostaTier})`;
+      let badgeCls = 'bg-emerald-700 text-white';
+      let boxCls = 'bg-emerald-50/60 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800';
+      let headline = 'Preventive Bone Health';
+      let plan = '';
+
+      const confirmedOsteo = ostaState.fx || ostaState.dxa === 'osteoporosis';
+
+      if (confirmedOsteo) {
+        badgeCls = 'bg-red-700 text-white';
+        boxCls = 'bg-red-50/70 dark:bg-red-950/35 border-red-300 dark:border-red-800';
+        headline = ostaState.fx ? 'Clinical Osteoporosis (Fragility Fx)' : 'Osteoporosis (DXA T ≤−2.5)';
+        const rxLine = ostaState.ckd
+          ? 'AVOID bisphosphonates (eGFR <30 mL/min); consider Denosumab 60 mg SC q6m & refer specialist.'
+          : 'Initiate anti-osteoporosis therapy [Grade A] (1st-line Bisphosphonate or Denosumab) + mandatory Ca & Vit D [A].';
+        const refLine = ostaState.sec || (ostaState.fx && ostaState.dxa === 'normal')
+          ? ' Refer specialist (secondary cause or fracture with normal BMD).'
+          : '';
+        plan = `${rxLine} Add resistance/impact exercise [B], fall prevention, & smoking/alcohol cessation.${refLine}${lowWtNote}`;
+      } else if (ostaState.dxa === 'osteopenia' || ostaRaw < -4) {
+        badgeCls = ostaRaw < -4 ? 'bg-red-700 text-white' : 'bg-amber-600 text-white';
+        boxCls = 'bg-amber-50/75 dark:bg-amber-950/35 border-amber-300 dark:border-amber-800';
+        headline = ostaState.dxa === 'none' ? 'Order DXA + Calculate FRAX' : 'Osteopenia — Stratify via FRAX';
+        plan = `Calculate 10-yr fracture risk via FRAX & screen secondary causes (renal/liver labs). Start Ca + Vit D [A], resistance/impact exercise [B] & fall prevention. Consider pharmacological Rx [A] if high FRAX risk.${ostaState.ckd ? ' Note: eGFR <30 precludes bisphosphonates.' : ''}${ostaState.sec ? ' Refer specialist for suspected secondary cause.' : ''}${lowWtNote}`;
+      } else if (ostaRaw <= -1) {
+        badgeCls = 'bg-amber-600 text-white';
+        boxCls = 'bg-amber-50/75 dark:bg-amber-950/35 border-amber-300 dark:border-amber-800';
+        headline = 'Moderate OSTA — Assess FRAX / DXA';
+        plan = `Screen clinical risk factors (falls, menopause <45y, steroids, family Hx) & calculate FRAX; consider DXA. Counsel on Ca/Vit D [A], regular exercise [A/B], smoking & alcohol ≤16 g/d.${ostaState.sec ? ' Investigate/refer suspected secondary cause.' : ''}${lowWtNote}`;
+      } else {
+        badgeCls = 'bg-emerald-700 text-white';
+        boxCls = 'bg-emerald-50/60 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800';
+        headline = 'Low OSTA Risk — Primary Prevention';
+        plan = `Advise optimal physical activity [Grade A] (≥60 min 2–3×/wk resistance/multi-component), adequate dietary Ca + Vit D, smoking cessation, & alcohol ≤16 g/d.${ostaState.sec ? ' Evaluate suspected secondary bone loss.' : ''}`;
+      }
+
+      lastOstaSummary = `HKRF Osteoporosis Triage: Age ${ostaState.age}y, Wt ${ostaState.weight}kg, OSTA ${ostaDisp} (${ostaTier}), DXA: ${ostaState.dxa}${ostaState.fx ? ', Fragility Fx+' : ''}${ostaState.ckd ? ', eGFR <30' : ''}${ostaState.sec ? ', 2° Cause?' : ''}. Assessment: ${headline}. Plan: ${plan}`;
+
+      outBox.className = `p-3 rounded-xs border space-y-1.5 transition-colors ${boxCls}`;
+      outBox.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="px-1.5 py-0.5 rounded-xs font-mono text-[10px] font-bold uppercase ${badgeCls}">${badge}</span>
+            <span class="font-mono text-[10.5px] font-bold text-slate-800 dark:text-slate-100">${headline}</span>
+          </div>
+          <button id="osta-copy-btn" type="button" onclick="copyTextFallback(lastOstaSummary, 'osta-copy-btn')"
+            class="no-print px-2 py-0.5 rounded-xs bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono text-[10px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            Copy Note
+          </button>
+        </div>
+        <p class="text-[11px] text-slate-700 dark:text-slate-200 leading-snug">${plan}</p>
+      `;
+    }
+
+    // =========================================================================
+    // TOOL 1B: LBP RED FLAG & PRIMARY CARE MANAGEMENT TRIAGE (CH. 5)
+    // =========================================================================
+    const lbpItems = [
+      { id: 'cauda', label: 'Cauda Equina / Progressive Neuro Deficit', sub: 'Saddle numbness, bladder/bowel loss, worsening motor deficit' },
+      { id: 'cancer', label: 'Malignancy Suspicion', sub: 'Cancer Hx, unexplained wt loss, persistent/night pain' },
+      { id: 'infect', label: 'Spinal Infection Risk', sub: 'Documented fever, IVDU, recent bacteremia or spinal procedure' },
+      { id: 'fracture', label: 'Fracture / Systemic Red Flag', sub: 'Age >65y, osteoporosis/steroid risk, unresponsive >1 mo' },
+      { id: 'chronic', label: 'Chronic LBP (>12 wk) / Yellow Flags', sub: 'Psychosocial distress, nonorganic signs, work obstacles' }
+    ];
+
+    const lbpState = {
+      cauda: false, cancer: false, infect: false, fracture: false, chronic: false,
+      nsaidRisk: false, intractable: false
+    };
+    let lastLbpSummary = '';
+
+    function toggleLbpItem(id, val) { lbpState[id] = val; renderLbpCalc(); }
+    function toggleLbpFlag(id) { lbpState[id] = !lbpState[id]; renderLbpCalc(); }
+    function resetLbpCalc() {
+      Object.keys(lbpState).forEach(k => { lbpState[k] = false; });
+      renderLbpCalc();
+    }
+
+    function renderLbpCalc() {
+      const listBox = document.getElementById('lbp-criteria');
+      const nsaidBtn = document.getElementById('lbp-nsaid-btn');
+      const refracBtn = document.getElementById('lbp-refrac-btn');
+      const outBox = document.getElementById('lbp-output');
+      if (!listBox || !nsaidBtn || !refracBtn || !outBox) return;
+
+      listBox.innerHTML = lbpItems.map((item, i) => {
+        const isYes = lbpState[item.id];
+        const yesBg = item.id === 'chronic' ? 'bg-amber-600 text-white border-amber-600' : 'bg-red-700 text-white border-red-700';
+        return `
+          <div class="px-3 py-1.5 flex items-center justify-between gap-2 bg-white dark:bg-slate-900">
+            <div class="min-w-0">
+              <div class="font-semibold text-[11px] text-slate-900 dark:text-white leading-snug">
+                <span class="font-mono text-ink-700 dark:text-sky-400 mr-1">${i + 1}.</span>${item.label}
+              </div>
+              <div class="text-[9.5px] text-slate-500 dark:text-slate-400 leading-tight">${item.sub}</div>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" onclick="toggleLbpItem('${item.id}', false)"
+                class="px-2 py-1 rounded-xs font-mono text-[10px] font-semibold border transition ${!isYes ? 'bg-emerald-700 text-white border-emerald-700' : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700'}">
+                No
+              </button>
+              <button type="button" onclick="toggleLbpItem('${item.id}', true)"
+                class="px-2 py-1 rounded-xs font-mono text-[10px] font-semibold border transition ${isYes ? yesBg : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700'}">
+                Yes
+              </button>
+            </div>
+          </div>`;
+      }).join('');
+
+      nsaidBtn.className = `text-left px-2.5 py-2 rounded-xs border transition flex items-start gap-2 ${lbpState.nsaidRisk ? 'bg-amber-50 dark:bg-amber-950/50 border-amber-400 dark:border-amber-700' : 'bg-slate-50/70 dark:bg-slate-800/40 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}`;
+      nsaidBtn.innerHTML = `
+        <span class="mt-0.5 w-3.5 h-3.5 rounded-xs border flex items-center justify-center shrink-0 font-mono text-[9px] font-bold ${lbpState.nsaidRisk ? 'bg-amber-600 border-amber-600 text-white' : 'border-slate-400 dark:border-slate-600 text-transparent'}">&#10003;</span>
+        <span class="min-w-0">
+          <span class="block text-[11px] font-semibold text-slate-900 dark:text-white leading-tight">NSAID Contraindicated</span>
+          <span class="block text-[9.5px] text-slate-500 dark:text-slate-400 leading-tight mt-0.5">GI, liver, or cardiorenal risk</span>
+        </span>`;
+
+      refracBtn.className = `text-left px-2.5 py-2 rounded-xs border transition flex items-start gap-2 ${lbpState.intractable ? 'bg-red-50 dark:bg-red-950/50 border-red-400 dark:border-red-700' : 'bg-slate-50/70 dark:bg-slate-800/40 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}`;
+      refracBtn.innerHTML = `
+        <span class="mt-0.5 w-3.5 h-3.5 rounded-xs border flex items-center justify-center shrink-0 font-mono text-[9px] font-bold ${lbpState.intractable ? 'bg-red-700 border-red-700 text-white' : 'border-slate-400 dark:border-slate-600 text-transparent'}">&#10003;</span>
+        <span class="min-w-0">
+          <span class="block text-[11px] font-semibold text-slate-900 dark:text-white leading-tight">Intractable / Failed Rx</span>
+          <span class="block text-[9.5px] text-slate-500 dark:text-slate-400 leading-tight mt-0.5">Resistant to conservative care</span>
+        </span>`;
+
+      const redCount = ['cauda', 'cancer', 'infect', 'fracture'].filter(k => lbpState[k]).length;
+      const medAdvice = lbpState.nsaidRisk
+        ? 'NSAIDs unsafe → prioritize non-pharm care; reasonable to trial paracetamol if no safe alternative.'
+        : 'If non-pharm insufficient: Oral NSAID 1st-line [A] (lowest effective dose, shortest time).';
+
+      let tier = 'Acute Non-Specific LBP';
+      let badgeCls = 'bg-emerald-700 text-white';
+      let boxCls = 'bg-emerald-50/60 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800';
+      let plan = '';
+
+      if (lbpState.cauda) {
+        tier = 'Immediate Surgical / ED';
+        badgeCls = 'bg-red-700 text-white';
+        boxCls = 'bg-red-50/80 dark:bg-red-950/40 border-red-400 dark:border-red-700';
+        plan = 'EMERGENCY REFERRAL: Suspected cauda equina or progressive neurological deficit requires immediate surgical evaluation & urgent MRI (Ch. 5.3.3).';
+      } else if (lbpState.infect || lbpState.cancer || lbpState.fracture) {
+        tier = 'Targeted Imaging & Workup';
+        badgeCls = 'bg-red-700 text-white';
+        boxCls = 'bg-red-50/75 dark:bg-red-950/35 border-red-300 dark:border-red-800';
+        const flags = [lbpState.cancer ? 'malignancy' : '', lbpState.infect ? 'spinal infection' : '', lbpState.fracture ? 'fracture/systemic' : ''].filter(Boolean).join(', ');
+        plan = `RED FLAG (${flags}): Order targeted imaging & laboratory workup; arrange urgent specialist assessment if infection or malignancy suspected.`;
+      } else if (lbpState.intractable) {
+        tier = 'Surgical Evaluation';
+        badgeCls = 'bg-amber-600 text-white';
+        boxCls = 'bg-amber-50/75 dark:bg-amber-950/35 border-amber-300 dark:border-amber-800';
+        plan = `Intractable LBP resistant to conservative care → refer specialist for surgical evaluation (Ch. 5.3.3). Continue MDT rehab & pain support. ${medAdvice}`;
+      } else if (lbpState.chronic) {
+        tier = 'Chronic LBP / Yellow Flags';
+        badgeCls = 'bg-sky-700 text-white';
+        boxCls = 'bg-sky-50/70 dark:bg-sky-950/30 border-sky-300 dark:border-sky-800';
+        plan = `Do NOT routinely image [A]. Advise structured exercise [A] (Pilates, McKenzie, core, functional restoration) + active self-mgmt + CBT/physio or MDT rehab for yellow flags. ${medAdvice}`;
+      } else {
+        tier = 'Acute Non-Specific LBP';
+        badgeCls = 'bg-emerald-700 text-white';
+        boxCls = 'bg-emerald-50/60 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800';
+        plan = `Do NOT routinely image [A]. Reassure, avoid bed rest, stay active & self-manage [A]; heat wrap helps at 5d. ${medAdvice}`;
+      }
+
+      lastLbpSummary = `HKRF LBP Triage: ${tier} (${redCount} red flags${lbpState.chronic ? ', chronic/yellow flags' : ''}${lbpState.nsaidRisk ? ', NSAID CI' : ''}${lbpState.intractable ? ', intractable' : ''}). Plan: ${plan}`;
+
+      outBox.className = `p-3 rounded-xs border space-y-1.5 transition-colors ${boxCls}`;
+      outBox.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="px-1.5 py-0.5 rounded-xs font-mono text-[10px] font-bold uppercase ${badgeCls}">${tier}</span>
+            <span class="font-mono text-[11px] font-bold text-slate-800 dark:text-slate-200">${redCount} Red Flag${redCount === 1 ? '' : 's'}</span>
+          </div>
+          <button id="lbp-copy-btn" type="button" onclick="copyTextFallback(lastLbpSummary, 'lbp-copy-btn')"
+            class="no-print px-2 py-0.5 rounded-xs bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono text-[10px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            Copy Note
+          </button>
+        </div>
+        <p class="text-[11px] text-slate-700 dark:text-slate-200 leading-snug">${plan}</p>
+      `;
+    }
+
+    // =========================================================================
+    // DATA-DRIVEN MSK PHARMACOTHERAPY MATRIX (CH. 5.3.2, 6.3.2, 7.3.2)
+    // =========================================================================
+    const drugData = [
+      {
+        name: 'Oral NSAIDs',
+        examples: 'Ibuprofen · Naproxen · Diclofenac · Celecoxib · Etoricoxib',
+        tag: '1st-Line [A]',
+        role: 'LBP [A] & OA Knee',
+        target: 'Lowest dose · Shortest time',
+        note: 'Acute LBP VAS −7.29, RMDQ −2.02 [1+]. OA Knee SMD 0.33–0.52 (diclofenac 150 mg & etoricoxib ≥95% MCID prob). Assess GI, hepatic & cardiorenal toxicity.'
+      },
+      {
+        name: 'Topical NSAIDs',
+        examples: 'Diclofenac / Ketoprofen / Piroxicam Gel',
+        tag: '1st-Line (OA)',
+        role: 'OA Knee Analgesia',
+        target: 'Localized knee pain',
+        note: 'Moderate effect vs placebo for OA knee pain (ES 0.37, 95% CI 0.24–0.49) and physical function (ES 0.35) with lower systemic toxicity.'
+      },
+      {
+        name: 'Paracetamol',
+        examples: 'Oral Acetaminophen',
+        tag: 'Conditional',
+        role: 'No Safe Alternative',
+        target: 'Selected LBP / OA patients',
+        note: 'No superiority over placebo in acute LBP (chronic LBP trial lacking). Small benefit in OA knee (WMD −3.3 to −3.7/100; AAOS MID −0.27). Trial only if NSAIDs unsafe.'
+      },
+      {
+        name: 'Intra-Articular Steroids',
+        examples: 'Triamcinolone / Methylprednisolone IA',
+        tag: 'Adjunct (OA)',
+        role: 'Short-Term OA Flare',
+        target: '1–6 wk pain relief',
+        note: 'Moderate pain relief at 1–2 wks (SMD −0.48) & 4–6 wks (−0.41), small at 13 wks (−0.22), none at 26 wks; no ↑adverse events vs control.'
+      },
+      {
+        name: 'Duloxetine / Antidepressants',
+        examples: 'Duloxetine (SNRI) · TCA / Tetracyclics',
+        tag: '2nd-Line (OA)',
+        role: 'OA Knee · Selected cLBP',
+        target: '10–13 wk trial (OA)',
+        note: 'OA Knee: Duloxetine cuts pain MD −0.88 (0–10) & improves WOMAC function MD −4.25. Chronic LBP: TCAs inconsistent/small effect (SSRIs ineffective).'
+      },
+      {
+        name: 'Opioids & Gabapentinoids',
+        examples: 'Tramadol / Morphine · Gabapentin / Pregabalin',
+        tag: 'Caution / Avoid',
+        role: 'Limited Role Only',
+        target: 'Avoid routine use',
+        note: 'Chronic LBP opioids: pain MD −10.1 (<20 MCID); OA knee: high AEs (RR 1.49) & dropouts (RR 3.76). Gabapentin NS (SMD −0.22); pregabalin inferior in cLBP.'
+      },
+      {
+        name: 'Bisphosphonates',
+        examples: 'Alendronate · Risedronate · Zoledronate',
+        tag: 'Osteoporosis [A]',
+        role: '1st-Line High Fx Risk',
+        target: 'eGFR ≥30 mL/min',
+        note: 'Hip fx RR 0.61 (Alen) / 0.73 (Ris) / 0.60 (Zol); Vert fx RR 0.57 / 0.61 / 0.38; Non-vert RR 0.84 / 0.78 / 0.79 [1+]. Contraindicated if eGFR <30; add Ca + Vit D.'
+      },
+      {
+        name: 'Denosumab (RANKL mAb)',
+        examples: '60 mg SC every 6 months (FREEDOM)',
+        tag: 'Osteoporosis [A]',
+        role: 'High Fx Risk / CKD',
+        target: 'q6m adherence critical',
+        note: 'Vert fx RR 0.32 (−68%), Hip HR 0.60 (−40%), Non-vert HR 0.80; BMD ↑9.2% spine / ↑6.0% hip at 36 mo. Pair with adequate Ca + Vit D.'
+      },
+      {
+        name: 'Romosozumab & Teriparatide',
+        examples: 'Sclerostin mAb (Evenity) · PTH Analogue',
+        tag: 'Osteoporosis [A]',
+        role: 'Very High Risk / Spec.',
+        target: 'Anabolic bone builders',
+        note: 'Romosozumab: Hip RR 0.44, Vert RR 0.33, Non-vert RR 0.67. Teriparatide: Vert RR 0.27, Non-vert RR 0.62 (Hip RR 0.64 NS).'
+      },
+      {
+        name: 'SERMs (Raloxifene) & HRT',
+        examples: 'Raloxifene 60 mg · Estrogen ± Progestogen',
+        tag: 'Osteoporosis',
+        role: 'Selected Postmenopause',
+        target: 'Weigh VTE / CV / Breast',
+        note: 'Raloxifene: Vert fx RR 0.59 (no hip/non-vert benefit). HRT: Hip RR 0.72, Vert 0.65; WHI ↑breast CA (+26% EPT), stroke (+41%), PE (+113%) vs DOPS lower CV risk early.'
+      }
+    ];
+
+    function renderDrugMatrix() {
+      const tbody = document.getElementById('drug-body');
+      const mobile = document.getElementById('drug-mobile');
+      if (!tbody || !mobile) return;
+
+      const tagCls = tag => {
+        if (tag.includes('1st-Line')) return 'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-200 dark:border-emerald-900 text-emerald-700 dark:text-emerald-300';
+        if (tag.includes('Osteoporosis')) return 'bg-sky-50 dark:bg-sky-950/60 border-sky-200 dark:border-sky-900 text-sky-800 dark:text-sky-300';
+        return 'bg-amber-50 dark:bg-amber-950/60 border-amber-200 dark:border-amber-900 text-amber-800 dark:text-amber-300';
+      };
+
+      tbody.innerHTML = drugData.map(item => `
+        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+          <td class="py-2.5 px-4 align-top">
+            <div class="font-semibold text-slate-900 dark:text-white leading-tight">${item.name}</div>
+            <div class="text-[10px] font-mono text-slate-500 dark:text-slate-400 mt-0.5">${item.examples}</div>
+            <span class="inline-block mt-1 px-1.5 py-0.5 rounded-xs border font-mono text-[9.5px] font-semibold ${tagCls(item.tag)}">${item.tag}</span>
+          </td>
+          <td class="py-2.5 px-3 font-semibold text-slate-800 dark:text-slate-200 align-top">${item.role}</td>
+          <td class="py-2.5 px-3 font-mono text-[10.5px] text-ink-800 dark:text-sky-300 align-top">${item.target}</td>
+          <td class="py-2.5 px-3 text-[11px] text-slate-600 dark:text-slate-300 leading-snug align-top">${item.note}</td>
+        </tr>
+      `).join('');
+
+      mobile.innerHTML = drugData.map(item => `
+        <div class="px-4 py-3 space-y-1.5 text-xs num">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="font-semibold text-slate-900 dark:text-white leading-tight">${item.name}</div>
+              <div class="text-[10px] font-mono text-slate-500 dark:text-slate-400">${item.examples}</div>
+            </div>
+            <span class="px-1.5 py-0.5 rounded-xs border font-mono text-[9.5px] font-semibold shrink-0 ${tagCls(item.tag)}">${item.tag}</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5 font-mono text-[10px]">
+            <span class="px-1.5 py-0.5 rounded-xs bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200"><strong>Role:</strong> ${item.role}</span>
+            <span class="px-1.5 py-0.5 rounded-xs bg-sky-50 dark:bg-sky-950/50 text-sky-800 dark:text-sky-300"><strong>Gate:</strong> ${item.target}</span>
+          </div>
+          <p class="text-[10.5px] text-slate-600 dark:text-slate-300 leading-snug">${item.note}</p>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // PATHWAY HIGHLIGHTING, QUICK SEARCH, MODAL, THEME, MOBILE NAV & SCROLLSPY
+    // =========================================================================
+    const searchIndex = [
+      { title: 'Core HKRF 2022 Rules & HK Burden', tag: 'Overview', anchor: '#overview', kw: 'hkrf 2022 hong kong lbp oa knee osteoporosis stay active nsaid t-score egfr 30 33.3% 2039' },
+      { title: 'Fig 1: DXA T-Score, OSTA & Clinical Dx Rules', tag: 'Ch. 5–7', anchor: '#diagnostics', kw: 'dxa t-score -2.5 -1.0 osteopenia osta -4 -1 frax fragility fracture imaging x-ray mri epidemiology 45% 21.5%' },
+      { title: 'Tool 1A & 1B: OSTA & LBP Red Flag Triage Tools', tag: 'Tools', anchor: '#calculators', kw: 'calculator tool 1a 1b osta age weight dxa egfr 30 cauda equina cancer infection fracture yellow flags nsaid' },
+      { title: 'Fig 2: Primary Care Pathways (LBP, OA, Osteo)', tag: 'Ch. 5–7', anchor: '#algorithm', kw: 'pathway algorithm acute lbp chronic lbp pilates mckenzie oa knee weight loss 7.7% 10% osteoporosis bisphosphonate' },
+      { title: 'Fig 3: Analgesics & Bone Pharmacotherapy Matrix', tag: 'Ch. 5–7', anchor: '#pharmacology', kw: 'nsaid ibuprofen naproxen diclofenac celecoxib etoricoxib topical paracetamol steroid duloxetine opioid gabapentin pregabalin alendronate risedronate zoledronate denosumab romosozumab teriparatide raloxifene hrt hyaluronic acid' },
+      { title: 'Fig 4A & 4B: Exercise, Rehab & Carer Empowerment', tag: 'Ch. 3, 5–7', anchor: '#nonpharm-empower', kw: 'exercise pilates mckenzie cbt mdt rehab spinal manipulation acupuncture massage womac tai chi laser eswt liftmor resistance fall prevention carer stress respite' },
+      { title: 'Fig 5: Assessment & Red Flag Differential', tag: 'Ch. 5–7', anchor: '#assessment-redflags', kw: 'assessment history slr red flags yellow flags septic arthritis tumour meniscal root tear sonk osteonecrosis fragility fracture secondary causes' },
+      { title: 'Table 1: Prevention & Lifestyle Modification', tag: 'Ch. 5–7', anchor: '#prevention', kw: 'prevention physical activity back belts insoles bmi weight loss acl injury meniscus squatting calcium vitamin d smoking alcohol 16g prognosis' },
+      { title: 'Table 2: Surgery & Specialist Referral Triage', tag: 'Ch. 5–7', anchor: '#referrals', kw: 'referral emergency cauda equina surgery intractable end-stage arthroplasty tkr orthopaedics endocrinology secondary osteoporosis' }
+    ];
+
+    function highlightPath(path) {
+      document.querySelectorAll('.path-tab').forEach(btn => {
+        const active = btn.dataset.path === path;
+        btn.classList.toggle('bg-ink-900', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('border-ink-900', active);
+        btn.classList.toggle('font-medium', active);
+        btn.classList.toggle('border-slate-300', !active);
+        btn.classList.toggle('dark:border-slate-700', !active);
+        btn.classList.toggle('text-slate-600', !active);
+        btn.classList.toggle('dark:text-slate-300', !active);
+        btn.classList.toggle('hover:bg-slate-100', !active);
+        btn.classList.toggle('dark:hover:bg-slate-800', !active);
+      });
+
+      document.querySelectorAll('.algo-branch').forEach(card => {
+        const match = path === 'all' || card.id === `branch-${path}`;
+        card.classList.toggle('opacity-25', !match);
+        card.classList.toggle('ring-2', path !== 'all' && match);
+        card.classList.toggle('ring-ink-900', path !== 'all' && match);
+        card.classList.toggle('dark:ring-sky-400', path !== 'all' && match);
+      });
+    }
+
+    function bindSearchInput(inputId, boxId, isMobile) {
+      const input = document.getElementById(inputId);
+      const box = document.getElementById(boxId);
+      if (!input || !box) return;
+
+      input.addEventListener('input', () => {
+        const q = input.value.trim().toLowerCase();
+        if (!q) { box.classList.add('hidden'); return; }
+        const matches = searchIndex.filter(i =>
+          i.title.toLowerCase().includes(q) || i.tag.toLowerCase().includes(q) || i.kw.includes(q)
+        );
+        box.innerHTML = matches.length
+          ? matches.map(m => `
+              <a href="${m.anchor}" onclick="clearAllSearches()" class="flex items-center justify-between px-3 py-2.5 sm:py-2 text-xs hover:bg-slate-50 dark:hover:bg-slate-800 border-b border-slate-100 dark:border-slate-800 last:border-0">
+                <span class="font-medium text-slate-800 dark:text-slate-100">${m.title}</span>
+                <span class="font-mono text-[10px] text-slate-500 ml-2 shrink-0">${m.tag}</span>
+              </a>`).join('')
+          : `<div class="p-3 text-xs text-slate-500">No matches for "${q}"</div>`;
+        box.classList.remove('hidden');
+      });
+
+      document.addEventListener('click', e => {
+        if (!input.contains(e.target) && !box.contains(e.target) && !(isMobile && e.target.closest('[aria-label="Toggle search"]'))) {
+          box.classList.add('hidden');
+        }
+      });
+    }
+
+    function clearAllSearches() {
+      ['search-results', 'search-results-mobile'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
+      });
+      ['quick-search', 'quick-search-mobile'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      const mobileBar = document.getElementById('mobile-search-bar');
+      if (mobileBar) mobileBar.classList.add('hidden');
+    }
+
+    function toggleMobileSearch() {
+      const bar = document.getElementById('mobile-search-bar');
+      const input = document.getElementById('quick-search-mobile');
+      if (!bar) return;
+      if (bar.classList.contains('hidden')) {
+        bar.classList.remove('hidden');
+        if (input) setTimeout(() => input.focus(), 50);
+      } else {
+        bar.classList.add('hidden');
+        const res = document.getElementById('search-results-mobile');
+        if (res) res.classList.add('hidden');
+      }
+    }
+
+    function initQuickSearch() {
+      bindSearchInput('quick-search', 'search-results', false);
+      bindSearchInput('quick-search-mobile', 'search-results-mobile', true);
+
+      document.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement.tagName !== 'INPUT') {
+          e.preventDefault();
+          if (window.innerWidth < 768) {
+            toggleMobileSearch();
+          } else {
+            const el = document.getElementById('quick-search');
+            if (el) el.focus();
+          }
+        }
+        if (e.key === 'Escape') {
+          clearAllSearches();
+          closeEvidenceModal();
+        }
+      });
+    }
+
+    function openEvidenceModal() {
+      const m = document.getElementById('evidence-modal');
+      if (!m) return;
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeEvidenceModal() {
+      const m = document.getElementById('evidence-modal');
+      if (!m) return;
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('hkrf-msk-2022-theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light'); } catch (e) {}
+    }
+    function initTheme() {
+      try {
+        const s = localStorage.getItem('hkrf-msk-2022-theme');
+        if (s === 'dark') document.documentElement.classList.add('dark');
+      } catch (e) {}
+    }
+
+    function toggleMobileNav() {
+      const n = document.getElementById('sidebar-nav');
+      const b = document.getElementById('mobile-backdrop');
+      if (!n || !b) return;
+      if (n.classList.contains('-translate-x-full')) {
+        n.classList.remove('-translate-x-full'); b.classList.remove('hidden');
+      } else { closeMobileNav(); }
+    }
+    function closeMobileNav() {
+      const n = document.getElementById('sidebar-nav');
+      const b = document.getElementById('mobile-backdrop');
+      if (n) n.classList.add('-translate-x-full');
+      if (b) b.classList.add('hidden');
+    }
+
+    function initScrollSpy() {
+      const sections = document.querySelectorAll('main section[id]');
+      const links = document.querySelectorAll('.toc-link');
+      if (!sections.length || !('IntersectionObserver' in window)) return;
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            const id = e.target.getAttribute('id');
+            links.forEach(l => {
+              const active = l.getAttribute('href') === `#${id}`;
+              l.classList.toggle('border-ink-900', active);
+              l.classList.toggle('dark:border-sky-400', active);
+              l.classList.toggle('text-ink-900', active);
+              l.classList.toggle('dark:text-white', active);
+              l.classList.toggle('font-semibold', active);
+              l.classList.toggle('border-transparent', !active);
+            });
+          }
+        });
+      }, { rootMargin: '-15% 0px -70% 0px' });
+      sections.forEach(s => obs.observe(s));
+    }
+
+    function initApp() {
+      try { initTheme(); } catch (e) {}
+      try { renderOstaCalc(); } catch (e) {}
+      try { renderLbpCalc(); } catch (e) {}
+      try { renderDrugMatrix(); } catch (e) {}
+      try { initQuickSearch(); } catch (e) {}
+      try { initScrollSpy(); } catch (e) {}
+    }
+
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>

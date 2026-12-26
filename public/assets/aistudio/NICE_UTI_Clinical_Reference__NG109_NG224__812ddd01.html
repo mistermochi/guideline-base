@@ -1,0 +1,1738 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Urinary Tract Infection (UTI) Diagnosis, Prescribing &amp; Prevention — NICE Clinical Reference</title>
+  <!-- Crisp editorial clinical typography: Inter + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            ink: {
+              900: '#0f2942',
+              800: '#163a5c',
+              700: '#1e4e79',
+              50:  '#f0f4f8',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Tabular numerals for clinical precision */
+    body { font-feature-settings: "cv02", "cv03", "cv04", "cv11"; }
+    .num { font-variant-numeric: tabular-nums; }
+
+    /* Minimal hairline scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.45); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.7); }
+
+    /* Subtle hatch pattern for caution / transitional clinical chart bands */
+    .bg-hatch-amber {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(217, 119, 6, 0.16),
+        rgba(217, 119, 6, 0.16) 4px,
+        rgba(245, 158, 11, 0.05) 4px,
+        rgba(245, 158, 11, 0.05) 8px
+      );
+    }
+    .dark .bg-hatch-amber {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(245, 158, 11, 0.24),
+        rgba(245, 158, 11, 0.24) 4px,
+        rgba(245, 158, 11, 0.08) 4px,
+        rgba(245, 158, 11, 0.08) 8px
+      );
+    }
+
+    /* Crisp clinical range slider for interactive tools */
+    input[type="range"].clinical-range {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 5px;
+      border-radius: 2px;
+      outline: none;
+    }
+    input[type="range"].clinical-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 2px;
+      background: #0f2942;
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 1px 2px rgba(15, 41, 66, 0.35);
+      cursor: pointer;
+    }
+    .dark input[type="range"].clinical-range::-webkit-slider-thumb {
+      background: #38bdf8;
+      border-color: #0f172a;
+    }
+    input[type="range"].clinical-range::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 2px;
+      background: #0f2942;
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 1px 2px rgba(15, 41, 66, 0.35);
+      cursor: pointer;
+    }
+
+    /* Clean details accordion chevron */
+    details > summary { list-style: none; }
+    details > summary::-webkit-details-marker { display: none; }
+    details[open] .summary-chevron { transform: rotate(90deg); }
+
+    /* Publication-grade print styling (A4 clinic reference sheet) */
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; color: #0f172a !important; font-size: 10px !important; }
+      main { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
+      section { break-inside: avoid; page-break-inside: avoid; margin-bottom: 14px !important; }
+      details { display: block !important; }
+      .border { border-color: #cbd5e1 !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-[#0b1120] dark:text-slate-100 font-sans antialiased">
+
+  <!-- NICE UTI GUIDELINES SUITE & 2024–2026 REVISION KEY MODAL -->
+  <div id="evidence-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/50 p-4" role="dialog" aria-modal="true" aria-labelledby="ev-title">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-md border border-slate-300 dark:border-slate-700 shadow-lg overflow-hidden">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/70">
+        <h3 id="ev-title" class="text-sm font-semibold text-slate-900 dark:text-white">NICE UTI Guidelines Suite &amp; 2024–2026 Revision Key</h3>
+        <button type="button" onclick="closeEvidenceModal()" class="p-1 rounded text-slate-500 hover:text-slate-900 dark:hover:text-white" aria-label="Close">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-4 divide-y divide-slate-100 dark:divide-slate-800 text-xs">
+        <div class="pb-3 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[11px] font-semibold bg-emerald-50 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800 rounded shrink-0">NG109 / 111</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>Lower UTI &amp; Acute Pyelonephritis:</strong> Antimicrobial prescribing for adults, pregnant women, and children/young people under 16 (Nitrofurantoin 1st-line lower UTI if eGFR ≥45; Cefalexin/Co-amoxiclav 1st-line oral pyelonephritis).</p>
+        </div>
+        <div class="py-3 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[11px] font-semibold bg-amber-50 dark:bg-amber-950 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-800 rounded shrink-0">NG112 ('24 Δ)</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>Recurrent UTI Update (Dec 2024):</strong> <strong>Methenamine hippurate 1 g BD</strong> recommended as a non-antibiotic prophylaxis option alongside <strong>vaginal oestrogen</strong> for peri/post-menopausal women to curb antimicrobial resistance.</p>
+        </div>
+        <div class="py-3 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[11px] font-semibold bg-sky-50 dark:bg-sky-950 text-sky-800 dark:text-sky-300 border border-sky-300 dark:border-sky-800 rounded shrink-0">NG113 / QS90</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>Catheter-Associated UTI &amp; Quality Standard:</strong> <strong>Do NOT use urine dipsticks</strong> to diagnose UTI in adults ≥65y or with indwelling catheters; never treat asymptomatic bacteriuria outside pregnancy.</p>
+        </div>
+        <div class="pt-3 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-600 rounded shrink-0">NG224 / MHRA</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>Under-16s UTI &amp; 2024 MHRA Fluoroquinolone Restriction:</strong> Immediate paediatric referral for infants &lt;3 months, age-stratified dipstick/imaging rules, and systemic fluoroquinolones restricted strictly to when no other antibiotic is appropriate.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ULTRA-CLEAN STICKY HEADER (DYNAMED EDITORIAL BAR) -->
+  <header class="no-print sticky top-0 z-40 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-[1440px] mx-auto px-4 h-12 flex items-center justify-between gap-4">
+      <!-- Left: Mobile Drawer Button + Clinical Title -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <button type="button" onclick="toggleMobileNav()" class="lg:hidden p-1.5 -ml-1.5 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Contents">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="inline-block w-2 h-5 bg-ink-900 dark:bg-sky-400 rounded-xs shrink-0"></span>
+          <span class="font-semibold text-sm text-ink-900 dark:text-white tracking-tight truncate">NICE Clinical Reference</span>
+          <span class="hidden sm:inline text-slate-300 dark:text-slate-700">|</span>
+          <span class="hidden sm:inline text-xs text-slate-500 dark:text-slate-400 truncate">UTI Guidelines Suite (2024–2026)</span>
+        </div>
+      </div>
+
+      <!-- Center: Minimal Jump Search -->
+      <div class="flex-1 max-w-sm hidden md:block relative">
+        <div class="relative">
+          <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <input id="quick-search" type="text" placeholder="Jump to Nitro, eGFR 45, Pyelo, Methenamine, NG224, Catheter... (/)" class="w-full pl-8 pr-8 py-1 text-xs rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-ink-700 focus:bg-white dark:focus:bg-slate-900 transition" />
+        </div>
+        <div id="search-results" class="hidden absolute left-0 right-0 mt-1 bg-white dark:bg-slate-900 rounded border border-slate-300 dark:border-slate-700 shadow-lg max-h-72 overflow-y-auto z-50"></div>
+      </div>
+
+      <!-- Right: Concise Utility Actions -->
+      <div class="flex items-center gap-1 shrink-0">
+        <button type="button" onclick="toggleMobileSearch()" class="md:hidden p-1.5 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="Search" aria-label="Toggle search">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </button>
+        <button type="button" onclick="openEvidenceModal()" class="px-2 py-1 sm:px-2.5 text-[11px] sm:text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded transition"><span class="hidden sm:inline">NICE </span>Key</button>
+        <button type="button" onclick="window.print()" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded transition" title="Print A4 Sheet">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+          Print
+        </button>
+        <button type="button" onclick="toggleTheme()" class="p-1.5 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="Toggle theme" aria-label="Toggle dark mode">
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          <svg class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Mobile Jump Search Bar -->
+    <div id="mobile-search-bar" class="hidden md:hidden px-3 py-2 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 relative">
+      <div class="relative">
+        <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        <input id="quick-search-mobile" type="text" placeholder="Jump to Nitro, eGFR 45, Pyelo, Methenamine, NG224..." class="w-full pl-8 pr-8 py-1.5 text-xs rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-ink-700" />
+        <button type="button" onclick="toggleMobileSearch()" class="p-1 absolute right-1.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 dark:hover:text-white" aria-label="Close search">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="search-results-mobile" class="hidden absolute left-3 right-3 mt-1 bg-white dark:bg-slate-900 rounded border border-slate-300 dark:border-slate-700 shadow-lg max-h-64 overflow-y-auto z-50"></div>
+    </div>
+  </header>
+
+  <!-- Mobile Backdrop -->
+  <div id="mobile-backdrop" onclick="toggleMobileNav()" class="no-print fixed inset-0 bg-slate-950/40 z-40 hidden lg:hidden"></div>
+
+  <!-- MAIN EDITORIAL LAYOUT -->
+  <div class="max-w-[1440px] mx-auto flex items-start">
+
+    <!-- LEFT STICKY CONTENTS RAIL (DYNAMED STYLE) -->
+    <aside id="sidebar-nav" class="no-print fixed lg:sticky top-0 lg:top-12 left-0 z-50 lg:z-30 h-screen lg:h-[calc(100vh-3rem)] w-60 shrink-0 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 transform -translate-x-full lg:translate-x-0 transition-transform duration-150 flex flex-col">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-slate-800 lg:hidden">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Contents</span>
+        <button type="button" onclick="closeMobileNav()" class="p-1 text-slate-500 hover:text-slate-900 dark:hover:text-white">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <nav class="flex-1 overflow-y-auto py-4 px-2 space-y-0.5 text-[12.5px]" aria-label="Contents">
+        <div class="px-3 pb-2 text-[10px] font-semibold uppercase tracking-widest text-slate-400">On This Page</div>
+        <a href="#overview" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Core Rules &amp; 2024–26 Shifts</a>
+        <a href="#diagnosis" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">eGFR, Dipsticks &amp; NG224</a>
+        <a href="#calculators" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Adult &amp; Paediatric Tools</a>
+        <a href="#algorithm" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Prescribing Pathways</a>
+        <a href="#pharmacology" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Antimicrobials &amp; Dosing</a>
+        <a href="#special-populations" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Pregnancy, Cath &amp; Imaging</a>
+        <a href="#acute-pyelo" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Pyelonephritis &amp; Sepsis</a>
+        <a href="#prevention-ng112" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Recurrent UTI &amp; Self-Care</a>
+        <a href="#referrals" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Escalation &amp; Referral Triage</a>
+
+        <!-- Compact Suite Index -->
+        <div class="mt-6 pt-4 mx-3 border-t border-slate-200 dark:border-slate-800">
+          <div class="text-[10px] font-semibold uppercase tracking-widest text-slate-400 mb-2">NICE UTI Suite</div>
+          <div class="grid grid-cols-2 gap-y-1 text-[10.5px] font-mono text-slate-500 dark:text-slate-400">
+            <span>NG109 Lower</span><span>NG111 Pyelo</span>
+            <span>NG112 Recur</span><span>NG113 Cath</span>
+            <span>NG224 &lt;16y</span><span>QS90 Quality</span>
+            <span>MHRA FQ</span><span>UKHSA Dx</span>
+          </div>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- MAIN CLINICAL DOCUMENT COLUMN -->
+    <main class="flex-1 min-w-0 max-w-5xl px-3 sm:px-7 lg:px-10 py-4 sm:py-6 space-y-5 sm:space-y-8">
+
+      <!-- =================================================================== -->
+      <!-- SECTION 1: TOPIC HEADER + CORE PARAMETERS STRIP                     -->
+      <!-- =================================================================== -->
+      <section id="overview" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <!-- Editorial Header -->
+        <div class="px-4 sm:px-5 py-3.5 sm:py-4 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <div class="text-[10.5px] sm:text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">National Institute for Health and Care Excellence (NICE) · NG109 · NG111 · NG112 ('24 Δ) · NG113 · NG224 · QS90</div>
+            <h1 class="text-lg sm:text-2xl font-bold text-ink-900 dark:text-white tracking-tight mt-0.5 leading-snug">Urinary Tract Infection (UTI) Diagnosis, Prescribing &amp; Prevention — Clinical Reference Guide</h1>
+          </div>
+          <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400 shrink-0">Adults · Pregnancy · Under-16s</span>
+        </div>
+
+        <!-- Mobile-First Core Numbers Grid (Zero horizontal scroll) -->
+        <div class="md:hidden print:hidden grid grid-cols-2 text-xs num border-b border-slate-200 dark:border-slate-800 bg-slate-200/70 dark:bg-slate-800 gap-px">
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Lower UTI 1st-Line</div>
+            <div class="font-mono font-bold text-sm text-ink-900 dark:text-sky-300 mt-0.5">Nitro 100mg MR BD</div>
+            <div class="text-[10px] text-emerald-700 dark:text-emerald-400">3d W / 7d M &amp; Preg</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Nitro eGFR Gate</div>
+            <div class="font-mono font-bold text-sm text-emerald-700 dark:text-emerald-400 mt-0.5">eGFR ≥45 mL/min</div>
+            <div class="text-[10px] text-slate-500">30–44 short course only</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Pyelonephritis</div>
+            <div class="font-mono font-semibold text-xs text-slate-800 dark:text-slate-200 mt-1">Cefalexin / Co-amox</div>
+            <div class="text-[10px] text-slate-500">7–10d oral</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Recurrent ('24 Δ)</div>
+            <div class="font-mono font-semibold text-xs text-amber-800 dark:text-amber-300 mt-1">Methenamine 1g BD</div>
+            <div class="text-[10px] text-slate-500">Non-Abx alt (NG112)</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Dipstick Ban</div>
+            <div class="font-mono font-semibold text-xs text-red-700 dark:text-red-400 mt-1">No Dip ≥65y / Cath</div>
+            <div class="text-[10px] text-slate-500">QS90 diagnostic rule</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Paediatric (&lt;16y)</div>
+            <div class="font-mono font-semibold text-xs text-slate-800 dark:text-slate-200 mt-1">Ref &lt;3m / Dip ≥3m</div>
+            <div class="text-[10px] text-slate-500">NG224 age gates</div>
+          </div>
+        </div>
+
+        <!-- Desktop Core Parameters Table -->
+        <div class="hidden md:block print:block overflow-x-auto border-b border-slate-200 dark:border-slate-800">
+          <table class="w-full text-xs text-left border-collapse num">
+            <thead class="bg-slate-50 dark:bg-slate-800/70 text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-700">
+              <tr>
+                <th class="py-2 px-4 font-semibold">NICE UTI Core</th>
+                <th class="py-2 px-3 font-semibold">Lower UTI 1st-Line</th>
+                <th class="py-2 px-3 font-semibold">Nitro eGFR Gate</th>
+                <th class="py-2 px-3 font-semibold">Pyelonephritis</th>
+                <th class="py-2 px-3 font-semibold">Recurrent ('24 Δ)</th>
+                <th class="py-2 px-3 font-semibold">Dipstick Ban</th>
+                <th class="py-2 px-4 font-semibold">Paediatric (&lt;16y)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-x divide-slate-100 dark:divide-slate-800 font-mono">
+              <tr class="bg-white dark:bg-slate-900">
+                <td class="py-2.5 px-4 font-sans font-semibold text-slate-600 dark:text-slate-300">Standard Rule</td>
+                <td class="py-2.5 px-3 font-bold text-ink-900 dark:text-sky-300">Nitro 100mg MR BD</td>
+                <td class="py-2.5 px-3 font-bold text-emerald-700 dark:text-emerald-400">eGFR ≥45 mL/min</td>
+                <td class="py-2.5 px-3 text-slate-800 dark:text-slate-200">Cefalexin / Co-amox</td>
+                <td class="py-2.5 px-3 font-bold text-amber-800 dark:text-amber-300">Methenamine 1g BD</td>
+                <td class="py-2.5 px-3 font-bold text-red-700 dark:text-red-400">No Dip ≥65y / Cath</td>
+                <td class="py-2.5 px-4 text-slate-800 dark:text-slate-200">Ref &lt;3m / Dip ≥3m</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Bottom-Line Clinical Summary -->
+        <div class="px-4 sm:px-5 py-3.5 grid sm:grid-cols-2 gap-x-8 gap-y-2 text-[12.5px] text-slate-700 dark:text-slate-300">
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-amber-700 dark:text-amber-400 mt-0.5 shrink-0">[24 Δ]</span>
+            <span><strong>NG112 Non-Antibiotic Prophylaxis:</strong> <strong>Methenamine hippurate 1 g BD</strong> is now recommended as a daily non-antibiotic alternative for recurrent UTI alongside <strong>vaginal oestrogen</strong> for peri/post-menopausal women.</span>
+          </div>
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-red-700 dark:text-red-400 mt-0.5 shrink-0">[QS90]</span>
+            <span><strong>No Dipsticks in ≥65y or Catheters:</strong> Diagnose on new clinical symptoms/signs and exclude other causes of delirium/sepsis; <strong>never treat asymptomatic bacteriuria</strong> outside pregnancy.</span>
+          </div>
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-emerald-700 dark:text-emerald-400 mt-0.5 shrink-0">[NG109/111]</span>
+            <span><strong>Renal, Pregnancy &amp; MHRA Gates:</strong> Nitrofurantoin 1st-line if <strong>eGFR ≥45</strong> (avoid at term); Trimethoprim if low resistance (avoid 1st trimester); <strong>MHRA restricts fluoroquinolones</strong> strictly to last resort.</span>
+          </div>
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-sky-700 dark:text-sky-400 mt-0.5 shrink-0">[NG224]</span>
+            <span><strong>Paediatric (&lt;16y) Age Rules:</strong> Infants <strong>&lt;3 months</strong> with suspected UTI require immediate paediatric specialist referral; ≥3 months use dipstick + culture rules and NG224 imaging schedules.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 2: FIG 1 — eGFR, DIPSTICKS & NG224 AGE GATES                -->
+      <!-- =================================================================== -->
+      <section id="diagnosis" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 1</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">eGFR Thresholds, Paediatric Age Gates &amp; Diagnostic Matrix <span class="font-normal text-slate-500 text-xs">(NG109 / NG224 / QS90)</span></h2>
+          </div>
+          <span class="text-[10.5px] sm:text-[11px] font-mono text-slate-500">Clinical Symptoms First · Culture When Indicated</span>
+        </div>
+
+        <div class="p-4 sm:p-5 space-y-5">
+          <!-- Visual Diagnostic & Threshold Spectrum Bars -->
+          <div class="space-y-4 text-xs num">
+            <!-- Bar 1: Nitrofurantoin eGFR Gate -->
+            <div class="flex flex-col sm:grid sm:grid-cols-12 gap-1 sm:gap-3 sm:items-center">
+              <div class="sm:col-span-3 flex items-baseline justify-between sm:block gap-2">
+                <div>
+                  <div class="font-semibold text-slate-900 dark:text-white leading-tight">Nitrofurantoin eGFR Gate</div>
+                  <div class="text-[10px] sm:text-[10.5px] text-slate-500 font-mono">eGFR mL/min/1.73m²</div>
+                </div>
+                <span class="sm:hidden font-mono text-[9.5px] font-bold px-1.5 py-0.5 rounded-xs bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-900 shrink-0">≥45 1st-Line</span>
+              </div>
+              <div class="sm:col-span-9">
+                <div class="relative h-7 flex rounded-xs overflow-hidden border border-slate-300 dark:border-slate-700 font-mono text-[9.5px] sm:text-[10px] font-bold">
+                  <div class="h-full bg-red-700/90 text-white flex items-center justify-center px-1 text-center" style="width: 26%">&lt;30: Contraindicated</div>
+                  <div class="h-full bg-hatch-amber border-l-2 border-amber-600 text-amber-950 dark:text-amber-200 flex items-center justify-center px-1 text-center" style="width: 28%">30–44: Short (3–7d) ONLY if res.</div>
+                  <div class="h-full bg-emerald-600/90 border-l-2 border-white text-white flex items-center justify-center px-1 text-center" style="width: 46%">≥45: Safe 1st-Line</div>
+                </div>
+                <div class="relative h-4 mt-0.5 text-[9.5px] sm:text-[10px] font-mono text-slate-500">
+                  <span class="absolute left-0">0</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-red-700 dark:text-red-400" style="left: 26%">30</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-emerald-700 dark:text-emerald-400" style="left: 54%">45 mL/min</span>
+                  <span class="absolute right-0">Avoid at term (≥36w)</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bar 2: Paediatric (<16y) Urine Testing & Referral Age Gates (NG224) -->
+            <div class="flex flex-col sm:grid sm:grid-cols-12 gap-1 sm:gap-3 sm:items-center">
+              <div class="sm:col-span-3">
+                <div class="font-semibold text-slate-900 dark:text-white leading-tight">Paediatric Age Gates</div>
+                <div class="text-[10px] sm:text-[10.5px] text-slate-500 font-mono">NG224 (&lt;16 years)</div>
+              </div>
+              <div class="sm:col-span-9">
+                <div class="relative h-7 flex rounded-xs overflow-hidden border border-slate-300 dark:border-slate-700 font-mono text-[9.5px] sm:text-[10px] font-bold">
+                  <div class="h-full bg-red-700/90 text-white flex items-center justify-center px-1 text-center" style="width: 24%">&lt;3m: Urgent Paed Ref</div>
+                  <div class="h-full bg-hatch-amber border-l-2 border-amber-600 text-amber-950 dark:text-amber-200 flex items-center justify-center px-1 text-center" style="width: 36%">3m – &lt;3y: Dip + Urgent Culture</div>
+                  <div class="h-full bg-emerald-600/90 border-l-2 border-white text-white flex items-center justify-center px-1 text-center" style="width: 40%">≥3y: Dip Guides Rx &amp; Culture</div>
+                </div>
+                <div class="relative h-4 mt-0.5 text-[9.5px] sm:text-[10px] font-mono text-slate-500">
+                  <span class="absolute left-0">Birth</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-red-700 dark:text-red-400" style="left: 24%">3 mo</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-amber-700 dark:text-amber-400" style="left: 60%">3 yr</span>
+                  <span class="absolute right-0">Clean-catch preferred</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2-Column Assessment Grid: Adult Diagnostic Matrix + Key Pearls -->
+          <div class="grid md:grid-cols-2 gap-4 pt-3 border-t border-slate-200 dark:border-slate-800 text-[11px] num">
+            <!-- Box A: Adult Diagnostic & Dipstick Matrix (QS90 / UKHSA) -->
+            <div class="border border-slate-200 dark:border-slate-700 rounded-xs overflow-hidden flex flex-col">
+              <div class="px-3 py-1.5 bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-700 font-semibold text-[10.5px] uppercase tracking-wider text-slate-600 dark:text-slate-300 flex justify-between">
+                <span>Adult Diagnostic &amp; Dipstick Matrix (QS90 / UKHSA)</span>
+                <span class="font-mono text-red-700 dark:text-red-400">No Dip ≥65y</span>
+              </div>
+              <div class="p-2.5 space-y-2 flex-1 flex flex-col justify-between">
+                <!-- Card 1: Red -->
+                <div class="p-2.5 rounded-xs bg-red-50/70 dark:bg-red-950/35 border border-red-300 dark:border-red-800">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-mono font-bold text-xs text-red-800 dark:text-red-300">DO NOT DIPSTICK — ≥65y &amp; Catheterised</span>
+                  </div>
+                  <div class="text-[10.5px] text-slate-700 dark:text-slate-300 mt-1">Diagnose on new symptoms/signs; exclude other sepsis/delirium causes; send MSU/CSU culture if symptomatic.</div>
+                </div>
+                <!-- Card 2 & 3 -->
+                <div class="grid grid-cols-2 gap-2">
+                  <div class="p-2.5 rounded-xs bg-emerald-50/60 dark:bg-emerald-950/25 border border-emerald-300 dark:border-emerald-800">
+                    <div class="font-mono font-bold text-xs text-emerald-800 dark:text-emerald-300">Women &lt;65y</div>
+                    <div class="text-[10.5px] text-slate-700 dark:text-slate-300 mt-1">≥2–3 key symptoms (dysuria, new nocturia, cloudy urine) &amp; no vaginal discharge → UTI likely without dipstick.</div>
+                  </div>
+                  <div class="p-2.5 rounded-xs bg-sky-50/60 dark:bg-sky-950/25 border border-sky-300 dark:border-sky-800">
+                    <div class="font-mono font-bold text-xs text-sky-800 dark:text-sky-300">Always Culture</div>
+                    <div class="text-[10.5px] text-slate-700 dark:text-slate-300 mt-1">Pregnancy, all men, pyelonephritis, catheterised, failed Rx, recurrent UTI, or suspected resistance.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Box B: Key Diagnostic Pearls & Pitfalls -->
+            <div class="border border-slate-200 dark:border-slate-700 rounded-xs overflow-hidden">
+              <div class="px-3 py-1.5 bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-700 font-semibold text-[10.5px] uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                Key Diagnostic Pearls &amp; Pitfalls (NG109 / NG111 / NG224)
+              </div>
+              <ul class="p-3 space-y-1.5 text-slate-700 dark:text-slate-300 leading-snug">
+                <li>• <strong>Asymptomatic Bacteriuria (ASB):</strong> Treat <strong>ONLY in pregnancy</strong> (send repeat MSU to confirm). Never treat ASB in non-pregnant women, men, elderly, or catheterised patients.</li>
+                <li>• <strong>Pregnancy Safety Gates:</strong> Avoid <strong>trimethoprim in 1st trimester</strong> (folate antagonist — teratogenic risk); avoid <strong>nitrofurantoin at term</strong> (≥36w — neonatal haemolysis risk).</li>
+                <li>• <strong>Men with UTI Symptoms:</strong> Always send MSU before Rx; consider <strong>acute bacterial prostatitis (NG110 — 14d Rx)</strong>, urethritis/STI, or bladder outflow obstruction.</li>
+                <li>• <strong>Paediatric Urine Collection (NG224):</strong> Use <strong>clean-catch</strong> urine sample (or urine collection pads if unable). <strong>Never</strong> use cotton wool balls, gauze, or sanitary towels.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 3: INTERACTIVE CLINICAL TOOLS — TOOL 1A & TOOL 1B           -->
+      <!-- =================================================================== -->
+      <section id="calculators" class="scroll-mt-16 grid lg:grid-cols-2 gap-5">
+        <!-- Tool 1A: Adult UTI Prescribing & Renal-Safe Selector -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Tool 1A</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white truncate">Adult UTI Prescribing &amp; Renal-Safe Selector <span class="text-xs font-normal text-slate-500">(NG109/111/113)</span></h2>
+            </div>
+            <button type="button" onclick="resetAdultCalc()" class="no-print px-2 py-0.5 text-[10.5px] font-mono text-slate-600 dark:text-slate-300 border border-slate-300 dark:border-slate-700 rounded-xs hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0 transition">Reset</button>
+          </div>
+
+          <div class="p-4 space-y-3 text-xs flex-1 flex flex-col justify-between num">
+            <div class="space-y-2.5">
+              <!-- 1. Syndrome -->
+              <div>
+                <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">1. Clinical Syndrome</div>
+                <div id="adult-syndrome-btns" class="grid grid-cols-3 gap-1.5"></div>
+              </div>
+
+              <!-- 2. Patient Group -->
+              <div>
+                <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">2. Patient Group</div>
+                <div id="adult-group-btns" class="grid grid-cols-3 gap-1.5"></div>
+              </div>
+
+              <!-- 3. eGFR Slider -->
+              <div class="p-2.5 rounded-xs border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/40 space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <div class="font-semibold text-slate-900 dark:text-white leading-tight">3. eGFR (mL/min/1.73m²)</div>
+                    <div id="adult-egfr-hint" class="text-[10px] font-mono text-slate-500 dark:text-slate-400">≥45: Nitrofurantoin safe</div>
+                  </div>
+                  <div class="flex items-center gap-1 shrink-0">
+                    <button type="button" onclick="adjustEgfr(-5)" aria-label="Decrease eGFR" class="w-6 h-6 rounded-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-800 dark:text-white font-mono font-bold hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center">&minus;</button>
+                    <span id="adult-egfr-val" class="w-9 text-center font-mono font-bold text-sm text-ink-900 dark:text-white">75</span>
+                    <button type="button" onclick="adjustEgfr(5)" aria-label="Increase eGFR" class="w-6 h-6 rounded-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-800 dark:text-white font-mono font-bold hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center">+</button>
+                  </div>
+                </div>
+                <input id="adult-egfr-slider" type="range" min="15" max="100" value="75" oninput="setAdultEgfr(this.value)" class="clinical-range w-full bg-slate-200 dark:bg-slate-700" />
+              </div>
+
+              <!-- 4. Clinical Modifiers -->
+              <div>
+                <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">4. Clinical Modifiers</div>
+                <div id="adult-mod-btns" class="grid grid-cols-2 gap-1.5"></div>
+              </div>
+            </div>
+
+            <!-- Live Adult Prescribing Output Box -->
+            <div id="adult-output" class="p-3 rounded-xs border transition-colors"></div>
+          </div>
+        </div>
+
+        <!-- Tool 1B: Paediatric (<16y) UTI & NG224 Imaging Triage -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-red-700 text-white rounded-xs shrink-0">Tool 1B</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white truncate">Paediatric (&lt;16y) UTI &amp; NG224 Imaging Triage <span class="text-xs font-normal text-slate-500">(NG224)</span></h2>
+            </div>
+            <button type="button" onclick="resetPaedCalc()" class="no-print px-2 py-0.5 text-[10.5px] font-mono text-slate-600 dark:text-slate-300 border border-slate-300 dark:border-slate-700 rounded-xs hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0 transition">Reset</button>
+          </div>
+
+          <div class="p-4 space-y-3 text-xs flex-1 flex flex-col justify-between num">
+            <div class="space-y-2.5">
+              <!-- Age Selector -->
+              <div>
+                <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Child Age Group</div>
+                <div id="paed-age-btns" class="grid grid-cols-4 gap-1"></div>
+              </div>
+
+              <!-- 5 Yes/No Toggle Rows -->
+              <div id="paed-criteria" class="divide-y divide-slate-100 dark:divide-slate-800 border border-slate-200 dark:border-slate-700 rounded-xs overflow-hidden"></div>
+            </div>
+
+            <!-- Live Paediatric Triage & Imaging Output -->
+            <div id="paed-output" class="p-3 rounded-xs border transition-colors"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 4: FIG 2 — NICE UTI PRESCRIBING & STEWARDSHIP FLOWCHART     -->
+      <!-- =================================================================== -->
+      <section id="algorithm" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 2</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">NICE UTI Prescribing &amp; Stewardship Flowchart <span class="font-normal text-slate-500 text-xs">(NG109–NG113)</span></h2>
+          </div>
+          <!-- Touch-friendly Highlight Tabs -->
+          <div class="no-print flex flex-wrap items-center gap-1 text-[11px]">
+            <span class="text-slate-400 mr-1 hidden sm:inline">Highlight:</span>
+            <button type="button" onclick="highlightPath('all')" data-path="all" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-ink-900 bg-ink-900 text-white font-medium">All</button>
+            <button type="button" onclick="highlightPath('lower')" data-path="lower" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Lower UTI</button>
+            <button type="button" onclick="highlightPath('pyelo')" data-path="pyelo" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Pyelonephritis</button>
+            <button type="button" onclick="highlightPath('cath')" data-path="cath" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Catheter UTI</button>
+            <button type="button" onclick="highlightPath('recur')" data-path="recur" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Recurrent ('24 Δ)</button>
+          </div>
+        </div>
+
+        <div class="p-4 sm:p-5">
+          <div class="flex flex-col items-center gap-0">
+            <!-- Step 1: Root Cycle -->
+            <div class="w-full md:max-w-2xl bg-ink-900 text-white rounded-xs px-4 sm:px-5 py-2.5 text-center">
+              <div class="text-[10px] font-mono uppercase tracking-wider text-sky-200">Assessment, Culture &amp; Stewardship Cycle (All Patients)</div>
+              <div class="text-xs font-semibold mt-0.5 leading-snug">Exclude Sepsis / Obstruction · Check eGFR &amp; Pregnancy · Send MSU / CSU When Indicated · Review Culture at 48h</div>
+            </div>
+
+            <!-- Side Callout Connector -->
+            <div class="w-full md:max-w-2xl flex flex-col md:flex-row items-center justify-center relative py-2 gap-1.5">
+              <div class="w-px h-4 md:h-5 bg-slate-400 dark:bg-slate-600"></div>
+              <div class="w-full md:w-auto md:absolute md:right-0 md:top-1/2 md:-translate-y-1/2 bg-red-50 dark:bg-red-950/60 border border-red-300 dark:border-red-800 px-2.5 py-1.5 md:py-1 rounded-xs text-[10.5px] text-center md:text-left text-red-900 dark:text-red-200">
+                <strong>Sepsis / Vomiting / Unable to Take Oral?</strong> → Immediate Hospital Admission &amp; IV Antibiotics
+              </div>
+              <div class="md:hidden text-[10px] font-mono uppercase tracking-wider text-slate-400 pt-1">Syndrome-Specific Prescribing Pathways ↓</div>
+            </div>
+
+            <!-- Horizontal Distribution Bracket (Desktop only) -->
+            <div class="hidden md:block print:block w-[88%] h-3 border-t border-l border-r border-slate-400 dark:border-slate-600"></div>
+
+            <!-- 4 Parallel Branch Nodes -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 print:grid-cols-4 gap-2.5 md:gap-3 w-full">
+              <!-- Branch 1: Lower UTI (NG109) -->
+              <div id="branch-lower" class="algo-branch border border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-emerald-800 dark:text-emerald-300 pb-1.5 mb-2 border-b border-emerald-200 dark:border-emerald-900">Lower UTI (NG109)</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">Nitro 100mg MR BD / Trimeth</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• <strong>Duration:</strong> Women 3d; Men &amp; Pregnancy 7d</li>
+                    <li>• <strong>Nitro:</strong> eGFR ≥45 (avoid at term)</li>
+                    <li>• <strong>Trimethoprim 200mg BD:</strong> if low resistance (avoid 1st trim)</li>
+                    <li>• Back-up Rx option if mild non-pregnant woman</li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-emerald-200/70 dark:border-emerald-900/60 text-[10px] font-mono text-emerald-800 dark:text-emerald-300">2nd-line: Pivmecillinam / Fosfomycin</div>
+              </div>
+
+              <!-- Branch 2: Acute Pyelonephritis (NG111) -->
+              <div id="branch-pyelo" class="algo-branch border border-sky-300 dark:border-sky-800 bg-sky-50/40 dark:bg-sky-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-sky-800 dark:text-sky-300 pb-1.5 mb-2 border-b border-sky-200 dark:border-sky-900">Acute Pyelonephritis (NG111)</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">Cefalexin / Co-amoxiclav</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• <strong>Mandatory MSU</strong> before starting Rx</li>
+                    <li>• <strong>Oral 1st-line:</strong> Cefalexin 500mg BD–TDS or Co-amoxiclav 500/125 TDS (7–10d)</li>
+                    <li>• <strong>Pregnancy:</strong> Cefalexin 1st-line oral</li>
+                    <li>• <strong>IV Rx:</strong> if severely unwell / vomiting</li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-sky-200/70 dark:border-sky-900/60 text-[10px] font-mono text-sky-800 dark:text-sky-300">Never use Nitrofurantoin for pyelo</div>
+              </div>
+
+              <!-- Branch 3: Catheter-Associated UTI (NG113) -->
+              <div id="branch-cath" class="algo-branch border border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-amber-800 dark:text-amber-300 pb-1.5 mb-2 border-b border-amber-200 dark:border-amber-900">Catheter UTI (NG113)</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">Change Cath &gt;7d + 7–10d Rx</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• <strong>Never dipstick</strong> catheterised patients</li>
+                    <li>• Remove/change catheter if in situ &gt;7d (sample from new catheter)</li>
+                    <li>• <strong>Lower:</strong> Nitro / Trimeth / Amox 7d</li>
+                    <li>• <strong>Upper:</strong> Cefalexin / Co-amox 7–10d</li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-amber-200/70 dark:border-amber-900/60 text-[10px] font-mono text-amber-800 dark:text-amber-300">Do not delay Abx to change cath</div>
+              </div>
+
+              <!-- Branch 4: Recurrent UTI (NG112 '24 Δ) -->
+              <div id="branch-recur" class="algo-branch border border-red-300 dark:border-red-800 bg-red-50/40 dark:bg-red-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-red-800 dark:text-red-300 pb-1.5 mb-2 border-b border-red-200 dark:border-red-900">Recurrent UTI (NG112 · '24 Δ)</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">Oestrogen → Methenamine</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• ≥2 UTIs in 6m or ≥3 in 12m</li>
+                    <li>• <strong>1st:</strong> Behavioural + <strong>Vaginal Oestrogen</strong> (peri/post-menopausal)</li>
+                    <li>• <strong>2nd:</strong> Single-dose Abx OR <strong>Methenamine hippurate 1g BD</strong></li>
+                    <li>• Daily Abx last resort (review 6m)</li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-red-200/70 dark:border-red-900/60 text-[10px] font-mono text-red-700 dark:text-red-400">Refer men / structural / haematuria</div>
+              </div>
+            </div>
+
+            <!-- Converging Bracket -->
+            <div class="hidden md:block print:block w-[88%] h-3 border-b border-l border-r border-slate-400 dark:border-slate-600"></div>
+            <div class="w-px h-4 md:h-3 bg-slate-400 dark:bg-slate-600"></div>
+
+            <!-- MHRA & Stewardship Summary Strips -->
+            <div class="w-full md:max-w-3xl space-y-2">
+              <div class="border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 rounded-xs px-4 py-2.5 text-[11.5px]">
+                <span class="font-mono text-[10px] font-bold uppercase text-red-700 dark:text-red-400 mr-1.5">MHRA Fluoroquinolone Restriction (2024)</span>
+                Prescribe ciprofloxacin or ofloxacin <strong>ONLY when other commonly recommended antibiotics are inappropriate</strong> (resistance, allergy, or intolerance) due to risk of disabling, long-lasting tendon, musculoskeletal, nervous system, and psychiatric adverse reactions.
+              </div>
+              <div class="border border-emerald-200 dark:border-emerald-900 bg-emerald-50/50 dark:bg-emerald-950/25 rounded-xs px-4 py-2 text-[11px] text-slate-700 dark:text-slate-300">
+                <span class="font-mono text-[10px] font-bold uppercase text-emerald-800 dark:text-emerald-300 mr-1.5">Back-Up Prescriptions &amp; 48-Hour Review Rule</span>
+                Consider a <strong>back-up (delayed) antibiotic prescription</strong> for non-pregnant women with mild lower UTI; advise return if symptoms worsen or fail to improve within <strong>48 hours</strong>, and always tailor therapy to culture sensitivities.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 5: FIG 3 — ANTIMICROBIAL & PROPHYLAXIS DOSING MATRIX        -->
+      <!-- =================================================================== -->
+      <section id="pharmacology" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 3</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">NICE UTI Antimicrobial &amp; Prophylaxis Dosing Matrix <span class="font-normal text-slate-500 text-xs">(NG109–NG113)</span></h2>
+          </div>
+          <div class="flex items-center gap-2.5 text-[10.5px] text-slate-600 dark:text-slate-300">
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 bg-emerald-600 rounded-xs"></span>1st-Line</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 bg-sky-600 rounded-xs"></span>2nd-Line / IV</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 bg-amber-500 rounded-xs"></span>Prophylaxis</span>
+          </div>
+        </div>
+
+        <!-- Mobile-First Stacked Drug Cards -->
+        <div id="drug-mobile" class="md:hidden print:hidden divide-y divide-slate-200 dark:divide-slate-800"></div>
+
+        <!-- Desktop Editorial Pharmacology Table -->
+        <div class="hidden md:block print:block overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse num min-w-[760px]">
+            <thead class="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-700 text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <tr>
+                <th class="py-2.5 px-4 font-semibold w-52">Agent / Standard Adult Dose</th>
+                <th class="py-2.5 px-3 font-semibold w-32">NICE Role</th>
+                <th class="py-2.5 px-3 font-semibold w-36">Renal / Preg Gate</th>
+                <th class="py-2.5 px-3 font-semibold">Clinical Pearls &amp; Safety Monitoring</th>
+              </tr>
+            </thead>
+            <tbody id="drug-body" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+          </table>
+        </div>
+
+        <!-- Stewardship & Pregnancy Footer Bar -->
+        <div class="px-4 sm:px-5 py-3 bg-slate-50/80 dark:bg-slate-800/40 border-t border-slate-200 dark:border-slate-800 grid sm:grid-cols-2 gap-3 text-[11px] num">
+          <div class="p-2.5 rounded-xs bg-white dark:bg-slate-900 border border-sky-200 dark:border-sky-900">
+            <div class="font-mono text-[10px] font-bold uppercase text-sky-800 dark:text-sky-300">Pregnancy &amp; Breastfeeding Safety Gates</div>
+            <p class="text-slate-700 dark:text-slate-300 mt-0.5 leading-snug"><strong>Lower UTI in Pregnancy (7d):</strong> Nitrofurantoin 1st-line (avoid at term ≥36w); 2nd-line Amoxicillin (only if susceptible) or Cefalexin. <strong>Never</strong> give Trimethoprim in 1st trimester or Fluoroquinolones in pregnancy.</p>
+          </div>
+          <div class="p-2.5 rounded-xs bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-900">
+            <div class="font-mono text-[10px] font-bold uppercase text-emerald-800 dark:text-emerald-300">Antimicrobial Stewardship &amp; Culture De-escalation</div>
+            <p class="text-slate-700 dark:text-slate-300 mt-0.5 leading-snug">Always check previous urine cultures &amp; local antibiograms. Switch IV to oral at <strong>48h</strong> once afebrile/tolerating oral, and narrow spectrum to the lowest-collateral-damage oral agent once sensitivities return.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 6: FIG 4A & 4B — SPECIAL POPULATIONS & NG224 IMAGING        -->
+      <!-- =================================================================== -->
+      <section id="special-populations" class="scroll-mt-16 grid lg:grid-cols-2 gap-5">
+        <!-- Fig 4A: Special Adult Groups -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 4A</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white">Special Adult Groups <span class="text-xs font-normal text-slate-500">(NG109 / NG113 / QS90)</span></h2>
+            </div>
+            <span class="font-mono text-[10.5px] font-bold text-ink-800 dark:text-sky-300">High-Risk Cohorts</span>
+          </div>
+          <div class="p-4 space-y-2.5 text-xs flex-1 flex flex-col justify-between">
+            <div class="space-y-2">
+              <div class="p-2.5 rounded-xs border border-sky-200 dark:border-sky-900 bg-sky-50/40 dark:bg-sky-950/25 flex items-start gap-2.5">
+                <span class="font-mono text-[10px] font-bold text-sky-800 dark:text-sky-300 mt-0.5 shrink-0">01</span>
+                <div><strong class="text-slate-900 dark:text-white">Pregnancy &amp; Asymptomatic Bacteriuria:</strong> Screen all pregnant women at booking; confirm ASB with a <strong>2nd MSU</strong>, treat for <strong>7 days</strong> (Nitrofurantoin / Cefalexin / susceptible Amox), and perform a <strong>test-of-cure MSU</strong> after completion.</div>
+              </div>
+              <div class="p-2.5 rounded-xs border border-slate-200 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/40 flex items-start gap-2.5">
+                <span class="font-mono text-[10px] font-bold text-ink-800 dark:text-sky-300 mt-0.5 shrink-0">02</span>
+                <div><strong class="text-slate-900 dark:text-white">Men with UTI:</strong> Always send MSU before starting <strong>7-day</strong> oral therapy. Actively assess for <strong>acute bacterial prostatitis (NG110 — 14 days)</strong>, STI/urethritis, or prostatic outflow obstruction.</div>
+              </div>
+              <div class="p-2.5 rounded-xs border border-red-200 dark:border-red-900 bg-red-50/40 dark:bg-red-950/25 flex items-start gap-2.5">
+                <span class="font-mono text-[10px] font-bold text-red-700 dark:text-red-400 mt-0.5 shrink-0">03</span>
+                <div><strong class="text-slate-900 dark:text-white">Frail Elderly ≥65y (QS90):</strong> <strong>Never use urine dipsticks</strong> (high ASB prevalence). Investigate acute delirium/confusion systematically (<strong>PINCHME</strong>) rather than attributing non-specific decline to UTI.</div>
+              </div>
+              <div class="p-2.5 rounded-xs border border-slate-200 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/40 flex items-start gap-2.5">
+                <span class="font-mono text-[10px] font-bold text-ink-800 dark:text-sky-300 mt-0.5 shrink-0">04</span>
+                <div><strong class="text-slate-900 dark:text-white">Indwelling Catheters (NG113):</strong> No dipsticks; remove or replace catheter if in situ <strong>&gt;7 days</strong> (without delaying antibiotics). Do <em>not</em> give prophylactic antibiotics for routine changes unless traumatic or history of symptomatic UTI after change.</div>
+              </div>
+            </div>
+            <div class="px-3 py-2 rounded-xs bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900 text-[10.5px] text-amber-900 dark:text-amber-200">
+              <strong>QS90 Rule:</strong> Never treat asymptomatic bacteriuria outside pregnancy — treatment does not reduce mortality or symptomatic flares and drives MDR organisms &amp; <em>C. difficile</em>.
+            </div>
+          </div>
+        </div>
+
+        <!-- Fig 4B: Paediatric (<16y) UTI Imaging Schedule (NG224) -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 4B</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white">Paediatric (&lt;16y) UTI Imaging Schedule <span class="text-xs font-normal text-slate-500">(NG224)</span></h2>
+            </div>
+            <span class="font-mono text-[10.5px] font-bold text-ink-800 dark:text-sky-300">US · DMSA · MCUG</span>
+          </div>
+          <div class="p-3 sm:p-4 flex-1 flex flex-col justify-between space-y-2.5">
+            <table class="w-full table-fixed text-[10px] sm:text-[10.5px] border-collapse text-left num">
+              <thead>
+                <tr class="bg-slate-50 dark:bg-slate-800/70 font-mono font-bold text-slate-700 dark:text-slate-200">
+                  <th class="w-[84px] sm:w-[100px] border border-slate-300 dark:border-slate-700 py-1.5 px-1.5">Age Group</th>
+                  <th class="border border-slate-300 dark:border-slate-700 py-1.5 px-1.5">Responds &lt;48h (Typical)</th>
+                  <th class="border border-slate-300 dark:border-slate-700 py-1.5 px-1.5">Atypical / Recurrent UTI</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-red-50/50 dark:bg-red-950/30 px-1.5 py-2 align-top">
+                    <div class="font-bold text-slate-900 dark:text-white">&lt;6 months</div>
+                    <div class="font-mono text-[9.5px] text-red-700 dark:text-red-400">Highest Risk</div>
+                  </td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-700 dark:text-slate-300"><strong>US within 6 weeks</strong> (no DMSA or MCUG if normal)</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-600 dark:text-slate-300"><strong>Acute US</strong> + <strong>DMSA</strong> (4–6m) + <strong>MCUG</strong></td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-amber-50/50 dark:bg-amber-950/30 px-1.5 py-2 align-top">
+                    <div class="font-bold text-slate-900 dark:text-white">6m – &lt;3 yr</div>
+                    <div class="font-mono text-[9.5px] text-amber-800 dark:text-amber-300">Selective</div>
+                  </td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-700 dark:text-slate-300"><strong>No routine imaging</strong></td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-600 dark:text-slate-300"><strong>Acute US</strong> (atypical) / <strong>6-wk US</strong> (recurrent) + <strong>DMSA</strong> (4–6m); consider MCUG if dilatation, poor flow, non-<em>E. coli</em>, or FH VUR</td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-emerald-50/40 dark:bg-emerald-950/25 px-1.5 py-2 align-top">
+                    <div class="font-bold text-slate-900 dark:text-white">≥3 years</div>
+                    <div class="font-mono text-[9.5px] text-emerald-800 dark:text-emerald-300">Targeted</div>
+                  </td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-700 dark:text-slate-300"><strong>No routine imaging</strong></td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-600 dark:text-slate-300"><strong>Acute US</strong> (atypical) / <strong>6-wk US</strong> (recurrent) + <strong>DMSA</strong> (4–6m, recurrent only)</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="text-[10px] text-slate-500 leading-snug">
+              <strong>NG224 Definitions:</strong> <em>Atypical UTI</em> = seriously ill, poor urine flow, abdominal/bladder mass, raised Cr, septicaemia, failure to respond within 48h, or non-<em>E. coli</em> organism. <em>Recurrent UTI</em> = ≥2 upper UTIs, 1 upper + ≥1 lower UTI, or ≥3 lower UTIs.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 7: FIG 5 — ACUTE UPPER UTI, UROSEPSIS & PAEDIATRIC FEVER    -->
+      <!-- =================================================================== -->
+      <section id="acute-pyelo" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-red-700 text-white rounded-xs shrink-0">Fig 5</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Acute Upper UTI, Urosepsis &amp; Paediatric Fever Pathway <span class="font-normal text-slate-500 text-xs">(NG111 / NG224)</span></h2>
+          </div>
+          <span class="font-mono text-[10.5px] font-bold text-amber-800 dark:text-amber-300">Rule Out Obstruction · Stones · Sepsis · Ectopic</span>
+        </div>
+
+        <div class="p-4 sm:p-5 space-y-4">
+          <!-- 3-Tier Severity Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs num">
+            <!-- Tier 1: Uncomplicated Lower UTI -->
+            <div class="border border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/25 rounded-xs p-3 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between border-b border-emerald-200 dark:border-emerald-900 pb-1.5 mb-2">
+                  <span class="font-mono text-[10px] font-bold uppercase text-emerald-800 dark:text-emerald-300">Uncomplicated Lower UTI</span>
+                  <span class="font-mono text-[10px] font-bold text-slate-700 dark:text-slate-200">Community</span>
+                </div>
+                <p class="text-[11px] text-slate-600 dark:text-slate-300 mb-2">Dysuria, frequency, urgency, suprapubic tenderness; afebrile, systemically well.</p>
+                <ul class="text-[11px] text-slate-800 dark:text-slate-200 space-y-1 leading-snug">
+                  <li>• <strong>Oral Rx:</strong> <strong>3 days</strong> (non-pregnant women) or <strong>7 days</strong> (men &amp; pregnancy).</li>
+                  <li>• <strong>Self-Care:</strong> Paracetamol/ibuprofen analgesia + adequate oral hydration.</li>
+                  <li>• <strong>Back-Up Rx:</strong> Option for mild symptoms in non-pregnant women.</li>
+                </ul>
+              </div>
+              <div class="mt-2.5 pt-2 border-t border-emerald-200/70 dark:border-emerald-900/60 text-[10px] font-mono text-emerald-800 dark:text-emerald-300">Return if no improvement in 48h</div>
+            </div>
+
+            <!-- Tier 2: Acute Pyelonephritis (Oral) -->
+            <div class="border border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/25 rounded-xs p-3 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between border-b border-amber-200 dark:border-amber-900 pb-1.5 mb-2">
+                  <span class="font-mono text-[10px] font-bold uppercase text-amber-800 dark:text-amber-300">Acute Pyelonephritis (Oral)</span>
+                  <span class="font-mono text-[10px] font-bold text-amber-800 dark:text-amber-300">NG111 · 7–10d</span>
+                </div>
+                <p class="text-[11px] text-slate-600 dark:text-slate-300 mb-2">Flank/loin pain, fever, rigors, nausea/vomiting, tolerating oral fluids, no sepsis.</p>
+                <ul class="text-[11px] text-slate-800 dark:text-slate-200 space-y-1 leading-snug">
+                  <li>• <strong>Mandatory MSU</strong> before starting antibiotics.</li>
+                  <li>• <strong>1st-Line Oral:</strong> <strong>Cefalexin</strong> 500mg BD–TDS or <strong>Co-amoxiclav</strong> 500/125 TDS (7–10d).</li>
+                  <li>• <strong>Pregnancy:</strong> Cefalexin 1st-line oral; low threshold to admit if unwell.</li>
+                </ul>
+              </div>
+              <div class="mt-2.5 pt-2 border-t border-amber-200/70 dark:border-amber-900/60 text-[10px] font-mono text-amber-800 dark:text-amber-300">Review clinically &amp; culture at 48h</div>
+            </div>
+
+            <!-- Tier 3: Urosepsis / Severe Pyelo / <3m Infant -->
+            <div class="border border-red-300 dark:border-red-800 bg-red-50/50 dark:bg-red-950/35 rounded-xs p-3 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between border-b border-red-200 dark:border-red-900 pb-1.5 mb-2">
+                  <span class="font-mono text-[10px] font-bold uppercase text-red-800 dark:text-red-300">Urosepsis / Severe / &lt;3m</span>
+                  <span class="font-mono text-[10px] font-bold text-red-700 dark:text-red-400">ED / Hospital / IV</span>
+                </div>
+                <p class="text-[11px] text-red-950 dark:text-red-200 mb-2">NEWS2 ≥5, sepsis red flags, vomiting, pregnant w/ pyelo, obstructed kidney, or &lt;3m infant.</p>
+                <ul class="text-[11px] text-slate-800 dark:text-slate-200 space-y-1 leading-snug">
+                  <li>• <strong>Sepsis 6 + IV Abx:</strong> Cefuroxime, Ceftriaxone, Co-amoxiclav, or Gentamicin (per local policy).</li>
+                  <li>• <strong>Urgent Renal US:</strong> Rule out hydronephrosis / obstructing stone (needs emergency decompression!).</li>
+                  <li>• <strong>Infants &lt;3m:</strong> Immediate paediatric admission &amp; parenteral Rx.</li>
+                </ul>
+              </div>
+              <div class="mt-2.5 pt-2 border-t border-red-200/70 dark:border-red-900/60 text-[10px] font-mono text-red-800 dark:text-red-300">Review IV-to-oral switch at 48h</div>
+            </div>
+          </div>
+
+          <!-- NICE 48-Hour Clinical Review & Stewardship Bundle -->
+          <div class="border border-ink-700/30 dark:border-sky-800 bg-ink-50/70 dark:bg-slate-800/60 rounded-xs p-3.5 text-xs">
+            <div class="font-mono text-[10px] font-bold uppercase text-ink-900 dark:text-sky-300 mb-1.5">NICE 48-Hour Clinical Review &amp; Stewardship Bundle</div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-[11px] text-slate-700 dark:text-slate-300">
+              <div><strong>1. Review MSU/CSU Sensitivities:</strong> Narrow to targeted oral agent if resistant or overly broad; discontinue if negative &amp; alternative diagnosis found.</div>
+              <div><strong>2. Assess Symptom Resolution:</strong> Confirm fever, flank pain, and dysuria are improving; step down IV to oral once afebrile &amp; tolerating fluids.</div>
+              <div><strong>3. Exclude Obstruction / Abscess:</strong> If persistent fever or worsening pain at 48–72h, arrange urgent renal tract imaging (US/CT) to exclude stone or abscess.</div>
+              <div><strong>4. Safety-Net &amp; Prevent Recurrence:</strong> Provide clear sepsis return precautions, address hydration/constipation, and assess NG112 prophylaxis if recurrent.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 8: TABLE 1 — RECURRENT UTI PREVENTION (NG112 2024–2026 Δ)   -->
+      <!-- =================================================================== -->
+      <section id="prevention-ng112" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Tbl 1</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Recurrent UTI Prevention &amp; Non-Antibiotic Care <span class="font-normal text-slate-500 text-xs">(NG112 · Dec 2024–2026 Δ)</span></h2>
+          </div>
+        </div>
+
+        <!-- Mobile-First List -->
+        <div class="md:hidden print:hidden divide-y divide-slate-100 dark:divide-slate-800 text-xs">
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Behavioural &amp; Hygiene Measures</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-ink-900 text-white shrink-0">All Patients</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Adequate hydration, regular voiding, avoiding spermicides/douching, and managing constipation.</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Vaginal Oestrogen (Topical)</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-emerald-100 dark:bg-emerald-950 text-emerald-900 dark:text-emerald-200 border border-emerald-200 dark:border-emerald-800 shrink-0">1st-Line Post-Menop</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">1st-line for peri/post-menopausal women; minimal systemic absorption; review at 12 months. Do NOT use oral HRT solely for rUTI.</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Methenamine Hippurate 1 g BD</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-amber-100 dark:bg-amber-950 text-amber-900 dark:text-amber-200 border border-amber-200 dark:border-amber-800 shrink-0">2024 Δ Non-Abx</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Daily non-antibiotic antiseptic alternative to daily Abx if no upper UTI/catheter &amp; eGFR ≥10; review at 6 months.</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Single-Dose Antibiotic Prophylaxis</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-sky-100 dark:bg-sky-950 text-sky-900 dark:text-sky-200 border border-sky-200 dark:border-sky-800 shrink-0">Trigger-Specific</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Post-coital or trigger-specific: Trimethoprim 200 mg or Nitrofurantoin 100 mg single dose within 2h of trigger.</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Daily Low-Dose Antibiotic Prophylaxis</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 shrink-0">Last Resort</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Trimethoprim 100 mg ON or Nitrofurantoin 50–100 mg ON if other options fail; review at 6m; monitor LFT/pulmonary w/ long-term nitro.</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Cranberry &amp; D-Mannose</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 shrink-0">Self-Funded</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Patient-funded option for non-pregnant women; warn re sugar content &amp; cranberry–warfarin interaction.</p>
+          </div>
+        </div>
+
+        <!-- Desktop Matrix Table -->
+        <div class="hidden md:block print:block overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse min-w-[600px]">
+            <thead class="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-700 text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <tr>
+                <th class="py-2 px-4 font-semibold w-52">Intervention Domain</th>
+                <th class="py-2 px-3 font-semibold text-center w-20">Premenop</th>
+                <th class="py-2 px-3 font-semibold text-center w-24">Post-Menop</th>
+                <th class="py-2 px-3 font-semibold text-center w-24">Men / Cath</th>
+                <th class="py-2 px-4 font-semibold">Actionable NICE NG112 Standard</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800 text-[11.5px]">
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Behavioural &amp; Hygiene</td>
+                <td class="py-2 px-3 text-center font-bold text-ink-900 dark:text-sky-300">●</td>
+                <td class="py-2 px-3 text-center font-bold text-ink-900 dark:text-sky-300">●</td>
+                <td class="py-2 px-3 text-center font-bold text-ink-900 dark:text-sky-300">●</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Adequate hydration, regular voiding, avoiding spermicides/douching, and treating constipation.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Vaginal Oestrogen</td>
+                <td class="py-2 px-3 text-center text-slate-300">—</td>
+                <td class="py-2 px-3 text-center font-mono text-[10px] font-bold text-emerald-700 dark:text-emerald-400">1st-Line</td>
+                <td class="py-2 px-3 text-center text-slate-300">—</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Topical estradiol/estriol for peri/post-menopausal women; minimal systemic absorption; review at 12m. Do NOT use oral HRT solely for rUTI.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Methenamine 1 g BD <span class="font-mono text-[9.5px] text-amber-700 dark:text-amber-400">('24 Δ)</span></td>
+                <td class="py-2 px-3 text-center font-bold text-ink-900 dark:text-sky-300">●</td>
+                <td class="py-2 px-3 text-center font-bold text-ink-900 dark:text-sky-300">●</td>
+                <td class="py-2 px-3 text-center text-slate-400 text-[10px]">No Cath</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Daily non-Abx urinary antiseptic alternative to daily Abx if no upper UTI/catheter &amp; eGFR ≥10; review at 6m.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Single-Dose Abx Prophylaxis</td>
+                <td class="py-2 px-3 text-center font-bold text-ink-900 dark:text-sky-300">●</td>
+                <td class="py-2 px-3 text-center font-bold text-ink-900 dark:text-sky-300">●</td>
+                <td class="py-2 px-3 text-center text-slate-400 text-[10px]">Trigger</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Trigger-specific (e.g., post-coital): Trimethoprim 200 mg or Nitrofurantoin 100 mg single dose.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Daily Low-Dose Abx</td>
+                <td class="py-2 px-3 text-center text-slate-500 text-[10px]">Last</td>
+                <td class="py-2 px-3 text-center text-slate-500 text-[10px]">Last</td>
+                <td class="py-2 px-3 text-center text-slate-500 text-[10px]">Specialist</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Trimethoprim 100 mg ON or Nitrofurantoin 50–100 mg ON if other options fail; review 6m; monitor LFT/pulmonary w/ long-term nitro.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Cranberry &amp; D-Mannose</td>
+                <td class="py-2 px-3 text-center text-slate-500 text-[10px]">Option</td>
+                <td class="py-2 px-3 text-center text-slate-500 text-[10px]">Option</td>
+                <td class="py-2 px-3 text-center text-slate-300">—</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Patient-funded option for non-pregnant women; advise on sugar content &amp; cranberry–warfarin interaction.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Collapsible Practical Pearls -->
+        <div class="divide-y divide-slate-200 dark:divide-slate-800 border-t border-slate-200 dark:border-slate-800 text-xs">
+          <details class="group px-4 sm:px-5 py-2.5">
+            <summary class="flex items-center justify-between cursor-pointer font-semibold text-slate-800 dark:text-slate-200">
+              <span>NG112 (Dec 2024–2026 Δ): Methenamine Hippurate Evidence (ALTAR Trial) &amp; Counseling</span>
+              <svg class="summary-chevron w-3.5 h-3.5 text-slate-400 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <p class="pt-2 pb-1 text-slate-600 dark:text-slate-300 leading-relaxed">
+              In December 2024, NICE updated NG112 following the UK <strong>ALTAR RCT</strong>, which demonstrated that <strong>methenamine hippurate 1 g BD</strong> is non-inferior to daily low-dose antibiotic prophylaxis for preventing recurrent uncomplicated UTI in women, with substantially lower antimicrobial resistance in faecal/urinary <em>E. coli</em>. It hydrolyses to formaldehyde in acidic urine (ineffective in upper UTI or indwelling catheters due to short bladder dwell time; avoid if eGFR &lt;10 or severe hepatic impairment). Review efficacy and tolerability at <strong>6 months</strong>.
+            </p>
+          </details>
+          <details class="group px-4 sm:px-5 py-2.5">
+            <summary class="flex items-center justify-between cursor-pointer font-semibold text-slate-800 dark:text-slate-200">
+              <span>Long-Term Nitrofurantoin Safety, MHRA Alerts &amp; Catheter Biofilm Pitfalls</span>
+              <svg class="summary-chevron w-3.5 h-3.5 text-slate-400 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <p class="pt-2 pb-1 text-slate-600 dark:text-slate-300 leading-relaxed">
+              <strong>MHRA Nitrofurantoin Alert (2023):</strong> Counsel patients on long-term prophylaxis to report new or worsening cough, dyspnoea, or jaundice immediately — monitor baseline and periodic <strong>LFTs &amp; respiratory symptoms</strong> for rare pulmonary fibrosis and hepatotoxicity. <strong>Catheter Biofilm:</strong> Virtually all long-term indwelling catheters are colonised with biofilm within days; antibiotics cannot eradicate biofilm without catheter removal/exchange, and treating asymptomatic bacteriuria merely selects multidrug-resistant organisms.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 9: TABLE 2 — ESCALATION & SPECIALIST REFERRAL TRIAGE        -->
+      <!-- =================================================================== -->
+      <section id="referrals" class="scroll-mt-16 pb-10">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+          <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-red-700 text-white rounded-xs shrink-0">Tbl 2</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Emergency Admission, Urology &amp; Paediatric Referral Triage Matrix <span class="font-normal text-slate-500 text-xs">(NG12 / NG109–NG224)</span></h2>
+            </div>
+          </div>
+
+          <div class="divide-y divide-slate-200 dark:divide-slate-800 text-xs">
+            <div class="flex flex-col md:flex-row">
+              <div class="md:w-44 shrink-0 px-4 py-2.5 md:py-3 bg-red-50 dark:bg-red-950/50 border-b md:border-b-0 md:border-r border-red-200 dark:border-red-900 flex md:block items-baseline justify-between gap-2">
+                <div class="font-mono text-[10px] font-bold uppercase text-red-700 dark:text-red-400">Priority 1</div>
+                <div class="font-bold text-red-950 dark:text-red-200 md:mt-0.5">Immediate ED / Hospital / IV</div>
+              </div>
+              <div class="flex-1 px-4 py-3 text-slate-700 dark:text-slate-200">
+                <ul class="grid sm:grid-cols-2 gap-x-6 gap-y-1.5">
+                  <li>• <strong>Urosepsis / NEWS2 ≥5:</strong> Hypotension, tachycardia, tachypnoea, new confusion, lactate &gt;2, or rigors</li>
+                  <li>• <strong>Severe Pyelonephritis:</strong> Unable to tolerate oral fluids/meds, vomiting, or <strong>pregnant with systemic illness</strong></li>
+                  <li>• <strong>Obstructed Infected Kidney:</strong> Suspected stone/hydronephrosis + fever (requires emergency decompression / nephrostomy)</li>
+                  <li>• <strong>Paediatric Emergencies:</strong> <strong>ALL infants &lt;3 months</strong> with suspected UTI, or any seriously ill / toxic child</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row">
+              <div class="md:w-44 shrink-0 px-4 py-2.5 md:py-3 bg-amber-50 dark:bg-amber-950/40 border-b md:border-b-0 md:border-r border-amber-200 dark:border-amber-900 flex md:block items-baseline justify-between gap-2">
+                <div class="font-mono text-[10px] font-bold uppercase text-amber-700 dark:text-amber-400">Priority 2</div>
+                <div class="font-bold text-amber-950 dark:text-amber-200 md:mt-0.5">Urgent Urology / 2WW / Paeds</div>
+              </div>
+              <div class="flex-1 px-4 py-3 text-slate-700 dark:text-slate-200">
+                <ul class="grid sm:grid-cols-2 gap-x-6 gap-y-1.5">
+                  <li>• <strong>Suspected Cancer (NG12 2WW):</strong> Unexplained visible haematuria (≥45y) or non-visible haematuria (≥60y) + dysuria or ↑WBC</li>
+                  <li>• <strong>Men with Recurrent UTI:</strong> Refer urology for structural, prostatic, or stone evaluation</li>
+                  <li>• <strong>Refractory Adult rUTI:</strong> Women failing vaginal oestrogen / methenamine / prophylaxis, or suspected renal tract anomaly</li>
+                  <li>• <strong>Paediatric Specialist:</strong> Persistent atypical or recurrent UTI, abnormal renal US/DMSA, or suspected VUR</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row">
+              <div class="md:w-44 shrink-0 px-4 py-2.5 md:py-3 bg-slate-50 dark:bg-slate-800/60 border-b md:border-b-0 md:border-r border-slate-200 dark:border-slate-700 flex md:block items-baseline justify-between gap-2">
+                <div class="font-mono text-[10px] font-bold uppercase text-slate-500">Routine / MDT</div>
+                <div class="font-bold text-slate-900 dark:text-white md:mt-0.5">Primary Care &amp; Continence</div>
+              </div>
+              <div class="flex-1 px-4 py-3 text-slate-700 dark:text-slate-200">
+                Coordinate primary care, community continence/catheter nurses, clinical pharmacists (antimicrobial stewardship &amp; renal dose checks), and obstetrics for recurrent pregnancy UTI.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="mt-5 text-[10.5px] text-slate-500 dark:text-slate-400 flex flex-col sm:flex-row justify-between gap-1 px-1">
+          <span>Source: <em>NICE Guidelines NG109, NG111, NG112 (updated Dec 2024), NG113, NG224 &amp; QS90</em>, nice.org.uk.</span>
+          <span>For licensed clinicians — apply independent judgment &amp; local antimicrobial formulary.</span>
+        </footer>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CLIPBOARD FALLBACK (IFRAME-SAFE)
+    // =========================================================================
+    function copyTextFallback(text, btnId) {
+      const btn = document.getElementById(btnId);
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        if (btn) {
+          const orig = btn.textContent;
+          btn.textContent = 'Copied';
+          setTimeout(() => { btn.textContent = orig; }, 1500);
+        }
+      } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    // =========================================================================
+    // TOOL 1A: ADULT UTI PRESCRIBING & RENAL-SAFE SELECTOR (NG109 / NG111 / NG113)
+    // =========================================================================
+    const adultState = {
+      syndrome: 'lower',   // 'lower' | 'pyelo' | 'cath'
+      group: 'woman',      // 'woman' | 'preg' | 'man'
+      egfr: 75,            // 15..100
+      penAllergy: false,
+      atTerm: false,
+      firstTrim: false,
+      unwell: false
+    };
+    let lastAdultSummary = '';
+
+    function setAdultSyndrome(val) { adultState.syndrome = val; renderAdultCalc(); }
+    function setAdultGroup(val) {
+      adultState.group = val;
+      if (val !== 'preg') { adultState.atTerm = false; adultState.firstTrim = false; }
+      renderAdultCalc();
+    }
+    function setAdultEgfr(val) {
+      adultState.egfr = Math.max(15, Math.min(100, parseInt(val, 10) || 15));
+      renderAdultCalc();
+    }
+    function adjustEgfr(delta) { setAdultEgfr(adultState.egfr + delta); }
+    function toggleAdultMod(key) {
+      if ((key === 'atTerm' || key === 'firstTrim') && adultState.group !== 'preg') {
+        adultState.group = 'preg';
+      }
+      if (key === 'atTerm' && !adultState.atTerm) adultState.firstTrim = false;
+      if (key === 'firstTrim' && !adultState.firstTrim) adultState.atTerm = false;
+      adultState[key] = !adultState[key];
+      renderAdultCalc();
+    }
+    function resetAdultCalc() {
+      adultState.syndrome = 'lower'; adultState.group = 'woman'; adultState.egfr = 75;
+      adultState.penAllergy = false; adultState.atTerm = false; adultState.firstTrim = false; adultState.unwell = false;
+      renderAdultCalc();
+    }
+
+    function renderAdultCalc() {
+      const synBox = document.getElementById('adult-syndrome-btns');
+      const grpBox = document.getElementById('adult-group-btns');
+      const egfrVal = document.getElementById('adult-egfr-val');
+      const egfrSlider = document.getElementById('adult-egfr-slider');
+      const egfrHint = document.getElementById('adult-egfr-hint');
+      const modBox = document.getElementById('adult-mod-btns');
+      const outBox = document.getElementById('adult-output');
+      if (!synBox || !grpBox || !modBox || !outBox) return;
+
+      const synOpts = [
+        { id: 'lower', label: 'Lower UTI', sub: 'NG109' },
+        { id: 'pyelo', label: 'Pyelonephritis', sub: 'NG111' },
+        { id: 'cath', label: 'Catheter UTI', sub: 'NG113' }
+      ];
+      synBox.innerHTML = synOpts.map(o => {
+        const act = adultState.syndrome === o.id;
+        return `
+          <button type="button" onclick="setAdultSyndrome('${o.id}')" class="px-2 py-1.5 rounded-xs border text-center transition ${act ? 'bg-ink-900 text-white border-ink-900 dark:bg-sky-700 dark:border-sky-700' : 'bg-slate-50/70 dark:bg-slate-800/50 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">
+            <div class="font-semibold text-[10.5px] leading-tight">${o.label}</div>
+            <div class="font-mono text-[9px] ${act ? 'text-sky-200' : 'text-slate-500 dark:text-slate-400'} mt-0.5">${o.sub}</div>
+          </button>`;
+      }).join('');
+
+      const grpOpts = [
+        { id: 'woman', label: 'Non-Preg Woman' },
+        { id: 'preg', label: 'Pregnant' },
+        { id: 'man', label: 'Man' }
+      ];
+      grpBox.innerHTML = grpOpts.map(g => {
+        const act = adultState.group === g.id;
+        return `<button type="button" onclick="setAdultGroup('${g.id}')" class="py-1.5 px-1.5 rounded-xs border text-[10.5px] font-semibold transition ${act ? 'bg-ink-900 text-white border-ink-900 dark:bg-sky-700 dark:border-sky-700' : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">${g.label}</button>`;
+      }).join('');
+
+      if (egfrVal) egfrVal.textContent = adultState.egfr;
+      if (egfrSlider) egfrSlider.value = adultState.egfr;
+      if (egfrHint) {
+        if (adultState.egfr < 30) {
+          egfrHint.textContent = '<30: Nitrofurantoin CONTRAINDICATED';
+          egfrHint.className = 'text-[10px] font-mono font-bold text-red-700 dark:text-red-400';
+        } else if (adultState.egfr < 45) {
+          egfrHint.textContent = '30–44: Nitro short course ONLY if resistant';
+          egfrHint.className = 'text-[10px] font-mono font-bold text-amber-700 dark:text-amber-400';
+        } else {
+          egfrHint.textContent = '≥45: Nitrofurantoin safe 1st-line';
+          egfrHint.className = 'text-[10px] font-mono text-emerald-700 dark:text-emerald-400';
+        }
+      }
+
+      const modOpts = [
+        { id: 'penAllergy', label: 'Penicillin Allergy' },
+        { id: 'unwell', label: 'Systemically Unwell / Upper' },
+        { id: 'firstTrim', label: '1st Trimester (Preg)' },
+        { id: 'atTerm', label: 'At Term ≥36w (Preg)' }
+      ];
+      modBox.innerHTML = modOpts.map(m => {
+        const act = adultState[m.id];
+        return `<button type="button" onclick="toggleAdultMod('${m.id}')" class="px-2 py-1.5 rounded-xs border text-[10.5px] font-semibold transition text-center ${act ? 'bg-amber-600 text-white border-amber-600' : 'bg-slate-50/70 dark:bg-slate-800/50 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">${act ? '✓ ' : ''}${m.label}</button>`;
+      }).join('');
+
+      // Compute NICE Prescribing Recommendation
+      const isPreg = adultState.group === 'preg';
+      const isMan = adultState.group === 'man';
+      const egfr = adultState.egfr;
+      const pen = adultState.penAllergy;
+      const nitroOk = egfr >= 45 && !(isPreg && adultState.atTerm);
+
+      let badge = 'NG109 Lower UTI';
+      let badgeCls = 'bg-emerald-700 text-white';
+      let boxCls = 'bg-emerald-50/60 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800';
+      let firstLine = '';
+      let secondLine = '';
+      let alerts = [];
+
+      if (adultState.unwell) {
+        badge = 'URGENT ADMIT / IV';
+        badgeCls = 'bg-red-700 text-white';
+        boxCls = 'bg-red-50/75 dark:bg-red-950/40 border-red-400 dark:border-red-700';
+        firstLine = 'Admit Hospital: IV Cefuroxime / Ceftriaxone / Co-amox / Gentamicin';
+        secondLine = 'Check NEWS2, Sepsis 6, blood cultures, MSU/CSU & urgent renal US for obstruction.';
+        if (pen) alerts.push('Penicillin allergy: avoid Co-amoxiclav; use Gentamicin or Aztreonam/local non-β-lactam IV protocol.');
+        if (adultState.syndrome === 'cath') alerts.push('Catheter >7d: remove/change catheter without delaying IV antibiotics.');
+      } else if (adultState.syndrome === 'pyelo') {
+        badge = 'NG111 Pyelonephritis';
+        badgeCls = 'bg-sky-700 text-white';
+        boxCls = 'bg-sky-50/70 dark:bg-sky-950/30 border-sky-300 dark:border-sky-800';
+        if (isPreg) {
+          firstLine = pen ? 'Discuss Microbiology / Admit IV (avoid Co-amox/FQ)' : 'Cefalexin 500 mg BD–TDS × 7–10d (1st-line)';
+          secondLine = 'Low threshold to admit pregnant women with pyelonephritis; IV Cefuroxime if unwell.';
+        } else {
+          firstLine = pen
+            ? 'Trimethoprim 200 mg BD × 14d (if susceptible) or Ciprofloxacin 500 mg BD × 7d (MHRA restricted)'
+            : 'Cefalexin 500 mg BD–TDS × 7–10d OR Co-amoxiclav 500/125 mg TDS × 7–10d';
+          secondLine = 'Send mandatory MSU before Rx; review at 48h & tailor to sensitivities.';
+        }
+        alerts.push('Never use Nitrofurantoin for pyelonephritis (poor renal tissue penetration).');
+        if (egfr < 45) alerts.push('Check BNF renal dose adjustments for Cefalexin / Co-amoxiclav / Trimethoprim.');
+      } else if (adultState.syndrome === 'cath') {
+        badge = 'NG113 Catheter UTI';
+        badgeCls = 'bg-amber-600 text-white';
+        boxCls = 'bg-amber-50/75 dark:bg-amber-950/35 border-amber-300 dark:border-amber-800';
+        if (isPreg) {
+          firstLine = pen ? 'Discuss Microbiology (avoid β-lactams)' : 'Cefalexin 500 mg BD–TDS × 7–10d';
+        } else if (nitroOk) {
+          firstLine = 'Nitrofurantoin 100 mg MR BD × 7d OR Trimethoprim 200 mg BD × 7d (if low resistance)';
+        } else {
+          firstLine = 'Trimethoprim 200 mg BD × 7d OR Amoxicillin 500 mg TDS × 7d (if susceptible)';
+        }
+        secondLine = '2nd-line / Upper Sx: Cefalexin 500 mg BD–TDS or Co-amoxiclav 500/125 TDS (7–10d).';
+        alerts.push('Never dipstick; remove/change catheter if >7d (sample from new catheter) without delaying Abx.');
+        if (egfr < 30) alerts.push('eGFR <30: Nitrofurantoin contraindicated; adjust Trimethoprim dose.');
+      } else {
+        // Lower UTI (NG109)
+        const dur = (isPreg || isMan) ? '7 days' : '3 days';
+        if (isPreg) {
+          badge = 'NG109 Pregnancy (7d)';
+          badgeCls = 'bg-sky-700 text-white';
+          boxCls = 'bg-sky-50/70 dark:bg-sky-950/30 border-sky-300 dark:border-sky-800';
+          if (nitroOk) {
+            firstLine = `Nitrofurantoin 100 mg MR BD × ${dur}`;
+            secondLine = pen ? '2nd-line: Discuss microbiology if β-lactam allergy.' : `2nd-line: Cefalexin 500 mg BD × ${dur} OR Amoxicillin 500 mg TDS (if susceptible).`;
+          } else {
+            firstLine = pen ? 'Discuss microbiology (Nitro avoided & Pen allergy)' : `Cefalexin 500 mg BD × ${dur} (or Amoxicillin if susceptible)`;
+            secondLine = 'Send MSU before Rx and repeat MSU as test-of-cure after completion.';
+          }
+          if (adultState.atTerm) alerts.push('At term (≥36w): AVOID Nitrofurantoin (neonatal haemolysis risk).');
+          if (adultState.firstTrim) alerts.push('1st Trimester: AVOID Trimethoprim (folate antagonist).');
+        } else {
+          badge = isMan ? 'NG109 Man (7d)' : 'NG109 Woman (3d)';
+          if (nitroOk) {
+            firstLine = `Nitrofurantoin 100 mg MR BD × ${dur} OR Trimethoprim 200 mg BD × ${dur} (low resistance)`;
+            secondLine = isMan
+              ? 'Always send MSU; consider acute prostatitis (NG110 — 14d).'
+              : `2nd-line: ${pen ? 'Fosfomycin 3 g single dose' : 'Pivmecillinam 400mg stat then 200mg TDS × 3d or Fosfomycin 3 g stat'}.`;
+          } else {
+            firstLine = `Trimethoprim 200 mg BD × ${dur} (if low resistance)${!pen && !isMan ? ' OR Pivmecillinam 3d' : ''}`;
+            secondLine = isMan
+              ? 'eGFR <45: avoid Nitrofurantoin; send MSU & check local sensitivities.'
+              : '2nd-line: Fosfomycin 3 g single dose (if eGFR ≥10).';
+            alerts.push(egfr < 30 ? 'eGFR <30: Nitrofurantoin CONTRAINDICATED.' : 'eGFR 30–44: Nitrofurantoin short course ONLY if resistant to alternatives.');
+          }
+        }
+      }
+
+      lastAdultSummary = `NICE UTI Selector (${badge}, eGFR ${egfr}${pen ? ', Pen Allergy' : ''}): 1st-Line: ${firstLine}. ${secondLine}${alerts.length ? ' Alerts: ' + alerts.join(' ') : ''}`;
+
+      outBox.className = `p-3 rounded-xs border space-y-1.5 transition-colors ${boxCls}`;
+      outBox.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="px-1.5 py-0.5 rounded-xs font-mono text-[10px] font-bold uppercase ${badgeCls}">${badge}</span>
+          <button id="adult-copy-btn" type="button" onclick="copyTextFallback(lastAdultSummary, 'adult-copy-btn')"
+            class="no-print px-2 py-0.5 rounded-xs bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono text-[10px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            Copy Note
+          </button>
+        </div>
+        <div class="font-semibold text-[11.5px] text-slate-900 dark:text-white leading-snug">${firstLine}</div>
+        <p class="text-[10.5px] text-slate-700 dark:text-slate-200 leading-snug">${secondLine}</p>
+        ${alerts.length ? `<div class="pt-1 border-t border-slate-200/70 dark:border-slate-700/70 text-[10px] font-mono text-red-700 dark:text-red-300 leading-snug">${alerts.join(' · ')}</div>` : ''}
+      `;
+    }
+
+    // =========================================================================
+    // TOOL 1B: PAEDIATRIC (<16Y) UTI & NG224 IMAGING TRIAGE
+    // =========================================================================
+    const paedItems = [
+      { id: 'ill', label: 'Seriously ill / sepsis red flags', sub: 'Shock, toxic, unable to tolerate oral' },
+      { id: 'nitrite', label: 'Dipstick Nitrite Positive', sub: 'Strong bacteriuria signal' },
+      { id: 'leuk', label: 'Dipstick Leukocyte Esterase Positive', sub: 'Isolated LE requires culture' },
+      { id: 'atypical', label: 'Atypical UTI Feature', sub: 'Non-E. coli, poor flow, mass, ↑Cr, no resp 48h' },
+      { id: 'recurrent', label: 'Recurrent UTI', sub: '≥2 upper, 1 upper + ≥1 lower, or ≥3 lower' }
+    ];
+
+    const paedState = { age: '3to6m', ill: false, nitrite: false, leuk: false, atypical: false, recurrent: false };
+    let lastPaedSummary = '';
+
+    function setPaedAge(val) { paedState.age = val; renderPaedCalc(); }
+    function togglePaedItem(id, val) { paedState[id] = val; renderPaedCalc(); }
+    function resetPaedCalc() {
+      paedState.age = '3to6m';
+      ['ill', 'nitrite', 'leuk', 'atypical', 'recurrent'].forEach(k => { paedState[k] = false; });
+      renderPaedCalc();
+    }
+
+    function renderPaedCalc() {
+      const ageBox = document.getElementById('paed-age-btns');
+      const listBox = document.getElementById('paed-criteria');
+      const outBox = document.getElementById('paed-output');
+      if (!ageBox || !listBox || !outBox) return;
+
+      const ages = [
+        { id: 'lt3m', label: '<3 mo' },
+        { id: '3to6m', label: '3–<6 mo' },
+        { id: '6mto3y', label: '6m–<3 yr' },
+        { id: 'ge3y', label: '≥3 yr' }
+      ];
+      ageBox.innerHTML = ages.map(a => {
+        const act = paedState.age === a.id;
+        return `<button type="button" onclick="setPaedAge('${a.id}')" class="py-1.5 px-1 rounded-xs border font-mono text-[10px] font-bold transition ${act ? (a.id === 'lt3m' ? 'bg-red-700 text-white border-red-700' : 'bg-ink-900 text-white border-ink-900 dark:bg-sky-700 dark:border-sky-700') : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">${a.label}</button>`;
+      }).join('');
+
+      listBox.innerHTML = paedItems.map((item, i) => {
+        const isYes = paedState[item.id];
+        return `
+          <div class="px-3 py-1.5 flex items-center justify-between gap-2 bg-white dark:bg-slate-900">
+            <div class="min-w-0">
+              <div class="font-semibold text-[11px] text-slate-900 dark:text-white leading-snug">
+                <span class="font-mono text-ink-700 dark:text-sky-400 mr-1">${i + 1}.</span>${item.label}
+              </div>
+              <div class="text-[9.5px] text-slate-500 dark:text-slate-400 leading-tight">${item.sub}</div>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" onclick="togglePaedItem('${item.id}', false)"
+                class="px-2 py-1 rounded-xs font-mono text-[10px] font-semibold border transition ${!isYes ? 'bg-emerald-700 text-white border-emerald-700' : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700'}">
+                No
+              </button>
+              <button type="button" onclick="togglePaedItem('${item.id}', true)"
+                class="px-2 py-1 rounded-xs font-mono text-[10px] font-semibold border transition ${isYes ? 'bg-red-700 text-white border-red-700' : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700'}">
+                Yes
+              </button>
+            </div>
+          </div>`;
+      }).join('');
+
+      // Compute Triage Action & NG224 Imaging Schedule
+      const isAtypOrRec = paedState.atypical || paedState.recurrent;
+      let triage = '';
+      let badgeCls = 'bg-emerald-700 text-white';
+      let boxCls = 'bg-emerald-50/60 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800';
+      let action = '';
+      let imaging = '';
+
+      if (paedState.age === 'lt3m' || paedState.ill) {
+        triage = 'URGENT PAEDIATRIC REFERRAL';
+        badgeCls = 'bg-red-700 text-white';
+        boxCls = 'bg-red-50/80 dark:bg-red-950/40 border-red-400 dark:border-red-700';
+        action = 'Refer immediately to paediatric specialist for urgent assessment, urine culture (do not delay for dipstick in <3m), and parenteral antibiotics.';
+      } else if (paedState.nitrite) {
+        triage = 'TREAT AS UTI + CULTURE';
+        badgeCls = 'bg-amber-600 text-white';
+        boxCls = 'bg-amber-50/75 dark:bg-amber-950/35 border-amber-300 dark:border-amber-800';
+        action = 'Start oral Abx (Lower 3d: Trimethoprim / Nitrofurantoin ≥3m; Upper 7–10d: Cefalexin / Co-amoxiclav). Send urgent urine culture.';
+      } else if (paedState.leuk) {
+        triage = 'SEND CULTURE (HOLD RX UNLESS Sx)';
+        badgeCls = 'bg-sky-700 text-white';
+        boxCls = 'bg-sky-50/70 dark:bg-sky-950/30 border-sky-300 dark:border-sky-800';
+        action = 'Isolated Leukocyte Esterase: send urine culture; only start immediate antibiotics if strong clinical evidence of UTI; otherwise await culture.';
+      } else {
+        triage = 'UTI UNLIKELY (DIP NEGATIVE)';
+        badgeCls = 'bg-emerald-700 text-white';
+        boxCls = 'bg-emerald-50/60 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800';
+        action = 'Both Nitrite & LE negative: do not start UTI antibiotics; explore alternative causes of fever/symptoms. Send culture if <3y with unexplained fever.';
+      }
+
+      if (paedState.age === 'lt3m' || paedState.age === '3to6m') {
+        imaging = isAtypOrRec
+          ? 'NG224 Imaging (<6m Atypical/Recurrent): Acute US + DMSA (4–6m) + MCUG.'
+          : 'NG224 Imaging (<6m Typical): Renal US within 6 weeks.';
+      } else if (paedState.age === '6mto3y') {
+        imaging = isAtypOrRec
+          ? `NG224 Imaging (6m–<3y): ${paedState.atypical ? 'Acute US' : '6-wk US'} + DMSA (4–6m); consider MCUG if dilatation/poor flow/non-E. coli/FH VUR.`
+          : 'NG224 Imaging (6m–<3y Typical): No routine imaging required.';
+      } else {
+        imaging = isAtypOrRec
+          ? `NG224 Imaging (≥3y): ${paedState.atypical ? 'Acute US' : '6-wk US'}${paedState.recurrent ? ' + DMSA (4–6m)' : ''}.`
+          : 'NG224 Imaging (≥3y Typical): No routine imaging required.';
+      }
+
+      lastPaedSummary = `NICE NG224 Paediatric UTI Triage (${paedState.age}): ${triage}. ${action} ${imaging}`;
+
+      outBox.className = `p-3 rounded-xs border space-y-1.5 transition-colors ${boxCls}`;
+      outBox.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="px-1.5 py-0.5 rounded-xs font-mono text-[10px] font-bold uppercase ${badgeCls}">${triage}</span>
+          <button id="paed-copy-btn" type="button" onclick="copyTextFallback(lastPaedSummary, 'paed-copy-btn')"
+            class="no-print px-2 py-0.5 rounded-xs bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono text-[10px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            Copy Note
+          </button>
+        </div>
+        <p class="text-[11px] text-slate-800 dark:text-slate-100 leading-snug">${action}</p>
+        <div class="pt-1 border-t border-slate-200/70 dark:border-slate-700/70 text-[10px] font-mono text-ink-800 dark:text-sky-300 leading-snug">${imaging}</div>
+      `;
+    }
+
+    // =========================================================================
+    // DATA-DRIVEN NICE UTI ANTIMICROBIAL & PROPHYLAXIS MATRIX
+    // =========================================================================
+    const drugData = [
+      {
+        name: 'Nitrofurantoin',
+        examples: '100 mg MR BD (or 50 mg QDS)',
+        tag: '1st-Line',
+        role: 'Lower UTI (3d W / 7d M&Preg)',
+        target: 'eGFR ≥45 · Avoid at Term',
+        note: 'Never use for pyelonephritis. Contraindicated if eGFR <30; 30–44 short course only if resistant. Monitor LFT/lungs if long-term.'
+      },
+      {
+        name: 'Trimethoprim',
+        examples: '200 mg PO BD',
+        tag: '1st-Line',
+        role: 'Lower UTI (Low Resistance)',
+        target: 'Avoid 1st Trim · Adj eGFR <30',
+        note: 'Folate antagonist — avoid in 1st trimester pregnancy. Watch hyperkalaemia (esp. with ACEi/ARB/spironolactone) & raised Cr.'
+      },
+      {
+        name: 'Pivmecillinam',
+        examples: '400 mg stat, then 200 mg TDS (3d)',
+        tag: '2nd-Line / IV',
+        role: '2nd-Line Lower UTI',
+        target: 'Penicillin · Safe eGFR ≥10',
+        note: 'Extended-spectrum penicillin with low E. coli resistance. Take with plenty of water while upright (oesophageal ulceration risk).'
+      },
+      {
+        name: 'Fosfomycin',
+        examples: '3 g Single-Dose Sachet',
+        tag: '2nd-Line / IV',
+        role: '2nd-Line Lower (Women)',
+        target: 'Avoid if eGFR <10',
+        note: 'Convenient single-dose option for uncomplicated lower UTI in non-pregnant women; take on empty stomach before bedtime.'
+      },
+      {
+        name: 'Cefalexin',
+        examples: '500 mg BD–TDS (7–10d Pyelo / 7d Preg)',
+        tag: '1st-Line',
+        role: '1st-Line Pyelo & Preg',
+        target: 'Safe in Pregnancy · Adj eGFR',
+        note: 'Preferred 1st-line oral agent for acute pyelonephritis in pregnancy and non-pregnant adults. Adjust interval if eGFR <30.'
+      },
+      {
+        name: 'Co-amoxiclav',
+        examples: '500/125 mg PO TDS (7–10d)',
+        tag: '1st-Line',
+        role: '1st-Line Pyelo / 2nd Cath',
+        target: 'Penicillin · Only if Susceptible',
+        note: 'Broad-spectrum; higher C. difficile risk. Check culture sensitivities and avoid in penicillin allergy or cholestatic jaundice history.'
+      },
+      {
+        name: 'Ciprofloxacin',
+        examples: '500 mg PO BD (7d Pyelo)',
+        tag: '2nd-Line / IV',
+        role: '2nd-Line / MHRA Restricted',
+        target: 'Avoid in Pregnancy · Last Resort',
+        note: '2024 MHRA Restriction: ONLY when no other recommended antibiotic is appropriate (tendonitis, neuropathy, CNS/psychiatric risk).'
+      },
+      {
+        name: 'IV Cefuroxime / Ceftriaxone / Gentamicin',
+        examples: 'Per Local Hospital Sepsis Formulary',
+        tag: '2nd-Line / IV',
+        role: 'Severe Pyelo / Urosepsis',
+        target: 'Check Renal / Gent Levels',
+        note: 'First-line IV options for patients unable to take oral therapy or with sepsis. Review IV-to-oral switch at 48 hours.'
+      },
+      {
+        name: 'Methenamine Hippurate',
+        examples: '1 g PO BD',
+        tag: 'Prophylaxis',
+        role: 'Recurrent UTI (NG112 \'24 Δ)',
+        target: 'eGFR ≥10 · No Cath / Upper',
+        note: 'Non-antibiotic urinary antiseptic (ALTAR trial). Alternative to daily low-dose Abx in recurrent uncomplicated UTI; review at 6m.'
+      },
+      {
+        name: 'Vaginal Oestrogen',
+        examples: 'Estradiol / Estriol Topical Cream / Pessary',
+        tag: 'Prophylaxis',
+        role: '1st-Line Post-Menop rUTI',
+        target: 'Peri / Post-Menopausal',
+        note: 'Restores vaginal lactobacilli & pH with minimal systemic absorption. Review at 12m. Do NOT prescribe oral HRT solely for rUTI.'
+      }
+    ];
+
+    function renderDrugMatrix() {
+      const tbody = document.getElementById('drug-body');
+      const mobile = document.getElementById('drug-mobile');
+      if (!tbody || !mobile) return;
+
+      const tagCls = tag => {
+        if (tag.includes('1st-Line')) return 'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-200 dark:border-emerald-900 text-emerald-700 dark:text-emerald-300';
+        if (tag.includes('2nd-Line')) return 'bg-sky-50 dark:bg-sky-950/60 border-sky-200 dark:border-sky-900 text-sky-800 dark:text-sky-300';
+        return 'bg-amber-50 dark:bg-amber-950/60 border-amber-200 dark:border-amber-900 text-amber-800 dark:text-amber-300';
+      };
+
+      tbody.innerHTML = drugData.map(item => `
+        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+          <td class="py-2.5 px-4 align-top">
+            <div class="font-semibold text-slate-900 dark:text-white leading-tight">${item.name}</div>
+            <div class="text-[10px] font-mono text-slate-500 dark:text-slate-400 mt-0.5">${item.examples}</div>
+            <span class="inline-block mt-1 px-1.5 py-0.5 rounded-xs border font-mono text-[9.5px] font-semibold ${tagCls(item.tag)}">${item.tag}</span>
+          </td>
+          <td class="py-2.5 px-3 font-semibold text-slate-800 dark:text-slate-200 align-top">${item.role}</td>
+          <td class="py-2.5 px-3 font-mono text-[10.5px] text-ink-800 dark:text-sky-300 align-top">${item.target}</td>
+          <td class="py-2.5 px-3 text-[11px] text-slate-600 dark:text-slate-300 leading-snug align-top">${item.note}</td>
+        </tr>
+      `).join('');
+
+      mobile.innerHTML = drugData.map(item => `
+        <div class="px-4 py-3 space-y-1.5 text-xs num">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="font-semibold text-slate-900 dark:text-white leading-tight">${item.name}</div>
+              <div class="text-[10px] font-mono text-slate-500 dark:text-slate-400">${item.examples}</div>
+            </div>
+            <span class="px-1.5 py-0.5 rounded-xs border font-mono text-[9.5px] font-semibold shrink-0 ${tagCls(item.tag)}">${item.tag}</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5 font-mono text-[10px]">
+            <span class="px-1.5 py-0.5 rounded-xs bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200"><strong>Role:</strong> ${item.role}</span>
+            <span class="px-1.5 py-0.5 rounded-xs bg-sky-50 dark:bg-sky-950/50 text-sky-800 dark:text-sky-300"><strong>Gate:</strong> ${item.target}</span>
+          </div>
+          <p class="text-[10.5px] text-slate-600 dark:text-slate-300 leading-snug">${item.note}</p>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // PATHWAY HIGHLIGHTING, QUICK SEARCH, MODAL, THEME, MOBILE NAV & SCROLLSPY
+    // =========================================================================
+    const searchIndex = [
+      { title: 'Core NICE UTI Rules & 2024–2026 Shifts', tag: 'Overview', anchor: '#overview', kw: 'nice ng109 ng111 ng112 ng113 ng224 qs90 nitrofurantoin egfr 45 methenamine dipstick 65' },
+      { title: 'Fig 1: eGFR Gates, Dipsticks & NG224 Age Matrix', tag: 'Diagnosis', anchor: '#diagnosis', kw: 'egfr 30 45 dipstick 65 catheter asymptomatic bacteriuria pregnancy trimethoprim term clean catch' },
+      { title: 'Tool 1A & 1B: Adult Prescribing & Paediatric Triage', tag: 'Tools', anchor: '#calculators', kw: 'calculator tool 1a 1b adult renal egfr pregnancy allergy paediatric ng224 nitrite leukocyte imaging' },
+      { title: 'Fig 2: Prescribing & Stewardship Flowchart', tag: 'NG109–113', anchor: '#algorithm', kw: 'lower uti pyelonephritis catheter recurrent methenamine oestrogen mhra fluoroquinolone ciprofloxacin back-up 48h' },
+      { title: 'Fig 3: Antimicrobial & Prophylaxis Dosing Matrix', tag: 'Dosing', anchor: '#pharmacology', kw: 'nitrofurantoin trimethoprim pivmecillinam fosfomycin cefalexin co-amoxiclav ciprofloxacin cefuroxime ceftriaxone gentamicin methenamine oestrogen' },
+      { title: 'Fig 4A & 4B: Pregnancy, Catheters & NG224 Imaging', tag: 'Special', anchor: '#special-populations', kw: 'pregnancy asb men prostatitis ng110 elderly delirium pinchme catheter 7 days ultrasound dmsa mcug atypical recurrent' },
+      { title: 'Fig 5: Acute Upper UTI, Urosepsis & Paediatric Fever', tag: 'NG111/224', anchor: '#acute-pyelo', kw: 'pyelonephritis urosepsis sepsis 6 news2 iv antibiotics hydronephrosis stone obstruction 48h review' },
+      { title: 'Table 1: Recurrent UTI Prevention (NG112 \'24 Δ)', tag: 'NG112', anchor: '#prevention-ng112', kw: 'recurrent uti vaginal oestrogen methenamine hippurate altar trial single dose post-coital cranberry d-mannose warfarin' },
+      { title: 'Table 2: Emergency, Urology & Paediatric Referrals', tag: 'Triage', anchor: '#referrals', kw: 'referral admission ed hospital 2ww ng12 haematuria urology paediatric nephrology obstructed kidney' }
+    ];
+
+    function highlightPath(path) {
+      document.querySelectorAll('.path-tab').forEach(btn => {
+        const active = btn.dataset.path === path;
+        btn.classList.toggle('bg-ink-900', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('border-ink-900', active);
+        btn.classList.toggle('font-medium', active);
+        btn.classList.toggle('border-slate-300', !active);
+        btn.classList.toggle('dark:border-slate-700', !active);
+        btn.classList.toggle('text-slate-600', !active);
+        btn.classList.toggle('dark:text-slate-300', !active);
+        btn.classList.toggle('hover:bg-slate-100', !active);
+        btn.classList.toggle('dark:hover:bg-slate-800', !active);
+      });
+
+      document.querySelectorAll('.algo-branch').forEach(card => {
+        const match = path === 'all' || card.id === `branch-${path}`;
+        card.classList.toggle('opacity-25', !match);
+        card.classList.toggle('ring-2', path !== 'all' && match);
+        card.classList.toggle('ring-ink-900', path !== 'all' && match);
+        card.classList.toggle('dark:ring-sky-400', path !== 'all' && match);
+      });
+    }
+
+    function bindSearchInput(inputId, boxId, isMobile) {
+      const input = document.getElementById(inputId);
+      const box = document.getElementById(boxId);
+      if (!input || !box) return;
+
+      input.addEventListener('input', () => {
+        const q = input.value.trim().toLowerCase();
+        if (!q) { box.classList.add('hidden'); return; }
+        const matches = searchIndex.filter(i =>
+          i.title.toLowerCase().includes(q) || i.tag.toLowerCase().includes(q) || i.kw.includes(q)
+        );
+        box.innerHTML = matches.length
+          ? matches.map(m => `
+              <a href="${m.anchor}" onclick="clearAllSearches()" class="flex items-center justify-between px-3 py-2.5 sm:py-2 text-xs hover:bg-slate-50 dark:hover:bg-slate-800 border-b border-slate-100 dark:border-slate-800 last:border-0">
+                <span class="font-medium text-slate-800 dark:text-slate-100">${m.title}</span>
+                <span class="font-mono text-[10px] text-slate-500 ml-2 shrink-0">${m.tag}</span>
+              </a>`).join('')
+          : `<div class="p-3 text-xs text-slate-500">No matches for "${q}"</div>`;
+        box.classList.remove('hidden');
+      });
+
+      document.addEventListener('click', e => {
+        if (!input.contains(e.target) && !box.contains(e.target) && !(isMobile && e.target.closest('[aria-label="Toggle search"]'))) {
+          box.classList.add('hidden');
+        }
+      });
+    }
+
+    function clearAllSearches() {
+      ['search-results', 'search-results-mobile'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
+      });
+      ['quick-search', 'quick-search-mobile'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      const mobileBar = document.getElementById('mobile-search-bar');
+      if (mobileBar) mobileBar.classList.add('hidden');
+    }
+
+    function toggleMobileSearch() {
+      const bar = document.getElementById('mobile-search-bar');
+      const input = document.getElementById('quick-search-mobile');
+      if (!bar) return;
+      if (bar.classList.contains('hidden')) {
+        bar.classList.remove('hidden');
+        if (input) setTimeout(() => input.focus(), 50);
+      } else {
+        bar.classList.add('hidden');
+        const res = document.getElementById('search-results-mobile');
+        if (res) res.classList.add('hidden');
+      }
+    }
+
+    function initQuickSearch() {
+      bindSearchInput('quick-search', 'search-results', false);
+      bindSearchInput('quick-search-mobile', 'search-results-mobile', true);
+
+      document.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement.tagName !== 'INPUT') {
+          e.preventDefault();
+          if (window.innerWidth < 768) {
+            toggleMobileSearch();
+          } else {
+            const el = document.getElementById('quick-search');
+            if (el) el.focus();
+          }
+        }
+        if (e.key === 'Escape') {
+          clearAllSearches();
+          closeEvidenceModal();
+        }
+      });
+    }
+
+    function openEvidenceModal() {
+      const m = document.getElementById('evidence-modal');
+      if (!m) return;
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeEvidenceModal() {
+      const m = document.getElementById('evidence-modal');
+      if (!m) return;
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('nice-uti-theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light'); } catch (e) {}
+    }
+    function initTheme() {
+      try {
+        const s = localStorage.getItem('nice-uti-theme');
+        if (s === 'dark') document.documentElement.classList.add('dark');
+      } catch (e) {}
+    }
+
+    function toggleMobileNav() {
+      const n = document.getElementById('sidebar-nav');
+      const b = document.getElementById('mobile-backdrop');
+      if (!n || !b) return;
+      if (n.classList.contains('-translate-x-full')) {
+        n.classList.remove('-translate-x-full'); b.classList.remove('hidden');
+      } else { closeMobileNav(); }
+    }
+    function closeMobileNav() {
+      const n = document.getElementById('sidebar-nav');
+      const b = document.getElementById('mobile-backdrop');
+      if (n) n.classList.add('-translate-x-full');
+      if (b) b.classList.add('hidden');
+    }
+
+    function initScrollSpy() {
+      const sections = document.querySelectorAll('main section[id]');
+      const links = document.querySelectorAll('.toc-link');
+      if (!sections.length || !('IntersectionObserver' in window)) return;
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            const id = e.target.getAttribute('id');
+            links.forEach(l => {
+              const active = l.getAttribute('href') === `#${id}`;
+              l.classList.toggle('border-ink-900', active);
+              l.classList.toggle('dark:border-sky-400', active);
+              l.classList.toggle('text-ink-900', active);
+              l.classList.toggle('dark:text-white', active);
+              l.classList.toggle('font-semibold', active);
+              l.classList.toggle('border-transparent', !active);
+            });
+          }
+        });
+      }, { rootMargin: '-15% 0px -70% 0px' });
+      sections.forEach(s => obs.observe(s));
+    }
+
+    function initApp() {
+      try { initTheme(); } catch (e) {}
+      try { renderAdultCalc(); } catch (e) {}
+      try { renderPaedCalc(); } catch (e) {}
+      try { renderDrugMatrix(); } catch (e) {}
+      try { initQuickSearch(); } catch (e) {}
+      try { initScrollSpy(); } catch (e) {}
+    }
+
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>

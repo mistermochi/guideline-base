@@ -1,0 +1,1658 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cellulitis &amp; Erysipelas: Antimicrobial Prescribing — NICE NG141 Clinical Reference</title>
+  <!-- Crisp editorial clinical typography: Inter + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            ink: {
+              900: '#0f2942',
+              800: '#163a5c',
+              700: '#1e4e79',
+              50:  '#f0f4f8',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Tabular numerals for clinical precision */
+    body { font-feature-settings: "cv02", "cv03", "cv04", "cv11"; }
+    .num { font-variant-numeric: tabular-nums; }
+
+    /* Minimal hairline scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.45); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.7); }
+
+    /* Subtle hatch pattern for caution / transitional clinical chart bands */
+    .bg-hatch-amber {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(217, 119, 6, 0.16),
+        rgba(217, 119, 6, 0.16) 4px,
+        rgba(245, 158, 11, 0.05) 4px,
+        rgba(245, 158, 11, 0.05) 8px
+      );
+    }
+    .dark .bg-hatch-amber {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(245, 158, 11, 0.24),
+        rgba(245, 158, 11, 0.24) 4px,
+        rgba(245, 158, 11, 0.08) 4px,
+        rgba(245, 158, 11, 0.08) 8px
+      );
+    }
+
+    /* Crisp clinical range slider for interactive tools */
+    input[type="range"].clinical-range {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 5px;
+      border-radius: 2px;
+      outline: none;
+    }
+    input[type="range"].clinical-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 2px;
+      background: #0f2942;
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 1px 2px rgba(15, 41, 66, 0.35);
+      cursor: pointer;
+    }
+    .dark input[type="range"].clinical-range::-webkit-slider-thumb {
+      background: #38bdf8;
+      border-color: #0f172a;
+    }
+    input[type="range"].clinical-range::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 2px;
+      background: #0f2942;
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 1px 2px rgba(15, 41, 66, 0.35);
+      cursor: pointer;
+    }
+
+    /* Clean details accordion chevron */
+    details > summary { list-style: none; }
+    details > summary::-webkit-details-marker { display: none; }
+    details[open] .summary-chevron { transform: rotate(90deg); }
+
+    /* Publication-grade print styling (A4 clinic reference sheet) */
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; color: #0f172a !important; font-size: 10px !important; }
+      main { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
+      section { break-inside: avoid; page-break-inside: avoid; margin-bottom: 14px !important; }
+      details { display: block !important; }
+      .border { border-color: #cbd5e1 !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-[#0b1120] dark:text-slate-100 font-sans antialiased">
+
+  <!-- NICE NG141 EVIDENCE & PRESCRIBING KEY MODAL -->
+  <div id="evidence-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/50 p-4" role="dialog" aria-modal="true" aria-labelledby="ev-title">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-md border border-slate-300 dark:border-slate-700 shadow-lg overflow-hidden">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/70">
+        <h3 id="ev-title" class="text-sm font-semibold text-slate-900 dark:text-white">NICE NG141 Prescribing &amp; Stewardship Key</h3>
+        <button type="button" onclick="closeEvidenceModal()" class="p-1 rounded text-slate-500 hover:text-slate-900 dark:hover:text-white" aria-label="Close">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-4 divide-y divide-slate-100 dark:divide-slate-800 text-xs">
+        <div class="pb-3 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[11px] font-semibold bg-emerald-50 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800 rounded shrink-0">1st-Line</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>Oral First-Line (5–7 Days):</strong> Give oral <strong>Flucloxacillin</strong> first-line unless unable to swallow/absorb or severely unwell. Standard course is <strong>5–7 days</strong>; residual erythema at day 7 is normal.</p>
+        </div>
+        <div class="py-3 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[11px] font-semibold bg-sky-50 dark:bg-sky-950 text-sky-800 dark:text-sky-300 border border-sky-300 dark:border-sky-800 rounded shrink-0">Alt / Allergy</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>Penicillin Allergy &amp; Pregnancy:</strong> Use <strong>Clarithromycin</strong> or <strong>Doxycycline</strong> (5–7d); in pregnancy use <strong>Erythromycin</strong> (avoid doxycycline). Near eyes/nose use <strong>Co-amoxiclav</strong> (7d).</p>
+        </div>
+        <div class="py-3 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[11px] font-semibold bg-amber-50 dark:bg-amber-950 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-800 rounded shrink-0">Severe / IV</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>48-Hour IV-to-Oral Review &amp; No Routine Swabbing:</strong> Review IV antibiotics by <strong>48 hours</strong> to step down. Never swab intact skin routinely. Assess warmth/swelling/induration on darker skin tones.</p>
+        </div>
+        <div class="pt-3 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[11px] font-semibold bg-red-50 dark:bg-red-950 text-red-800 dark:text-red-300 border border-red-300 dark:border-red-800 rounded shrink-0">Red Flag / MRSA</span>
+          <p class="text-slate-700 dark:text-red-200"><strong>Immediate Referral &amp; Prophylaxis Gate:</strong> Refer urgently for sepsis, necrotising fasciitis, orbital cellulitis, or osteomyelitis. Add MRSA cover only if known/suspected. No routine prophylaxis (specialist-only if ≥2 hospital/specialist episodes in 12m).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ULTRA-CLEAN STICKY HEADER (DYNAMED EDITORIAL BAR) -->
+  <header class="no-print sticky top-0 z-40 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-[1440px] mx-auto px-4 h-12 flex items-center justify-between gap-4">
+      <!-- Left: Mobile Drawer Button + Clinical Title -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <button type="button" onclick="toggleMobileNav()" class="lg:hidden p-1.5 -ml-1.5 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Contents">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="inline-block w-2 h-5 bg-ink-900 dark:bg-sky-400 rounded-xs shrink-0"></span>
+          <span class="font-semibold text-sm text-ink-900 dark:text-white tracking-tight truncate">NICE Clinical Reference</span>
+          <span class="hidden sm:inline text-slate-300 dark:text-slate-700">|</span>
+          <span class="hidden sm:inline text-xs text-slate-500 dark:text-slate-400 truncate">Cellulitis &amp; Erysipelas (NG141)</span>
+        </div>
+      </div>
+
+      <!-- Center: Minimal Jump Search -->
+      <div class="flex-1 max-w-sm hidden md:block relative">
+        <div class="relative">
+          <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <input id="quick-search" type="text" placeholder="Jump to flucloxacillin, eyes/nose, doxycycline, MRSA, paeds, prophylaxis... (/)" class="w-full pl-8 pr-8 py-1 text-xs rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-ink-700 focus:bg-white dark:focus:bg-slate-900 transition" />
+        </div>
+        <div id="search-results" class="hidden absolute left-0 right-0 mt-1 bg-white dark:bg-slate-900 rounded border border-slate-300 dark:border-slate-700 shadow-lg max-h-72 overflow-y-auto z-50"></div>
+      </div>
+
+      <!-- Right: Concise Utility Actions -->
+      <div class="flex items-center gap-1 shrink-0">
+        <button type="button" onclick="toggleMobileSearch()" class="md:hidden p-1.5 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="Search" aria-label="Toggle search">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </button>
+        <button type="button" onclick="openEvidenceModal()" class="px-2 py-1 sm:px-2.5 text-[11px] sm:text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded transition"><span class="hidden sm:inline">NICE </span>Key</button>
+        <button type="button" onclick="window.print()" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded transition" title="Print A4 Sheet">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+          Print
+        </button>
+        <button type="button" onclick="toggleTheme()" class="p-1.5 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="Toggle theme" aria-label="Toggle dark mode">
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          <svg class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Mobile Jump Search Bar -->
+    <div id="mobile-search-bar" class="hidden md:hidden px-3 py-2 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 relative">
+      <div class="relative">
+        <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        <input id="quick-search-mobile" type="text" placeholder="Jump to flucloxacillin, eyes/nose, MRSA, paeds..." class="w-full pl-8 pr-8 py-1.5 text-xs rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-ink-700" />
+        <button type="button" onclick="toggleMobileSearch()" class="p-1 absolute right-1.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 dark:hover:text-white" aria-label="Close search">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="search-results-mobile" class="hidden absolute left-3 right-3 mt-1 bg-white dark:bg-slate-900 rounded border border-slate-300 dark:border-slate-700 shadow-lg max-h-64 overflow-y-auto z-50"></div>
+    </div>
+  </header>
+
+  <!-- Mobile Backdrop -->
+  <div id="mobile-backdrop" onclick="toggleMobileNav()" class="no-print fixed inset-0 bg-slate-950/40 z-40 hidden lg:hidden"></div>
+
+  <!-- MAIN EDITORIAL LAYOUT -->
+  <div class="max-w-[1440px] mx-auto flex items-start">
+
+    <!-- LEFT STICKY CONTENTS RAIL (DYNAMED STYLE) -->
+    <aside id="sidebar-nav" class="no-print fixed lg:sticky top-0 lg:top-12 left-0 z-50 lg:z-30 h-screen lg:h-[calc(100vh-3rem)] w-60 shrink-0 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 transform -translate-x-full lg:translate-x-0 transition-transform duration-150 flex flex-col">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-slate-800 lg:hidden">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Contents</span>
+        <button type="button" onclick="closeMobileNav()" class="p-1 text-slate-500 hover:text-slate-900 dark:hover:text-white">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <nav class="flex-1 overflow-y-auto py-4 px-2 space-y-0.5 text-[12.5px]" aria-label="Contents">
+        <div class="px-3 pb-2 text-[10px] font-semibold uppercase tracking-widest text-slate-400">On This Page</div>
+        <a href="#overview" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Core Rules &amp; Parameters</a>
+        <a href="#assessment" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Severity, Swabbing &amp; Mimics</a>
+        <a href="#calculators" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Adult &amp; Paediatric Tools</a>
+        <a href="#algorithm" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Treatment &amp; Reassessment</a>
+        <a href="#pharmacology" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Antimicrobials (Tbl 1 &amp; 2)</a>
+        <a href="#severe-mrsa" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Red Flags, Paeds &amp; MRSA</a>
+        <a href="#prophylaxis-care" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Prophylaxis &amp; Risk Control</a>
+        <a href="#referrals" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Escalation &amp; Referral Triage</a>
+
+        <!-- Compact NG141 Index -->
+        <div class="mt-6 pt-4 mx-3 border-t border-slate-200 dark:border-slate-800">
+          <div class="text-[10px] font-semibold uppercase tracking-widest text-slate-400 mb-2">NG141 Sections</div>
+          <div class="grid grid-cols-2 gap-y-1 text-[10.5px] font-mono text-slate-500 dark:text-slate-400">
+            <span>1.1 Assess</span><span>1.1.9 Reassess</span>
+            <span>1.1.13 Refer</span><span>1.2 Tbl 1 Adult</span>
+            <span>1.2 Tbl 2 Paeds</span><span>1.3 Proph</span>
+            <span>1.4 Tbl 3</span><span>MRSA Add-On</span>
+          </div>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- MAIN CLINICAL DOCUMENT COLUMN -->
+    <main class="flex-1 min-w-0 max-w-5xl px-3 sm:px-7 lg:px-10 py-4 sm:py-6 space-y-5 sm:space-y-8">
+
+      <!-- =================================================================== -->
+      <!-- SECTION 1: TOPIC HEADER + CORE PARAMETERS STRIP                     -->
+      <!-- =================================================================== -->
+      <section id="overview" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <!-- Editorial Header -->
+        <div class="px-4 sm:px-5 py-3.5 sm:py-4 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <div class="text-[10.5px] sm:text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">National Institute for Health and Care Excellence (NICE) · Guideline NG141</div>
+            <h1 class="text-lg sm:text-2xl font-bold text-ink-900 dark:text-white tracking-tight mt-0.5 leading-snug">Cellulitis &amp; Erysipelas: Antimicrobial Prescribing — Clinical Reference Guide</h1>
+          </div>
+          <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400 shrink-0">Adults &amp; Children ≥72h · Oral First-Line</span>
+        </div>
+
+        <!-- Mobile-First Core Numbers Grid (Zero horizontal scroll) -->
+        <div class="md:hidden print:hidden grid grid-cols-2 text-xs num border-b border-slate-200 dark:border-slate-800 bg-slate-200/70 dark:bg-slate-800 gap-px">
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">1st-Line Oral</div>
+            <div class="font-mono font-bold text-sm text-ink-900 dark:text-sky-300 mt-0.5">Fluclox 500mg–1g</div>
+            <div class="text-[10px] text-emerald-700 dark:text-emerald-400">QDS · 5–7 days</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Penicillin Allergy</div>
+            <div class="font-mono font-bold text-sm text-sky-800 dark:text-sky-300 mt-0.5">Clarithro / Doxy</div>
+            <div class="text-[10px] text-slate-500">500 BD / 200→100 OD</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Pregnancy (Allergic)</div>
+            <div class="font-mono font-semibold text-xs text-slate-800 dark:text-slate-200 mt-1">Erythromycin 500 QDS</div>
+            <div class="text-[10px] text-slate-500">5–7d (Avoid Doxy)</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Near Eyes / Nose</div>
+            <div class="font-mono font-semibold text-xs text-amber-800 dark:text-amber-300 mt-1">Co-amoxiclav TDS</div>
+            <div class="text-[10px] text-slate-500">500/125mg · 7 days</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">IV-to-Oral Review</div>
+            <div class="font-mono font-semibold text-xs text-emerald-800 dark:text-emerald-300 mt-1">Review by ≤48h</div>
+            <div class="text-[10px] text-slate-500">Step down ASAP</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Reassessment Gate</div>
+            <div class="font-mono font-semibold text-xs text-red-700 dark:text-red-400 mt-1">No Improv. 2–3d</div>
+            <div class="text-[10px] text-slate-500">Or rapid worsening</div>
+          </div>
+        </div>
+
+        <!-- Desktop Core Parameters Table -->
+        <div class="hidden md:block print:block overflow-x-auto border-b border-slate-200 dark:border-slate-800">
+          <table class="w-full text-xs text-left border-collapse num">
+            <thead class="bg-slate-50 dark:bg-slate-800/70 text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-700">
+              <tr>
+                <th class="py-2 px-4 font-semibold">NG141 Core</th>
+                <th class="py-2 px-3 font-semibold">1st-Line Oral</th>
+                <th class="py-2 px-3 font-semibold">Penicillin Allergy</th>
+                <th class="py-2 px-3 font-semibold">Pregnancy (Allergic)</th>
+                <th class="py-2 px-3 font-semibold">Near Eyes / Nose</th>
+                <th class="py-2 px-3 font-semibold">IV-to-Oral Review</th>
+                <th class="py-2 px-4 font-semibold">Reassessment Gate</th>
+              </tr>
+            </thead>
+            <tbody class="divide-x divide-slate-100 dark:divide-slate-800 font-mono">
+              <tr class="bg-white dark:bg-slate-900">
+                <td class="py-2.5 px-4 font-sans font-semibold text-slate-600 dark:text-slate-300">Standard Rule</td>
+                <td class="py-2.5 px-3 font-bold text-ink-900 dark:text-sky-300">Fluclox 500mg–1g QDS</td>
+                <td class="py-2.5 px-3 text-slate-800 dark:text-slate-200">Clarithro / Doxy (5–7d)</td>
+                <td class="py-2.5 px-3 text-slate-800 dark:text-slate-200">Erythro 500mg QDS</td>
+                <td class="py-2.5 px-3 font-bold text-amber-800 dark:text-amber-300">Co-amox 500/125 (7d)</td>
+                <td class="py-2.5 px-3 font-bold text-emerald-700 dark:text-emerald-400">Review by ≤48h</td>
+                <td class="py-2.5 px-4 font-bold text-red-700 dark:text-red-400">Worse / No imp 2–3d</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Bottom-Line Clinical Summary -->
+        <div class="px-4 sm:px-5 py-3.5 grid sm:grid-cols-2 gap-x-8 gap-y-2 text-[12.5px] text-slate-700 dark:text-slate-300">
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-emerald-700 dark:text-emerald-400 mt-0.5 shrink-0">[1.1.5]</span>
+            <span><strong>Oral First-Line &amp; 48h IV Switch:</strong> Give oral antibiotics unless unable to swallow/absorb or severely unwell; review IV therapy by <strong>48 hours</strong> and switch to oral as soon as appropriate.</span>
+          </div>
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-sky-700 dark:text-sky-400 mt-0.5 shrink-0">[1.1.3]</span>
+            <span><strong>Mark Border &amp; Dark Skin Awareness:</strong> Draw around the extent of infection with a <strong>single-use surgical marker pen</strong>; redness is less visible on darker skin tones (assess warmth, swelling, induration).</span>
+          </div>
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-amber-700 dark:text-amber-400 mt-0.5 shrink-0">[1.1.2]</span>
+            <span><strong>Selective Swabbing Only:</strong> Never swab intact skin routinely; swab broken skin only if penetrating injury, water-borne exposure, acquired outside the UK, or failing at reassessment.</span>
+          </div>
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-red-700 dark:text-red-400 mt-0.5 shrink-0">[1.3.1]</span>
+            <span><strong>Prophylaxis &amp; Underlying Causes:</strong> Treat venous insufficiency, oedema (review CCBs), eczema, tinea pedis &amp; diabetes; prophylaxis is <strong>specialist-only</strong> for ≥2 hospital/specialist episodes in 12m.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 2: FIG 1 — SEVERITY SPECTRUM, TIMELINE, SWABBING & MIMICS   -->
+      <!-- =================================================================== -->
+      <section id="assessment" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 1</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Severity Spectrum, Recovery Timeline, Swabbing Gate &amp; Mimics <span class="font-normal text-slate-500 text-xs">(1.1.1–1.1.12)</span></h2>
+          </div>
+          <span class="text-[10.5px] sm:text-[11px] font-mono text-slate-500">Exclude Mimics · Mark Extent · Oral First</span>
+        </div>
+
+        <div class="p-4 sm:p-5 space-y-5">
+          <!-- Visual Diagnostic & Monitoring Spectrum Bars -->
+          <div class="space-y-4 text-xs num">
+            <!-- Bar 1: Clinical Severity & Route -->
+            <div class="flex flex-col sm:grid sm:grid-cols-12 gap-1 sm:gap-3 sm:items-center">
+              <div class="sm:col-span-3 flex items-baseline justify-between sm:block gap-2">
+                <div>
+                  <div class="font-semibold text-slate-900 dark:text-white leading-tight">Clinical Severity &amp; Route</div>
+                  <div class="text-[10px] sm:text-[10.5px] text-slate-500 font-mono">Site &amp; Systemic Status</div>
+                </div>
+                <span class="sm:hidden font-mono text-[9.5px] font-bold px-1.5 py-0.5 rounded-xs bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-900 shrink-0">Oral 1st-Line</span>
+              </div>
+              <div class="sm:col-span-9">
+                <div class="relative h-7 flex rounded-xs overflow-hidden border border-slate-300 dark:border-slate-700 font-mono text-[9.5px] sm:text-[10px] font-bold">
+                  <div class="h-full bg-emerald-600/90 text-white flex items-center justify-center px-1 text-center" style="width: 38%">Mild/Uncomp: PO Fluclox</div>
+                  <div class="h-full bg-hatch-amber border-l-2 border-amber-600 text-amber-950 dark:text-amber-200 flex items-center justify-center px-1 text-center" style="width: 28%">Mod / Eyes-Nose: Co-amox</div>
+                  <div class="h-full bg-orange-600/90 border-l border-white/60 text-white flex items-center justify-center px-1 text-center" style="width: 18%">Severe: IV / OPAT</div>
+                  <div class="h-full bg-red-700/90 border-l border-white/60 text-white flex items-center justify-center px-1 text-center" style="width: 16%">Sepsis / NF / Orb</div>
+                </div>
+                <div class="relative h-4 mt-0.5 text-[9.5px] sm:text-[10px] font-mono text-slate-500">
+                  <span class="absolute left-0">Community PO</span>
+                  <span class="absolute -translate-x-1/2" style="left: 38%">Site/Comorbid</span>
+                  <span class="absolute -translate-x-1/2" style="left: 66%">IV ≤48h Rev</span>
+                  <span class="absolute right-0 text-red-700 dark:text-red-400 font-bold">Immediate ED</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bar 2: Monitoring & Course Timeline -->
+            <div class="flex flex-col sm:grid sm:grid-cols-12 gap-1 sm:gap-3 sm:items-center">
+              <div class="sm:col-span-3">
+                <div class="font-semibold text-slate-900 dark:text-white leading-tight">Monitoring &amp; Course</div>
+                <div class="text-[10px] sm:text-[10.5px] text-slate-500 font-mono">Expected Clinical Arc</div>
+              </div>
+              <div class="sm:col-span-9">
+                <div class="relative h-7 flex rounded-xs overflow-hidden border border-slate-300 dark:border-slate-700 font-mono text-[9.5px] sm:text-[10px] font-bold">
+                  <div class="h-full bg-sky-600/85 text-white flex items-center justify-center px-1 text-center" style="width: 25%">0–48h: Init Spread / IV Rev</div>
+                  <div class="h-full bg-hatch-amber border-l-2 border-amber-600 text-amber-950 dark:text-amber-200 flex items-center justify-center px-1 text-center" style="width: 25%">48–72h: Expect Improv.</div>
+                  <div class="h-full bg-emerald-600/90 border-l border-white/60 text-white flex items-center justify-center px-1 text-center" style="width: 25%">Day 5–7: Course End</div>
+                  <div class="h-full bg-slate-200 dark:bg-slate-800 border-l border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 flex items-center justify-center px-1 text-center" style="width: 25%">Post-D7: Fading Normal</div>
+                </div>
+                <div class="relative h-4 mt-0.5 text-[9.5px] sm:text-[10px] font-mono text-slate-500">
+                  <span class="absolute left-0">Start Rx</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-amber-700 dark:text-amber-400" style="left: 25%">48h</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-emerald-700 dark:text-emerald-400" style="left: 50%">72h</span>
+                  <span class="absolute -translate-x-1/2" style="left: 75%">Day 7</span>
+                  <span class="absolute right-0">Up to +7d if slow</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2-Column Assessment Grid -->
+          <div class="grid md:grid-cols-2 gap-4 pt-3 border-t border-slate-200 dark:border-slate-800 text-[11px] num">
+            <!-- Box A: Cellulitis vs Erysipelas & Skin Tone -->
+            <div class="border border-slate-200 dark:border-slate-700 rounded-xs overflow-hidden flex flex-col">
+              <div class="px-3 py-1.5 bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-700 font-semibold text-[10.5px] uppercase tracking-wider text-slate-600 dark:text-slate-300 flex justify-between">
+                <span>Cellulitis vs Erysipelas &amp; Skin Tone</span>
+                <span class="font-mono text-ink-700 dark:text-sky-400">Clinical Dx</span>
+              </div>
+              <div class="p-2.5 space-y-2 flex-1 flex flex-col justify-between">
+                <div class="grid grid-cols-2 gap-2">
+                  <div class="p-2.5 rounded-xs bg-sky-50/60 dark:bg-sky-950/25 border border-sky-300 dark:border-sky-800">
+                    <div class="font-mono font-bold text-xs text-sky-800 dark:text-sky-300">CELLULITIS</div>
+                    <div class="text-[10.5px] text-slate-700 dark:text-slate-300 mt-1">Deeper dermis &amp; subcutaneous tissue; <strong>poorly demarcated</strong> borders; classically <em>S. pyogenes</em> or <em>S. aureus</em>.</div>
+                  </div>
+                  <div class="p-2.5 rounded-xs bg-emerald-50/60 dark:bg-emerald-950/25 border border-emerald-300 dark:border-emerald-800">
+                    <div class="font-mono font-bold text-xs text-emerald-800 dark:text-emerald-300">ERYSIPELAS</div>
+                    <div class="text-[10.5px] text-slate-700 dark:text-slate-300 mt-1">Superficial dermis &amp; lymphatics; <strong>sharply demarcated raised border</strong>; classically <em>S. pyogenes</em> (face / lower leg).</div>
+                  </div>
+                </div>
+                <div class="p-2.5 rounded-xs bg-amber-50/70 dark:bg-amber-950/35 border border-amber-300 dark:border-amber-800">
+                  <div class="font-mono font-bold text-[10.5px] text-amber-900 dark:text-amber-300">DARKER SKIN TONES (1.1.3)</div>
+                  <div class="text-[10.5px] text-slate-700 dark:text-slate-300 mt-0.5">Erythema may appear <strong>violaceous, grey, or hyperpigmented</strong> rather than bright red — rely on <strong>warmth, oedema, tenderness, skin tightness &amp; palpation</strong>.</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Box B: Swabbing Criteria & Mimics -->
+            <div class="border border-slate-200 dark:border-slate-700 rounded-xs overflow-hidden">
+              <div class="px-3 py-1.5 bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-700 font-semibold text-[10.5px] uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                Swabbing Criteria (1.1.2) &amp; Mimics to Exclude (1.1.1)
+              </div>
+              <ul class="p-3 space-y-1.5 text-slate-700 dark:text-slate-300 leading-snug">
+                <li>• <strong>Do NOT Swab Intact Skin:</strong> Routine swabs yield colonising flora and do not guide therapy. Never delay empirical antibiotics awaiting swab results.</li>
+                <li>• <strong>Swab Broken Skin ONLY If:</strong> Penetrating injury, water-borne exposure (<em>Aeromonas / Vibrio</em>), infection acquired outside the UK, or non-improving broken skin at reassessment.</li>
+                <li>• <strong>Key Lower-Limb Mimics:</strong> <strong>Chronic venous insufficiency / venous eczema</strong> (esp. bilateral legs), <strong>DVT</strong>, lipodermatosclerosis, superficial thrombophlebitis, and gout.</li>
+                <li>• <strong>Other Mimics:</strong> Allergic contact dermatitis, inflammatory reaction to insect bite or immunisation (usually itchy, rapid onset, afebrile).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 3: INTERACTIVE CLINICAL TOOLS — TOOL 1A & TOOL 1B           -->
+      <!-- =================================================================== -->
+      <section id="calculators" class="scroll-mt-16 grid lg:grid-cols-2 gap-5">
+        <!-- Tool 1A: NG141 Adult Antibiotic & Route Selector (>=18y) -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Tool 1A</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white truncate">NG141 Adult Antibiotic &amp; Route Selector <span class="text-xs font-normal text-slate-500">(≥18y · Tbl 1)</span></h2>
+            </div>
+            <button type="button" onclick="resetAdultCalc()" class="no-print px-2 py-0.5 text-[10.5px] font-mono text-slate-600 dark:text-slate-300 border border-slate-300 dark:border-slate-700 rounded-xs hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0 transition">Reset</button>
+          </div>
+
+          <div class="p-4 space-y-3 text-xs flex-1 flex flex-col justify-between num">
+            <div class="space-y-2.5">
+              <!-- 1. Anatomical Site -->
+              <div>
+                <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">1. Anatomical Site</div>
+                <div id="adult-site-btns" class="grid grid-cols-2 gap-1.5"></div>
+              </div>
+
+              <!-- 2. Clinical Severity & Route -->
+              <div>
+                <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">2. Clinical Severity &amp; Route</div>
+                <div id="adult-route-btns" class="grid grid-cols-3 gap-1.5"></div>
+              </div>
+
+              <!-- 3. Penicillin Status -->
+              <div>
+                <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">3. Penicillin Status</div>
+                <div id="adult-pen-btns" class="grid grid-cols-2 gap-1.5"></div>
+              </div>
+
+              <!-- 4. Clinical Modifiers -->
+              <div>
+                <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">4. Clinical Modifiers</div>
+                <div id="adult-mod-btns" class="grid grid-cols-3 gap-1.5"></div>
+              </div>
+            </div>
+
+            <!-- Live Adult Prescribing Output -->
+            <div id="adult-output" class="p-3 rounded-xs border transition-colors"></div>
+          </div>
+        </div>
+
+        <!-- Tool 1B: Paediatric (<18y) Dosing & Red-Flag Triage (Tbl 2) -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-red-700 text-white rounded-xs shrink-0">Tool 1B</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white truncate">Paediatric (&lt;18y) Dosing &amp; Red-Flag Triage <span class="text-xs font-normal text-slate-500">(Tbl 2)</span></h2>
+            </div>
+            <button type="button" onclick="resetPaedCalc()" class="no-print px-2 py-0.5 text-[10.5px] font-mono text-slate-600 dark:text-slate-300 border border-slate-300 dark:border-slate-700 rounded-xs hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0 transition">Reset</button>
+          </div>
+
+          <div class="p-4 space-y-3 text-xs flex-1 flex flex-col justify-between num">
+            <div class="space-y-2.5">
+              <!-- 1. Age Band -->
+              <div>
+                <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">1. Age Band</div>
+                <div id="paed-age-btns" class="grid grid-cols-3 sm:grid-cols-6 gap-1"></div>
+              </div>
+
+              <!-- 2. Weight Slider -->
+              <div class="p-2.5 rounded-xs border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/40 space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <div class="font-semibold text-slate-900 dark:text-white leading-tight">2. Child Weight (kg)</div>
+                    <div class="text-[10px] font-mono text-slate-500 dark:text-slate-400">Auto-computes mg/kg &amp; BNFc caps</div>
+                  </div>
+                  <div class="flex items-center gap-1 shrink-0">
+                    <button type="button" onclick="adjustWeight(-1)" aria-label="Decrease weight" class="w-6 h-6 rounded-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-800 dark:text-white font-mono font-bold hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center">&minus;</button>
+                    <span id="paed-wt-val" class="w-10 text-center font-mono font-bold text-sm text-ink-900 dark:text-white">18 kg</span>
+                    <button type="button" onclick="adjustWeight(1)" aria-label="Increase weight" class="w-6 h-6 rounded-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-800 dark:text-white font-mono font-bold hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center">+</button>
+                  </div>
+                </div>
+                <input id="paed-wt-slider" type="range" min="4" max="70" value="18" oninput="setPaedWeight(this.value)" class="clinical-range w-full bg-slate-200 dark:bg-slate-700" />
+              </div>
+
+              <!-- 3. Prescribing Scenario -->
+              <div>
+                <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">3. Prescribing Scenario</div>
+                <div id="paed-scen-btns" class="grid grid-cols-2 sm:grid-cols-4 gap-1"></div>
+              </div>
+
+              <!-- 4. Red-Flag Checkboxes -->
+              <div>
+                <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">4. Red Flags &amp; MRSA Check</div>
+                <div id="paed-rf-btns" class="grid grid-cols-2 gap-1.5"></div>
+              </div>
+            </div>
+
+            <!-- Live Paediatric Output -->
+            <div id="paed-output" class="p-3 rounded-xs border transition-colors"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 4: FIG 2 — INITIAL TREATMENT, REASSESSMENT & ESCALATION     -->
+      <!-- =================================================================== -->
+      <section id="algorithm" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 2</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Initial Treatment, Reassessment &amp; Escalation Algorithm <span class="font-normal text-slate-500 text-xs">(1.1–1.2)</span></h2>
+          </div>
+          <!-- Touch-friendly Highlight Tabs -->
+          <div class="no-print flex flex-wrap items-center gap-1 text-[11px]">
+            <span class="text-slate-400 mr-1 hidden sm:inline">Highlight:</span>
+            <button type="button" onclick="highlightPath('all')" data-path="all" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-ink-900 bg-ink-900 text-white font-medium">All</button>
+            <button type="button" onclick="highlightPath('standard')" data-path="standard" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Standard PO</button>
+            <button type="button" onclick="highlightPath('eyesnose')" data-path="eyesnose" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Near Eyes/Nose</button>
+            <button type="button" onclick="highlightPath('severe')" data-path="severe" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Severe / IV / MRSA</button>
+            <button type="button" onclick="highlightPath('reassess')" data-path="reassess" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Reassess 48–72h</button>
+          </div>
+        </div>
+
+        <div class="p-4 sm:p-5">
+          <div class="flex flex-col items-center gap-0">
+            <!-- Step 1: Root Management Cycle -->
+            <div class="w-full md:max-w-2xl bg-ink-900 text-white rounded-xs px-4 sm:px-5 py-2.5 text-center">
+              <div class="text-[10px] font-mono uppercase tracking-wider text-sky-200">Core Initial Workflow (All Patients)</div>
+              <div class="text-xs font-semibold mt-0.5 leading-snug">Assess — Exclude Mimics — Mark Border (Single-Use Pen) — Oral First-Line</div>
+            </div>
+
+            <!-- Side Callout Connector -->
+            <div class="w-full md:max-w-2xl flex flex-col md:flex-row items-center justify-center relative py-2 gap-1.5">
+              <div class="w-px h-4 md:h-5 bg-slate-400 dark:bg-slate-600"></div>
+              <div class="w-full md:w-auto md:absolute md:right-0 md:top-1/2 md:-translate-y-1/2 bg-red-50 dark:bg-red-950/60 border border-red-300 dark:border-red-800 px-2.5 py-1.5 md:py-1 rounded-xs text-[10.5px] text-center md:text-left text-red-900 dark:text-red-200">
+                <strong>Sepsis / Necrotising Fasciitis / Orbital / Osteomyelitis / Septic Arthritis?</strong> → Immediate Hospital Referral (1.1.13)
+              </div>
+              <div class="md:hidden text-[10px] font-mono uppercase tracking-wider text-slate-400 pt-1">Route, Site &amp; Reassessment Pathways ↓</div>
+            </div>
+
+            <!-- Horizontal Distribution Bracket (Desktop only) -->
+            <div class="hidden md:block print:block w-[88%] h-3 border-t border-l border-r border-slate-400 dark:border-slate-600"></div>
+
+            <!-- 4 Parallel Branch Nodes -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 print:grid-cols-4 gap-2.5 md:gap-3 w-full">
+              <!-- Branch 1: Standard PO -->
+              <div id="branch-standard" class="algo-branch border border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-emerald-800 dark:text-emerald-300 pb-1.5 mb-2 border-b border-emerald-200 dark:border-emerald-900">Standard Oral (5–7d)</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">Flucloxacillin 500mg–1g QDS</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• <strong>Pen Allergy:</strong> Clarithromycin 500mg BD or Doxycycline 200→100mg OD</li>
+                    <li>• <strong>Pregnancy (Allergic):</strong> Erythromycin 500mg QDS (avoid doxy)</li>
+                    <li>• Manage pain (paracetamol/ibuprofen) &amp; elevate limb</li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-emerald-200/70 dark:border-emerald-900/60 text-[10px] font-mono text-emerald-800 dark:text-emerald-300">Standard course: 5–7 days</div>
+              </div>
+
+              <!-- Branch 2: Near Eyes / Nose -->
+              <div id="branch-eyesnose" class="algo-branch border border-sky-300 dark:border-sky-800 bg-sky-50/40 dark:bg-sky-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-sky-800 dark:text-sky-300 pb-1.5 mb-2 border-b border-sky-200 dark:border-sky-900">Near Eyes / Nose (7d)</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">Co-amoxiclav 500/125 TDS</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• Consider <strong>specialist advice</strong> / hospital assessment</li>
+                    <li>• IV option: Co-amoxiclav 1.2g TDS IV</li>
+                    <li>• <strong>Pen Allergy:</strong> Clarithromycin 500mg BD + Metronidazole 400mg TDS (if anaerobes)</li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-sky-200/70 dark:border-sky-900/60 text-[10px] font-mono text-sky-800 dark:text-sky-300">Exclude orbital red flags!</div>
+              </div>
+
+              <!-- Branch 3: Severe / IV / MRSA -->
+              <div id="branch-severe" class="algo-branch border border-red-300 dark:border-red-800 bg-red-50/40 dark:bg-red-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-red-800 dark:text-red-300 pb-1.5 mb-2 border-b border-red-200 dark:border-red-900">Severe / IV / MRSA (7d)</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">IV Fluclox / Co-amox / Cefurox</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• Fluclox 1–2g QDS, Co-amox 1.2g TDS, Cefuroxime 750mg–1.5g TDS/QDS, or Clindamycin</li>
+                    <li>• <strong>OPAT:</strong> Ceftriaxone 2g OD IV</li>
+                    <li>• <strong>MRSA Add-On:</strong> Vancomycin, Teicoplanin, or specialist Linezolid</li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-red-200/70 dark:border-red-900/60 text-[10px] font-mono text-red-700 dark:text-red-400">Review IV-to-oral by ≤48h</div>
+              </div>
+
+              <!-- Branch 4: Reassess 48-72h -->
+              <div id="branch-reassess" class="algo-branch border border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-amber-800 dark:text-amber-300 pb-1.5 mb-2 border-b border-amber-200 dark:border-amber-900">Reassess 48–72h (1.1.9)</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">Worsening / No Improv.</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• Re-check mimics (DVT, venous eczema) &amp; severe pain out of proportion</li>
+                    <li>• Swab broken skin; check culture/resistance &amp; adherence</li>
+                    <li>• Extend up to <strong>+7 days</strong> only if clinically needed</li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-amber-200/70 dark:border-amber-900/60 text-[10px] font-mono text-amber-800 dark:text-amber-300">Check spread past marked line</div>
+              </div>
+            </div>
+
+            <!-- Converging Bracket -->
+            <div class="hidden md:block print:block w-[88%] h-3 border-b border-l border-r border-slate-400 dark:border-slate-600"></div>
+            <div class="w-px h-4 md:h-3 bg-slate-400 dark:bg-slate-600"></div>
+
+            <!-- Summary Strips -->
+            <div class="w-full md:max-w-3xl space-y-2">
+              <div class="border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 rounded-xs px-4 py-2.5 text-[11.5px]">
+                <span class="font-mono text-[10px] font-bold uppercase text-ink-700 dark:text-sky-400 mr-1.5">IV-to-Oral Switch Rule (1.1.6)</span>
+                Review intravenous antibiotics by <strong>48 hours</strong> and consider stepping down to oral therapy as soon as clinically appropriate (afebrile, stable observations, tolerating oral intake, improving local signs).
+              </div>
+              <div class="border border-emerald-200 dark:border-emerald-900 bg-emerald-50/50 dark:bg-emerald-950/25 rounded-xs px-4 py-2 text-[11px] text-slate-700 dark:text-slate-300">
+                <span class="font-mono text-[10px] font-bold uppercase text-emerald-800 dark:text-emerald-300 mr-1.5">Patient Counselling &amp; Expected Resolution (1.1.8)</span>
+                Warn patients that mild initial spread can occur in the first <strong>24–48 hours</strong> and skin takes time to return to normal — <strong>full resolution at day 7 is NOT expected</strong>; do not extend courses solely for residual fading erythema.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 5: FIG 3 — ADULT & PAEDIATRIC ANTIMICROBIAL MATRIX          -->
+      <!-- =================================================================== -->
+      <section id="pharmacology" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 3</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Adult &amp; Paediatric Antimicrobial Matrix <span class="font-normal text-slate-500 text-xs">(NG141 Tables 1 &amp; 2)</span></h2>
+          </div>
+          <div class="flex items-center gap-2.5 text-[10.5px] text-slate-600 dark:text-slate-300">
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 bg-emerald-600 rounded-xs"></span>1st-Line</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 bg-sky-600 rounded-xs"></span>Alt / Allergy</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 bg-amber-500 rounded-xs"></span>Severe / IV / MRSA</span>
+          </div>
+        </div>
+
+        <!-- Mobile-First Stacked Drug Cards -->
+        <div id="drug-mobile" class="md:hidden print:hidden divide-y divide-slate-200 dark:divide-slate-800"></div>
+
+        <!-- Desktop Editorial Pharmacology Table -->
+        <div class="hidden md:block print:block overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse num min-w-[760px]">
+            <thead class="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-700 text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <tr>
+                <th class="py-2.5 px-4 font-semibold w-52">Agent / Adult Dose</th>
+                <th class="py-2.5 px-3 font-semibold w-36">NG141 Role &amp; Dur</th>
+                <th class="py-2.5 px-3 font-semibold w-40">Paediatric Dose (&lt;18y)</th>
+                <th class="py-2.5 px-3 font-semibold">Clinical Pearls &amp; Safety Monitoring</th>
+              </tr>
+            </thead>
+            <tbody id="drug-body" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+          </table>
+        </div>
+
+        <!-- Footer Bar -->
+        <div class="px-4 sm:px-5 py-3 bg-slate-50/80 dark:bg-slate-800/40 border-t border-slate-200 dark:border-slate-800 grid sm:grid-cols-2 gap-3 text-[11px] num">
+          <div class="p-2.5 rounded-xs bg-white dark:bg-slate-900 border border-sky-200 dark:border-sky-900">
+            <div class="font-mono text-[10px] font-bold uppercase text-sky-800 dark:text-sky-300">Off-Label &amp; BNF/BNFc Monitoring Notes</div>
+            <p class="text-slate-700 dark:text-slate-300 mt-0.5 leading-snug">Oral <strong>Flucloxacillin 1 g QDS</strong> is off-label (standard licence 500 mg QDS). <strong>Linezolid</strong> is specialist-only and off-label in &lt;18y. Always verify renal/hepatic dosing in BNF/BNFc and monitor vancomycin trough levels.</p>
+          </div>
+          <div class="p-2.5 rounded-xs bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-900">
+            <div class="font-mono text-[10px] font-bold uppercase text-emerald-800 dark:text-emerald-300">Antimicrobial Stewardship — UK MRSA Prevalence</div>
+            <p class="text-slate-700 dark:text-slate-300 mt-0.5 leading-snug">MRSA accounts for <strong>&lt;1%</strong> of community-acquired UK cellulitis — do <strong>not</strong> routinely add MRSA cover unless MRSA is known or strongly suspected (e.g., prior colonisation, recent hospitalisation, or failing β-lactam).</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 6: FIG 4A & 4B — RED FLAGS, PAEDS TABLE 2 & MRSA MATRIX     -->
+      <!-- =================================================================== -->
+      <section id="severe-mrsa" class="scroll-mt-16 grid lg:grid-cols-2 gap-5">
+        <!-- Fig 4A: Red Flags, Necrotising Fasciitis & Uncommon Pathogens -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-red-700 text-white rounded-xs shrink-0">Fig 4A</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white">Red Flags, NF &amp; Uncommon Pathogens <span class="text-xs font-normal text-slate-500">(1.1.10–14)</span></h2>
+            </div>
+            <span class="font-mono text-[10.5px] font-bold text-red-700 dark:text-red-400">Urgent Triage</span>
+          </div>
+          <div class="p-4 space-y-2.5 text-xs flex-1 flex flex-col justify-between">
+            <div class="space-y-2">
+              <div class="p-2.5 rounded-xs border border-red-200 dark:border-red-900 bg-red-50/40 dark:bg-red-950/25 flex items-start gap-2.5">
+                <span class="font-mono text-[10px] font-bold text-red-700 dark:text-red-400 mt-0.5 shrink-0">01</span>
+                <div><strong class="text-slate-900 dark:text-white">Necrotising Fasciitis:</strong> Severe pain out of proportion, rapid spread, haemorrhagic bullae, skin anaesthesia/necrosis, crepitus, systemic shock — <strong>urgent surgical debridement</strong> + broad-spectrum IV + <strong>clindamycin</strong> (antitoxin).</div>
+              </div>
+              <div class="p-2.5 rounded-xs border border-amber-200 dark:border-amber-900 bg-amber-50/40 dark:bg-amber-950/25 flex items-start gap-2.5">
+                <span class="font-mono text-[10px] font-bold text-amber-800 dark:text-amber-300 mt-0.5 shrink-0">02</span>
+                <div><strong class="text-slate-900 dark:text-white">Orbital vs Periorbital (Preseptal):</strong> Orbital red flags (<strong>proptosis, painful/restricted eye movements, diplopia, reduced visual acuity, RAPD</strong>) → emergency Ophthalmology/ENT &amp; IV antibiotics.</div>
+              </div>
+              <div class="p-2.5 rounded-xs border border-sky-200 dark:border-sky-900 bg-sky-50/40 dark:bg-sky-950/25 flex items-start gap-2.5">
+                <span class="font-mono text-[10px] font-bold text-sky-800 dark:text-sky-300 mt-0.5 shrink-0">03</span>
+                <div><strong class="text-slate-900 dark:text-white">Uncommon Pathogens (Swab + Specialist):</strong> Water-borne (<em>Aeromonas</em> freshwater, <em>Vibrio</em> saltwater), penetrating injury, animal/human bite (see <strong>NG184</strong>), or infection acquired outside the UK.</div>
+              </div>
+              <div class="p-2.5 rounded-xs border border-slate-200 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/40 flex items-start gap-2.5">
+                <span class="font-mono text-[10px] font-bold text-ink-800 dark:text-sky-300 mt-0.5 shrink-0">04</span>
+                <div><strong class="text-slate-900 dark:text-white">IV-to-Oral Switch &amp; OPAT Criteria:</strong> Stable observations / afebrile ≥24h, improving erythema/pain, tolerating oral intake, no deep-seated abscess/osteomyelitis → step down by <strong>48 hours</strong>.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fig 4B: Paediatric (<18y) Table 2 Quick-Reference & MRSA Matrix -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 4B</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white">Paediatric (&lt;18y) Table 2 &amp; MRSA Matrix <span class="text-xs font-normal text-slate-500">(1.2)</span></h2>
+            </div>
+            <span class="font-mono text-[10.5px] font-bold text-ink-800 dark:text-sky-300">BNFc Quick-Ref</span>
+          </div>
+          <div class="p-3 sm:p-4 flex-1 flex flex-col justify-between space-y-2.5">
+            <table class="w-full table-fixed text-[10px] sm:text-[10.5px] border-collapse text-left num">
+              <thead>
+                <tr class="bg-slate-50 dark:bg-slate-800/70 font-mono font-bold text-slate-700 dark:text-slate-200">
+                  <th class="w-[88px] sm:w-[106px] border border-slate-300 dark:border-slate-700 py-1.5 px-1.5">Regimen</th>
+                  <th class="border border-slate-300 dark:border-slate-700 py-1.5 px-1.5">Oral (PO) Bands</th>
+                  <th class="border border-slate-300 dark:border-slate-700 py-1.5 px-1.5">IV / Specialist Caps</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-red-50/50 dark:bg-red-950/30 px-1.5 py-2 align-top">
+                    <div class="font-bold text-slate-900 dark:text-white">&lt;1 Month</div>
+                    <div class="font-mono text-[9.5px] text-red-700 dark:text-red-400">Specialist</div>
+                  </td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-700 dark:text-slate-300" colspan="2"><strong>Urgent paediatric specialist advice required</strong> (do not auto-prescribe standard oral regimens; &lt;1 yr consider hospital referral).</td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-emerald-50/40 dark:bg-emerald-950/25 px-1.5 py-2 align-top">
+                    <div class="font-bold text-slate-900 dark:text-white">Flucloxacillin</div>
+                    <div class="font-mono text-[9.5px] text-emerald-800 dark:text-emerald-300">1st-Line (5–7d)</div>
+                  </td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-700 dark:text-slate-300">1m–1y: 62.5–125mg QDS · 2–9y: 125–250mg QDS · 10–17y: 250–500mg QDS</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-600 dark:text-slate-300">12.5–25 mg/kg QDS IV (max 1 g QDS)</td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-sky-50/50 dark:bg-sky-950/30 px-1.5 py-2 align-top">
+                    <div class="font-bold text-slate-900 dark:text-white">Clarithromycin</div>
+                    <div class="font-mono text-[9.5px] text-sky-800 dark:text-sky-300">Pen Allergy</div>
+                  </td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-700 dark:text-slate-300">&lt;8kg: 7.5mg/kg · 8–11: 62.5mg · 12–19: 125mg · 20–29: 187.5mg · 30–40: 250mg BD (12–17y: 250–500mg BD)</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-600 dark:text-slate-300">7.5 mg/kg BD IV (max 500 mg BD)</td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-amber-50/40 dark:bg-amber-950/25 px-1.5 py-2 align-top">
+                    <div class="font-bold text-slate-900 dark:text-white">Co-amoxiclav</div>
+                    <div class="font-mono text-[9.5px] text-amber-800 dark:text-amber-300">Eyes/Nose (7d)</div>
+                  </td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-700 dark:text-slate-300">1–11m: 0.25–0.5 mL/kg (125/31) TDS · 1–5y: 5–10 mL (125/31) · 6–11y: 5–10 mL (250/62) · 12–17y: 500/125mg TDS</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-600 dark:text-slate-300">1–2m: 30mg/kg BD · 3m–17y: 30mg/kg TDS (max 1.2 g)</td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 px-1.5 py-2 align-top">
+                    <div class="font-bold text-slate-900 dark:text-white">MRSA Add-On</div>
+                    <div class="font-mono text-[9.5px] text-slate-500">Combination</div>
+                  </td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-700 dark:text-slate-300">Linezolid (specialist, off-label &lt;18y): 10mg/kg TDS (&lt;12y, max 600mg) or 600mg BD (12–17y)</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-600 dark:text-slate-300">Vancomycin 15mg/kg TDS IV (max 2g/d) or Teicoplanin 10mg/kg q12h ×3 then OD</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 7: TABLE 1 — RECURRENT CELLULITIS PROPHYLAXIS & RISK CONTROL -->
+      <!-- =================================================================== -->
+      <section id="prophylaxis-care" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Tbl 1</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Recurrent Cellulitis Prophylaxis &amp; Risk Factor Control <span class="font-normal text-slate-500 text-xs">(1.3–1.4 · Table 3)</span></h2>
+          </div>
+        </div>
+
+        <!-- Mobile-First List -->
+        <div class="md:hidden print:hidden divide-y divide-slate-100 dark:divide-slate-800 text-xs">
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Prophylaxis Eligibility Gate (1.3.1–1.3.2)</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-red-100 dark:bg-red-950 text-red-900 dark:text-red-200 border border-red-200 dark:border-red-800 shrink-0">Specialist Only</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Do NOT offer routinely. Specialist trial ONLY for adults with <strong>≥2 separate episodes in past 12 months</strong> managed in hospital or under specialist advice.</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">1st-Choice Prophylaxis (Table 3)</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-emerald-100 dark:bg-emerald-950 text-emerald-900 dark:text-emerald-200 border border-emerald-200 dark:border-emerald-800 shrink-0">Pen V 250mg BD</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1"><strong>Phenoxymethylpenicillin (Penicillin V) 250 mg PO BD</strong>. Avoid using the same antibiotic for acute treatment and prophylaxis.</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Penicillin Allergy Prophylaxis (Table 3)</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-sky-100 dark:bg-sky-950 text-sky-900 dark:text-sky-200 border border-sky-200 dark:border-sky-800 shrink-0">Erythro 250mg BD</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1"><strong>Erythromycin 250 mg PO BD</strong>; seek specialist advice for other alternatives based on microbiology.</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Mandatory 6-Month Review (1.3.5)</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-amber-100 dark:bg-amber-950 text-amber-900 dark:text-amber-200 border border-amber-200 dark:border-amber-800 shrink-0">Every 6 Months</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Review at least every 6 months — evaluate recurrence reduction, adverse effects, antimicrobial resistance risk, and trial stopping.</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Underlying Risk Factor Control (1.1.7)</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-ink-900 text-white shrink-0">All Patients</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Manage oedema/lymphoedema (compression once acute infection settles; review CCBs), treat tinea pedis/interdigital maceration, optimise venous insufficiency, eczema (emollients), diabetes &amp; weight.</p>
+          </div>
+        </div>
+
+        <!-- Desktop Matrix Table -->
+        <div class="hidden md:block print:block overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse min-w-[600px]">
+            <thead class="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-700 text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <tr>
+                <th class="py-2 px-4 font-semibold w-52">Intervention Domain</th>
+                <th class="py-2 px-3 font-semibold text-center w-24">Eligibility</th>
+                <th class="py-2 px-3 font-semibold text-center w-28">Regimen / Cadence</th>
+                <th class="py-2 px-4 font-semibold">Actionable NICE NG141 Standard</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800 text-[11.5px]">
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Prophylaxis Gate (1.3.1–1.3.2)</td>
+                <td class="py-2 px-3 text-center font-mono text-[10px] font-bold text-red-700 dark:text-red-400">Specialist Only</td>
+                <td class="py-2 px-3 text-center font-mono text-[10px] text-slate-600 dark:text-slate-300">≥2 Episodes / 12m</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Do NOT offer routinely. Trial ONLY in adults with ≥2 separate episodes in 12 months managed in hospital or under specialist advice.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">1st-Choice Prophylaxis (Tbl 3)</td>
+                <td class="py-2 px-3 text-center font-mono text-[10px] font-bold text-emerald-700 dark:text-emerald-400">No Pen Allergy</td>
+                <td class="py-2 px-3 text-center font-mono text-[10.5px] font-bold text-ink-900 dark:text-sky-300">Pen V 250mg BD</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Phenoxymethylpenicillin 250 mg PO BD. Avoid using the same antibiotic for acute treatment and prophylaxis.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Allergy Prophylaxis (Tbl 3)</td>
+                <td class="py-2 px-3 text-center font-mono text-[10px] font-bold text-sky-700 dark:text-sky-400">Pen Allergy</td>
+                <td class="py-2 px-3 text-center font-mono text-[10.5px] font-bold text-ink-900 dark:text-sky-300">Erythro 250mg BD</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Erythromycin 250 mg PO BD (specialist advice for other alternatives guided by previous microbiology).</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Mandatory Review (1.3.5)</td>
+                <td class="py-2 px-3 text-center font-bold text-ink-900 dark:text-sky-300">●</td>
+                <td class="py-2 px-3 text-center font-mono text-[10px] font-bold text-amber-700 dark:text-amber-400">Every 6 Months</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Review at least every 6 months — assess recurrence reduction, side effects, resistance risk, and trial stopping.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Underlying Risk Control (1.1.7)</td>
+                <td class="py-2 px-3 text-center font-bold text-ink-900 dark:text-sky-300">All Patients</td>
+                <td class="py-2 px-3 text-center font-mono text-[10px] text-slate-600 dark:text-slate-300">Ongoing</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Manage oedema/lymphoedema (compression once acute settles; review CCBs), treat tinea pedis, optimise venous insufficiency, eczema (emollients), diabetes &amp; weight.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Collapsible Practical Pearls -->
+        <div class="divide-y divide-slate-200 dark:divide-slate-800 border-t border-slate-200 dark:border-slate-800 text-xs">
+          <details class="group px-4 sm:px-5 py-2.5">
+            <summary class="flex items-center justify-between cursor-pointer font-semibold text-slate-800 dark:text-slate-200">
+              <span>Assessing Cellulitis on Darker Skin Tones &amp; Normal Post-Course Recovery</span>
+              <svg class="summary-chevron w-3.5 h-3.5 text-slate-400 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <p class="pt-2 pb-1 text-slate-600 dark:text-slate-300 leading-relaxed">
+              On darker skin tones, classic bright redness is often subtle or absent — erythema may appear <strong>dark brown, violaceous, purple, or grey</strong>. Always palpate the limb bilaterally to compare <strong>warmth, induration, oedema, and skin tightness</strong>, and mark the border with a single-use surgical pen. Counsel all patients that residual discolouration, swelling, and superficial peeling commonly persist well beyond day 7 as inflammation resolves; do <strong>not</strong> reflexively extend antibiotics solely for fading discolouration if pain, warmth, and systemic signs have settled.
+            </p>
+          </details>
+          <details class="group px-4 sm:px-5 py-2.5">
+            <summary class="flex items-center justify-between cursor-pointer font-semibold text-slate-800 dark:text-slate-200">
+              <span>Bilateral Lower-Limb Redness: Venous Eczema &amp; Lipodermatosclerosis vs True Cellulitis</span>
+              <svg class="summary-chevron w-3.5 h-3.5 text-slate-400 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <p class="pt-2 pb-1 text-slate-600 dark:text-slate-300 leading-relaxed">
+              <strong>True bilateral lower-limb cellulitis is exceptionally rare.</strong> When both lower legs are red, swollen, or itchy in an afebrile patient, actively look for <strong>chronic venous stasis, venous eczema</strong> (scaling, crusting, itch), <strong>haemosiderin staining</strong>, varicosities, <strong>lipodermatosclerosis</strong> (inverted champagne-bottle leg), or calcium-channel-blocker oedema before prescribing antibiotics. Treating venous eczema with emollients, topical steroids, and compression (after ABPI) prevents unnecessary antibiotic courses.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 8: TABLE 2 — ESCALATION & REFERRAL TRIAGE MATRIX            -->
+      <!-- =================================================================== -->
+      <section id="referrals" class="scroll-mt-16 pb-10">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+          <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-red-700 text-white rounded-xs shrink-0">Tbl 2</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Emergency, Specialist &amp; Routine Referral Triage Matrix <span class="font-normal text-slate-500 text-xs">(1.1.13–1.1.14)</span></h2>
+            </div>
+          </div>
+
+          <div class="divide-y divide-slate-200 dark:divide-slate-800 text-xs">
+            <div class="flex flex-col md:flex-row">
+              <div class="md:w-44 shrink-0 px-4 py-2.5 md:py-3 bg-red-50 dark:bg-red-950/50 border-b md:border-b-0 md:border-r border-red-200 dark:border-red-900 flex md:block items-baseline justify-between gap-2">
+                <div class="font-mono text-[10px] font-bold uppercase text-red-700 dark:text-red-400">Priority 1</div>
+                <div class="font-bold text-red-950 dark:text-red-200 md:mt-0.5">Immediate Hospital / ED</div>
+              </div>
+              <div class="flex-1 px-4 py-3 text-slate-700 dark:text-slate-200">
+                <ul class="grid sm:grid-cols-2 gap-x-6 gap-y-1.5">
+                  <li>• <strong>Sepsis / Systemic Toxicity:</strong> NEWS2 ≥5, hypotension, tachycardia, rigors, confusion, or lactate &gt;2</li>
+                  <li>• <strong>Necrotising Fasciitis:</strong> Severe pain out of proportion, rapid spread, bullae, necrosis, or crepitus</li>
+                  <li>• <strong>Orbital Cellulitis:</strong> Proptosis, painful/restricted eye movements, diplopia, or reduced visual acuity</li>
+                  <li>• <strong>Deep-Seated Infection:</strong> Suspected <strong>osteomyelitis</strong> or <strong>septic arthritis</strong></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row">
+              <div class="md:w-44 shrink-0 px-4 py-2.5 md:py-3 bg-amber-50 dark:bg-amber-950/40 border-b md:border-b-0 md:border-r border-amber-200 dark:border-amber-900 flex md:block items-baseline justify-between gap-2">
+                <div class="font-mono text-[10px] font-bold uppercase text-amber-700 dark:text-amber-400">Priority 2</div>
+                <div class="font-bold text-amber-950 dark:text-amber-200 md:mt-0.5">Hospital / Specialist Advice</div>
+              </div>
+              <div class="flex-1 px-4 py-3 text-slate-700 dark:text-slate-200">
+                <ul class="grid sm:grid-cols-2 gap-x-6 gap-y-1.5">
+                  <li>• <strong>High-Risk Site / Extent:</strong> Near eyes or nose (periorbital), spreading rapidly, very large area, or <strong>lymphangitis</strong></li>
+                  <li>• <strong>Vulnerable Cohorts:</strong> <strong>Children &lt;1 year</strong> (all &lt;1 mo urgent), frail, immunocompromised, or severe lymphoedema</li>
+                  <li>• <strong>Uncommon Pathogens:</strong> Penetrating injury, water-borne exposure, or infection acquired outside the UK</li>
+                  <li>• <strong>Route Failure:</strong> Severely unwell or unable to take/absorb oral antibiotics (assess for IV / OPAT)</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row">
+              <div class="md:w-44 shrink-0 px-4 py-2.5 md:py-3 bg-slate-50 dark:bg-slate-800/60 border-b md:border-b-0 md:border-r border-slate-200 dark:border-slate-700 flex md:block items-baseline justify-between gap-2">
+                <div class="font-mono text-[10px] font-bold uppercase text-slate-500">Routine / MDT</div>
+                <div class="font-bold text-slate-900 dark:text-white md:mt-0.5">Primary Care &amp; Community</div>
+              </div>
+              <div class="flex-1 px-4 py-3 text-slate-700 dark:text-slate-200">
+                Arrange <strong>48–72h safety-net review</strong>, coordinate tissue viability / lymphoedema clinics for compression once settled, podiatry for tinea pedis or diabetic foot, and specialist referral for <strong>≥2 episodes/12m</strong> prophylaxis assessment.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="mt-5 text-[10.5px] text-slate-500 dark:text-slate-400 flex flex-col sm:flex-row justify-between gap-1 px-1">
+          <span>Source: <em>NICE Guideline NG141: Cellulitis and erysipelas: antimicrobial prescribing</em> (published September 2019), nice.org.uk/guidance/ng141.</span>
+          <span>For licensed clinicians — apply independent judgment &amp; local antimicrobial formulary.</span>
+        </footer>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    // =========================================================================
+    // IFRAME-SAFE CLIPBOARD FALLBACK
+    // =========================================================================
+    function copyTextFallback(text, btnId) {
+      const btn = document.getElementById(btnId);
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        if (btn) {
+          const orig = btn.textContent;
+          btn.textContent = 'Copied';
+          setTimeout(() => { btn.textContent = orig; }, 1500);
+        }
+      } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    // =========================================================================
+    // TOOL 1A: NG141 ADULT ANTIBIOTIC & ROUTE SELECTOR (>=18Y · TABLE 1)
+    // =========================================================================
+    const adultState = {
+      site: 'general',    // 'general' | 'eyesnose'
+      route: 'po',        // 'po' | 'iv' | 'opat'
+      penAllergy: false,
+      pregnant: false,
+      anaerobes: false,
+      mrsa: false
+    };
+    let lastAdultSummary = '';
+
+    function setAdultSite(v) { adultState.site = v; renderAdultCalc(); }
+    function setAdultRoute(v) { adultState.route = v; renderAdultCalc(); }
+    function setAdultPen(v) { adultState.penAllergy = v; renderAdultCalc(); }
+    function toggleAdultMod(k) { adultState[k] = !adultState[k]; renderAdultCalc(); }
+    function resetAdultCalc() {
+      adultState.site = 'general'; adultState.route = 'po'; adultState.penAllergy = false;
+      adultState.pregnant = false; adultState.anaerobes = false; adultState.mrsa = false;
+      renderAdultCalc();
+    }
+
+    function renderAdultCalc() {
+      const siteBox = document.getElementById('adult-site-btns');
+      const routeBox = document.getElementById('adult-route-btns');
+      const penBox = document.getElementById('adult-pen-btns');
+      const modBox = document.getElementById('adult-mod-btns');
+      const outBox = document.getElementById('adult-output');
+      if (!siteBox || !routeBox || !penBox || !modBox || !outBox) return;
+
+      const sites = [
+        { id: 'general', label: 'Limb / Trunk / General' },
+        { id: 'eyesnose', label: 'Near Eyes or Nose' }
+      ];
+      siteBox.innerHTML = sites.map(s => {
+        const act = adultState.site === s.id;
+        return `<button type="button" onclick="setAdultSite('${s.id}')" class="py-1.5 px-2 rounded-xs border text-[10.5px] font-semibold transition ${act ? 'bg-ink-900 text-white border-ink-900 dark:bg-sky-700 dark:border-sky-700' : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">${s.label}</button>`;
+      }).join('');
+
+      const routes = [
+        { id: 'po', label: 'Mild–Mod (PO)', sub: 'Oral 1st-Line' },
+        { id: 'iv', label: 'Severe (IV)', sub: 'Hospital IV' },
+        { id: 'opat', label: 'OPAT', sub: 'Ambulatory' }
+      ];
+      routeBox.innerHTML = routes.map(r => {
+        const act = adultState.route === r.id;
+        return `
+          <button type="button" onclick="setAdultRoute('${r.id}')" class="px-2 py-1.5 rounded-xs border text-center transition ${act ? 'bg-ink-900 text-white border-ink-900 dark:bg-sky-700 dark:border-sky-700' : 'bg-slate-50/70 dark:bg-slate-800/50 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">
+            <div class="font-semibold text-[10.5px] leading-tight">${r.label}</div>
+            <div class="font-mono text-[9px] ${act ? 'text-sky-200' : 'text-slate-500 dark:text-slate-400'} mt-0.5">${r.sub}</div>
+          </button>`;
+      }).join('');
+
+      penBox.innerHTML = [
+        { val: false, label: 'No Penicillin Allergy' },
+        { val: true, label: 'Penicillin Allergy / Unsuitable' }
+      ].map(p => {
+        const act = adultState.penAllergy === p.val;
+        return `<button type="button" onclick="setAdultPen(${p.val})" class="py-1.5 px-2 rounded-xs border text-[10.5px] font-semibold transition ${act ? (p.val ? 'bg-amber-600 text-white border-amber-600' : 'bg-ink-900 text-white border-ink-900 dark:bg-sky-700 dark:border-sky-700') : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">${p.label}</button>`;
+      }).join('');
+
+      const mods = [
+        { id: 'pregnant', label: 'Pregnant' },
+        { id: 'anaerobes', label: 'Anaerobes?' },
+        { id: 'mrsa', label: 'MRSA Suspected' }
+      ];
+      modBox.innerHTML = mods.map(m => {
+        const act = adultState[m.id];
+        return `<button type="button" onclick="toggleAdultMod('${m.id}')" class="px-2 py-1.5 rounded-xs border text-[10.5px] font-semibold transition text-center ${act ? 'bg-amber-600 text-white border-amber-600' : 'bg-slate-50/70 dark:bg-slate-800/50 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">${act ? '✓ ' : ''}${m.label}</button>`;
+      }).join('');
+
+      // Compute NG141 Table 1 Regimen
+      let badge = '1st-Line Oral (5–7d)';
+      let badgeCls = 'bg-emerald-700 text-white';
+      let boxCls = 'bg-emerald-50/60 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800';
+      let regimen = '';
+      let notes = [];
+
+      if (adultState.route === 'opat') {
+        badge = 'OPAT (7 days)';
+        badgeCls = 'bg-sky-700 text-white';
+        boxCls = 'bg-sky-50/70 dark:bg-sky-950/30 border-sky-300 dark:border-sky-800';
+        regimen = adultState.penAllergy
+          ? 'Teicoplanin or Clindamycin (specialist OPAT protocol) — caution Ceftriaxone in severe IgE pen allergy'
+          : 'Ceftriaxone 2 g OD IV (7 days — ambulatory care / OPAT only)';
+        notes.push('Review IV therapy by ≤48 hours to step down to oral as soon as appropriate.');
+      } else if (adultState.route === 'iv') {
+        badge = 'Severe IV (7 days)';
+        badgeCls = 'bg-red-700 text-white';
+        boxCls = 'bg-red-50/75 dark:bg-red-950/35 border-red-300 dark:border-red-800';
+        if (adultState.site === 'eyesnose') {
+          regimen = adultState.penAllergy
+            ? `Clarithromycin 500 mg BD IV${adultState.anaerobes ? ' + Metronidazole 500 mg TDS IV' : ''} (7 days)`
+            : 'Co-amoxiclav 1.2 g TDS IV (7 days)';
+        } else {
+          regimen = adultState.penAllergy
+            ? 'Clarithromycin 500 mg BD IV, OR Clindamycin 600 mg–2.7 g/day IV (divided), OR Cefuroxime 750 mg–1.5 g TDS–QDS IV (if non-severe allergy)'
+            : 'Flucloxacillin 1–2 g QDS IV, OR Co-amoxiclav 1.2 g TDS IV, OR Cefuroxime 750 mg–1.5 g TDS–QDS IV (7 days)';
+        }
+        notes.push('Review IV antibiotics by ≤48 hours and step down to oral ASAP.');
+      } else {
+        // Oral PO
+        if (adultState.site === 'eyesnose') {
+          badge = 'Near Eyes/Nose (7d)';
+          badgeCls = 'bg-amber-600 text-white';
+          boxCls = 'bg-amber-50/75 dark:bg-amber-950/35 border-amber-300 dark:border-amber-800';
+          if (adultState.penAllergy) {
+            regimen = adultState.pregnant
+              ? `Erythromycin 500 mg QDS PO${adultState.anaerobes ? ' + Metronidazole 400 mg TDS PO' : ''} (7 days)`
+              : `Clarithromycin 500 mg BD PO${adultState.anaerobes ? ' + Metronidazole 400 mg TDS PO' : ''} (7 days)`;
+          } else {
+            regimen = 'Co-amoxiclav 500/125 mg TDS PO (7 days)';
+          }
+        } else {
+          if (adultState.penAllergy) {
+            badge = adultState.pregnant ? 'Pregnancy Allergy (5–7d)' : 'Pen Allergy Oral (5–7d)';
+            badgeCls = 'bg-sky-700 text-white';
+            boxCls = 'bg-sky-50/70 dark:bg-sky-950/30 border-sky-300 dark:border-sky-800';
+            regimen = adultState.pregnant
+              ? 'Erythromycin 500 mg QDS PO (5–7 days)'
+              : 'Clarithromycin 500 mg BD PO OR Doxycycline 200 mg Day 1 then 100 mg OD PO (5–7 days)';
+          } else {
+            regimen = 'Flucloxacillin 500 mg–1 g QDS PO (5–7 days)';
+            notes.push('1 g QDS PO is off-label (standard licence 500 mg QDS).');
+          }
+        }
+      }
+
+      if (adultState.site === 'eyesnose') {
+        notes.push('Near eyes/nose: consider specialist advice & exclude orbital cellulitis red flags.');
+      }
+      if (adultState.pregnant) {
+        notes.push('Pregnancy: AVOID Doxycycline; Erythromycin is preferred macrolide if penicillin-allergic.');
+      }
+      if (adultState.mrsa) {
+        notes.push('MRSA Add-On (combine with base regimen): Vancomycin 15–20 mg/kg BD–TDS IV (max 2 g/dose), Teicoplanin 6 mg/kg q12h ×3 then OD IV, or specialist Linezolid 600 mg BD PO/IV.');
+      }
+
+      lastAdultSummary = `NICE NG141 Adult (${badge}): ${regimen}.${notes.length ? ' Notes: ' + notes.join(' ') : ''}`;
+
+      outBox.className = `p-3 rounded-xs border space-y-1.5 transition-colors ${boxCls}`;
+      outBox.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="px-1.5 py-0.5 rounded-xs font-mono text-[10px] font-bold uppercase ${badgeCls}">${badge}</span>
+          <button id="adult-copy-btn" type="button" onclick="copyTextFallback(lastAdultSummary, 'adult-copy-btn')"
+            class="no-print px-2 py-0.5 rounded-xs bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono text-[10px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            Copy Note
+          </button>
+        </div>
+        <div class="font-semibold text-[11.5px] text-slate-900 dark:text-white leading-snug">${regimen}</div>
+        ${notes.length ? `<div class="pt-1 border-t border-slate-200/70 dark:border-slate-700/70 text-[10px] font-mono text-slate-700 dark:text-slate-200 leading-snug space-y-0.5">${notes.map(n => `<div>• ${n}</div>`).join('')}</div>` : ''}
+      `;
+    }
+
+    // =========================================================================
+    // TOOL 1B: PAEDIATRIC (<18Y) DOSING & RED-FLAG TRIAGE (TABLE 2)
+    // =========================================================================
+    const paedState = {
+      age: '1to5y',      // 'lt1m' | '1to11m' | '1to5y' | '6to9y' | '10to11y' | '12to17y'
+      weight: 18,        // 4..70 kg
+      scen: 'standard',  // 'standard' | 'allergy' | 'eyesnose' | 'iv'
+      orbital: false,
+      pain: false,
+      sepsis: false,
+      mrsa: false
+    };
+    let lastPaedSummary = '';
+
+    function setPaedAge(v) {
+      paedState.age = v;
+      const defWt = { lt1m: 4, '1to11m': 8, '1to5y': 16, '6to9y': 26, '10to11y': 35, '12to17y': 50 };
+      if (defWt[v]) paedState.weight = defWt[v];
+      renderPaedCalc();
+    }
+    function setPaedWeight(v) {
+      paedState.weight = Math.max(4, Math.min(70, parseInt(v, 10) || 4));
+      renderPaedCalc();
+    }
+    function adjustWeight(d) { setPaedWeight(paedState.weight + d); }
+    function setPaedScen(v) { paedState.scen = v; renderPaedCalc(); }
+    function togglePaedRf(k) { paedState[k] = !paedState[k]; renderPaedCalc(); }
+    function resetPaedCalc() {
+      paedState.age = '1to5y'; paedState.weight = 18; paedState.scen = 'standard';
+      paedState.orbital = false; paedState.pain = false; paedState.sepsis = false; paedState.mrsa = false;
+      renderPaedCalc();
+    }
+
+    function renderPaedCalc() {
+      const ageBox = document.getElementById('paed-age-btns');
+      const wtVal = document.getElementById('paed-wt-val');
+      const wtSlider = document.getElementById('paed-wt-slider');
+      const scenBox = document.getElementById('paed-scen-btns');
+      const rfBox = document.getElementById('paed-rf-btns');
+      const outBox = document.getElementById('paed-output');
+      if (!ageBox || !scenBox || !rfBox || !outBox) return;
+
+      const ages = [
+        { id: 'lt1m', label: '<1 mo' },
+        { id: '1to11m', label: '1–11 mo' },
+        { id: '1to5y', label: '1–5 y' },
+        { id: '6to9y', label: '6–9 y' },
+        { id: '10to11y', label: '10–11 y' },
+        { id: '12to17y', label: '12–17 y' }
+      ];
+      ageBox.innerHTML = ages.map(a => {
+        const act = paedState.age === a.id;
+        return `<button type="button" onclick="setPaedAge('${a.id}')" class="py-1.5 px-1 rounded-xs border font-mono text-[10px] font-bold transition ${act ? (a.id === 'lt1m' ? 'bg-red-700 text-white border-red-700' : 'bg-ink-900 text-white border-ink-900 dark:bg-sky-700 dark:border-sky-700') : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">${a.label}</button>`;
+      }).join('');
+
+      if (wtVal) wtVal.textContent = `${paedState.weight} kg`;
+      if (wtSlider) wtSlider.value = paedState.weight;
+
+      const scens = [
+        { id: 'standard', label: '1st-Line Std' },
+        { id: 'allergy', label: 'Pen Allergy' },
+        { id: 'eyesnose', label: 'Eyes / Nose' },
+        { id: 'iv', label: 'Severe / IV' }
+      ];
+      scenBox.innerHTML = scens.map(s => {
+        const act = paedState.scen === s.id;
+        return `<button type="button" onclick="setPaedScen('${s.id}')" class="py-1.5 px-1 rounded-xs border text-[10px] font-semibold transition ${act ? 'bg-ink-900 text-white border-ink-900 dark:bg-sky-700 dark:border-sky-700' : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">${s.label}</button>`;
+      }).join('');
+
+      const rfs = [
+        { id: 'orbital', label: 'Orbital / Visual Signs' },
+        { id: 'pain', label: 'Severe Pain / Rapid Spread' },
+        { id: 'sepsis', label: 'Systemic / Sepsis Signs' },
+        { id: 'mrsa', label: 'Known / Suspected MRSA' }
+      ];
+      rfBox.innerHTML = rfs.map(r => {
+        const act = paedState[r.id];
+        return `<button type="button" onclick="togglePaedRf('${r.id}')" class="px-2 py-1.5 rounded-xs border text-[10px] font-semibold transition text-left flex items-center gap-1.5 ${act ? 'bg-red-50 dark:bg-red-950/50 border-red-400 dark:border-red-700 text-red-900 dark:text-red-200' : 'bg-slate-50/70 dark:bg-slate-800/40 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}">
+          <span class="w-3.5 h-3.5 rounded-xs border flex items-center justify-center shrink-0 font-mono text-[9px] font-bold ${act ? 'bg-red-700 border-red-700 text-white' : 'border-slate-400 dark:border-slate-600 text-transparent'}">&#10003;</span>
+          <span class="truncate">${r.label}</span>
+        </button>`;
+      }).join('');
+
+      // Compute Exact NG141 Table 2 Doses
+      const wt = paedState.weight;
+      const age = paedState.age;
+      const hasRf = paedState.orbital || paedState.pain || paedState.sepsis;
+
+      const fluIvLo = Math.min(1000, Math.round(12.5 * wt));
+      const fluIvHi = Math.min(1000, Math.round(25 * wt));
+      const clarIv = Math.min(500, Math.round(7.5 * wt));
+      const coamIv = Math.min(1200, Math.round(30 * wt));
+      const cefIvLo = Math.min(750, Math.round(20 * wt));
+      const cefIvHi = Math.min(1500, Math.round(50 * wt));
+      const clindPoLo = Math.min(450, Math.round(3 * wt));
+      const clindPoHi = Math.min(450, Math.round(6 * wt));
+
+      let badge = 'NG141 Paeds';
+      let badgeCls = 'bg-emerald-700 text-white';
+      let boxCls = 'bg-emerald-50/60 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800';
+      let doseText = '';
+      let alerts = [];
+
+      if (age === 'lt1m') {
+        badge = 'URGENT SPECIALIST (<1m)';
+        badgeCls = 'bg-red-700 text-white';
+        boxCls = 'bg-red-50/80 dark:bg-red-950/40 border-red-400 dark:border-red-700';
+        doseText = 'Infant <1 month: Urgent paediatric specialist advice & hospital assessment required. Do not auto-prescribe standard oral regimens.';
+      } else {
+        if (age === '1to11m') alerts.push('Child <1 year: consider hospital referral / paediatric specialist advice (NG141 1.1.14).');
+        if (hasRf) {
+          badge = 'RED FLAG — URGENT ED';
+          badgeCls = 'bg-red-700 text-white';
+          boxCls = 'bg-red-50/80 dark:bg-red-950/40 border-red-400 dark:border-red-700';
+          alerts.push('Red-flag signs present: immediate hospital referral & IV antibiotics.');
+        }
+
+        if (paedState.scen === 'standard') {
+          if (!hasRf) badge = '1st-Line Fluclox (5–7d)';
+          const poBand = age === '1to11m' ? '62.5–125 mg QDS PO'
+            : (age === '1to5y' || age === '6to9y') ? '125–250 mg QDS PO (1m–1y: 62.5–125mg; 2–9y: 125–250mg)'
+            : '250–500 mg QDS PO';
+          doseText = `PO: Flucloxacillin ${poBand} (5–7d) · IV alt: ${fluIvLo}–${fluIvHi} mg QDS IV (12.5–25 mg/kg, max 1g).`;
+        } else if (paedState.scen === 'allergy') {
+          if (!hasRf) { badge = 'Pen Allergy (5–7d)'; badgeCls = 'bg-sky-700 text-white'; boxCls = 'bg-sky-50/70 dark:bg-sky-950/30 border-sky-300 dark:border-sky-800'; }
+          let clarPo = '';
+          if (age === '12to17y') clarPo = '250–500 mg BD PO';
+          else if (wt < 8) clarPo = `${Math.round(7.5 * wt)} mg BD PO (7.5 mg/kg)`;
+          else if (wt <= 11) clarPo = '62.5 mg BD PO';
+          else if (wt <= 19) clarPo = '125 mg BD PO';
+          else if (wt <= 29) clarPo = '187.5 mg BD PO';
+          else clarPo = '250 mg BD PO';
+          doseText = `PO: Clarithromycin ${clarPo} (5–7d)${age === '12to17y' ? ' OR Doxycycline 200→100mg OD (≥12y)' : ''} · IV alt: ${clarIv} mg BD IV (7.5 mg/kg, max 500mg).`;
+        } else if (paedState.scen === 'eyesnose') {
+          if (!hasRf) { badge = 'Near Eyes/Nose (7d)'; badgeCls = 'bg-amber-600 text-white'; boxCls = 'bg-amber-50/75 dark:bg-amber-950/35 border-amber-300 dark:border-amber-800'; }
+          let coamPo = '';
+          if (age === '1to11m') coamPo = `${(0.25 * wt).toFixed(1)}–${(0.5 * wt).toFixed(1)} mL of 125/31 susp TDS PO`;
+          else if (age === '1to5y') coamPo = '5–10 mL of 125/31 susp TDS PO';
+          else if (age === '6to9y' || age === '10to11y') coamPo = '5–10 mL of 250/62 susp TDS PO';
+          else coamPo = '500/125 mg TDS PO';
+          doseText = `PO: Co-amoxiclav ${coamPo} (7d) · IV: ${coamIv} mg ${age === '1to11m' ? 'BD–TDS' : 'TDS'} IV (30 mg/kg, max 1.2g).`;
+          alerts.push('Near eyes/nose: consider specialist advice & exclude orbital signs.');
+        } else {
+          if (!hasRf) { badge = 'Severe / IV (7d)'; badgeCls = 'bg-red-700 text-white'; boxCls = 'bg-red-50/75 dark:bg-red-950/35 border-red-300 dark:border-red-800'; }
+          doseText = `IV Flucloxacillin ${fluIvLo}–${fluIvHi} mg QDS, OR Co-amoxiclav ${coamIv} mg TDS, OR Cefuroxime ${cefIvLo}–${cefIvHi} mg TDS–QDS IV (max 1.5g) · Clindamycin PO alt: ${clindPoLo}–${clindPoHi} mg QDS.`;
+          alerts.push('Review IV therapy by ≤48 hours to step down to oral.');
+        }
+
+        if (paedState.mrsa) {
+          const vanc = Math.min(2000, Math.round(15 * wt));
+          const teic = Math.round(10 * wt);
+          alerts.push(`MRSA Add-On: Vancomycin ${vanc} mg TDS IV (15 mg/kg, max 2g/d), Teicoplanin ${teic} mg q12h ×3 then OD IV, or specialist Linezolid (off-label <18y).`);
+        }
+      }
+
+      lastPaedSummary = `NICE NG141 Paediatric (${age}, ${wt} kg, ${badge}): ${doseText}${alerts.length ? ' Alerts: ' + alerts.join(' ') : ''}`;
+
+      outBox.className = `p-3 rounded-xs border space-y-1.5 transition-colors ${boxCls}`;
+      outBox.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="px-1.5 py-0.5 rounded-xs font-mono text-[10px] font-bold uppercase ${badgeCls}">${badge}</span>
+          <button id="paed-copy-btn" type="button" onclick="copyTextFallback(lastPaedSummary, 'paed-copy-btn')"
+            class="no-print px-2 py-0.5 rounded-xs bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono text-[10px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            Copy Note
+          </button>
+        </div>
+        <div class="font-semibold text-[11px] text-slate-900 dark:text-white leading-snug">${doseText}</div>
+        ${alerts.length ? `<div class="pt-1 border-t border-slate-200/70 dark:border-slate-700/70 text-[10px] font-mono text-red-700 dark:text-red-300 leading-snug space-y-0.5">${alerts.map(a => `<div>• ${a}</div>`).join('')}</div>` : ''}
+      `;
+    }
+
+    // =========================================================================
+    // DATA-DRIVEN NG141 ANTIMICROBIAL MATRIX (TABLES 1 & 2)
+    // =========================================================================
+    const drugData = [
+      {
+        name: 'Flucloxacillin',
+        examples: '500 mg–1 g QDS PO · 1–2 g QDS IV',
+        tag: '1st-Line',
+        role: '1st-Line (5–7d)',
+        paed: '1m–1y: 62.5–125mg · 2–9y: 125–250mg · 10–17y: 250–500mg QDS PO; IV 12.5–25mg/kg QDS',
+        note: '1 g QDS PO is off-label. Traditionally empty stomach (food effect minimal). Rare cholestatic hepatitis risk in elderly.'
+      },
+      {
+        name: 'Clarithromycin',
+        examples: '500 mg BD PO or IV',
+        tag: 'Alt / Allergy',
+        role: 'Pen Allergy (5–7d)',
+        paed: 'Weight-banded PO (62.5–250mg BD; 12–17y 250–500mg BD); IV 7.5mg/kg BD (max 500mg)',
+        note: 'Monitor QTc prolongation & CYP3A4 interactions (statins, warfarin, DOACs). Avoid in pregnancy.'
+      },
+      {
+        name: 'Doxycycline',
+        examples: '200 mg Day 1, then 100 mg OD PO',
+        tag: 'Alt / Allergy',
+        role: 'Pen Allergy (5–7d)',
+        paed: '≥12y only: 200mg Day 1, then 100mg OD PO (contraindicated <12y)',
+        note: 'Avoid in pregnancy & children <12y (tooth discolouration). Warn re photosensitivity & pill oesophagitis (take upright w/ water).'
+      },
+      {
+        name: 'Erythromycin',
+        examples: '500 mg QDS PO',
+        tag: 'Alt / Allergy',
+        role: 'Preg Allergy (5–7d)',
+        paed: '8–17y: 250–500 mg QDS PO',
+        note: 'Preferred macrolide in pregnancy when penicillin-allergic. Higher GI upset; check QTc/CYP interactions.'
+      },
+      {
+        name: 'Co-amoxiclav',
+        examples: '500/125 mg TDS PO · 1.2 g TDS IV',
+        tag: '1st-Line',
+        role: 'Eyes/Nose (7d) & Severe',
+        paed: 'Susp mL/kg (125/31 or 250/62) TDS PO; IV 30mg/kg BD (1–2m) or TDS (≥3m, max 1.2g)',
+        note: 'First-line near eyes/nose & severe alternative. Avoid in penicillin allergy; monitor C. diff & hepatotoxicity risk.'
+      },
+      {
+        name: 'Metronidazole',
+        examples: '400 mg TDS PO · 500 mg TDS IV',
+        tag: 'Alt / Allergy',
+        role: 'Eyes/Nose Add-On (7d)',
+        paed: '7.5 mg/kg TDS PO/IV (max 400mg PO / 500mg IV)',
+        note: 'Add to Clarithromycin near eyes/nose if anaerobes suspected. Counsel to avoid alcohol (disulfiram-like reaction).'
+      },
+      {
+        name: 'Cefuroxime',
+        examples: '750 mg–1.5 g TDS–QDS IV',
+        tag: 'Severe / IV',
+        role: 'Severe IV Alt (7d)',
+        paed: '20 mg/kg TDS IV (max 750mg), up to 50–60 mg/kg TDS–QDS (max 1.5g)',
+        note: 'Broad-spectrum IV cephalosporin alternative. Caution in severe IgE-mediated penicillin anaphylaxis.'
+      },
+      {
+        name: 'Clindamycin',
+        examples: '150–300mg (up to 450mg) QDS PO · 600mg–2.7g/d IV',
+        tag: 'Severe / IV',
+        role: 'Severe PO/IV Alt (7d)',
+        paed: '3–6 mg/kg QDS PO; 3.75–6.25 mg/kg QDS IV (up to 4.8g/d adult life-threatening)',
+        note: 'High C. difficile risk — counsel to stop immediately if diarrhoea develops. Antitoxin role in necrotising fasciitis.'
+      },
+      {
+        name: 'Ceftriaxone',
+        examples: '2 g OD IV',
+        tag: 'Severe / IV',
+        role: 'OPAT Only (7d)',
+        paed: 'Specialist OPAT dosing only',
+        note: 'Once-daily OPAT convenience ONLY — avoid routine inpatient ward use to limit C. difficile & ESBL selection.'
+      },
+      {
+        name: 'Vancomycin / Teicoplanin / Linezolid',
+        examples: 'Vanc 15–20mg/kg BD–TDS · Teic 6mg/kg · Lin 600mg BD',
+        tag: 'Severe / IV',
+        role: 'MRSA Add-On (7d)',
+        paed: 'Vanc 15mg/kg TDS IV · Teic 10mg/kg IV · Lin 10mg/kg TDS (<12y, off-label)',
+        note: 'Combine with base regimen ONLY if MRSA known/suspected. TDM for vancomycin; FBC & optic neuropathy monitoring for Linezolid (specialist only).'
+      }
+    ];
+
+    function renderDrugMatrix() {
+      const tbody = document.getElementById('drug-body');
+      const mobile = document.getElementById('drug-mobile');
+      if (!tbody || !mobile) return;
+
+      const tagCls = tag => {
+        if (tag.includes('1st-Line')) return 'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-200 dark:border-emerald-900 text-emerald-700 dark:text-emerald-300';
+        if (tag.includes('Alt')) return 'bg-sky-50 dark:bg-sky-950/60 border-sky-200 dark:border-sky-900 text-sky-800 dark:text-sky-300';
+        return 'bg-amber-50 dark:bg-amber-950/60 border-amber-200 dark:border-amber-900 text-amber-800 dark:text-amber-300';
+      };
+
+      tbody.innerHTML = drugData.map(item => `
+        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+          <td class="py-2.5 px-4 align-top">
+            <div class="font-semibold text-slate-900 dark:text-white leading-tight">${item.name}</div>
+            <div class="text-[10px] font-mono text-slate-500 dark:text-slate-400 mt-0.5">${item.examples}</div>
+            <span class="inline-block mt-1 px-1.5 py-0.5 rounded-xs border font-mono text-[9.5px] font-semibold ${tagCls(item.tag)}">${item.tag}</span>
+          </td>
+          <td class="py-2.5 px-3 font-semibold text-slate-800 dark:text-slate-200 align-top">${item.role}</td>
+          <td class="py-2.5 px-3 font-mono text-[10px] text-ink-800 dark:text-sky-300 align-top leading-snug">${item.paed}</td>
+          <td class="py-2.5 px-3 text-[11px] text-slate-600 dark:text-slate-300 leading-snug align-top">${item.note}</td>
+        </tr>
+      `).join('');
+
+      mobile.innerHTML = drugData.map(item => `
+        <div class="px-4 py-3 space-y-1.5 text-xs num">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="font-semibold text-slate-900 dark:text-white leading-tight">${item.name}</div>
+              <div class="text-[10px] font-mono text-slate-500 dark:text-slate-400">${item.examples}</div>
+            </div>
+            <span class="px-1.5 py-0.5 rounded-xs border font-mono text-[9.5px] font-semibold shrink-0 ${tagCls(item.tag)}">${item.tag}</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5 font-mono text-[10px]">
+            <span class="px-1.5 py-0.5 rounded-xs bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200"><strong>Role:</strong> ${item.role}</span>
+            <span class="px-1.5 py-0.5 rounded-xs bg-sky-50 dark:bg-sky-950/50 text-sky-800 dark:text-sky-300"><strong>Paeds:</strong> ${item.paed}</span>
+          </div>
+          <p class="text-[10.5px] text-slate-600 dark:text-slate-300 leading-snug">${item.note}</p>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // PATHWAY HIGHLIGHTING, QUICK SEARCH, MODAL, THEME, MOBILE NAV & SCROLLSPY
+    // =========================================================================
+    const searchIndex = [
+      { title: 'Core NG141 Rules & Parameters', tag: 'Overview', anchor: '#overview', kw: 'ng141 flucloxacillin clarithromycin doxycycline erythromycin co-amoxiclav 48h oral first-line dark skin swab' },
+      { title: 'Fig 1: Severity Spectrum, Timeline, Swabbing & Mimics', tag: '1.1.1–12', anchor: '#assessment', kw: 'erysipelas cellulitis dark skin tone swabbing mimics venous eczema dvt gout lipodermatosclerosis timeline' },
+      { title: 'Tool 1A & 1B: Adult & Paediatric Dosing Calculators', tag: 'Tools', anchor: '#calculators', kw: 'calculator tool 1a 1b adult paediatric weight dose flucloxacillin clarithromycin co-amoxiclav mrsa red flags' },
+      { title: 'Fig 2: Initial Treatment, Reassessment & Escalation', tag: '1.1–1.2', anchor: '#algorithm', kw: 'algorithm eyes nose periorbital severe iv opat mrsa reassess 48 72 hours iv-to-oral switch counselling' },
+      { title: 'Fig 3: Adult & Paediatric Antimicrobial Matrix', tag: 'Tbl 1 & 2', anchor: '#pharmacology', kw: 'flucloxacillin clarithromycin doxycycline erythromycin co-amoxiclav metronidazole cefuroxime clindamycin ceftriaxone vancomycin teicoplanin linezolid' },
+      { title: 'Fig 4A & 4B: Red Flags, NF, Paeds Table 2 & MRSA', tag: '1.1.10–14', anchor: '#severe-mrsa', kw: 'necrotising fasciitis orbital cellulitis proptosis aeromonas vibrio bite ng184 paediatric table 2 mrsa' },
+      { title: 'Table 1: Recurrent Prophylaxis & Risk Factor Control', tag: '1.3–1.4', anchor: '#prophylaxis-care', kw: 'prophylaxis phenoxymethylpenicillin penicillin v 250mg erythromycin 6 months oedema lymphoedema tinea pedis venous eczema bilateral' },
+      { title: 'Table 2: Emergency, Specialist & Routine Referrals', tag: '1.1.13–14', anchor: '#referrals', kw: 'referral hospital ed sepsis osteomyelitis septic arthritis lymphangitis child under 1 year podiatry' }
+    ];
+
+    function highlightPath(path) {
+      document.querySelectorAll('.path-tab').forEach(btn => {
+        const active = btn.dataset.path === path;
+        btn.classList.toggle('bg-ink-900', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('border-ink-900', active);
+        btn.classList.toggle('font-medium', active);
+        btn.classList.toggle('border-slate-300', !active);
+        btn.classList.toggle('dark:border-slate-700', !active);
+        btn.classList.toggle('text-slate-600', !active);
+        btn.classList.toggle('dark:text-slate-300', !active);
+        btn.classList.toggle('hover:bg-slate-100', !active);
+        btn.classList.toggle('dark:hover:bg-slate-800', !active);
+      });
+
+      document.querySelectorAll('.algo-branch').forEach(card => {
+        const match = path === 'all' || card.id === `branch-${path}`;
+        card.classList.toggle('opacity-25', !match);
+        card.classList.toggle('ring-2', path !== 'all' && match);
+        card.classList.toggle('ring-ink-900', path !== 'all' && match);
+        card.classList.toggle('dark:ring-sky-400', path !== 'all' && match);
+      });
+    }
+
+    function bindSearchInput(inputId, boxId, isMobile) {
+      const input = document.getElementById(inputId);
+      const box = document.getElementById(boxId);
+      if (!input || !box) return;
+
+      input.addEventListener('input', () => {
+        const q = input.value.trim().toLowerCase();
+        if (!q) { box.classList.add('hidden'); return; }
+        const matches = searchIndex.filter(i =>
+          i.title.toLowerCase().includes(q) || i.tag.toLowerCase().includes(q) || i.kw.includes(q)
+        );
+        box.innerHTML = matches.length
+          ? matches.map(m => `
+              <a href="${m.anchor}" onclick="clearAllSearches()" class="flex items-center justify-between px-3 py-2.5 sm:py-2 text-xs hover:bg-slate-50 dark:hover:bg-slate-800 border-b border-slate-100 dark:border-slate-800 last:border-0">
+                <span class="font-medium text-slate-800 dark:text-slate-100">${m.title}</span>
+                <span class="font-mono text-[10px] text-slate-500 ml-2 shrink-0">${m.tag}</span>
+              </a>`).join('')
+          : `<div class="p-3 text-xs text-slate-500">No matches for "${q}"</div>`;
+        box.classList.remove('hidden');
+      });
+
+      document.addEventListener('click', e => {
+        if (!input.contains(e.target) && !box.contains(e.target) && !(isMobile && e.target.closest('[aria-label="Toggle search"]'))) {
+          box.classList.add('hidden');
+        }
+      });
+    }
+
+    function clearAllSearches() {
+      ['search-results', 'search-results-mobile'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
+      });
+      ['quick-search', 'quick-search-mobile'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      const mobileBar = document.getElementById('mobile-search-bar');
+      if (mobileBar) mobileBar.classList.add('hidden');
+    }
+
+    function toggleMobileSearch() {
+      const bar = document.getElementById('mobile-search-bar');
+      const input = document.getElementById('quick-search-mobile');
+      if (!bar) return;
+      if (bar.classList.contains('hidden')) {
+        bar.classList.remove('hidden');
+        if (input) setTimeout(() => input.focus(), 50);
+      } else {
+        bar.classList.add('hidden');
+        const res = document.getElementById('search-results-mobile');
+        if (res) res.classList.add('hidden');
+      }
+    }
+
+    function initQuickSearch() {
+      bindSearchInput('quick-search', 'search-results', false);
+      bindSearchInput('quick-search-mobile', 'search-results-mobile', true);
+
+      document.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement.tagName !== 'INPUT') {
+          e.preventDefault();
+          if (window.innerWidth < 768) {
+            toggleMobileSearch();
+          } else {
+            const el = document.getElementById('quick-search');
+            if (el) el.focus();
+          }
+        }
+        if (e.key === 'Escape') {
+          clearAllSearches();
+          closeEvidenceModal();
+        }
+      });
+    }
+
+    function openEvidenceModal() {
+      const m = document.getElementById('evidence-modal');
+      if (!m) return;
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeEvidenceModal() {
+      const m = document.getElementById('evidence-modal');
+      if (!m) return;
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('nice-ng141-theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light'); } catch (e) {}
+    }
+    function initTheme() {
+      try {
+        const s = localStorage.getItem('nice-ng141-theme');
+        if (s === 'dark') document.documentElement.classList.add('dark');
+      } catch (e) {}
+    }
+
+    function toggleMobileNav() {
+      const n = document.getElementById('sidebar-nav');
+      const b = document.getElementById('mobile-backdrop');
+      if (!n || !b) return;
+      if (n.classList.contains('-translate-x-full')) {
+        n.classList.remove('-translate-x-full'); b.classList.remove('hidden');
+      } else { closeMobileNav(); }
+    }
+    function closeMobileNav() {
+      const n = document.getElementById('sidebar-nav');
+      const b = document.getElementById('mobile-backdrop');
+      if (n) n.classList.add('-translate-x-full');
+      if (b) b.classList.add('hidden');
+    }
+
+    function initScrollSpy() {
+      const sections = document.querySelectorAll('main section[id]');
+      const links = document.querySelectorAll('.toc-link');
+      if (!sections.length || !('IntersectionObserver' in window)) return;
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            const id = e.target.getAttribute('id');
+            links.forEach(l => {
+              const active = l.getAttribute('href') === `#${id}`;
+              l.classList.toggle('border-ink-900', active);
+              l.classList.toggle('dark:border-sky-400', active);
+              l.classList.toggle('text-ink-900', active);
+              l.classList.toggle('dark:text-white', active);
+              l.classList.toggle('font-semibold', active);
+              l.classList.toggle('border-transparent', !active);
+            });
+          }
+        });
+      }, { rootMargin: '-15% 0px -70% 0px' });
+      sections.forEach(s => obs.observe(s));
+    }
+
+    function initApp() {
+      try { initTheme(); } catch (e) {}
+      try { renderAdultCalc(); } catch (e) {}
+      try { renderPaedCalc(); } catch (e) {}
+      try { renderDrugMatrix(); } catch (e) {}
+      try { initQuickSearch(); } catch (e) {}
+      try { initScrollSpy(); } catch (e) {}
+    }
+
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>

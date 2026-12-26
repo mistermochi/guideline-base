@@ -1,0 +1,1632 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Low Back Pain &amp; Sciatica in Over 16s — NICE NG59 Clinical Reference</title>
+  <!-- Crisp editorial clinical typography: Inter + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            ink: {
+              900: '#0f2942',
+              800: '#163a5c',
+              700: '#1e4e79',
+              50:  '#f0f4f8',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Tabular numerals for clinical precision */
+    body { font-feature-settings: "cv02", "cv03", "cv04", "cv11"; }
+    .num { font-variant-numeric: tabular-nums; }
+
+    /* Minimal hairline scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.45); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.7); }
+
+    /* Subtle hatch pattern for caution / transitional clinical chart bands */
+    .bg-hatch-amber {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(217, 119, 6, 0.16),
+        rgba(217, 119, 6, 0.16) 4px,
+        rgba(245, 158, 11, 0.05) 4px,
+        rgba(245, 158, 11, 0.05) 8px
+      );
+    }
+    .dark .bg-hatch-amber {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(245, 158, 11, 0.24),
+        rgba(245, 158, 11, 0.24) 4px,
+        rgba(245, 158, 11, 0.08) 4px,
+        rgba(245, 158, 11, 0.08) 8px
+      );
+    }
+
+    /* Crisp clinical range slider for interactive tools */
+    input[type="range"].clinical-range {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 5px;
+      border-radius: 2px;
+      outline: none;
+    }
+    input[type="range"].clinical-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 2px;
+      background: #0f2942;
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 1px 2px rgba(15, 41, 66, 0.35);
+      cursor: pointer;
+    }
+    .dark input[type="range"].clinical-range::-webkit-slider-thumb {
+      background: #38bdf8;
+      border-color: #0f172a;
+    }
+    input[type="range"].clinical-range::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 2px;
+      background: #0f2942;
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 1px 2px rgba(15, 41, 66, 0.35);
+      cursor: pointer;
+    }
+
+    /* Clean details accordion chevron */
+    details > summary { list-style: none; }
+    details > summary::-webkit-details-marker { display: none; }
+    details[open] .summary-chevron { transform: rotate(90deg); }
+
+    /* Publication-grade print styling (A4 clinic reference sheet) */
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; color: #0f172a !important; font-size: 10px !important; }
+      main { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
+      section { break-inside: avoid; page-break-inside: avoid; margin-bottom: 14px !important; }
+      details { display: block !important; }
+      .border { border-color: #cbd5e1 !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-[#0b1120] dark:text-slate-100 font-sans antialiased">
+
+  <!-- NICE EVIDENCE & 2020–2026 REVISION KEY MODAL -->
+  <div id="evidence-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/50 p-4" role="dialog" aria-modal="true" aria-labelledby="ev-title">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-md border border-slate-300 dark:border-slate-700 shadow-lg overflow-hidden">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/70">
+        <h3 id="ev-title" class="text-sm font-semibold text-slate-900 dark:text-white">NICE NG59 Strength of Recommendations &amp; 2020–2026 Key</h3>
+        <button type="button" onclick="closeEvidenceModal()" class="p-1 rounded text-slate-500 hover:text-slate-900 dark:hover:text-white" aria-label="Close">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-4 divide-y divide-slate-100 dark:divide-slate-800 text-xs">
+        <div class="pb-3 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[11px] font-semibold bg-emerald-50 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800 rounded shrink-0">Offer</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>Strong Recommendation — Clear Net Benefit:</strong> Exclude specific underlying pathology at all presentations (1.1.1); provide tailored self-management advice &amp; encourage staying active at all steps (1.2.1).</p>
+        </div>
+        <div class="py-3 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[11px] font-semibold bg-sky-50 dark:bg-sky-950 text-sky-800 dark:text-sky-300 border border-sky-300 dark:border-sky-800 rounded shrink-0">Consider</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>Conditional / Context-Dependent Option:</strong> STarT Back risk stratification (1.1.2), NHS group exercise programme (1.2.2), oral NSAIDs + PPI for LBP (1.2.22), epidural LA + steroid for acute severe sciatica (1.3.5), spinal decompression if concordant imaging (1.3.8).</p>
+        </div>
+        <div class="py-3 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[11px] font-semibold bg-red-50 dark:bg-red-950 text-red-800 dark:text-red-300 border border-red-300 dark:border-red-800 rounded shrink-0">Do Not Offer</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>Strong Recommendation Against:</strong> Routine primary care imaging, paracetamol alone, opioids for chronic LBP/sciatica, gabapentinoids/steroids/benzos for sciatica, acupuncture, TENS/PENS/ultrasound/traction/orthotics, LBP spinal injections, spinal fusion outside RCT, disc replacement.</p>
+        </div>
+        <div class="pt-3 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[11px] font-semibold bg-amber-50 dark:bg-amber-950 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-800 rounded shrink-0">2020–26 Δ</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>July 2026 Surveillance Update:</strong> NICE withdrew Rec 1.2.13 (psychological therapy) &amp; 1.2.14 (combined physical &amp; psychological programmes) and amended 1.1.3 &amp; 1.2.7 (manual therapy only within a package containing exercise). <strong>Sept 2020 Update:</strong> Prohibited gabapentinoids (UK Schedule 3 CD), antiepileptics, oral steroids, benzodiazepines for sciatica &amp; opioids for chronic sciatica; linked NG215 withdrawal guidance.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ULTRA-CLEAN STICKY HEADER (DYNAMED EDITORIAL BAR) -->
+  <header class="no-print sticky top-0 z-40 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-[1440px] mx-auto px-4 h-12 flex items-center justify-between gap-4">
+      <!-- Left: Mobile Drawer Button + Clinical Title -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <button type="button" onclick="toggleMobileNav()" class="lg:hidden p-1.5 -ml-1.5 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Contents">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="inline-block w-2 h-5 bg-ink-900 dark:bg-sky-400 rounded-xs shrink-0"></span>
+          <span class="font-semibold text-sm text-ink-900 dark:text-white tracking-tight truncate">NICE Clinical Reference</span>
+          <span class="hidden sm:inline text-slate-300 dark:text-slate-700">|</span>
+          <span class="hidden sm:inline text-xs text-slate-500 dark:text-slate-400 truncate">Low Back Pain &amp; Sciatica (NG59 · 2026)</span>
+        </div>
+      </div>
+
+      <!-- Center: Minimal Jump Search -->
+      <div class="flex-1 max-w-sm hidden md:block relative">
+        <div class="relative">
+          <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <input id="quick-search" type="text" placeholder="Jump to STarT Back, NSAIDs, sciatica, CES, RFD, 2026 update... (/)" class="w-full pl-8 pr-8 py-1 text-xs rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-ink-700 focus:bg-white dark:focus:bg-slate-900 transition" />
+        </div>
+        <div id="search-results" class="hidden absolute left-0 right-0 mt-1 bg-white dark:bg-slate-900 rounded border border-slate-300 dark:border-slate-700 shadow-lg max-h-72 overflow-y-auto z-50"></div>
+      </div>
+
+      <!-- Right: Concise Utility Actions -->
+      <div class="flex items-center gap-1 shrink-0">
+        <button type="button" onclick="toggleMobileSearch()" class="md:hidden p-1.5 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="Search" aria-label="Toggle search">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </button>
+        <button type="button" onclick="openEvidenceModal()" class="px-2 py-1 sm:px-2.5 text-[11px] sm:text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded transition"><span class="hidden sm:inline">NICE </span>Key</button>
+        <button type="button" onclick="window.print()" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded transition" title="Print A4 Sheet">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+          Print
+        </button>
+        <button type="button" onclick="toggleTheme()" class="p-1.5 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="Toggle theme" aria-label="Toggle dark mode">
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          <svg class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Mobile Jump Search Bar -->
+    <div id="mobile-search-bar" class="hidden md:hidden px-3 py-2 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 relative">
+      <div class="relative">
+        <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        <input id="quick-search-mobile" type="text" placeholder="Jump to STarT Back, NSAIDs, sciatica, CES, RFD..." class="w-full pl-8 pr-8 py-1.5 text-xs rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-ink-700" />
+        <button type="button" onclick="toggleMobileSearch()" class="p-1 absolute right-1.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 dark:hover:text-white" aria-label="Close search">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="search-results-mobile" class="hidden absolute left-3 right-3 mt-1 bg-white dark:bg-slate-900 rounded border border-slate-300 dark:border-slate-700 shadow-lg max-h-64 overflow-y-auto z-50"></div>
+    </div>
+  </header>
+
+  <!-- Mobile Backdrop -->
+  <div id="mobile-backdrop" onclick="toggleMobileNav()" class="no-print fixed inset-0 bg-slate-950/40 z-40 hidden lg:hidden"></div>
+
+  <!-- MAIN EDITORIAL LAYOUT -->
+  <div class="max-w-[1440px] mx-auto flex items-start">
+
+    <!-- LEFT STICKY CONTENTS RAIL (DYNAMED STYLE) -->
+    <aside id="sidebar-nav" class="no-print fixed lg:sticky top-0 lg:top-12 left-0 z-50 lg:z-30 h-screen lg:h-[calc(100vh-3rem)] w-60 shrink-0 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 transform -translate-x-full lg:translate-x-0 transition-transform duration-150 flex flex-col">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-slate-800 lg:hidden">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Contents</span>
+        <button type="button" onclick="closeMobileNav()" class="p-1 text-slate-500 hover:text-slate-900 dark:hover:text-white">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <nav class="flex-1 overflow-y-auto py-4 px-2 space-y-0.5 text-[12.5px]" aria-label="Contents">
+        <div class="px-3 pb-2 text-[10px] font-semibold uppercase tracking-widest text-slate-400">On This Page</div>
+        <a href="#overview" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Core Rules &amp; 2026 Shifts</a>
+        <a href="#assessment" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">STarT Back, Red Flags &amp; Imaging</a>
+        <a href="#calculators" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">STarT Back &amp; Triage Tools</a>
+        <a href="#algorithm" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Stepped Care Algorithm</a>
+        <a href="#pharmacology" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Pharmacology &amp; Prohibitions</a>
+        <a href="#interventions" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Non-Pharm &amp; Invasive Criteria</a>
+        <a href="#sciatica" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Acute vs Chronic Sciatica</a>
+        <a href="#stewardship" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Deprescribing &amp; Imaging Rules</a>
+        <a href="#referrals" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Emergency &amp; Specialist Triage</a>
+
+        <!-- Compact NG59 Section Index -->
+        <div class="mt-6 pt-4 mx-3 border-t border-slate-200 dark:border-slate-800">
+          <div class="text-[10px] font-semibold uppercase tracking-widest text-slate-400 mb-2">NG59 Sections</div>
+          <div class="grid grid-cols-2 gap-y-1 text-[10.5px] font-mono text-slate-500 dark:text-slate-400">
+            <span>1.1 Assess</span><span>1.2.16 Sciat</span>
+            <span>1.1.4 Image</span><span>1.2.22 LBP</span>
+            <span>1.2.1 Phys</span><span>1.3.1 Inj/RF</span>
+            <span>2026 Δ</span><span>1.3.7 Surg</span>
+          </div>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- MAIN CLINICAL DOCUMENT COLUMN -->
+    <main class="flex-1 min-w-0 max-w-5xl px-3 sm:px-7 lg:px-10 py-4 sm:py-6 space-y-5 sm:space-y-8">
+
+      <!-- =================================================================== -->
+      <!-- SECTION 1: TOPIC HEADER + CORE PARAMETERS STRIP                     -->
+      <!-- =================================================================== -->
+      <section id="overview" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <!-- Editorial Header -->
+        <div class="px-4 sm:px-5 py-3.5 sm:py-4 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <div class="text-[10.5px] sm:text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">National Institute for Health and Care Excellence (NICE) · NG59 (Nov 2016 · Updated Sep 2020 &amp; 29 Jul 2026)</div>
+            <h1 class="text-lg sm:text-2xl font-bold text-ink-900 dark:text-white tracking-tight mt-0.5 leading-snug">Low Back Pain and Sciatica in Over 16s — Clinical Reference Guide</h1>
+          </div>
+          <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400 shrink-0">Adults ≥16y · Non-Specific LBP &amp; Sciatica</span>
+        </div>
+
+        <!-- Mobile-First Core Numbers Grid (Zero horizontal scroll) -->
+        <div class="md:hidden print:hidden grid grid-cols-2 text-xs num border-b border-slate-200 dark:border-slate-800 bg-slate-200/70 dark:bg-slate-800 gap-px">
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Risk Stratification</div>
+            <div class="font-mono font-bold text-sm text-ink-900 dark:text-sky-300 mt-0.5">STarT Back Tool</div>
+            <div class="text-[10px] text-emerald-700 dark:text-emerald-400">1st contact (1.1.2)</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Primary Care Imaging</div>
+            <div class="font-mono font-bold text-sm text-red-700 dark:text-red-400 mt-0.5">Do Not Offer</div>
+            <div class="text-[10px] text-slate-500">Routine (1.1.4)</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">LBP 1st-Line Drug</div>
+            <div class="font-mono font-semibold text-xs text-emerald-700 dark:text-emerald-400 mt-1">Oral NSAID (+PPI)</div>
+            <div class="text-[10px] text-slate-500">Lowest dose/shortest</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Sciatica Ban ('20 Δ)</div>
+            <div class="font-mono font-semibold text-xs text-red-700 dark:text-red-400 mt-1">No Gabapentinoids</div>
+            <div class="text-[10px] text-slate-500">No steroids/benzos</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Invasive RFD Gate</div>
+            <div class="font-mono font-semibold text-xs text-slate-800 dark:text-slate-200 mt-1">VAS ≥5 + +ve MBB</div>
+            <div class="text-[10px] text-slate-500">Chronic facet LBP</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Jul 2026 Update</div>
+            <div class="font-mono font-semibold text-xs text-amber-800 dark:text-amber-300 mt-1">1.2.13/14 Removed</div>
+            <div class="text-[10px] text-slate-500">Psych/CPP withdrawn</div>
+          </div>
+        </div>
+
+        <!-- Desktop Core Parameters Table -->
+        <div class="hidden md:block print:block overflow-x-auto border-b border-slate-200 dark:border-slate-800">
+          <table class="w-full text-xs text-left border-collapse num">
+            <thead class="bg-slate-50 dark:bg-slate-800/70 text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-700">
+              <tr>
+                <th class="py-2 px-4 font-semibold">NG59 Core</th>
+                <th class="py-2 px-3 font-semibold">Risk Stratification</th>
+                <th class="py-2 px-3 font-semibold">Primary Care Imaging</th>
+                <th class="py-2 px-3 font-semibold">LBP 1st-Line Drug</th>
+                <th class="py-2 px-3 font-semibold">Sciatica Ban ('20 Δ)</th>
+                <th class="py-2 px-3 font-semibold">Invasive RFD Gate</th>
+                <th class="py-2 px-4 font-semibold">Jul 2026 Update</th>
+              </tr>
+            </thead>
+            <tbody class="divide-x divide-slate-100 dark:divide-slate-800 font-mono">
+              <tr class="bg-white dark:bg-slate-900">
+                <td class="py-2.5 px-4 font-sans font-semibold text-slate-600 dark:text-slate-300">Standard Rule</td>
+                <td class="py-2.5 px-3 font-bold text-ink-900 dark:text-sky-300">STarT Back Tool</td>
+                <td class="py-2.5 px-3 font-bold text-red-700 dark:text-red-400">Do Not Offer</td>
+                <td class="py-2.5 px-3 font-bold text-emerald-700 dark:text-emerald-400">Oral NSAID (+PPI)</td>
+                <td class="py-2.5 px-3 font-bold text-red-700 dark:text-red-400">No Gabapentinoids</td>
+                <td class="py-2.5 px-3 text-slate-800 dark:text-slate-200">VAS ≥5 + +ve MBB</td>
+                <td class="py-2.5 px-4 font-bold text-amber-800 dark:text-amber-300">1.2.13/14 Removed</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Bottom-Line Clinical Summary -->
+        <div class="px-4 sm:px-5 py-3.5 grid sm:grid-cols-2 gap-x-8 gap-y-2 text-[12.5px] text-slate-700 dark:text-slate-300">
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-emerald-700 dark:text-emerald-400 mt-0.5 shrink-0">[1.1]</span>
+            <span><strong>Exclude Serious Pathology &amp; Avoid Routine Imaging:</strong> Screen for CES, MSCC, infection, fracture &amp; axial SpA at every presentation; <strong>do NOT offer routine imaging</strong> in non-specialist settings (1.1.4).</span>
+          </div>
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-red-700 dark:text-red-400 mt-0.5 shrink-0">[20 Δ]</span>
+            <span><strong>Sciatica Drug Bans &amp; Safe Deprescribing:</strong> Do <strong>NOT</strong> offer gabapentinoids, antiepileptics, oral steroids, or benzodiazepines for sciatica, or opioids for chronic LBP/sciatica; taper existing prescriptions per <strong>NG215</strong>.</span>
+          </div>
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-amber-700 dark:text-amber-400 mt-0.5 shrink-0">[26 Δ]</span>
+            <span><strong>29 July 2026 Surveillance Update:</strong> Rec <strong>1.2.13</strong> (psychological therapy) &amp; <strong>1.2.14</strong> (combined physical &amp; psychological programmes) were withdrawn; manual therapy (1.2.7) is considered <strong>ONLY within a package including exercise</strong>.</span>
+          </div>
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-sky-700 dark:text-sky-400 mt-0.5 shrink-0">[1.3]</span>
+            <span><strong>Strict Invasive &amp; Surgical Gates:</strong> Consider epidural LA + steroid ONLY for <strong>acute &amp; severe sciatica</strong>; RFD ONLY for chronic facet LBP with <strong>VAS ≥5 + positive MBB</strong>; <strong>NO spinal fusion</strong> outside RCT &amp; <strong>NO disc replacement</strong>.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 2: FIG 1 — START BACK, RFD VAS GATE & RED-FLAG EXCLUSION    -->
+      <!-- =================================================================== -->
+      <section id="assessment" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 1</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Risk Stratification, RFD VAS Gate &amp; Red-Flag Exclusion <span class="font-normal text-slate-500 text-xs">(1.1.1–1.1.6)</span></h2>
+          </div>
+          <span class="text-[10.5px] sm:text-[11px] font-mono text-slate-500">Clinical Diagnosis · No Routine Primary Care MRI</span>
+        </div>
+
+        <div class="p-4 sm:p-5 space-y-5">
+          <!-- Visual Diagnostic & Threshold Spectrum Bars -->
+          <div class="space-y-4 text-xs num">
+            <!-- Bar 1: STarT Back Risk Stratification -->
+            <div class="flex flex-col sm:grid sm:grid-cols-12 gap-1 sm:gap-3 sm:items-center">
+              <div class="sm:col-span-3 flex items-baseline justify-between sm:block gap-2">
+                <div>
+                  <div class="font-semibold text-slate-900 dark:text-white leading-tight">STarT Back Risk</div>
+                  <div class="text-[10px] sm:text-[10.5px] text-slate-500 font-mono">0–9 Total / 0–5 Sub (Q5–9)</div>
+                </div>
+                <span class="sm:hidden font-mono text-[9.5px] font-bold px-1.5 py-0.5 rounded-xs bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-900 shrink-0">Rec 1.1.2</span>
+              </div>
+              <div class="sm:col-span-9">
+                <div class="relative h-7 flex rounded-xs overflow-hidden border border-slate-300 dark:border-slate-700 font-mono text-[9.5px] sm:text-[10px] font-bold">
+                  <div class="h-full bg-emerald-600/90 text-white flex items-center justify-center px-1 text-center" style="width: 33%">Low (0–3): Self-manage</div>
+                  <div class="h-full bg-hatch-amber border-l-2 border-amber-600 text-amber-950 dark:text-amber-200 flex items-center justify-center px-1 text-center" style="width: 33%">Med (≥4 &amp; Sub ≤3): Exercise ± Man</div>
+                  <div class="h-full bg-red-700/90 border-l-2 border-white text-white flex items-center justify-center px-1 text-center" style="width: 34%">High (≥4 &amp; Sub 4–5): Intensive</div>
+                </div>
+                <div class="relative h-4 mt-0.5 text-[9.5px] sm:text-[10px] font-mono text-slate-500">
+                  <span class="absolute left-0">0</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-emerald-700 dark:text-emerald-400" style="left: 33%">Total ≤3</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-red-700 dark:text-red-400" style="left: 66%">Sub ≥4</span>
+                  <span class="absolute right-0">9 pts</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bar 2: Localised Chronic LBP Pain Intensity (VAS 0–10 for RFD Gate) -->
+            <div class="flex flex-col sm:grid sm:grid-cols-12 gap-1 sm:gap-3 sm:items-center">
+              <div class="sm:col-span-3">
+                <div class="font-semibold text-slate-900 dark:text-white leading-tight">RFD Referral Gate</div>
+                <div class="text-[10px] sm:text-[10.5px] text-slate-500 font-mono">VAS 0–10 (Rec 1.3.2)</div>
+              </div>
+              <div class="sm:col-span-9">
+                <div class="relative h-7 flex rounded-xs overflow-hidden border border-slate-300 dark:border-slate-700 font-mono text-[9.5px] sm:text-[10px] font-bold">
+                  <div class="h-full bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 flex items-center justify-center px-1 text-center" style="width: 50%">VAS 0–4: Continue Non-Surgical Rehab Only</div>
+                  <div class="h-full bg-ink-800 dark:bg-sky-700 border-l-2 border-white text-white flex items-center justify-center px-1 text-center" style="width: 50%">VAS ≥5/10 + Failed Non-Surg + MBB → Consider RFD</div>
+                </div>
+                <div class="relative h-4 mt-0.5 text-[9.5px] sm:text-[10px] font-mono text-slate-500">
+                  <span class="absolute left-0">0</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-ink-800 dark:text-sky-400" style="left: 50%">VAS ≥5 Gate</span>
+                  <span class="absolute right-0">10 (Worst Pain)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2-Column Assessment Grid: Specific Pathology Exclusion + Imaging & 2026 Shift -->
+          <div class="grid md:grid-cols-2 gap-4 pt-3 border-t border-slate-200 dark:border-slate-800 text-[11px] num">
+            <!-- Box A: Specific Underlying Pathology Exclusion (Rec 1.1.1) -->
+            <div class="border border-slate-200 dark:border-slate-700 rounded-xs overflow-hidden flex flex-col">
+              <div class="px-3 py-1.5 bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-700 font-semibold text-[10.5px] uppercase tracking-wider text-slate-600 dark:text-slate-300 flex justify-between">
+                <span>Specific Underlying Pathology Exclusion (Rec 1.1.1)</span>
+                <span class="font-mono text-red-700 dark:text-red-400">Every Visit</span>
+              </div>
+              <div class="p-2.5 grid grid-cols-2 gap-2 flex-1">
+                <div class="p-2 rounded-xs bg-red-50/70 dark:bg-red-950/35 border border-red-300 dark:border-red-800">
+                  <div class="font-mono font-bold text-[10.5px] text-red-800 dark:text-red-300">Cauda Equina (CES)</div>
+                  <div class="text-[10px] text-slate-700 dark:text-slate-300 mt-0.5">Saddle numbness, bladder/bowel dysfunction, bilateral sciatica → Same-day ED/MRI.</div>
+                </div>
+                <div class="p-2 rounded-xs bg-red-50/70 dark:bg-red-950/35 border border-red-300 dark:border-red-800">
+                  <div class="font-mono font-bold text-[10.5px] text-red-800 dark:text-red-300">MSCC (NG234) / Cancer</div>
+                  <div class="text-[10px] text-slate-700 dark:text-slate-300 mt-0.5">Known/suspected cancer (NG12) + new spinal pain or cord signs → Urgent MRI.</div>
+                </div>
+                <div class="p-2 rounded-xs bg-amber-50/60 dark:bg-amber-950/25 border border-amber-300 dark:border-amber-800">
+                  <div class="font-mono font-bold text-[10.5px] text-amber-800 dark:text-amber-300">Infection / Fracture</div>
+                  <div class="text-[10px] text-slate-700 dark:text-slate-300 mt-0.5">Fever, IVDU, immunosuppression (discitis/abscess); trauma/steroids (NG41).</div>
+                </div>
+                <div class="p-2 rounded-xs bg-sky-50/60 dark:bg-sky-950/25 border border-sky-300 dark:border-sky-800">
+                  <div class="font-mono font-bold text-[10.5px] text-sky-800 dark:text-sky-300">Axial SpA (NG65) / AAA</div>
+                  <div class="text-[10px] text-slate-700 dark:text-slate-300 mt-0.5">Age &lt;45, &gt;3m, morning stiffness &gt;30m; or pulsatile abdominal mass / vascular.</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Box B: NG59 Imaging Rules (1.1.4–1.1.6) & July 2026 Shift -->
+            <div class="border border-slate-200 dark:border-slate-700 rounded-xs overflow-hidden">
+              <div class="px-3 py-1.5 bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-700 font-semibold text-[10.5px] uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                NG59 Imaging Rules (1.1.4–1.1.6) &amp; July 2026 Surveillance Shift
+              </div>
+              <ul class="p-3 space-y-1.5 text-slate-700 dark:text-slate-300 leading-snug">
+                <li>• <strong>No Routine Primary Care Imaging (1.1.4):</strong> Do <strong>NOT</strong> routinely offer X-ray or MRI in a non-specialist setting for low back pain with or without sciatica.</li>
+                <li>• <strong>Manage Expectations Before Referral (1.1.5):</strong> Explain to patients referred to specialist services that they may <em>not</em> need imaging — incidental degenerative changes correlate poorly with pain.</li>
+                <li>• <strong>Specialist Imaging Gate (1.1.6):</strong> Consider imaging in specialist settings <strong>ONLY if the result is likely to change management</strong> (e.g., planning epidural or surgical decompression).</li>
+                <li>• <strong>29 July 2026 Update:</strong> NICE withdrew Rec <strong>1.2.13</strong> (psychological therapy) &amp; <strong>1.2.14</strong> (combined physical &amp; psychological programmes) and amended <strong>1.1.3 &amp; 1.2.7</strong> so manual therapy is considered only within a package containing exercise.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 3: INTERACTIVE CLINICAL TOOLS — TOOL 1A & TOOL 1B           -->
+      <!-- =================================================================== -->
+      <section id="calculators" class="scroll-mt-16 grid lg:grid-cols-2 gap-5">
+        <!-- Tool 1A: Keele STarT Back 9-Item Risk Stratifier (1.1.2–1.1.3) -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Tool 1A</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white truncate">Keele STarT Back 9-Item Risk Stratifier <span class="text-xs font-normal text-slate-500">(1.1.2–1.1.3)</span></h2>
+            </div>
+            <button type="button" onclick="resetStartBack()" class="no-print px-2 py-0.5 text-[10.5px] font-mono text-slate-600 dark:text-slate-300 border border-slate-300 dark:border-slate-700 rounded-xs hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0 transition">Reset</button>
+          </div>
+
+          <div class="p-4 space-y-3 text-xs flex-1 flex flex-col justify-between num">
+            <div class="space-y-2">
+              <div class="text-[10px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">Thinking about the last 2 weeks, tick Agree (Yes) or Disagree (No):</div>
+              <!-- Items 1–8 -->
+              <div id="sb-items" class="divide-y divide-slate-100 dark:divide-slate-800 border border-slate-200 dark:border-slate-700 rounded-xs overflow-hidden"></div>
+
+              <!-- Item 9: Bothersomeness (Psych) -->
+              <div class="p-2.5 rounded-xs border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/40 space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-semibold text-[11px] text-slate-900 dark:text-white">
+                    <span class="font-mono text-ink-700 dark:text-sky-400 mr-1">9.</span>Overall bothersomeness of back pain
+                  </span>
+                  <span class="font-mono text-[9.5px] px-1 py-0.5 rounded-xs bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300">Psych</span>
+                </div>
+                <div id="sb-q9-btns" class="grid grid-cols-5 gap-1"></div>
+              </div>
+            </div>
+
+            <!-- Live STarT Back Output -->
+            <div id="sb-output" class="p-3 rounded-xs border transition-colors"></div>
+          </div>
+        </div>
+
+        <!-- Tool 1B: NG59 Red-Flag, Analgesia & Invasive Triage Selector -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-red-700 text-white rounded-xs shrink-0">Tool 1B</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white truncate">NG59 Red-Flag, Analgesia &amp; Invasive Triage <span class="text-xs font-normal text-slate-500">(1.1–1.3)</span></h2>
+            </div>
+            <button type="button" onclick="resetNg59Triage()" class="no-print px-2 py-0.5 text-[10.5px] font-mono text-slate-600 dark:text-slate-300 border border-slate-300 dark:border-slate-700 rounded-xs hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0 transition">Reset</button>
+          </div>
+
+          <div class="p-4 space-y-3 text-xs flex-1 flex flex-col justify-between num">
+            <div class="space-y-2.5">
+              <!-- 1. Clinical Syndrome -->
+              <div>
+                <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">1. Clinical Syndrome</div>
+                <div id="tr-syndrome-btns" class="grid grid-cols-2 sm:grid-cols-4 gap-1.5"></div>
+              </div>
+
+              <!-- 2. Red-Flag Screen -->
+              <div>
+                <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-red-700 dark:text-red-400 mb-1">2. Red-Flag Screen (Exclude Serious Pathology)</div>
+                <div id="tr-redflag-btns" class="space-y-1"></div>
+              </div>
+
+              <!-- 3. NSAID Eligibility -->
+              <div>
+                <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">3. Oral NSAID Eligibility (GI / Renal / CV)</div>
+                <div id="tr-nsaid-btns" class="grid grid-cols-2 gap-1.5"></div>
+              </div>
+
+              <!-- 4. Severity / Refractory Modifiers -->
+              <div>
+                <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">4. Severity / Refractory Modifiers</div>
+                <div id="tr-mod-btns" class="space-y-1"></div>
+              </div>
+            </div>
+
+            <!-- Live NG59 Triage Output -->
+            <div id="tr-output" class="p-3 rounded-xs border transition-colors"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 4: FIG 2 — STEPPED ASSESSMENT & MANAGEMENT ALGORITHM        -->
+      <!-- =================================================================== -->
+      <section id="algorithm" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 2</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Stepped Assessment &amp; Management Algorithm <span class="font-normal text-slate-500 text-xs">(1.1–1.3)</span></h2>
+          </div>
+          <!-- Touch-friendly Highlight Tabs -->
+          <div class="no-print flex flex-wrap items-center gap-1 text-[11px]">
+            <span class="text-slate-400 mr-1 hidden sm:inline">Highlight:</span>
+            <button type="button" onclick="highlightPath('all')" data-path="all" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-ink-900 bg-ink-900 text-white font-medium">All</button>
+            <button type="button" onclick="highlightPath('low')" data-path="low" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Low Risk</button>
+            <button type="button" onclick="highlightPath('medhigh')" data-path="medhigh" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Med/High Risk</button>
+            <button type="button" onclick="highlightPath('sciatica')" data-path="sciatica" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Acute Sciatica</button>
+            <button type="button" onclick="highlightPath('invasive')" data-path="invasive" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Invasive Gate</button>
+          </div>
+        </div>
+
+        <div class="p-4 sm:p-5">
+          <div class="flex flex-col items-center gap-0">
+            <!-- Step 1: Root Pathway -->
+            <div class="w-full md:max-w-2xl bg-ink-900 text-white rounded-xs px-4 sm:px-5 py-2.5 text-center">
+              <div class="text-[10px] font-mono uppercase tracking-wider text-sky-200">First-Contact Core Pathway (All Patients ≥16y)</div>
+              <div class="text-xs font-semibold mt-0.5 leading-snug">Exclude Serious Pathology (1.1.1) · Risk Stratify (STarT Back) · Tailored Self-Management &amp; Keep Active (1.2.1) · Avoid Routine Imaging (1.1.4)</div>
+            </div>
+
+            <!-- Side Callout Connector -->
+            <div class="w-full md:max-w-2xl flex flex-col md:flex-row items-center justify-center relative py-2 gap-1.5">
+              <div class="w-px h-4 md:h-5 bg-slate-400 dark:bg-slate-600"></div>
+              <div class="w-full md:w-auto md:absolute md:right-0 md:top-1/2 md:-translate-y-1/2 bg-red-50 dark:bg-red-950/60 border border-red-300 dark:border-red-800 px-2.5 py-1.5 md:py-1 rounded-xs text-[10.5px] text-center md:text-left text-red-900 dark:text-red-200">
+                <strong>Suspected CES / MSCC / Infection / Fracture?</strong> → Emergency Same-Day Referral &amp; Urgent MRI
+              </div>
+              <div class="md:hidden text-[10px] font-mono uppercase tracking-wider text-slate-400 pt-1">Stratified Management Pathways ↓</div>
+            </div>
+
+            <!-- Horizontal Distribution Bracket (Desktop only) -->
+            <div class="hidden md:block print:block w-[88%] h-3 border-t border-l border-r border-slate-400 dark:border-slate-600"></div>
+
+            <!-- 4 Parallel Branch Nodes -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 print:grid-cols-4 gap-2.5 md:gap-3 w-full">
+              <!-- Branch 1: Low Risk -->
+              <div id="branch-low" class="algo-branch border border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-emerald-800 dark:text-emerald-300 pb-1.5 mb-2 border-b border-emerald-200 dark:border-emerald-900">Low Risk (STarT Back 0–3)</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">Self-Manage &amp; Keep Active</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• Reassurance &amp; written/verbal self-management</li>
+                    <li>• Continue normal daily activities &amp; work</li>
+                    <li>• Optional short-course oral NSAID (+PPI) for LBP</li>
+                    <li>• Avoid over-medicalisation &amp; routine imaging</li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-emerald-200/70 dark:border-emerald-900/60 text-[10px] font-mono text-emerald-800 dark:text-emerald-300">Simpler, less intensive support</div>
+              </div>
+
+              <!-- Branch 2: Medium / High Risk -->
+              <div id="branch-medhigh" class="algo-branch border border-sky-300 dark:border-sky-800 bg-sky-50/40 dark:bg-sky-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-sky-800 dark:text-sky-300 pb-1.5 mb-2 border-b border-sky-200 dark:border-sky-900">Med / High Risk (≥4)</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">NHS Group Exercise ± Manual</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• Structured <strong>NHS group exercise</strong> (biomechanical, aerobic, mind–body, or combined)</li>
+                    <li>• Consider <strong>manual therapy ONLY within a package including exercise</strong> (Jul 2026 Δ)</li>
+                    <li>• Promote return to work (1.2.15)</li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-sky-200/70 dark:border-sky-900/60 text-[10px] font-mono text-sky-800 dark:text-sky-300">1.2.13/1.2.14 withdrawn Jul '26</div>
+              </div>
+
+              <!-- Branch 3: Acute & Severe Sciatica -->
+              <div id="branch-sciatica" class="algo-branch border border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-amber-800 dark:text-amber-300 pb-1.5 mb-2 border-b border-amber-200 dark:border-amber-900">Acute &amp; Severe Sciatica</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">Epidural / Decompression Gate</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• Self-management + exercise; cautious short-term NSAID (limited evidence)</li>
+                    <li>• <strong>NO gabapentinoids, oral steroids, or benzos</strong></li>
+                    <li>• Consider <strong>epidural LA + steroid</strong> (1.3.5)</li>
+                    <li>• Failing conservative + concordant MRI → <strong>decompression</strong> (1.3.8)</li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-amber-200/70 dark:border-amber-900/60 text-[10px] font-mono text-amber-800 dark:text-amber-300">Give written CES warning card</div>
+              </div>
+
+              <!-- Branch 4: Refractory Chronic LBP -->
+              <div id="branch-invasive" class="algo-branch border border-red-300 dark:border-red-800 bg-red-50/40 dark:bg-red-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-red-800 dark:text-red-300 pb-1.5 mb-2 border-b border-red-200 dark:border-red-900">Refractory Chronic LBP (≥3m)</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">Deprescribe · Strict RFD Gate</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• Review diagnosis &amp; deprescribe opioids/gabapentinoids (NG215)</li>
+                    <li>• <strong>NO spinal injections</strong>, <strong>NO fusion (outside RCT)</strong>, <strong>NO disc replacement</strong></li>
+                    <li>• Consider <strong>RFD</strong> ONLY if non-surgical failed + medial branch + <strong>VAS ≥5</strong> + +ve MBB</li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-red-200/70 dark:border-red-900/60 text-[10px] font-mono text-red-700 dark:text-red-400">No prerequisite MRI for RFD</div>
+              </div>
+            </div>
+
+            <!-- Converging Bracket -->
+            <div class="hidden md:block print:block w-[88%] h-3 border-b border-l border-r border-slate-400 dark:border-slate-600"></div>
+            <div class="w-px h-4 md:h-3 bg-slate-400 dark:bg-slate-600"></div>
+
+            <!-- Guardrail Summary Strips -->
+            <div class="w-full md:max-w-3xl space-y-2">
+              <div class="border border-amber-300 dark:border-amber-800 bg-amber-50/60 dark:bg-amber-950/30 rounded-xs px-4 py-2.5 text-[11.5px]">
+                <span class="font-mono text-[10px] font-bold uppercase text-amber-800 dark:text-amber-300 mr-1.5">July 2026 Surveillance Amendment</span>
+                Rec <strong>1.2.13</strong> (psychological therapy) &amp; <strong>1.2.14</strong> (combined physical &amp; psychological programmes) were withdrawn on 29 July 2026. Clinicians may still refer for comorbid depression, anxiety, or psychological distress under separate NICE mental health guidelines when clinically indicated.
+              </div>
+              <div class="border border-red-200 dark:border-red-900 bg-red-50/50 dark:bg-red-950/25 rounded-xs px-4 py-2 text-[11px] text-slate-700 dark:text-slate-300">
+                <span class="font-mono text-[10px] font-bold uppercase text-red-700 dark:text-red-400 mr-1.5">Universal Do-Not-Offer Physical Modalities (1.2.3–1.2.12)</span>
+                Do <strong>NOT</strong> offer belts/corsets, foot orthotics, rocker sole shoes, traction, acupuncture, ultrasound, TENS, PENS, or interferential therapy for managing low back pain with or without sciatica.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 5: FIG 3 — PHARMACOLOGICAL MANAGEMENT & PROHIBITION MATRIX  -->
+      <!-- =================================================================== -->
+      <section id="pharmacology" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 3</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Pharmacological Management &amp; Prohibition Matrix <span class="font-normal text-slate-500 text-xs">(1.2.16–1.2.30)</span></h2>
+          </div>
+          <div class="flex items-center gap-2.5 text-[10.5px] text-slate-600 dark:text-slate-300">
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 bg-emerald-600 rounded-xs"></span>Consider</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 bg-amber-500 rounded-xs"></span>Caution / Acute</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 bg-red-600 rounded-xs"></span>Do Not Offer</span>
+          </div>
+        </div>
+
+        <!-- Mobile-First Stacked Drug Cards -->
+        <div id="drug-mobile" class="md:hidden print:hidden divide-y divide-slate-200 dark:divide-slate-800"></div>
+
+        <!-- Desktop Editorial Pharmacology Table -->
+        <div class="hidden md:block print:block overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse num min-w-[760px]">
+            <thead class="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-700 text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <tr>
+                <th class="py-2.5 px-4 font-semibold w-52">Agent / Class</th>
+                <th class="py-2.5 px-3 font-semibold w-32">NG59 Rec</th>
+                <th class="py-2.5 px-3 font-semibold w-36">Clinical Scope</th>
+                <th class="py-2.5 px-3 font-semibold">Clinical Pearls &amp; Safety Monitoring</th>
+              </tr>
+            </thead>
+            <tbody id="drug-body" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+          </table>
+        </div>
+
+        <!-- Footer Dual Callout Cards -->
+        <div class="px-4 sm:px-5 py-3 bg-slate-50/80 dark:bg-slate-800/40 border-t border-slate-200 dark:border-slate-800 grid sm:grid-cols-2 gap-3 text-[11px] num">
+          <div class="p-2.5 rounded-xs bg-white dark:bg-slate-900 border border-sky-200 dark:border-sky-900">
+            <div class="font-mono text-[10px] font-bold uppercase text-sky-800 dark:text-sky-300">Managing Existing Prescriptions (1.2.18–1.2.19 &amp; NG215)</div>
+            <p class="text-slate-700 dark:text-slate-300 mt-0.5 leading-snug">If a patient is already taking opioids, gabapentinoids, or benzodiazepines for sciatica/LBP, explain the harms of continuing, <strong>never stop abruptly</strong>, and agree a gradual supported taper using shared decision-making (NG215).</p>
+          </div>
+          <div class="p-2.5 rounded-xs bg-white dark:bg-slate-900 border border-amber-200 dark:border-amber-900">
+            <div class="font-mono text-[10px] font-bold uppercase text-amber-800 dark:text-amber-300">Neuropathic Pain Distinction (NG59 vs CG173)</div>
+            <p class="text-slate-700 dark:text-slate-300 mt-0.5 leading-snug">NG59 specifically covers <strong>sciatica</strong> (radicular leg pain) where gabapentinoids are prohibited. Non-sciatic neuropathic pain (e.g., painful diabetic neuropathy, post-herpetic neuralgia) follows <strong>NICE CG173</strong>.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 6: FIG 4A & 4B — NON-PHARM & INVASIVE CRITERIA              -->
+      <!-- =================================================================== -->
+      <section id="interventions" class="scroll-mt-16 grid lg:grid-cols-2 gap-5">
+        <!-- Fig 4A: Non-Pharmacological Do vs Do-Not-Offer Grid -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 4A</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white">Non-Pharmacological Do vs Do-Not-Offer <span class="text-xs font-normal text-slate-500">(1.2.1–1.2.15)</span></h2>
+            </div>
+            <span class="font-mono text-[10.5px] font-bold text-emerald-700 dark:text-emerald-400">Active Rehab</span>
+          </div>
+          <div class="p-4 space-y-2.5 text-xs flex-1 flex flex-col justify-between">
+            <div class="space-y-2">
+              <div class="p-2.5 rounded-xs border border-emerald-200 dark:border-emerald-900 bg-emerald-50/40 dark:bg-emerald-950/25 flex items-start gap-2.5">
+                <span class="font-mono text-[10px] font-bold text-emerald-800 dark:text-emerald-300 mt-0.5 shrink-0">DO</span>
+                <div><strong class="text-slate-900 dark:text-white">Self-Management &amp; Stay Active (1.2.1) + Return-to-Work (1.2.15):</strong> Provide tailored information on the benign nature of LBP/sciatica and encourage continuing normal daily activities &amp; work.</div>
+              </div>
+              <div class="p-2.5 rounded-xs border border-emerald-200 dark:border-emerald-900 bg-emerald-50/40 dark:bg-emerald-950/25 flex items-start gap-2.5">
+                <span class="font-mono text-[10px] font-bold text-emerald-800 dark:text-emerald-300 mt-0.5 shrink-0">DO</span>
+                <div><strong class="text-slate-900 dark:text-white">NHS Group Exercise (1.2.2) &amp; Manual Therapy w/ Exercise (1.2.7 · '26 Δ):</strong> Consider group exercise (biomechanical, aerobic, mind–body, or combined). Consider manual therapy (manipulation, mobilisation, massage) <strong>ONLY within a package including exercise</strong>.</div>
+              </div>
+              <div class="p-2.5 rounded-xs border border-red-200 dark:border-red-900 bg-red-50/40 dark:bg-red-950/25 flex items-start gap-2.5">
+                <span class="font-mono text-[10px] font-bold text-red-700 dark:text-red-400 mt-0.5 shrink-0">NO</span>
+                <div><strong class="text-slate-900 dark:text-white">Orthotics, Traction &amp; Acupuncture (1.2.3–1.2.6, 1.2.8):</strong> Do <strong>NOT</strong> offer belts, corsets, foot orthotics, rocker sole shoes, traction, or acupuncture.</div>
+              </div>
+              <div class="p-2.5 rounded-xs border border-red-200 dark:border-red-900 bg-red-50/40 dark:bg-red-950/25 flex items-start gap-2.5">
+                <span class="font-mono text-[10px] font-bold text-red-700 dark:text-red-400 mt-0.5 shrink-0">NO</span>
+                <div><strong class="text-slate-900 dark:text-white">Electrotherapies (1.2.9–1.2.12):</strong> Do <strong>NOT</strong> offer therapeutic ultrasound, percutaneous electrical nerve stimulation (PENS), TENS, or interferential therapy.</div>
+              </div>
+            </div>
+            <div class="px-3 py-2 rounded-xs bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900 text-[10.5px] text-amber-900 dark:text-amber-200">
+              <strong>29 Jul 2026 Update:</strong> Rec 1.2.13 (psychological therapy) &amp; 1.2.14 (combined physical &amp; psychological programmes) withdrawn from NG59 pending broader chronic pain alignment.
+            </div>
+          </div>
+        </div>
+
+        <!-- Fig 4B: Invasive & Surgical Criteria Table (1.3.1–1.3.10) -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 4B</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white">Invasive &amp; Surgical Criteria <span class="text-xs font-normal text-slate-500">(1.3.1–1.3.10)</span></h2>
+            </div>
+            <span class="font-mono text-[10.5px] font-bold text-ink-800 dark:text-sky-300">Strict Gates</span>
+          </div>
+          <div class="p-3 sm:p-4 flex-1 flex flex-col justify-between space-y-2.5">
+            <table class="w-full table-fixed text-[10px] sm:text-[10.5px] border-collapse text-left num">
+              <thead>
+                <tr class="bg-slate-50 dark:bg-slate-800/70 font-mono font-bold text-slate-700 dark:text-slate-200">
+                  <th class="w-[92px] sm:w-[112px] border border-slate-300 dark:border-slate-700 py-1.5 px-1.5">Modality</th>
+                  <th class="border border-slate-300 dark:border-slate-700 py-1.5 px-1.5">Strict NG59 Indication</th>
+                  <th class="border border-slate-300 dark:border-slate-700 py-1.5 px-1.5">Key Exclusion / Caveat</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-red-50/50 dark:bg-red-950/30 px-1.5 py-2 align-top">
+                    <div class="font-bold text-slate-900 dark:text-white">Spinal Injections</div>
+                    <div class="font-mono text-[9.5px] text-red-700 dark:text-red-400">Do Not Offer · 1.3.1</div>
+                  </td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-700 dark:text-slate-300"><strong>Not recommended</strong> for managing low back pain</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-600 dark:text-slate-300">Distinct from diagnostic medial branch block (MBB) before RFD.</td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-sky-50/40 dark:bg-sky-950/25 px-1.5 py-2 align-top">
+                    <div class="font-bold text-slate-900 dark:text-white">Radiofrequency Denervation</div>
+                    <div class="font-mono text-[9.5px] text-sky-800 dark:text-sky-300">Consider · 1.3.2–4</div>
+                  </td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-700 dark:text-slate-300">Chronic LBP + non-surgical failed + medial branch source + <strong>VAS ≥5</strong> + <strong>+ve diagnostic MBB</strong></td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-600 dark:text-slate-300">Do <strong>NOT</strong> offer imaging solely to decide RFD eligibility (1.3.4).</td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-amber-50/40 dark:bg-amber-950/25 px-1.5 py-2 align-top">
+                    <div class="font-bold text-slate-900 dark:text-white">Epidural LA + Steroid</div>
+                    <div class="font-mono text-[9.5px] text-amber-800 dark:text-amber-300">Consider · 1.3.5–6</div>
+                  </td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-700 dark:text-slate-300"><strong>Acute &amp; severe sciatica</strong> ONLY</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-600 dark:text-slate-300">Do <strong>NOT</strong> use for neurogenic claudication in central spinal canal stenosis (1.3.6).</td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-emerald-50/40 dark:bg-emerald-950/25 px-1.5 py-2 align-top">
+                    <div class="font-bold text-slate-900 dark:text-white">Spinal Decompression</div>
+                    <div class="font-mono text-[9.5px] text-emerald-800 dark:text-emerald-300">Consider · 1.3.7–8</div>
+                  </td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-700 dark:text-slate-300">Sciatica + non-surgical failed + <strong>concordant radiology</strong></td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-600 dark:text-slate-300">BMI, smoking &amp; psychological distress must <strong>NOT</strong> block surgical referral (1.3.7).</td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-red-50/50 dark:bg-red-950/30 px-1.5 py-2 align-top">
+                    <div class="font-bold text-slate-900 dark:text-white">Fusion / Disc Replacement</div>
+                    <div class="font-mono text-[9.5px] text-red-700 dark:text-red-400">1.3.9 / 1.3.10</div>
+                  </td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-700 dark:text-slate-300"><strong>Fusion:</strong> RCT only (1.3.9) · <strong>Disc Replacement:</strong> Do Not Offer (1.3.10)</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-600 dark:text-slate-300">No net benefit over structured non-surgical care for non-specific LBP.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 7: FIG 5 — ACUTE VS CHRONIC SCIATICA & CES SAFETY-NET       -->
+      <!-- =================================================================== -->
+      <section id="sciatica" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-red-700 text-white rounded-xs shrink-0">Fig 5</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Acute vs Chronic Sciatica Clinical Pathway &amp; CES Safety-Net <span class="font-normal text-slate-500 text-xs">(1.2.16–1.3.8)</span></h2>
+          </div>
+          <span class="font-mono text-[10.5px] font-bold text-red-700 dark:text-red-400">Exclude CES at Every Encounter</span>
+        </div>
+
+        <div class="p-4 sm:p-5 space-y-4">
+          <!-- 3-Tier Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs num">
+            <!-- Tier 1: Acute Mild-Moderate Sciatica -->
+            <div class="border border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/25 rounded-xs p-3 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between border-b border-emerald-200 dark:border-emerald-900 pb-1.5 mb-2">
+                  <span class="font-mono text-[10px] font-bold uppercase text-emerald-800 dark:text-emerald-300">Acute Mild–Moderate Sciatica</span>
+                  <span class="font-mono text-[10px] font-bold text-slate-700 dark:text-slate-200">Primary Care</span>
+                </div>
+                <ul class="text-[11px] text-slate-800 dark:text-slate-200 space-y-1 leading-snug">
+                  <li>• Reassure favourable natural history &amp; encourage staying active (1.2.1).</li>
+                  <li>• Group exercise (± manual therapy within exercise package).</li>
+                  <li>• Cautious short-term NSAID (+PPI) if needed (limited evidence); <strong>NO gabapentinoids, steroids, or benzos</strong>.</li>
+                </ul>
+              </div>
+              <div class="mt-2.5 pt-2 border-t border-emerald-200/70 dark:border-emerald-900/60 text-[10px] font-mono text-emerald-800 dark:text-emerald-300">Safety-net with written CES card</div>
+            </div>
+
+            <!-- Tier 2: Acute & Severe Sciatica -->
+            <div class="border border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/25 rounded-xs p-3 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between border-b border-amber-200 dark:border-amber-900 pb-1.5 mb-2">
+                  <span class="font-mono text-[10px] font-bold uppercase text-amber-800 dark:text-amber-300">Acute &amp; Severe Sciatica</span>
+                  <span class="font-mono text-[10px] font-bold text-amber-800 dark:text-amber-300">Specialist MSK</span>
+                </div>
+                <ul class="text-[11px] text-slate-800 dark:text-slate-200 space-y-1 leading-snug">
+                  <li>• Urgent MSK/spinal review; MRI <strong>ONLY if likely to change management</strong> (epidural or surgery).</li>
+                  <li>• Consider <strong>epidural LA + steroid (1.3.5)</strong> for severe radicular pain.</li>
+                  <li>• Consider <strong>spinal decompression (1.3.8)</strong> if conservative care fails &amp; MRI concordant.</li>
+                </ul>
+              </div>
+              <div class="mt-2.5 pt-2 border-t border-amber-200/70 dark:border-amber-900/60 text-[10px] font-mono text-amber-800 dark:text-amber-300">Urgent review if new foot drop</div>
+            </div>
+
+            <!-- Tier 3: Chronic Sciatica -->
+            <div class="border border-red-300 dark:border-red-800 bg-red-50/50 dark:bg-red-950/35 rounded-xs p-3 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between border-b border-red-200 dark:border-red-900 pb-1.5 mb-2">
+                  <span class="font-mono text-[10px] font-bold uppercase text-red-800 dark:text-red-300">Chronic Sciatica</span>
+                  <span class="font-mono text-[10px] font-bold text-red-700 dark:text-red-400">Deprescribe</span>
+                </div>
+                <ul class="text-[11px] text-slate-800 dark:text-slate-200 space-y-1 leading-snug">
+                  <li>• <strong>DO NOT offer</strong> opioids, gabapentinoids, oral steroids, or benzodiazepines (1.2.16–17).</li>
+                  <li>• Active deprescribing review for existing prescriptions (1.2.18–19 / NG215).</li>
+                  <li>• Structured exercise &amp; self-management; surgical decompression only if concordant MRI &amp; non-surgical failed.</li>
+                </ul>
+              </div>
+              <div class="mt-2.5 pt-2 border-t border-red-200/70 dark:border-red-900/60 text-[10px] font-mono text-red-800 dark:text-red-300">Never stop CDs abruptly (NG215)</div>
+            </div>
+          </div>
+
+          <!-- Mandatory Cauda Equina Syndrome (CES) Red-Flag & Safety-Netting Bundle -->
+          <div class="border border-ink-700/30 dark:border-sky-800 bg-ink-50/70 dark:bg-slate-800/60 rounded-xs p-3.5 text-xs">
+            <div class="font-mono text-[10px] font-bold uppercase text-red-700 dark:text-red-400 mb-1.5">Cauda Equina Syndrome (CES) Red-Flag &amp; Safety-Netting Bundle</div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-[11px] text-slate-700 dark:text-slate-300">
+              <div><strong>1. Bladder / Bowel Dysfunction:</strong> Acute urinary retention, overflow incontinence, loss of urge or urethral sensation, or faecal incontinence.</div>
+              <div><strong>2. Saddle &amp; Perineal Sensory Loss:</strong> Numbness or paraesthesia in the buttocks, perineum, or inner thighs (e.g., altered sensation when wiping or sitting).</div>
+              <div><strong>3. Bilateral Sciatica / Motor Loss:</strong> Bilateral radicular leg pain, progressive myotomal weakness, new foot drop, or gait instability.</div>
+              <div><strong>4. Action &amp; Documentation:</strong> Immediate same-day ED / spinal surgical referral for emergency MRI; give a <strong>written CES red-flag warning card</strong> to every sciatica patient.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 8: TABLE 1 — IMAGING, DEPRESCRIBING & FOLLOW-UP MATRIX      -->
+      <!-- =================================================================== -->
+      <section id="stewardship" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Tbl 1</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Imaging, Deprescribing &amp; Follow-Up Matrix <span class="font-normal text-slate-500 text-xs">(1.1, 1.2 &amp; NG215)</span></h2>
+          </div>
+        </div>
+
+        <!-- Mobile-First List -->
+        <div class="md:hidden print:hidden divide-y divide-slate-100 dark:divide-slate-800 text-xs">
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Red-Flag Screening</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-red-700 text-white shrink-0">All Settings</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Exclude CES, MSCC, infection, fracture &amp; axial SpA at every encounter; document negative red flags &amp; safety-netting.</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">STarT Back Stratification</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-ink-900 text-white shrink-0">1st Contact</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Use at first contact for each new episode to match intensity of rehabilitation support (Low vs Med/High risk).</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Diagnostic Imaging (MRI/X-ray)</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-amber-100 dark:bg-amber-950 text-amber-900 dark:text-amber-200 border border-amber-200 dark:border-amber-800 shrink-0">Specialist Only</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">No routine imaging in primary care (1.1.4); specialist MRI only if likely to change management (epidural/surgery) (1.1.6).</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Safe Withdrawal (NG215)</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-sky-100 dark:bg-sky-950 text-sky-900 dark:text-sky-200 border border-sky-200 dark:border-sky-800 shrink-0">Chronic Review</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Review existing opioids, gabapentinoids &amp; benzos; agree gradual taper with pharmacist/GP; never stop abruptly.</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Return-to-Work &amp; Function</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-emerald-100 dark:bg-emerald-950 text-emerald-900 dark:text-emerald-200 border border-emerald-200 dark:border-emerald-800 shrink-0">All Settings</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Promote early return to normal activities &amp; work (1.2.15); use fit notes &amp; occupational health adjustments.</p>
+          </div>
+        </div>
+
+        <!-- Desktop Matrix Table -->
+        <div class="hidden md:block print:block overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse min-w-[600px]">
+            <thead class="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-700 text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <tr>
+                <th class="py-2 px-4 font-semibold w-48">Stewardship Domain</th>
+                <th class="py-2 px-3 font-semibold text-center w-24">Primary Care</th>
+                <th class="py-2 px-3 font-semibold text-center w-24">MSK / Spine</th>
+                <th class="py-2 px-3 font-semibold text-center w-24">Chronic / Rev</th>
+                <th class="py-2 px-4 font-semibold">Actionable NG59 / NG215 Standard</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800 text-[11.5px]">
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Red-Flag Screening</td>
+                <td class="py-2 px-3 text-center font-bold text-red-700 dark:text-red-400">●</td>
+                <td class="py-2 px-3 text-center font-bold text-red-700 dark:text-red-400">●</td>
+                <td class="py-2 px-3 text-center font-bold text-red-700 dark:text-red-400">●</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Exclude CES, MSCC, infection, fracture &amp; axial SpA at every visit; provide written CES safety-netting.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">STarT Back Stratification</td>
+                <td class="py-2 px-3 text-center font-bold text-ink-900 dark:text-sky-300">●</td>
+                <td class="py-2 px-3 text-center font-bold text-ink-900 dark:text-sky-300">●</td>
+                <td class="py-2 px-3 text-center text-slate-400 text-[10px]">New Ep.</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Use at first contact for each new episode of LBP ± sciatica to tailor rehabilitation intensity (1.1.2–1.1.3).</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Diagnostic Imaging</td>
+                <td class="py-2 px-3 text-center font-mono text-[10px] font-bold text-red-700 dark:text-red-400">No Routine</td>
+                <td class="py-2 px-3 text-center font-mono text-[10px] font-bold text-amber-800 dark:text-amber-300">If Δ Mgmt</td>
+                <td class="py-2 px-3 text-center font-mono text-[10px] font-bold text-red-700 dark:text-red-400">Not for RFD</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Avoid non-specialist MRI/X-ray (1.1.4); specialist imaging ONLY if result will alter management (1.1.6).</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Safe Withdrawal (NG215)</td>
+                <td class="py-2 px-3 text-center text-slate-400 text-[10px]">Review</td>
+                <td class="py-2 px-3 text-center font-bold text-ink-900 dark:text-sky-300">●</td>
+                <td class="py-2 px-3 text-center font-bold text-ink-900 dark:text-sky-300">●</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Taper opioids, gabapentinoids &amp; benzodiazepines gradually using shared decision-making; never stop abruptly.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Return-to-Work &amp; Function</td>
+                <td class="py-2 px-3 text-center font-bold text-emerald-700 dark:text-emerald-400">●</td>
+                <td class="py-2 px-3 text-center font-bold text-emerald-700 dark:text-emerald-400">●</td>
+                <td class="py-2 px-3 text-center font-bold text-emerald-700 dark:text-emerald-400">●</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Promote early return to normal activities &amp; work (1.2.15) using phased fit notes &amp; occupational health.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Collapsible Practical Pearls -->
+        <div class="divide-y divide-slate-200 dark:divide-slate-800 border-t border-slate-200 dark:border-slate-800 text-xs">
+          <details class="group px-4 sm:px-5 py-2.5">
+            <summary class="flex items-center justify-between cursor-pointer font-semibold text-slate-800 dark:text-slate-200">
+              <span>July 2026 NG59 Surveillance Update: Why Psychological Therapy (1.2.13) &amp; Combined Programmes (1.2.14) Were Withdrawn</span>
+              <svg class="summary-chevron w-3.5 h-3.5 text-slate-400 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <p class="pt-2 pb-1 text-slate-600 dark:text-slate-300 leading-relaxed">
+              On <strong>29 July 2026</strong>, NICE withdrew recommendations <strong>1.2.13</strong> (psychological therapy) and <strong>1.2.14</strong> (combined physical and psychological programmes) from NG59 and amended <strong>1.1.3</strong> and <strong>1.2.7</strong> so that manual therapy is considered only as part of a treatment package including exercise. This aligns NG59 with updated evidence reviews and broader NICE guidance on chronic pain and mental health — clinicians should still assess psychosocial barriers and refer for comorbid depression or anxiety via dedicated NICE mental health pathways when clinically indicated.
+            </p>
+          </details>
+          <details class="group px-4 sm:px-5 py-2.5">
+            <summary class="flex items-center justify-between cursor-pointer font-semibold text-slate-800 dark:text-slate-200">
+              <span>Practical Safe Withdrawal of Gabapentinoids, Opioids &amp; Benzodiazepines (NICE NG215 &amp; NG197)</span>
+              <svg class="summary-chevron w-3.5 h-3.5 text-slate-400 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <p class="pt-2 pb-1 text-slate-600 dark:text-slate-300 leading-relaxed">
+              When reviewing patients already established on opioids, gabapentin/pregabalin (UK Schedule 3 controlled drugs), or benzodiazepines for sciatica or chronic LBP, apply <strong>NICE NG215</strong> and <strong>NG197 (Shared Decision Making)</strong>: explain the lack of long-term benefit and cumulative risks (sedation, falls, respiratory depression, dependence), <strong>never discontinue abruptly</strong> (risk of seizures, rebound pain, or severe withdrawal), agree a flexible stepwise dose-reduction schedule (e.g., 10% every 1–4 weeks), and schedule regular review with a GP or clinical pharmacist.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 9: TABLE 2 — EMERGENCY, URGENT & SPECIALIST REFERRAL TRIAGE -->
+      <!-- =================================================================== -->
+      <section id="referrals" class="scroll-mt-16 pb-10">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+          <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-red-700 text-white rounded-xs shrink-0">Tbl 2</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Emergency, Urgent &amp; Specialist Referral Triage Matrix <span class="font-normal text-slate-500 text-xs">(NG59 / NG234 / NG65 / NG12)</span></h2>
+            </div>
+          </div>
+
+          <div class="divide-y divide-slate-200 dark:divide-slate-800 text-xs">
+            <div class="flex flex-col md:flex-row">
+              <div class="md:w-44 shrink-0 px-4 py-2.5 md:py-3 bg-red-50 dark:bg-red-950/50 border-b md:border-b-0 md:border-r border-red-200 dark:border-red-900 flex md:block items-baseline justify-between gap-2">
+                <div class="font-mono text-[10px] font-bold uppercase text-red-700 dark:text-red-400">Priority 1</div>
+                <div class="font-bold text-red-950 dark:text-red-200 md:mt-0.5">Same-Day ED / Spinal Surgery</div>
+              </div>
+              <div class="flex-1 px-4 py-3 text-slate-700 dark:text-slate-200">
+                <ul class="grid sm:grid-cols-2 gap-x-6 gap-y-1.5">
+                  <li>• <strong>Suspected Cauda Equina (CES):</strong> Saddle anaesthesia, bladder/bowel dysfunction, or bilateral sciatica → Emergency MRI</li>
+                  <li>• <strong>Suspected MSCC (NG234):</strong> New spinal pain in known/suspected cancer + neurological signs → Urgent MRI</li>
+                  <li>• <strong>Epidural Abscess / Discitis:</strong> Fever, IVDU, immunosuppression, or severe unremitting night pain</li>
+                  <li>• <strong>Trauma / Vascular:</strong> Acute unstable spinal fracture (NG41) or suspected ruptured abdominal aortic aneurysm (AAA)</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row">
+              <div class="md:w-44 shrink-0 px-4 py-2.5 md:py-3 bg-amber-50 dark:bg-amber-950/40 border-b md:border-b-0 md:border-r border-amber-200 dark:border-amber-900 flex md:block items-baseline justify-between gap-2">
+                <div class="font-mono text-[10px] font-bold uppercase text-amber-700 dark:text-amber-400">Priority 2</div>
+                <div class="font-bold text-amber-950 dark:text-amber-200 md:mt-0.5">Urgent Specialist / 2WW / Spine</div>
+              </div>
+              <div class="flex-1 px-4 py-3 text-slate-700 dark:text-slate-200">
+                <ul class="grid sm:grid-cols-2 gap-x-6 gap-y-1.5">
+                  <li>• <strong>Progressive Motor Deficit:</strong> New foot drop or progressive myotomal weakness (without CES)</li>
+                  <li>• <strong>Suspected Malignancy (NG12):</strong> Unexplained weight loss, history of cancer, or suspicious bone pain without cord compression</li>
+                  <li>• <strong>Axial Spondyloarthritis (NG65):</strong> Onset age &lt;45y, duration &gt;3 mo, morning stiffness &gt;30 min, improves with movement</li>
+                  <li>• <strong>Severe Disabling Sciatica:</strong> Acute severe sciatica failing primary care (for epidural LA + steroid or decompression)</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row">
+              <div class="md:w-44 shrink-0 px-4 py-2.5 md:py-3 bg-slate-50 dark:bg-slate-800/60 border-b md:border-b-0 md:border-r border-slate-200 dark:border-slate-700 flex md:block items-baseline justify-between gap-2">
+                <div class="font-mono text-[10px] font-bold uppercase text-slate-500">Priority 3</div>
+                <div class="font-bold text-slate-900 dark:text-white md:mt-0.5">Routine MSK / MDT Care</div>
+              </div>
+              <div class="flex-1 px-4 py-3 text-slate-700 dark:text-slate-200">
+                Chronic localised LBP (<strong>VAS ≥5</strong>) failing conservative care for RFD assessment; Medium/High STarT Back risk patients for <strong>NHS group exercise (± manual therapy)</strong>; Occupational health &amp; structured deprescribing support (pharmacist/GP).
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="mt-5 text-[10.5px] text-slate-500 dark:text-slate-400 flex flex-col sm:flex-row justify-between gap-1 px-1">
+          <span>Source: <em>National Institute for Health and Care Excellence (NICE). Low back pain and sciatica in over 16s: assessment and management (NG59), Nov 2016 (updated Sep 2020 &amp; 29 Jul 2026), nice.org.uk/guidance/ng59.</em></span>
+          <span>For licensed clinicians — apply independent judgment &amp; local spinal pathways.</span>
+        </footer>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CLIPBOARD FALLBACK (IFRAME-SAFE)
+    // =========================================================================
+    function copyTextFallback(text, btnId) {
+      const btn = document.getElementById(btnId);
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        if (btn) {
+          const orig = btn.textContent;
+          btn.textContent = 'Copied';
+          setTimeout(() => { btn.textContent = orig; }, 1500);
+        }
+      } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    // =========================================================================
+    // TOOL 1A: KEELE START BACK 9-ITEM RISK STRATIFIER (1.1.2–1.1.3)
+    // =========================================================================
+    const sbQuestions = [
+      { id: 'q1', num: 1, text: 'Back pain spread down leg(s)', psych: false },
+      { id: 'q2', num: 2, text: 'Shoulder or neck pain at some time', psych: false },
+      { id: 'q3', num: 3, text: 'Only walked short distances due to back pain', psych: false },
+      { id: 'q4', num: 4, text: 'Dressed more slowly than usual due to back pain', psych: false },
+      { id: 'q5', num: 5, text: 'Not really safe to be physically active', psych: true },
+      { id: 'q6', num: 6, text: 'Worrying thoughts a lot of the time', psych: true },
+      { id: 'q7', num: 7, text: 'Back pain is terrible & never going to get better', psych: true },
+      { id: 'q8', num: 8, text: 'Have not enjoyed all the things used to enjoy', psych: true }
+    ];
+
+    const sbState = { q1: false, q2: false, q3: false, q4: false, q5: false, q6: false, q7: false, q8: false, q9: 0 };
+    let lastSbSummary = '';
+
+    function toggleSbItem(id, val) { sbState[id] = val; renderStartBack(); }
+    function setSbQ9(idx) { sbState.q9 = idx; renderStartBack(); }
+    function resetStartBack() {
+      ['q1','q2','q3','q4','q5','q6','q7','q8'].forEach(k => { sbState[k] = false; });
+      sbState.q9 = 0;
+      renderStartBack();
+    }
+
+    function renderStartBack() {
+      const listBox = document.getElementById('sb-items');
+      const q9Box = document.getElementById('sb-q9-btns');
+      const outBox = document.getElementById('sb-output');
+      if (!listBox || !q9Box || !outBox) return;
+
+      listBox.innerHTML = sbQuestions.map(q => {
+        const isYes = sbState[q.id];
+        return `
+          <div class="px-2.5 py-1.5 flex items-center justify-between gap-2 bg-white dark:bg-slate-900">
+            <div class="min-w-0 flex items-center gap-1.5">
+              <span class="font-mono text-[10.5px] text-ink-700 dark:text-sky-400 shrink-0">${q.num}.</span>
+              <span class="font-medium text-[11px] text-slate-900 dark:text-white leading-tight truncate">${q.text}</span>
+              ${q.psych ? '<span class="font-mono text-[9px] px-1 rounded-xs bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 shrink-0">Psych</span>' : ''}
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" onclick="toggleSbItem('${q.id}', false)"
+                class="px-2 py-0.5 rounded-xs font-mono text-[10px] font-semibold border transition ${!isYes ? 'bg-emerald-700 text-white border-emerald-700' : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700'}">
+                No
+              </button>
+              <button type="button" onclick="toggleSbItem('${q.id}', true)"
+                class="px-2 py-0.5 rounded-xs font-mono text-[10px] font-semibold border transition ${isYes ? 'bg-ink-900 dark:bg-sky-700 text-white border-ink-900 dark:border-sky-700' : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700'}">
+                Yes
+              </button>
+            </div>
+          </div>`;
+      }).join('');
+
+      const q9Labels = ['Not at all', 'Slightly', 'Moderate', 'Very (+1)', 'Extreme (+1)'];
+      q9Box.innerHTML = q9Labels.map((lbl, idx) => {
+        const act = sbState.q9 === idx;
+        const isPos = idx >= 3;
+        return `<button type="button" onclick="setSbQ9(${idx})" class="py-1 px-1 rounded-xs border font-mono text-[9.5px] font-semibold text-center leading-tight transition ${act ? (isPos ? 'bg-red-700 text-white border-red-700' : 'bg-ink-900 dark:bg-sky-700 text-white border-ink-900 dark:border-sky-700') : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">${lbl}</button>`;
+      }).join('');
+
+      const q9Pt = sbState.q9 >= 3 ? 1 : 0;
+      const subScore = (sbState.q5 ? 1 : 0) + (sbState.q6 ? 1 : 0) + (sbState.q7 ? 1 : 0) + (sbState.q8 ? 1 : 0) + q9Pt;
+      const totalScore = (sbState.q1 ? 1 : 0) + (sbState.q2 ? 1 : 0) + (sbState.q3 ? 1 : 0) + (sbState.q4 ? 1 : 0) + subScore;
+
+      let tier = 'LOW RISK';
+      let badgeCls = 'bg-emerald-700 text-white';
+      let boxCls = 'bg-emerald-50/60 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800';
+      let plan = 'Simpler, less intensive support (1.1.3): Reassure, provide tailored self-management advice, encourage staying active & normal work, optional short-course oral NSAID (+PPI) for LBP. Avoid routine imaging.';
+
+      if (totalScore >= 4 && subScore >= 4) {
+        tier = 'HIGH RISK';
+        badgeCls = 'bg-red-700 text-white';
+        boxCls = 'bg-red-50/75 dark:bg-red-950/40 border-red-400 dark:border-red-700';
+        plan = 'More complex & intensive support (1.1.3 · Jul 2026 Δ): Structured NHS group exercise programme (± manual therapy ONLY within an exercise package). Note: NG59 Rec 1.2.13/1.2.14 withdrawn Jul 2026 — address comorbid distress/depression via separate NICE mental health pathways if indicated.';
+      } else if (totalScore >= 4) {
+        tier = 'MEDIUM RISK';
+        badgeCls = 'bg-amber-600 text-white';
+        boxCls = 'bg-amber-50/75 dark:bg-amber-950/35 border-amber-300 dark:border-amber-800';
+        plan = 'Structured active rehabilitation (1.1.3): Consider NHS group exercise programme (biomechanical, aerobic, mind–body, or combined) ± manual therapy ONLY within a package including exercise (1.2.7 · Jul 2026 Δ); support return to work (1.2.15).';
+      }
+
+      lastSbSummary = `NICE NG59 STarT Back: Total ${totalScore}/9, Psychosocial Subscore (Q5–9) ${subScore}/5 → ${tier}. Plan: ${plan}`;
+
+      outBox.className = `p-3 rounded-xs border space-y-1.5 transition-colors ${boxCls}`;
+      outBox.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="px-1.5 py-0.5 rounded-xs font-mono text-[10px] font-bold uppercase ${badgeCls}">${tier}</span>
+            <span class="font-mono text-[11px] font-bold text-slate-800 dark:text-slate-100">Total: ${totalScore}/9 · Psych: ${subScore}/5</span>
+          </div>
+          <button id="sb-copy-btn" type="button" onclick="copyTextFallback(lastSbSummary, 'sb-copy-btn')"
+            class="no-print px-2 py-0.5 rounded-xs bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono text-[10px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            Copy Note
+          </button>
+        </div>
+        <p class="text-[10.5px] text-slate-700 dark:text-slate-200 leading-snug">${plan}</p>
+      `;
+    }
+
+    // =========================================================================
+    // TOOL 1B: NG59 RED-FLAG, ANALGESIA & INVASIVE TRIAGE SELECTOR (1.1–1.3)
+    // =========================================================================
+    const trState = {
+      syndrome: 'acute_lbp', // 'acute_lbp' | 'chronic_lbp' | 'acute_sciatica' | 'chronic_sciatica'
+      ces: false,
+      motor: false,
+      mscc: false,
+      nsaidOk: true,
+      severeSciatica: false,
+      rfdGate: false
+    };
+    let lastTrSummary = '';
+
+    function setTrSyndrome(val) { trState.syndrome = val; renderNg59Triage(); }
+    function toggleTrFlag(key) { trState[key] = !trState[key]; renderNg59Triage(); }
+    function setTrNsaid(val) { trState.nsaidOk = val; renderNg59Triage(); }
+    function resetNg59Triage() {
+      trState.syndrome = 'acute_lbp'; trState.ces = false; trState.motor = false; trState.mscc = false;
+      trState.nsaidOk = true; trState.severeSciatica = false; trState.rfdGate = false;
+      renderNg59Triage();
+    }
+
+    function renderNg59Triage() {
+      const synBox = document.getElementById('tr-syndrome-btns');
+      const rfBox = document.getElementById('tr-redflag-btns');
+      const nsaidBox = document.getElementById('tr-nsaid-btns');
+      const modBox = document.getElementById('tr-mod-btns');
+      const outBox = document.getElementById('tr-output');
+      if (!synBox || !rfBox || !nsaidBox || !modBox || !outBox) return;
+
+      const synOpts = [
+        { id: 'acute_lbp', label: 'Acute LBP' },
+        { id: 'chronic_lbp', label: 'Chronic LBP' },
+        { id: 'acute_sciatica', label: 'Acute Sciatica' },
+        { id: 'chronic_sciatica', label: 'Chronic Sciatica' }
+      ];
+      synBox.innerHTML = synOpts.map(o => {
+        const act = trState.syndrome === o.id;
+        return `<button type="button" onclick="setTrSyndrome('${o.id}')" class="py-1.5 px-1.5 rounded-xs border text-[10.5px] font-semibold transition text-center ${act ? 'bg-ink-900 dark:bg-sky-700 text-white border-ink-900 dark:border-sky-700' : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">${o.label}</button>`;
+      }).join('');
+
+      const rfOpts = [
+        { id: 'ces', label: 'Cauda Equina (saddle / bladder / bowel / bilat leg)' },
+        { id: 'motor', label: 'Progressive Motor Deficit / New Foot Drop' },
+        { id: 'mscc', label: 'Suspected MSCC / Cancer / Fever / Major Trauma' }
+      ];
+      rfBox.innerHTML = rfOpts.map(r => {
+        const act = trState[r.id];
+        return `<button type="button" onclick="toggleTrFlag('${r.id}')" class="w-full text-left px-2.5 py-1.5 rounded-xs border text-[10.5px] font-semibold transition flex items-center justify-between gap-2 ${act ? 'bg-red-700 text-white border-red-700' : 'bg-slate-50/70 dark:bg-slate-800/50 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}"><span>${r.label}</span><span class="font-mono text-[9.5px] shrink-0">${act ? 'YES' : 'No'}</span></button>`;
+      }).join('');
+
+      nsaidBox.innerHTML = `
+        <button type="button" onclick="setTrNsaid(true)" class="py-1.5 px-2 rounded-xs border text-[10.5px] font-semibold transition ${trState.nsaidOk ? 'bg-emerald-700 text-white border-emerald-700' : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700'}">NSAID Eligible</button>
+        <button type="button" onclick="setTrNsaid(false)" class="py-1.5 px-2 rounded-xs border text-[10.5px] font-semibold transition ${!trState.nsaidOk ? 'bg-amber-600 text-white border-amber-600' : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700'}">NSAID Contraindicated</button>
+      `;
+
+      const modOpts = [
+        { id: 'severeSciatica', label: 'Severe Acute Sciatica (failing oral / conservative)' },
+        { id: 'rfdGate', label: 'Chronic Localised LBP VAS ≥5 + Failed Non-Surgical' }
+      ];
+      modBox.innerHTML = modOpts.map(m => {
+        const act = trState[m.id];
+        return `<button type="button" onclick="toggleTrFlag('${m.id}')" class="w-full text-left px-2.5 py-1.5 rounded-xs border text-[10.5px] font-semibold transition flex items-center justify-between gap-2 ${act ? 'bg-amber-600 text-white border-amber-600' : 'bg-slate-50/70 dark:bg-slate-800/50 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}"><span>${m.label}</span><span class="font-mono text-[9.5px] shrink-0">${act ? 'YES' : 'No'}</span></button>`;
+      }).join('');
+
+      let badge = 'ACUTE LBP';
+      let badgeCls = 'bg-emerald-700 text-white';
+      let boxCls = 'bg-emerald-50/60 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800';
+      let actions = '';
+      let doNot = '';
+      let imaging = '';
+
+      if (trState.ces || trState.mscc || trState.motor) {
+        badge = 'EMERGENCY RED FLAG';
+        badgeCls = 'bg-red-700 text-white';
+        boxCls = 'bg-red-50/80 dark:bg-red-950/40 border-red-400 dark:border-red-700';
+        if (trState.ces) {
+          actions = 'Immediate same-day ED / spinal surgery referral for emergency MRI to exclude Cauda Equina Syndrome.';
+        } else if (trState.mscc) {
+          actions = 'Immediate same-day urgent referral & MRI per MSCC (NG234), spinal infection, or acute trauma (NG41) pathway.';
+        } else {
+          actions = 'Urgent specialist spinal assessment & MRI for progressive myotomal weakness / new foot drop.';
+        }
+        doNot = 'Do NOT delay specialist escalation for routine primary care conservative trials.';
+        imaging = 'Urgent specialist MRI indicated immediately.';
+      } else if (trState.syndrome === 'acute_lbp') {
+        badge = 'ACUTE LBP (NG59)';
+        actions = trState.nsaidOk
+          ? 'Self-management + stay active (1.2.1); consider oral NSAID + PPI (lowest dose/shortest time, 1.2.22). Group exercise if STarT Back ≥4.'
+          : 'Self-management + stay active (1.2.1); consider weak opioid (± paracetamol) ONLY as rescue if NSAID contraindicated/intolerant (1.2.25).';
+        doNot = 'Do NOT offer paracetamol alone, gabapentinoids, antidepressants, acupuncture, TENS/ultrasound, or routine imaging.';
+        imaging = 'No primary care imaging (1.1.4).';
+      } else if (trState.syndrome === 'chronic_lbp') {
+        badge = 'CHRONIC LBP (NG59)';
+        badgeCls = 'bg-sky-700 text-white';
+        boxCls = 'bg-sky-50/70 dark:bg-sky-950/30 border-sky-300 dark:border-sky-800';
+        actions = trState.nsaidOk
+          ? 'Self-management + NHS group exercise (± manual therapy w/ exercise); cautious short-course oral NSAID + PPI if needed; deprescribe opioids/gabapentinoids (NG215).'
+          : 'Self-management + NHS group exercise (± manual therapy w/ exercise); deprescribe opioids/gabapentinoids (NG215).';
+        doNot = 'Do NOT offer opioids for chronic LBP (1.2.28), paracetamol alone, gabapentinoids, antidepressants, spinal injections (1.3.1), fusion (outside RCT), or disc replacement.';
+        imaging = trState.rfdGate
+          ? 'RFD Gate Met: Refer for diagnostic medial branch block (MBB) → RFD if +ve (1.3.2–3). Do NOT order prerequisite MRI for RFD (1.3.4).'
+          : 'No routine imaging (1.1.4).';
+      } else if (trState.syndrome === 'acute_sciatica') {
+        badge = 'ACUTE SCIATICA (NG59)';
+        badgeCls = 'bg-amber-600 text-white';
+        boxCls = 'bg-amber-50/75 dark:bg-amber-950/35 border-amber-300 dark:border-amber-800';
+        actions = `Self-management + stay active + written CES warning card. ${trState.nsaidOk ? 'Cautious short-term oral NSAID (+PPI) noting limited evidence (1.2.20).' : 'Focus on non-pharmacological support & pacing.'}`;
+        doNot = 'Do NOT offer gabapentinoids, antiepileptics, oral corticosteroids, or benzodiazepines (1.2.16 · 2020 Δ).';
+        imaging = trState.severeSciatica
+          ? 'Severe Acute Sciatica: Specialist referral — consider MRI if altering management, epidural LA + steroid (1.3.5), or decompression if concordant MRI & conservative failed (1.3.8).'
+          : 'No primary care imaging (1.1.4); escalate if severe/progressive.';
+      } else {
+        badge = 'CHRONIC SCIATICA (NG59)';
+        badgeCls = 'bg-amber-700 text-white';
+        boxCls = 'bg-amber-50/75 dark:bg-amber-950/35 border-amber-300 dark:border-amber-800';
+        actions = 'Self-management + structured group exercise (± manual therapy w/ exercise); active deprescribing review of opioids/gabapentinoids/benzos (1.2.18–19 / NG215).';
+        doNot = 'Do NOT offer opioids (1.2.17), gabapentinoids, oral steroids, or benzodiazepines (1.2.16). Never stop existing prescriptions abruptly.';
+        imaging = 'Specialist MRI ONLY if non-surgical care failed and considering spinal decompression (1.3.8).';
+      }
+
+      lastTrSummary = `NICE NG59 Triage (${badge}): Actions: ${actions} Do NOT offer: ${doNot} Imaging/Invasive: ${imaging}`;
+
+      outBox.className = `p-3 rounded-xs border space-y-1.5 transition-colors ${boxCls}`;
+      outBox.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="px-1.5 py-0.5 rounded-xs font-mono text-[10px] font-bold uppercase ${badgeCls}">${badge}</span>
+          <button id="tr-copy-btn" type="button" onclick="copyTextFallback(lastTrSummary, 'tr-copy-btn')"
+            class="no-print px-2 py-0.5 rounded-xs bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono text-[10px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            Copy Note
+          </button>
+        </div>
+        <div class="text-[11px] text-slate-900 dark:text-white leading-snug"><strong>Action:</strong> ${actions}</div>
+        <div class="text-[10.5px] text-red-800 dark:text-red-300 leading-snug"><strong>Do NOT Offer:</strong> ${doNot}</div>
+        <div class="pt-1 border-t border-slate-200/70 dark:border-slate-700/70 text-[10px] font-mono text-ink-800 dark:text-sky-300 leading-snug">${imaging}</div>
+      `;
+    }
+
+    // =========================================================================
+    // DATA-DRIVEN PHARMACOLOGICAL MANAGEMENT & PROHIBITION MATRIX (9 ROWS)
+    // =========================================================================
+    const drugData = [
+      {
+        name: 'Oral NSAIDs (Low Back Pain)',
+        examples: 'Ibuprofen · Naproxen (+ PPI)',
+        tag: 'Consider',
+        rec: 'Rec 1.2.22–24',
+        scope: 'Acute / Chronic LBP',
+        note: 'Assess GI, liver & cardio-renal toxicity + age; co-prescribe PPI gastroprotection; use lowest effective dose for shortest possible period.'
+      },
+      {
+        name: 'Oral NSAIDs (Sciatica)',
+        examples: 'Short-term cautious use (+ PPI)',
+        tag: 'Caution / Acute',
+        rec: 'Rec 1.2.20–21',
+        scope: 'Sciatica (Limited Evid.)',
+        note: 'Be aware of harms & limited evidence of benefit in sciatica; if used, apply full GI/renal/CV checks, PPI, lowest dose & shortest duration.'
+      },
+      {
+        name: 'Weak Opioids (± Paracetamol)',
+        examples: 'Codeine · Dihydrocodeine',
+        tag: 'Caution / Acute',
+        rec: 'Rec 1.2.25, 1.2.27',
+        scope: 'Acute LBP Rescue ONLY',
+        note: 'Consider ONLY for acute LBP if oral NSAID is contraindicated, not tolerated, or ineffective. Do NOT routinely offer for acute LBP.'
+      },
+      {
+        name: 'Paracetamol Alone',
+        examples: 'Monotherapy',
+        tag: 'Do Not Offer',
+        rec: 'Rec 1.2.26',
+        scope: 'Low Back Pain',
+        note: 'No evidence of clinically important benefit as monotherapy for LBP; only consider combined with weak opioid in acute LBP if NSAID unusable.'
+      },
+      {
+        name: 'Opioids (Chronic LBP / Sciatica)',
+        examples: 'Weak or Strong Opioids',
+        tag: 'Do Not Offer',
+        rec: 'Rec 1.2.17, 1.2.28',
+        scope: 'Chronic LBP & Sciatica',
+        note: 'High risk of dependence, tolerance, falls & overdose without sustained functional benefit. Taper existing prescriptions per NG215.'
+      },
+      {
+        name: 'Gabapentinoids & Antiepileptics',
+        examples: 'Gabapentin · Pregabalin (UK CD Sch 3)',
+        tag: 'Do Not Offer',
+        rec: 'Rec 1.2.16, 1.2.30 (20 Δ)',
+        scope: 'Sciatica & LBP',
+        note: 'UK Schedule 3 controlled drugs; no overall benefit in sciatica or LBP with serious risk of dependence, sedation & respiratory depression.'
+      },
+      {
+        name: 'Oral Corticosteroids',
+        examples: 'Prednisolone',
+        tag: 'Do Not Offer',
+        rec: 'Rec 1.2.16 (20 Δ)',
+        scope: 'Sciatica',
+        note: 'Do not offer for managing sciatica; no overall improvement in pain or function and increased risk of adverse events.'
+      },
+      {
+        name: 'Benzodiazepines',
+        examples: 'Diazepam',
+        tag: 'Do Not Offer',
+        rec: 'Rec 1.2.16 (20 Δ)',
+        scope: 'Sciatica',
+        note: 'Poorer pain response than placebo in sciatica plus high risk of sedation, falls, and physical dependence.'
+      },
+      {
+        name: 'Antidepressants (SSRIs, SNRIs, TCAs)',
+        examples: 'Amitriptyline · Duloxetine · SSRIs',
+        tag: 'Do Not Offer',
+        rec: 'Rec 1.2.29',
+        scope: 'Low Back Pain',
+        note: 'Do not offer for managing low back pain (treat coexisting clinical depression separately; NG59 notes research gap for sciatica).'
+      }
+    ];
+
+    function renderDrugMatrix() {
+      const tbody = document.getElementById('drug-body');
+      const mobile = document.getElementById('drug-mobile');
+      if (!tbody || !mobile) return;
+
+      const tagCls = tag => {
+        if (tag === 'Consider') return 'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-200 dark:border-emerald-900 text-emerald-700 dark:text-emerald-300';
+        if (tag.includes('Caution')) return 'bg-amber-50 dark:bg-amber-950/60 border-amber-200 dark:border-amber-900 text-amber-800 dark:text-amber-300';
+        if (tag === 'Deprescribe') return 'bg-sky-50 dark:bg-sky-950/60 border-sky-200 dark:border-sky-900 text-sky-800 dark:text-sky-300';
+        return 'bg-red-50 dark:bg-red-950/60 border-red-200 dark:border-red-900 text-red-700 dark:text-red-300';
+      };
+
+      tbody.innerHTML = drugData.map(item => `
+        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+          <td class="py-2.5 px-4 align-top">
+            <div class="font-semibold text-slate-900 dark:text-white leading-tight">${item.name}</div>
+            <div class="text-[10px] font-mono text-slate-500 dark:text-slate-400 mt-0.5">${item.examples}</div>
+            <span class="inline-block mt-1 px-1.5 py-0.5 rounded-xs border font-mono text-[9.5px] font-semibold ${tagCls(item.tag)}">${item.tag}</span>
+          </td>
+          <td class="py-2.5 px-3 font-mono text-[10.5px] font-semibold text-slate-800 dark:text-slate-200 align-top">${item.rec}</td>
+          <td class="py-2.5 px-3 font-mono text-[10.5px] text-ink-800 dark:text-sky-300 align-top">${item.scope}</td>
+          <td class="py-2.5 px-3 text-[11px] text-slate-600 dark:text-slate-300 leading-snug align-top">${item.note}</td>
+        </tr>
+      `).join('');
+
+      mobile.innerHTML = drugData.map(item => `
+        <div class="px-4 py-3 space-y-1.5 text-xs num">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="font-semibold text-slate-900 dark:text-white leading-tight">${item.name}</div>
+              <div class="text-[10px] font-mono text-slate-500 dark:text-slate-400">${item.examples}</div>
+            </div>
+            <span class="px-1.5 py-0.5 rounded-xs border font-mono text-[9.5px] font-semibold shrink-0 ${tagCls(item.tag)}">${item.tag}</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5 font-mono text-[10px]">
+            <span class="px-1.5 py-0.5 rounded-xs bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200"><strong>Rec:</strong> ${item.rec}</span>
+            <span class="px-1.5 py-0.5 rounded-xs bg-sky-50 dark:bg-sky-950/50 text-sky-800 dark:text-sky-300"><strong>Scope:</strong> ${item.scope}</span>
+          </div>
+          <p class="text-[10.5px] text-slate-600 dark:text-slate-300 leading-snug">${item.note}</p>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // PATHWAY HIGHLIGHTING, QUICK SEARCH, MODAL, THEME, MOBILE NAV & SCROLLSPY
+    // =========================================================================
+    const searchIndex = [
+      { title: 'Core NG59 Rules & 2026 Surveillance Shifts', tag: 'Overview', anchor: '#overview', kw: 'ng59 2026 update 1.2.13 1.2.14 start back nsaid gabapentinoids rfd vas 5 imaging' },
+      { title: 'Fig 1: STarT Back, RFD VAS Gate & Red Flags', tag: '1.1.1–1.1.6', anchor: '#assessment', kw: 'start back low medium high risk vas 5 rfd ces cauda equina mscc ng234 infection fracture ng41 axial spa ng65 imaging mri' },
+      { title: 'Tool 1A & 1B: STarT Back & NG59 Triage Tools', tag: 'Tools', anchor: '#calculators', kw: 'calculator tool 1a 1b keele start back 9 item bothersomeness red flag nsaid analgesia triage' },
+      { title: 'Fig 2: Stepped Assessment & Management Algorithm', tag: '1.1–1.3', anchor: '#algorithm', kw: 'stepped care low risk medium high group exercise manual therapy acute sciatica epidural decompression rfd belts acupuncture tens' },
+      { title: 'Fig 3: Pharmacological & Prohibition Matrix', tag: '1.2.16–30', anchor: '#pharmacology', kw: 'nsaid ppi weak opioids paracetamol chronic opioids gabapentin pregabalin steroids benzodiazepines antidepressants ng215 cg173' },
+      { title: 'Fig 4A & 4B: Non-Pharm & Invasive Criteria', tag: '1.2–1.3', anchor: '#interventions', kw: 'exercise manual therapy orthotics traction acupuncture ultrasound tens pens spinal injections rfd mbb epidural stenosis decompression fusion disc replacement' },
+      { title: 'Fig 5: Acute vs Chronic Sciatica & CES Bundle', tag: 'Sciatica', anchor: '#sciatica', kw: 'acute chronic sciatica cauda equina ces saddle numbness bladder bowel retention foot drop safety netting warning card' },
+      { title: 'Table 1: Imaging, Deprescribing & Follow-Up', tag: 'NG215', anchor: '#stewardship', kw: 'stewardship deprescribing withdrawal taper ng215 ng197 shared decision making return to work 2026 update' },
+      { title: 'Table 2: Emergency, Urgent & Specialist Triage', tag: 'Referrals', anchor: '#referrals', kw: 'referral emergency ed spinal surgery ces mscc abscess discitis fracture aaa foot drop ng12 ng65 msk' }
+    ];
+
+    function highlightPath(path) {
+      document.querySelectorAll('.path-tab').forEach(btn => {
+        const active = btn.dataset.path === path;
+        btn.classList.toggle('bg-ink-900', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('border-ink-900', active);
+        btn.classList.toggle('font-medium', active);
+        btn.classList.toggle('border-slate-300', !active);
+        btn.classList.toggle('dark:border-slate-700', !active);
+        btn.classList.toggle('text-slate-600', !active);
+        btn.classList.toggle('dark:text-slate-300', !active);
+        btn.classList.toggle('hover:bg-slate-100', !active);
+        btn.classList.toggle('dark:hover:bg-slate-800', !active);
+      });
+
+      document.querySelectorAll('.algo-branch').forEach(card => {
+        const match = path === 'all' || card.id === `branch-${path}`;
+        card.classList.toggle('opacity-25', !match);
+        card.classList.toggle('ring-2', path !== 'all' && match);
+        card.classList.toggle('ring-ink-900', path !== 'all' && match);
+        card.classList.toggle('dark:ring-sky-400', path !== 'all' && match);
+      });
+    }
+
+    function bindSearchInput(inputId, boxId, isMobile) {
+      const input = document.getElementById(inputId);
+      const box = document.getElementById(boxId);
+      if (!input || !box) return;
+
+      input.addEventListener('input', () => {
+        const q = input.value.trim().toLowerCase();
+        if (!q) { box.classList.add('hidden'); return; }
+        const matches = searchIndex.filter(i =>
+          i.title.toLowerCase().includes(q) || i.tag.toLowerCase().includes(q) || i.kw.includes(q)
+        );
+        box.innerHTML = matches.length
+          ? matches.map(m => `
+              <a href="${m.anchor}" onclick="clearAllSearches()" class="flex items-center justify-between px-3 py-2.5 sm:py-2 text-xs hover:bg-slate-50 dark:hover:bg-slate-800 border-b border-slate-100 dark:border-slate-800 last:border-0">
+                <span class="font-medium text-slate-800 dark:text-slate-100">${m.title}</span>
+                <span class="font-mono text-[10px] text-slate-500 ml-2 shrink-0">${m.tag}</span>
+              </a>`).join('')
+          : `<div class="p-3 text-xs text-slate-500">No matches for "${q}"</div>`;
+        box.classList.remove('hidden');
+      });
+
+      document.addEventListener('click', e => {
+        if (!input.contains(e.target) && !box.contains(e.target) && !(isMobile && e.target.closest('[aria-label="Toggle search"]'))) {
+          box.classList.add('hidden');
+        }
+      });
+    }
+
+    function clearAllSearches() {
+      ['search-results', 'search-results-mobile'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
+      });
+      ['quick-search', 'quick-search-mobile'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      const mobileBar = document.getElementById('mobile-search-bar');
+      if (mobileBar) mobileBar.classList.add('hidden');
+    }
+
+    function toggleMobileSearch() {
+      const bar = document.getElementById('mobile-search-bar');
+      const input = document.getElementById('quick-search-mobile');
+      if (!bar) return;
+      if (bar.classList.contains('hidden')) {
+        bar.classList.remove('hidden');
+        if (input) setTimeout(() => input.focus(), 50);
+      } else {
+        bar.classList.add('hidden');
+        const res = document.getElementById('search-results-mobile');
+        if (res) res.classList.add('hidden');
+      }
+    }
+
+    function initQuickSearch() {
+      bindSearchInput('quick-search', 'search-results', false);
+      bindSearchInput('quick-search-mobile', 'search-results-mobile', true);
+
+      document.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement.tagName !== 'INPUT') {
+          e.preventDefault();
+          if (window.innerWidth < 768) {
+            toggleMobileSearch();
+          } else {
+            const el = document.getElementById('quick-search');
+            if (el) el.focus();
+          }
+        }
+        if (e.key === 'Escape') {
+          clearAllSearches();
+          closeEvidenceModal();
+        }
+      });
+    }
+
+    function openEvidenceModal() {
+      const m = document.getElementById('evidence-modal');
+      if (!m) return;
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeEvidenceModal() {
+      const m = document.getElementById('evidence-modal');
+      if (!m) return;
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('nice-ng59-theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light'); } catch (e) {}
+    }
+    function initTheme() {
+      try {
+        const s = localStorage.getItem('nice-ng59-theme');
+        if (s === 'dark') document.documentElement.classList.add('dark');
+      } catch (e) {}
+    }
+
+    function toggleMobileNav() {
+      const n = document.getElementById('sidebar-nav');
+      const b = document.getElementById('mobile-backdrop');
+      if (!n || !b) return;
+      if (n.classList.contains('-translate-x-full')) {
+        n.classList.remove('-translate-x-full'); b.classList.remove('hidden');
+      } else { closeMobileNav(); }
+    }
+    function closeMobileNav() {
+      const n = document.getElementById('sidebar-nav');
+      const b = document.getElementById('mobile-backdrop');
+      if (n) n.classList.add('-translate-x-full');
+      if (b) b.classList.add('hidden');
+    }
+
+    function initScrollSpy() {
+      const sections = document.querySelectorAll('main section[id]');
+      const links = document.querySelectorAll('.toc-link');
+      if (!sections.length || !('IntersectionObserver' in window)) return;
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            const id = e.target.getAttribute('id');
+            links.forEach(l => {
+              const active = l.getAttribute('href') === `#${id}`;
+              l.classList.toggle('border-ink-900', active);
+              l.classList.toggle('dark:border-sky-400', active);
+              l.classList.toggle('text-ink-900', active);
+              l.classList.toggle('dark:text-white', active);
+              l.classList.toggle('font-semibold', active);
+              l.classList.toggle('border-transparent', !active);
+            });
+          }
+        });
+      }, { rootMargin: '-15% 0px -70% 0px' });
+      sections.forEach(s => obs.observe(s));
+    }
+
+    function initApp() {
+      try { initTheme(); } catch (e) {}
+      try { renderStartBack(); } catch (e) {}
+      try { renderNg59Triage(); } catch (e) {}
+      try { renderDrugMatrix(); } catch (e) {}
+      try { initQuickSearch(); } catch (e) {}
+      try { initScrollSpy(); } catch (e) {}
+    }
+
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>

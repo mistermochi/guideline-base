@@ -1,0 +1,1688 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Acute Cough: Antimicrobial Prescribing — NICE NG120 Clinical Reference</title>
+  <!-- Crisp editorial clinical typography: Inter + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            ink: {
+              900: '#0f2942',
+              800: '#163a5c',
+              700: '#1e4e79',
+              50:  '#f0f4f8',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Tabular numerals for clinical precision */
+    body { font-feature-settings: "cv02", "cv03", "cv04", "cv11"; }
+    .num { font-variant-numeric: tabular-nums; }
+
+    /* Minimal hairline scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.45); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.7); }
+
+    /* Subtle hatch pattern for caution / transitional clinical chart bands */
+    .bg-hatch-amber {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(217, 119, 6, 0.16),
+        rgba(217, 119, 6, 0.16) 4px,
+        rgba(245, 158, 11, 0.05) 4px,
+        rgba(245, 158, 11, 0.05) 8px
+      );
+    }
+    .dark .bg-hatch-amber {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(245, 158, 11, 0.24),
+        rgba(245, 158, 11, 0.24) 4px,
+        rgba(245, 158, 11, 0.08) 4px,
+        rgba(245, 158, 11, 0.08) 8px
+      );
+    }
+
+    /* Crisp clinical range slider for interactive tools */
+    input[type="range"].clinical-range {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 5px;
+      border-radius: 2px;
+      outline: none;
+    }
+    input[type="range"].clinical-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 2px;
+      background: #0f2942;
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 1px 2px rgba(15, 41, 66, 0.35);
+      cursor: pointer;
+    }
+    .dark input[type="range"].clinical-range::-webkit-slider-thumb {
+      background: #38bdf8;
+      border-color: #0f172a;
+    }
+    input[type="range"].clinical-range::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 2px;
+      background: #0f2942;
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 1px 2px rgba(15, 41, 66, 0.35);
+      cursor: pointer;
+    }
+
+    /* Clean details accordion chevron */
+    details > summary { list-style: none; }
+    details > summary::-webkit-details-marker { display: none; }
+    details[open] .summary-chevron { transform: rotate(90deg); }
+
+    /* Publication-grade print styling (A4 clinic reference sheet) */
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; color: #0f172a !important; font-size: 10px !important; }
+      main { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
+      section { break-inside: avoid; page-break-inside: avoid; margin-bottom: 14px !important; }
+      details { display: block !important; }
+      .border { border-color: #cbd5e1 !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-[#0b1120] dark:text-slate-100 font-sans antialiased">
+
+  <!-- NICE NG120 STRENGTH OF RECOMMENDATIONS & UPDATE KEY MODAL -->
+  <div id="evidence-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/50 p-4" role="dialog" aria-modal="true" aria-labelledby="ev-title">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-md border border-slate-300 dark:border-slate-700 shadow-lg overflow-hidden">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/70">
+        <h3 id="ev-title" class="text-sm font-semibold text-slate-900 dark:text-white">NICE NG120 Strength of Recommendations &amp; Update Key</h3>
+        <button type="button" onclick="closeEvidenceModal()" class="p-1 rounded text-slate-500 hover:text-slate-900 dark:hover:text-white" aria-label="Close">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-4 divide-y divide-slate-100 dark:divide-slate-800 text-xs">
+        <div class="pb-3 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[11px] font-semibold bg-emerald-50 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800 rounded shrink-0">Offer</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>Strong Recommendation — Clear Net Benefit:</strong> Immediate antibiotic if systemically very unwell [1.1.14]; general self-care &amp; red-flag advice [1.1.5].</p>
+        </div>
+        <div class="py-3 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[11px] font-semibold bg-sky-50 dark:bg-sky-950 text-sky-800 dark:text-sky-300 border border-sky-300 dark:border-sky-800 rounded shrink-0">Consider</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>Closer Balance of Benefit/Harm — Individualized Shared Decision:</strong> Immediate OR back-up antibiotic if at higher risk of complications [1.1.16]; NG237 POC CRP if LRTI uncertain.</p>
+        </div>
+        <div class="py-3 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[11px] font-semibold bg-red-50 dark:bg-red-950 text-red-800 dark:text-red-300 border border-red-300 dark:border-red-800 rounded shrink-0">Do Not Offer</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>Lack of Benefit or Net Harm:</strong> No antibiotic in uncomplicated URTI [1.1.8]; no routine antibiotic in uncomplicated acute bronchitis [1.1.9]; no bronchodilators, steroids, or mucolytics without airways disease [1.1.6–1.1.7].</p>
+        </div>
+        <div class="pt-3 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[11px] font-semibold bg-amber-50 dark:bg-amber-950 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-800 rounded shrink-0">2021–25 Δ</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>Key NG120 &amp; Linked ARI Shifts:</strong> <strong>May 2021</strong> removed rec 1.1.11 &amp; clarified pneumonia pathway (1.1.3); <strong>Jan 2022</strong> updated macrolides in pregnancy (erythromycin preferred over clarithromycin); <strong>NG237</strong> (Oct 2023, updated Sep 2025) &amp; <strong>QS210</strong> standardized POC CRP (&lt;20 / 20–100 / &gt;100 mg/L) and ARI hubs/virtual wards.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ULTRA-CLEAN STICKY HEADER (EDITORIAL BAR) -->
+  <header class="no-print sticky top-0 z-40 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-[1440px] mx-auto px-4 h-12 flex items-center justify-between gap-4">
+      <!-- Left: Mobile Drawer Button + Clinical Title -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <button type="button" onclick="toggleMobileNav()" class="lg:hidden p-1.5 -ml-1.5 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Contents">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="inline-block w-2 h-5 bg-ink-900 dark:bg-sky-400 rounded-xs shrink-0"></span>
+          <span class="font-semibold text-sm text-ink-900 dark:text-white tracking-tight truncate">NICE Clinical Reference</span>
+          <span class="hidden sm:inline text-slate-300 dark:text-slate-700">|</span>
+          <span class="hidden sm:inline text-xs text-slate-500 dark:text-slate-400 truncate">Cough (Acute) — NG120</span>
+        </div>
+      </div>
+
+      <!-- Center: Minimal Jump Search -->
+      <div class="flex-1 max-w-sm hidden md:block relative">
+        <div class="relative">
+          <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <input id="quick-search" type="text" placeholder="Jump to bronchitis, doxycycline, honey, CRP, >65y, amoxicillin... (/)" class="w-full pl-8 pr-8 py-1 text-xs rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-ink-700 focus:bg-white dark:focus:bg-slate-900 transition" />
+        </div>
+        <div id="search-results" class="hidden absolute left-0 right-0 mt-1 bg-white dark:bg-slate-900 rounded border border-slate-300 dark:border-slate-700 shadow-lg max-h-72 overflow-y-auto z-50"></div>
+      </div>
+
+      <!-- Right: Concise Utility Actions -->
+      <div class="flex items-center gap-1 shrink-0">
+        <button type="button" onclick="toggleMobileSearch()" class="md:hidden p-1.5 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="Search" aria-label="Toggle search">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </button>
+        <button type="button" onclick="openEvidenceModal()" class="px-2 py-1 sm:px-2.5 text-[11px] sm:text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded transition"><span class="hidden sm:inline">NICE </span>Key</button>
+        <button type="button" onclick="window.print()" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded transition" title="Print A4 Sheet">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+          Print
+        </button>
+        <button type="button" onclick="toggleTheme()" class="p-1.5 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="Toggle theme" aria-label="Toggle dark mode">
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          <svg class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Mobile Jump Search Bar -->
+    <div id="mobile-search-bar" class="hidden md:hidden px-3 py-2 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 relative">
+      <div class="relative">
+        <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        <input id="quick-search-mobile" type="text" placeholder="Jump to bronchitis, doxycycline, honey, CRP, >65y..." class="w-full pl-8 pr-8 py-1.5 text-xs rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-ink-700" />
+        <button type="button" onclick="toggleMobileSearch()" class="p-1 absolute right-1.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 dark:hover:text-white" aria-label="Close search">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="search-results-mobile" class="hidden absolute left-3 right-3 mt-1 bg-white dark:bg-slate-900 rounded border border-slate-300 dark:border-slate-700 shadow-lg max-h-64 overflow-y-auto z-50"></div>
+    </div>
+  </header>
+
+  <!-- Mobile Backdrop -->
+  <div id="mobile-backdrop" onclick="toggleMobileNav()" class="no-print fixed inset-0 bg-slate-950/40 z-40 hidden lg:hidden"></div>
+
+  <!-- MAIN EDITORIAL LAYOUT -->
+  <div class="max-w-[1440px] mx-auto flex items-start">
+
+    <!-- LEFT STICKY CONTENTS RAIL -->
+    <aside id="sidebar-nav" class="no-print fixed lg:sticky top-0 lg:top-12 left-0 z-50 lg:z-30 h-screen lg:h-[calc(100vh-3rem)] w-60 shrink-0 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 transform -translate-x-full lg:translate-x-0 transition-transform duration-150 flex flex-col">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-slate-800 lg:hidden">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Contents</span>
+        <button type="button" onclick="closeMobileNav()" class="p-1 text-slate-500 hover:text-slate-900 dark:hover:text-white">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <nav class="flex-1 overflow-y-auto py-4 px-2 space-y-0.5 text-[12.5px]" aria-label="Contents">
+        <div class="px-3 pb-2 text-[10px] font-semibold uppercase tracking-widest text-slate-400">On This Page</div>
+        <a href="#overview" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Core Rules &amp; NG120 Scope</a>
+        <a href="#assessment-risk" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Course, CRP &amp; Risk Criteria</a>
+        <a href="#calculators" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Risk &amp; Dosing Tools</a>
+        <a href="#algorithm" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Prescribing Algorithm</a>
+        <a href="#pharmacology" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Antibiotic Dosing Matrix</a>
+        <a href="#self-care-exclusions" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Self-Care &amp; Differentials</a>
+        <a href="#high-risk-reassessment" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">High-Risk &amp; Reassessment</a>
+        <a href="#stewardship-safety" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Stewardship &amp; MHRA Safety</a>
+        <a href="#referrals" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Emergency &amp; Referral Triage</a>
+
+        <!-- Compact Section Index -->
+        <div class="mt-6 pt-4 mx-3 border-t border-slate-200 dark:border-slate-800">
+          <div class="text-[10px] font-semibold uppercase tracking-widest text-slate-400 mb-2">NG120 &amp; Linked Index</div>
+          <div class="grid grid-cols-2 gap-y-1 text-[10.5px] font-mono text-slate-500 dark:text-slate-400">
+            <span>1.1 Tx/Risk</span><span>1.2 Self-Care</span>
+            <span>1.3 Dosing</span><span>NG237 CRP</span>
+            <span>NG143 &lt;5y</span><span>NG12 Cancer</span>
+            <span>NG250 CAP</span><span>QS210 ARI</span>
+          </div>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- MAIN CLINICAL DOCUMENT COLUMN -->
+    <main class="flex-1 min-w-0 max-w-5xl px-3 sm:px-7 lg:px-10 py-4 sm:py-6 space-y-5 sm:space-y-8">
+
+      <!-- =================================================================== -->
+      <!-- SECTION 1: TOPIC HEADER + CORE PARAMETERS STRIP                     -->
+      <!-- =================================================================== -->
+      <section id="overview" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <!-- Editorial Header -->
+        <div class="px-4 sm:px-5 py-3.5 sm:py-4 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <div class="text-[10.5px] sm:text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">NICE Guideline NG120 (Feb 2019; Updated May 2021 &amp; Jan 2022) · Read alongside NG237 (Sep 2025) &amp; QS210</div>
+            <h1 class="text-lg sm:text-2xl font-bold text-ink-900 dark:text-white tracking-tight mt-0.5 leading-snug">Acute Cough: Antimicrobial Prescribing — Clinical Reference Guide</h1>
+          </div>
+          <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400 shrink-0">Adults, Young People &amp; Children</span>
+        </div>
+
+        <!-- Mobile-First Core Numbers Grid -->
+        <div class="md:hidden print:hidden grid grid-cols-2 text-xs num border-b border-slate-200 dark:border-slate-800 bg-slate-200/70 dark:bg-slate-800 gap-px">
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Typical Course</div>
+            <div class="font-mono font-bold text-sm text-ink-900 dark:text-sky-300 mt-0.5">Up to 3–4 wks</div>
+            <div class="text-[10px] text-slate-500">Median ~18d</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">URTI / Bronchitis</div>
+            <div class="font-mono font-bold text-sm text-red-700 dark:text-red-400 mt-0.5">No Routine Abx</div>
+            <div class="text-[10px] text-slate-500">Self-limiting</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Abx Effect Size</div>
+            <div class="font-mono font-semibold text-xs text-amber-800 dark:text-amber-300 mt-1">~0.5 day shorter</div>
+            <div class="text-[10px] text-slate-500">↑Diarrhoea/nausea</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Adult 1st Choice</div>
+            <div class="font-mono font-semibold text-xs text-emerald-700 dark:text-emerald-400 mt-1">Doxycycline 5d</div>
+            <div class="text-[10px] text-slate-500">200mg d1 → 100mg ×4d</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Child 1st Choice</div>
+            <div class="font-mono font-semibold text-xs text-sky-700 dark:text-sky-300 mt-1">Amoxicillin 5d</div>
+            <div class="text-[10px] text-slate-500">1m–17y, TDS</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">OTC Self-Care</div>
+            <div class="font-mono font-semibold text-xs text-slate-800 dark:text-slate-200 mt-1">Honey &gt;1y / OTC ≥12y</div>
+            <div class="text-[10px] text-slate-500">No codeine</div>
+          </div>
+        </div>
+
+        <!-- Desktop Core Parameters Table -->
+        <div class="hidden md:block print:block overflow-x-auto border-b border-slate-200 dark:border-slate-800">
+          <table class="w-full text-xs text-left border-collapse num">
+            <thead class="bg-slate-50 dark:bg-slate-800/70 text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-700">
+              <tr>
+                <th class="py-2 px-4 font-semibold">NG120 Core</th>
+                <th class="py-2 px-3 font-semibold">Typical Course</th>
+                <th class="py-2 px-3 font-semibold">URTI / Bronchitis</th>
+                <th class="py-2 px-3 font-semibold">Abx Effect Size</th>
+                <th class="py-2 px-3 font-semibold">Adult 1st Choice</th>
+                <th class="py-2 px-3 font-semibold">Child 1st Choice</th>
+                <th class="py-2 px-4 font-semibold">OTC Self-Care</th>
+              </tr>
+            </thead>
+            <tbody class="divide-x divide-slate-100 dark:divide-slate-800 font-mono">
+              <tr class="bg-white dark:bg-slate-900">
+                <td class="py-2.5 px-4 font-sans font-semibold text-slate-600 dark:text-slate-300">Standard Rule</td>
+                <td class="py-2.5 px-3 font-bold text-ink-900 dark:text-sky-300">Up to 3–4 wks</td>
+                <td class="py-2.5 px-3 font-bold text-red-700 dark:text-red-400">No Routine Abx</td>
+                <td class="py-2.5 px-3 font-bold text-amber-800 dark:text-amber-300">~0.5 day shorter</td>
+                <td class="py-2.5 px-3 font-bold text-emerald-700 dark:text-emerald-400">Doxycycline 5d</td>
+                <td class="py-2.5 px-3 font-bold text-sky-700 dark:text-sky-300">Amoxicillin 5d</td>
+                <td class="py-2.5 px-4 font-bold text-slate-800 dark:text-slate-200">Honey &gt;1y / OTC ≥12y</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Bottom-Line Clinical Summary -->
+        <div class="px-4 sm:px-5 py-3.5 grid sm:grid-cols-2 gap-x-8 gap-y-2 text-[12.5px] text-slate-700 dark:text-slate-300">
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-red-700 dark:text-red-400 mt-0.5 shrink-0">[1.1.8–10]</span>
+            <span><strong>No Routine Antibiotics:</strong> Do <strong>NOT</strong> offer antibiotics for URTI; do <strong>NOT</strong> routinely offer for acute bronchitis in non-high-risk patients — antibiotics shorten cough by only ~0.5 day on average and cause diarrhoea/nausea.</span>
+          </div>
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-amber-700 dark:text-amber-400 mt-0.5 shrink-0">[1.1.14–16]</span>
+            <span><strong>Risk-Stratified Prescribing:</strong> Offer immediate antibiotic if systemically very unwell (ideally face-to-face); consider immediate OR back-up prescription if at higher risk of complications (comorbidity, prematurity, &gt;65y + ≥2 criteria, &gt;80y + ≥1).</span>
+          </div>
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-red-700 dark:text-red-400 mt-0.5 shrink-0">[1.1.6–7]</span>
+            <span><strong>Avoid Ineffective Adjuncts:</strong> Do <strong>NOT</strong> offer oral/inhaled bronchodilators, oral/inhaled corticosteroids (unless underlying asthma/COPD), or mucolytics (acetylcysteine, carbocisteine) for acute cough.</span>
+          </div>
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-emerald-700 dark:text-emerald-400 mt-0.5 shrink-0">[1.2.1–2]</span>
+            <span><strong>Evidence-Based Self-Care:</strong> Honey (&gt;1 yr — <strong>NEVER &lt;1 yr</strong> due to infant botulism), pelargonium (≥12y), guaifenesin (≥12y), or non-codeine suppressants like dextromethorphan (≥12y, no asthma/excess secretions). Avoid codeine, antihistamines, decongestants.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 2: FIG 1 — NATURAL HISTORY, POC CRP & HIGH-RISK CRITERIA    -->
+      <!-- =================================================================== -->
+      <section id="assessment-risk" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 1</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Natural History, NG237 POC CRP Thresholds &amp; High-Risk Criteria <span class="font-normal text-slate-500 text-xs">(1.1.1–1.1.15)</span></h2>
+          </div>
+          <span class="text-[10.5px] sm:text-[11px] font-mono text-slate-500">Self-Limiting: Usually 3–4 Weeks</span>
+        </div>
+
+        <div class="p-4 sm:p-5 space-y-5">
+          <!-- Proportional Horizontal Spectrum Bars -->
+          <div class="space-y-4 text-xs num">
+            <!-- Bar 1: Acute Cough Timeline -->
+            <div class="flex flex-col sm:grid sm:grid-cols-12 gap-1 sm:gap-3 sm:items-center">
+              <div class="sm:col-span-3">
+                <div class="font-semibold text-slate-900 dark:text-white leading-tight">Acute Cough Timeline</div>
+                <div class="text-[10px] sm:text-[10.5px] text-slate-500 font-mono">Natural Course (Rec 1.1.5)</div>
+              </div>
+              <div class="sm:col-span-9">
+                <div class="relative h-7 flex rounded-xs overflow-hidden border border-slate-300 dark:border-slate-700 font-mono text-[9.5px] sm:text-[10px] font-bold">
+                  <div class="h-full bg-emerald-600/90 text-white flex items-center justify-center px-1 text-center" style="width: 32%">Days 1–14: Acute Viral / Bronchitis</div>
+                  <div class="h-full bg-sky-600/90 border-l-2 border-white text-white flex items-center justify-center px-1 text-center" style="width: 24%">Wks 2–3: Resolving (Med ~18d)</div>
+                  <div class="h-full bg-hatch-amber border-l-2 border-amber-600 text-amber-950 dark:text-amber-200 flex items-center justify-center px-1 text-center" style="width: 24%">Wks 3–4: Reassess / NG12 Check</div>
+                  <div class="h-full bg-red-700/90 border-l-2 border-white text-white flex items-center justify-center px-1 text-center" style="width: 20%">&gt;4 wks: Alt Dx / CXR</div>
+                </div>
+                <div class="relative h-4 mt-0.5 text-[9.5px] sm:text-[10px] font-mono text-slate-500">
+                  <span class="absolute left-0">Day 1</span>
+                  <span class="absolute -translate-x-1/2" style="left: 32%">2 wks</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-amber-700 dark:text-amber-400" style="left: 56%">3 wks</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-red-700 dark:text-red-400" style="left: 80%">4 wks</span>
+                  <span class="absolute right-0">Subacute</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bar 2: Point-of-Care CRP (NG237 1.3.4) -->
+            <div class="flex flex-col sm:grid sm:grid-cols-12 gap-1 sm:gap-3 sm:items-center">
+              <div class="sm:col-span-3">
+                <div class="font-semibold text-slate-900 dark:text-white leading-tight">Point-of-Care CRP</div>
+                <div class="text-[10px] sm:text-[10.5px] text-slate-500 font-mono">If LRTI Unclear (NG237 1.3.4)</div>
+              </div>
+              <div class="sm:col-span-9">
+                <div class="relative h-7 flex rounded-xs overflow-hidden border border-slate-300 dark:border-slate-700 font-mono text-[9.5px] sm:text-[10px] font-bold">
+                  <div class="h-full bg-emerald-600/90 text-white flex items-center justify-center px-1 text-center" style="width: 34%">&lt;20 mg/L: Do Not Routinely Offer Abx</div>
+                  <div class="h-full bg-hatch-amber border-l-2 border-amber-600 text-amber-950 dark:text-amber-200 flex items-center justify-center px-1 text-center" style="width: 36%">20–100 mg/L: Consider Back-Up Abx</div>
+                  <div class="h-full bg-red-700/90 border-l-2 border-white text-white flex items-center justify-center px-1 text-center" style="width: 30%">&gt;100 mg/L: Offer Immediate Abx</div>
+                </div>
+                <div class="relative h-4 mt-0.5 text-[9.5px] sm:text-[10px] font-mono text-slate-500">
+                  <span class="absolute left-0">0</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-emerald-700 dark:text-emerald-400" style="left: 34%">20 mg/L</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-red-700 dark:text-red-400" style="left: 70%">100 mg/L</span>
+                  <span class="absolute right-0">&gt;100 mg/L</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2-Column Assessment Grid -->
+          <div class="grid md:grid-cols-2 gap-4 pt-3 border-t border-slate-200 dark:border-slate-800 text-[11px] num">
+            <!-- Box A: Higher Risk of Complications -->
+            <div class="border border-slate-200 dark:border-slate-700 rounded-xs overflow-hidden">
+              <div class="px-3 py-1.5 bg-amber-50/70 dark:bg-amber-950/40 border-b border-slate-200 dark:border-slate-700 font-semibold text-[10.5px] uppercase tracking-wider text-amber-900 dark:text-amber-300">
+                Higher Risk of Complications — NG120 Rec 1.1.15
+              </div>
+              <ul class="p-3 space-y-1.5 text-slate-700 dark:text-slate-300 leading-snug">
+                <li>• <strong>Pre-existing comorbidity:</strong> Significant heart, lung, renal, liver, or neuromuscular disease; immunosuppression; or cystic fibrosis.</li>
+                <li>• <strong>Prematurity:</strong> Young children who were born prematurely.</li>
+                <li>• <strong>Age &gt;65 years with ≥2 criteria</strong> OR <strong>Age &gt;80 years with ≥1 criterion:</strong>
+                  <div class="mt-1 pl-2 border-l-2 border-amber-400 dark:border-amber-700 font-mono text-[10px] text-slate-700 dark:text-slate-300 space-y-0.5">
+                    <div>(1) Hospitalisation in previous year</div>
+                    <div>(2) Type 1 or Type 2 diabetes</div>
+                    <div>(3) History of congestive heart failure</div>
+                    <div>(4) Current use of oral corticosteroids</div>
+                  </div>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Box B: Mandatory Exclusions & Cross-Guideline Pathways -->
+            <div class="border border-slate-200 dark:border-slate-700 rounded-xs overflow-hidden">
+              <div class="px-3 py-1.5 bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-700 font-semibold text-[10.5px] uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                Mandatory Exclusions &amp; Cross-Guideline Pathways — 1.1.1–1.1.4
+              </div>
+              <ul class="p-3 space-y-1.5 text-slate-700 dark:text-slate-300 leading-snug">
+                <li>• <strong>Children &lt;5y with fever:</strong> Follow <strong>NICE NG143</strong> (Fever in under 5s traffic light system).</li>
+                <li>• <strong>Suspected Pneumonia:</strong> Focal chest signs, tachycardia, tachypnoea, or fever → Follow <strong>NICE Pneumonia guideline (NG250/NG138)</strong> &amp; CRB65.</li>
+                <li>• <strong>Underlying Airways Disease:</strong> COPD / Asthma / Bronchiectasis → Follow <strong>NG114</strong> (AECOPD), <strong>NG245</strong> (Asthma), or <strong>NG117</strong>.</li>
+                <li>• <strong>Sputum Colour Pearl:</strong> Green/yellow (purulent) sputum alone is <strong>NOT</strong> a reliable marker of bacterial bronchitis and does <strong>NOT</strong> justify antibiotics.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 3: INTERACTIVE CLINICAL TOOLS — TOOL 1A & TOOL 1B           -->
+      <!-- =================================================================== -->
+      <section id="calculators" class="scroll-mt-16 grid lg:grid-cols-2 gap-5">
+        <!-- Tool 1A: NG120 Risk Stratifier & Prescribing Triage -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Tool 1A</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white truncate">NG120 Risk Stratifier &amp; Prescribing Triage <span class="text-xs font-normal text-slate-500">(1.1.8–18 + NG237)</span></h2>
+            </div>
+            <button type="button" onclick="resetTriage()" class="no-print px-2 py-0.5 text-[10.5px] font-mono text-slate-600 dark:text-slate-300 border border-slate-300 dark:border-slate-700 rounded-xs hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0 transition">Reset</button>
+          </div>
+
+          <div class="p-4 space-y-3 text-xs flex-1 flex flex-col justify-between num">
+            <div class="space-y-2.5">
+              <!-- 1. Clinical Presentation -->
+              <div>
+                <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">1. Clinical Presentation</div>
+                <div id="tr-pres-btns" class="grid grid-cols-3 gap-1.5"></div>
+              </div>
+
+              <!-- 2. Patient Age Group -->
+              <div>
+                <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">2. Patient Age Group</div>
+                <div id="tr-age-btns" class="grid grid-cols-5 gap-1"></div>
+              </div>
+
+              <!-- 3. Risk & Severity Toggles -->
+              <div>
+                <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">3. Risk &amp; Severity Modifiers (1.1.14–1.1.15)</div>
+                <div id="tr-sev-btns" class="space-y-1"></div>
+                <div class="mt-1.5">
+                  <div class="text-[9.5px] font-mono text-slate-500 dark:text-slate-400 mb-1">Elderly Risk Criteria (&gt;65y ≥2 or &gt;80y ≥1):</div>
+                  <div id="tr-elderly-btns" class="grid grid-cols-4 gap-1"></div>
+                </div>
+              </div>
+
+              <!-- 4. Optional NG237 POC CRP -->
+              <div>
+                <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">4. Optional NG237 POC CRP (Adult LRTI Uncertain)</div>
+                <div id="tr-crp-btns" class="grid grid-cols-4 gap-1"></div>
+              </div>
+            </div>
+
+            <!-- Live Output -->
+            <div id="tr-output" class="p-3 rounded-xs border transition-colors"></div>
+          </div>
+        </div>
+
+        <!-- Tool 1B: NG120 Antibiotic & Paediatric Dose Selector (Rec 1.3.1) -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-red-700 text-white rounded-xs shrink-0">Tool 1B</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white truncate">NG120 Antibiotic &amp; Paediatric Dose Selector <span class="text-xs font-normal text-slate-500">(Rec 1.3.1)</span></h2>
+            </div>
+            <button type="button" onclick="resetDoseCalc()" class="no-print px-2 py-0.5 text-[10.5px] font-mono text-slate-600 dark:text-slate-300 border border-slate-300 dark:border-slate-700 rounded-xs hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0 transition">Reset</button>
+          </div>
+
+          <div class="p-4 space-y-3 text-xs flex-1 flex flex-col justify-between num">
+            <div class="space-y-3">
+              <!-- 1. Age Band -->
+              <div>
+                <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">1. Patient Age Band</div>
+                <div id="dc-age-btns" class="grid grid-cols-5 gap-1"></div>
+              </div>
+
+              <!-- 2. Weight Slider (Paediatric Clarithromycin) -->
+              <div id="dc-weight-wrap" class="p-2.5 rounded-xs border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/40 space-y-1.5 transition-opacity">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-semibold text-[11px] text-slate-900 dark:text-white">2. Child Weight <span class="font-normal text-slate-500">(Clarithromycin 1m–11y)</span></span>
+                  <div class="flex items-center gap-1">
+                    <button type="button" onclick="stepWeight(-1)" class="w-5 h-5 flex items-center justify-center rounded-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 font-mono font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100">−</button>
+                    <span id="dc-weight-val" class="font-mono font-bold text-xs text-ink-900 dark:text-sky-300 w-12 text-center">15 kg</span>
+                    <button type="button" onclick="stepWeight(1)" class="w-5 h-5 flex items-center justify-center rounded-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 font-mono font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100">+</button>
+                  </div>
+                </div>
+                <input id="dc-weight-slider" type="range" min="4" max="45" step="1" value="15" oninput="setWeight(this.value)" class="clinical-range w-full bg-slate-200 dark:bg-slate-700" />
+                <div class="flex justify-between text-[9.5px] font-mono text-slate-400">
+                  <span>4 kg</span><span>8 kg</span><span>12 kg</span><span>20 kg</span><span>30 kg</span><span>45 kg</span>
+                </div>
+              </div>
+
+              <!-- 3. Prescribing Modifiers -->
+              <div>
+                <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">3. Prescribing Modifiers</div>
+                <div id="dc-mod-btns" class="grid grid-cols-3 gap-1.5"></div>
+              </div>
+            </div>
+
+            <!-- Live Dose Output -->
+            <div id="dc-output" class="p-3 rounded-xs border transition-colors"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 4: FIG 2 — NG120 STEPPED PRESCRIBING ALGORITHM              -->
+      <!-- =================================================================== -->
+      <section id="algorithm" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 2</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">NG120 Stepped Prescribing &amp; Reassessment Algorithm <span class="font-normal text-slate-500 text-xs">(Recs 1.1.1–1.1.21)</span></h2>
+          </div>
+          <!-- Touch-friendly Highlight Tabs -->
+          <div class="no-print flex flex-wrap items-center gap-1 text-[11px]">
+            <span class="text-slate-400 mr-1 hidden sm:inline">Highlight:</span>
+            <button type="button" onclick="highlightPath('all')" data-path="all" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-ink-900 bg-ink-900 text-white font-medium">All</button>
+            <button type="button" onclick="highlightPath('urti')" data-path="urti" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">URTI</button>
+            <button type="button" onclick="highlightPath('bronchitis')" data-path="bronchitis" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Acute Bronchitis</button>
+            <button type="button" onclick="highlightPath('highrisk')" data-path="highrisk" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Higher Risk</button>
+            <button type="button" onclick="highlightPath('unwell')" data-path="unwell" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Very Unwell</button>
+          </div>
+        </div>
+
+        <div class="p-4 sm:p-5">
+          <div class="flex flex-col items-center gap-0">
+            <!-- Root Box -->
+            <div class="w-full md:max-w-2xl bg-ink-900 text-white rounded-xs px-4 sm:px-5 py-2.5 text-center">
+              <div class="text-[10px] font-mono uppercase tracking-wider text-sky-200">Initial Assessment (All Ages)</div>
+              <div class="text-xs font-semibold mt-0.5 leading-snug">Rule Out Pneumonia (NG250), Fever &lt;5y Red Flags (NG143), AECOPD (NG114), Asthma &amp; Sepsis · Give General Advice &amp; Self-Care (3–4 Wk Course)</div>
+            </div>
+
+            <!-- Side Callout Connector -->
+            <div class="w-full md:max-w-2xl flex flex-col md:flex-row items-center justify-center relative py-2 gap-1.5">
+              <div class="w-px h-4 md:h-5 bg-slate-400 dark:bg-slate-600"></div>
+              <div class="w-full md:w-auto md:absolute md:right-0 md:top-1/2 md:-translate-y-1/2 bg-red-50 dark:bg-red-950/60 border border-red-300 dark:border-red-800 px-2.5 py-1.5 md:py-1 rounded-xs text-[10.5px] text-center md:text-left text-red-900 dark:text-red-200">
+                <strong>Do Not Offer (1.1.6–7):</strong> Bronchodilators, corticosteroids (unless asthma/COPD), or mucolytics
+              </div>
+              <div class="md:hidden text-[10px] font-mono uppercase tracking-wider text-slate-400 pt-1">Stratified Prescribing Pathways ↓</div>
+            </div>
+
+            <!-- Horizontal Distribution Bracket (Desktop only) -->
+            <div class="hidden md:block print:block w-[88%] h-3 border-t border-l border-r border-slate-400 dark:border-slate-600"></div>
+
+            <!-- 4 Parallel Branch Nodes -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 print:grid-cols-4 gap-2.5 md:gap-3 w-full">
+              <!-- Branch 1: URTI -->
+              <div id="branch-urti" class="algo-branch border border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-emerald-800 dark:text-emerald-300 pb-1.5 mb-2 border-b border-emerald-200 dark:border-emerald-900">URTI (Low Risk) — Rec 1.1.8</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">Do NOT Offer Antibiotic</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• Viral cold / flu presentation</li>
+                    <li>• Explain why antibiotic is not needed</li>
+                    <li>• Offer self-care (honey &gt;1y / OTC ≥12y)</li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-emerald-200/70 dark:border-emerald-900/60 text-[10px] font-mono text-emerald-800 dark:text-emerald-300">Self-limiting viral illness</div>
+              </div>
+
+              <!-- Branch 2: Acute Bronchitis -->
+              <div id="branch-bronchitis" class="algo-branch border border-sky-300 dark:border-sky-800 bg-sky-50/40 dark:bg-sky-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-sky-800 dark:text-sky-300 pb-1.5 mb-2 border-b border-sky-200 dark:border-sky-900">Acute Bronchitis (Low Risk) — 1.1.9–10</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">Do NOT Routinely Offer Abx</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• Shortens cough by ~0.5d only; ↑diarrhoea/nausea</li>
+                    <li>• If adult LRTI unclear: NG237 POC CRP (&lt;20 no Abx, 20–100 back-up, &gt;100 immediate)</li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-sky-200/70 dark:border-sky-900/60 text-[10px] font-mono text-sky-800 dark:text-sky-300">Purulent sputum ≠ bacterial</div>
+              </div>
+
+              <!-- Branch 3: Higher Risk -->
+              <div id="branch-highrisk" class="algo-branch border border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-amber-800 dark:text-amber-300 pb-1.5 mb-2 border-b border-amber-200 dark:border-amber-900">Higher Risk — Rec 1.1.15–16</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">Consider Immediate OR Back-Up Abx</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• Ideally face-to-face examination</li>
+                    <li>• Comorbidity, premature child, &gt;65y + ≥2 or &gt;80y + ≥1 criteria</li>
+                    <li>• Adult: <strong>Doxycycline 5d</strong>; Child: <strong>Amoxicillin 5d</strong></li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-amber-200/70 dark:border-amber-900/60 text-[10px] font-mono text-amber-800 dark:text-amber-300">Shared decision-making</div>
+              </div>
+
+              <!-- Branch 4: Very Unwell -->
+              <div id="branch-unwell" class="algo-branch border border-red-300 dark:border-red-800 bg-red-50/40 dark:bg-red-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-red-800 dark:text-red-300 pb-1.5 mb-2 border-b border-red-200 dark:border-red-900">Systemically Very Unwell — 1.1.14</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">Offer Immediate Antibiotic</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• Ideally face-to-face clinical examination</li>
+                    <li>• Assess hospital / ED referral (sepsis, hypoxia, cardiorespiratory failure)</li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-red-200/70 dark:border-red-900/60 text-[10px] font-mono text-red-700 dark:text-red-400">Urgent escalation if red flags</div>
+              </div>
+            </div>
+
+            <!-- Converging Bracket -->
+            <div class="hidden md:block print:block w-[88%] h-3 border-b border-l border-r border-slate-400 dark:border-slate-600"></div>
+            <div class="w-px h-4 md:h-3 bg-slate-400 dark:bg-slate-600"></div>
+
+            <!-- Converging Footer Boxes -->
+            <div class="w-full md:max-w-3xl space-y-2">
+              <div class="border border-amber-300 dark:border-amber-800 bg-amber-50/60 dark:bg-amber-950/30 rounded-xs px-4 py-2.5 text-[11.5px]">
+                <span class="font-mono text-[10px] font-bold uppercase text-amber-800 dark:text-amber-300 mr-1.5">Back-Up Prescription Counselling (1.1.18)</span>
+                Advise antibiotic is <strong>NOT needed immediately</strong>; fill/use back-up prescription <strong>ONLY if symptoms worsen rapidly or significantly at any time</strong>.
+              </div>
+              <div class="border border-red-200 dark:border-red-900 bg-red-50/50 dark:bg-red-950/25 rounded-xs px-4 py-2 text-[11px] text-slate-700 dark:text-slate-300">
+                <span class="font-mono text-[10px] font-bold uppercase text-red-700 dark:text-red-400 mr-1.5">Reassessment Triggers (1.1.19)</span>
+                Reassess if symptoms worsen rapidly/significantly or fail to improve after <strong>3–4 weeks</strong> — consider pneumonia, sepsis, cardiorespiratory failure, lung cancer (NG12), or resistant bacteria from prior antibiotics.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 5: FIG 3 — ANTIMICROBIAL DOSING & PROHIBITED ADJUNCTS       -->
+      <!-- =================================================================== -->
+      <section id="pharmacology" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 3</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">NG120 Antimicrobial Dosing &amp; Prohibited Adjuncts Matrix <span class="font-normal text-slate-500 text-xs">(Recs 1.1.6–7, 1.3.1)</span></h2>
+          </div>
+          <div class="flex items-center gap-2.5 text-[10.5px] text-slate-600 dark:text-slate-300">
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 bg-emerald-600 rounded-xs"></span>1st-Line</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 bg-sky-600 rounded-xs"></span>Alternative / Preg</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 bg-red-600 rounded-xs"></span>Do Not Offer</span>
+          </div>
+        </div>
+
+        <!-- Mobile-First Stacked Drug Cards -->
+        <div id="drug-mobile" class="md:hidden print:hidden divide-y divide-slate-200 dark:divide-slate-800"></div>
+
+        <!-- Desktop Editorial Pharmacology Table -->
+        <div class="hidden md:block print:block overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse num min-w-[760px]">
+            <thead class="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-700 text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <tr>
+                <th class="py-2.5 px-4 font-semibold w-48">Agent / Class</th>
+                <th class="py-2.5 px-3 font-semibold w-56">NG120 Regimen</th>
+                <th class="py-2.5 px-3 font-semibold w-40">Population</th>
+                <th class="py-2.5 px-3 font-semibold">Clinical Pearls &amp; Safety</th>
+              </tr>
+            </thead>
+            <tbody id="drug-body" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+          </table>
+        </div>
+
+        <!-- Footer Dual Callout Cards -->
+        <div class="px-4 sm:px-5 py-3 bg-slate-50/80 dark:bg-slate-800/40 border-t border-slate-200 dark:border-slate-800 grid sm:grid-cols-2 gap-3 text-[11px] num">
+          <div class="p-2.5 rounded-xs bg-white dark:bg-slate-900 border border-amber-200 dark:border-amber-900">
+            <div class="font-mono text-[10px] font-bold uppercase text-amber-800 dark:text-amber-300">Pregnancy &amp; Macrolide Stewardship (Jan 2022 Update)</div>
+            <p class="text-slate-700 dark:text-slate-300 mt-0.5 leading-snug">Always check childbearing potential before doxycycline (contraindicated in pregnancy &amp; &lt;12y). In pregnancy, use <strong>Amoxicillin</strong> (1st choice) or <strong>Erythromycin</strong> (preferred macrolide over clarithromycin per MHRA).</p>
+          </div>
+          <div class="p-2.5 rounded-xs bg-white dark:bg-slate-900 border border-sky-200 dark:border-sky-900">
+            <div class="font-mono text-[10px] font-bold uppercase text-sky-800 dark:text-sky-300">5-Day Course &amp; Prescribing Pearls</div>
+            <p class="text-slate-700 dark:text-slate-300 mt-0.5 leading-snug">Short 5-day oral courses minimize antimicrobial resistance and adverse effects. Verify BNF/BNFc for renal or hepatic impairment and check CYP3A4/QTc interactions for macrolides.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 6: FIG 4A & 4B — SELF-CARE & DIFFERENTIALS                  -->
+      <!-- =================================================================== -->
+      <section id="self-care-exclusions" class="scroll-mt-16 grid lg:grid-cols-2 gap-5">
+        <!-- Fig 4A: Self-Care & OTC Evidence Matrix -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 4A</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white">Self-Care &amp; OTC Evidence Matrix <span class="text-xs font-normal text-slate-500">(Rec 1.2)</span></h2>
+            </div>
+            <span class="font-mono text-[10.5px] font-bold text-emerald-700 dark:text-emerald-400">Age-Gated</span>
+          </div>
+          <div class="p-4 space-y-2.5 text-xs flex-1 flex flex-col justify-between">
+            <div class="space-y-2">
+              <div class="p-2.5 rounded-xs border border-emerald-200 dark:border-emerald-900 bg-emerald-50/40 dark:bg-emerald-950/25 flex items-start gap-2.5">
+                <span class="font-mono text-[10px] font-bold text-emerald-800 dark:text-emerald-300 mt-0.5 shrink-0">01</span>
+                <div><strong class="text-slate-900 dark:text-white">Honey (People &gt;1 year):</strong> Limited evidence of cough relief. <strong>NEVER give to infants &lt;1 year</strong> (infant botulism risk); advise tooth decay/sugar caution.</div>
+              </div>
+              <div class="p-2.5 rounded-xs border border-sky-200 dark:border-sky-900 bg-sky-50/40 dark:bg-sky-950/25 flex items-start gap-2.5">
+                <span class="font-mono text-[10px] font-bold text-sky-800 dark:text-sky-300 mt-0.5 shrink-0">02</span>
+                <div><strong class="text-slate-900 dark:text-white">Pelargonium (Age ≥12 years):</strong> Herbal remedy (<em>Pelargonium sidoides</em>) with limited evidence of modest symptom benefit in adults/adolescents ≥12y.</div>
+              </div>
+              <div class="p-2.5 rounded-xs border border-sky-200 dark:border-sky-900 bg-sky-50/40 dark:bg-sky-950/25 flex items-start gap-2.5">
+                <span class="font-mono text-[10px] font-bold text-sky-800 dark:text-sky-300 mt-0.5 shrink-0">03</span>
+                <div><strong class="text-slate-900 dark:text-white">Guaifenesin (Age ≥12 years):</strong> OTC expectorant with limited evidence of symptom relief in ≥12y. Not recommended in children &lt;12y.</div>
+              </div>
+              <div class="p-2.5 rounded-xs border border-amber-200 dark:border-amber-900 bg-amber-50/40 dark:bg-amber-950/25 flex items-start gap-2.5">
+                <span class="font-mono text-[10px] font-bold text-amber-800 dark:text-amber-300 mt-0.5 shrink-0">04</span>
+                <div><strong class="text-slate-900 dark:text-white">Non-Codeine Cough Suppressants (Age ≥12 years):</strong> e.g., Dextromethorphan <strong>ONLY</strong> if cough is NOT persistent (e.g., asthma) and NOT accompanied by excessive secretions. Avoid codeine!</div>
+              </div>
+            </div>
+            <div class="px-3 py-2 rounded-xs bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900 text-[10.5px] text-amber-900 dark:text-amber-200">
+              <strong>Not Effective (1.2.2):</strong> Antihistamines, decongestants, and codeine-containing cough medicines do not help acute cough symptoms.
+            </div>
+          </div>
+        </div>
+
+        <!-- Fig 4B: Alternative Diagnoses & Non-Infective Mimics Table -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 4B</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white">Alternative Diagnoses &amp; Non-Infective Mimics <span class="text-xs font-normal text-slate-500">(1.1.1–4, 1.1.19)</span></h2>
+            </div>
+            <span class="font-mono text-[10.5px] font-bold text-red-700 dark:text-red-400">Rule Out</span>
+          </div>
+          <div class="p-3 sm:p-4 flex-1 flex flex-col justify-between space-y-2.5">
+            <table class="w-full table-fixed text-[10px] sm:text-[10.5px] border-collapse text-left num">
+              <thead>
+                <tr class="bg-slate-50 dark:bg-slate-800/70 font-mono font-bold text-slate-700 dark:text-slate-200">
+                  <th class="w-[92px] sm:w-[106px] border border-slate-300 dark:border-slate-700 py-1.5 px-1.5">Condition</th>
+                  <th class="border border-slate-300 dark:border-slate-700 py-1.5 px-1.5">Key Clinical Clues</th>
+                  <th class="border border-slate-300 dark:border-slate-700 py-1.5 px-1.5">Action / Guideline</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-red-50/50 dark:bg-red-950/30 px-1.5 py-2 align-top font-bold text-slate-900 dark:text-white">Pneumonia (CAP)</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-700 dark:text-slate-300">Fever, tachypnoea, hypoxia, focal crackles/bronchial breathing</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-600 dark:text-slate-300">NG250 / CRB65 score; CXR &amp; CAP antibiotics</td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-sky-50/40 dark:bg-sky-950/25 px-1.5 py-2 align-top font-bold text-slate-900 dark:text-white">AECOPD / Asthma</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-700 dark:text-slate-300">Known COPD/asthma, wheeze, ↑dyspnoea, sputum change</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-600 dark:text-slate-300">NG114 (COPD) or NG245 (Asthma) pathway</td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-red-50/50 dark:bg-red-950/30 px-1.5 py-2 align-top font-bold text-slate-900 dark:text-white">Lung Cancer (NG12)</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-700 dark:text-slate-300">Age ≥40y, cough ≥3 wks + smoker (or ≥2 Sx), haemoptysis, wt loss</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-600 dark:text-slate-300">Urgent CXR (within 2 wks) or 2WW suspected cancer</td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-amber-50/40 dark:bg-amber-950/25 px-1.5 py-2 align-top font-bold text-slate-900 dark:text-white">Pertussis (Whooping)</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-700 dark:text-slate-300">Paroxysmal cough, post-tussive vomiting, inspiratory whoop</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-600 dark:text-slate-300">Public health notification; macrolide if &lt;21d onset</td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 px-1.5 py-2 align-top font-bold text-slate-900 dark:text-white">Cardiopulmonary / Drugs</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-700 dark:text-slate-300">Acute dyspnoea/pleurisy (PE), orthopnoea/oedema (HF), ACEi, GORD</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-600 dark:text-slate-300">Urgent ECG/D-dimer/BNP; review ACEi if prolonged</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 7: FIG 5 — HIGH-RISK COHORTS, PAEDIATRIC & SAFETY-NETTING   -->
+      <!-- =================================================================== -->
+      <section id="high-risk-reassessment" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-red-700 text-white rounded-xs shrink-0">Fig 5</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">High-Risk Cohorts, Paediatric (&lt;5y) &amp; Safety-Netting Pathway <span class="font-normal text-slate-500 text-xs">(Recs 1.1.2, 1.1.14–19)</span></h2>
+          </div>
+          <span class="font-mono text-[10.5px] font-bold text-ink-800 dark:text-sky-300">Face-to-Face Exam Preferred</span>
+        </div>
+
+        <div class="p-4 sm:p-5 space-y-4">
+          <!-- 3-Tier Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs num">
+            <!-- Card 1: Paediatric -->
+            <div class="border border-sky-300 dark:border-sky-800 bg-sky-50/40 dark:bg-sky-950/25 rounded-xs p-3 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between border-b border-sky-200 dark:border-sky-900 pb-1.5 mb-2">
+                  <span class="font-mono text-[10px] font-bold uppercase text-sky-800 dark:text-sky-300">Paediatric (&lt;5y) &amp; Premature</span>
+                  <span class="font-mono text-[10px] font-bold text-sky-800 dark:text-sky-300">NG143</span>
+                </div>
+                <p class="text-[11px] text-slate-800 dark:text-slate-200 leading-snug">
+                  Children &lt;5y + fever → <strong>NICE NG143 Traffic Light</strong>; Infants &lt;3 months with fever/unwell → urgent paediatric assessment; Young children born prematurely = higher complication risk (1.1.15); <strong>Amoxicillin</strong> 1st-choice if Abx indicated; <strong>NEVER honey &lt;1y</strong> or OTC cough meds &lt;6y.
+                </p>
+              </div>
+              <div class="mt-2.5 pt-2 border-t border-sky-200/70 dark:border-sky-900/60 text-[10px] font-mono text-sky-800 dark:text-sky-300">Amoxicillin 5d if Abx indicated</div>
+            </div>
+
+            <!-- Card 2: Older Adults & Comorbid -->
+            <div class="border border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/25 rounded-xs p-3 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between border-b border-amber-200 dark:border-amber-900 pb-1.5 mb-2">
+                  <span class="font-mono text-[10px] font-bold uppercase text-amber-800 dark:text-amber-300">Older Adults &amp; Comorbid</span>
+                  <span class="font-mono text-[10px] font-bold text-amber-800 dark:text-amber-300">1.1.15–16</span>
+                </div>
+                <p class="text-[11px] text-slate-800 dark:text-slate-200 leading-snug">
+                  <strong>&gt;65y + ≥2 risk factors</strong> OR <strong>&gt;80y + ≥1</strong> (hospitalisation past yr, T1/T2DM, CHF, oral steroids) OR significant heart/lung/renal/liver/neuromuscular disease, immunosuppression, CF → Consider immediate OR back-up antibiotic (1.1.16).
+                </p>
+              </div>
+              <div class="mt-2.5 pt-2 border-t border-amber-200/70 dark:border-amber-900/60 text-[10px] font-mono text-amber-800 dark:text-amber-300">Doxycycline 5d (Adult 1st choice)</div>
+            </div>
+
+            <!-- Card 3: Systemically Very Unwell -->
+            <div class="border border-red-300 dark:border-red-800 bg-red-50/50 dark:bg-red-950/35 rounded-xs p-3 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between border-b border-red-200 dark:border-red-900 pb-1.5 mb-2">
+                  <span class="font-mono text-[10px] font-bold uppercase text-red-800 dark:text-red-300">Systemically Very Unwell</span>
+                  <span class="font-mono text-[10px] font-bold text-red-700 dark:text-red-400">1.1.14</span>
+                </div>
+                <p class="text-[11px] text-slate-800 dark:text-slate-200 leading-snug">
+                  Signs of sepsis (NEWS2/PEWS), hypoxia, tachypnoea, confusion, or rapid worsening → <strong>Offer immediate antibiotic (1.1.14)</strong>, assess for hospital/ED transfer, rule out CAP/PE/cardiorespiratory failure.
+                </p>
+              </div>
+              <div class="mt-2.5 pt-2 border-t border-red-200/70 dark:border-red-900/60 text-[10px] font-mono text-red-800 dark:text-red-300">Face-to-face exam + ED triage</div>
+            </div>
+          </div>
+
+          <!-- Mandatory NG120 Consultation & Safety-Netting Bundle -->
+          <div class="border border-ink-700/30 dark:border-sky-800 bg-ink-50/70 dark:bg-slate-800/60 rounded-xs p-3.5 text-xs">
+            <div class="font-mono text-[10px] font-bold uppercase text-ink-900 dark:text-sky-300 mb-1.5">Mandatory NG120 Consultation &amp; Safety-Netting Bundle</div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-[11px] text-slate-700 dark:text-slate-300">
+              <div><strong>1. Natural Course (1.1.5):</strong> Reassure acute cough lasts up to 3–4 weeks (median 18 days) without antibiotics.</div>
+              <div><strong>2. Why No Abx (1.1.10/12):</strong> Explain viral cause; in acute bronchitis antibiotics cut duration by ~0.5 day while increasing diarrhoea/nausea &amp; resistance.</div>
+              <div><strong>3. Back-Up &amp; Adverse Effects (1.1.13/17–18):</strong> Give clear trigger for back-up Rx (rapid/significant worsening) and warn about diarrhoea/nausea.</div>
+              <div><strong>4. Return Red Flags (1.1.5/19):</strong> Seek urgent help if rapidly worsening, breathless, chest pain, haemoptysis, systemically unwell, or not improving after 3–4 weeks.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 8: TABLE 1 — STEWARDSHIP & MHRA SAFETY MATRIX               -->
+      <!-- =================================================================== -->
+      <section id="stewardship-safety" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Tbl 1</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Antimicrobial Stewardship, Patient Counselling &amp; MHRA Safety Matrix <span class="font-normal text-slate-500 text-xs">(Recs 1.1–1.3)</span></h2>
+          </div>
+        </div>
+
+        <!-- Mobile-First List -->
+        <div class="md:hidden print:hidden divide-y divide-slate-100 dark:divide-slate-800 text-xs">
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Typical 3–4 Wk Course &amp; Self-Care</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-ink-900 text-white shrink-0">All Pathways</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Advise expected 3–4 week duration, fluids, honey (&gt;1y) or OTC options (≥12y), and return red flags.</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Explain Why Antibiotic Not Needed</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-emerald-100 dark:bg-emerald-950 text-emerald-900 dark:text-emerald-200 shrink-0">No Abx / Back-Up</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Viral cause; antibiotics shorten bronchitis by only ~0.5 day while driving AMR and GI side effects.</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Side Effects: Diarrhoea &amp; Nausea</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-amber-100 dark:bg-amber-950 text-amber-900 dark:text-amber-200 shrink-0">Back-Up / Imm</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Warn about common GI side effects, photosensitivity (doxycycline), and rash (amoxicillin in EBV).</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Clear Trigger to Dispense Back-Up Rx</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-sky-100 dark:bg-sky-950 text-sky-900 dark:text-sky-200 shrink-0">Back-Up Only</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Use ONLY if symptoms worsen rapidly or significantly at any time (1.1.18).</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Pregnancy Check &amp; MHRA Safety</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-red-100 dark:bg-red-950 text-red-900 dark:text-red-200 shrink-0">Back-Up / Imm</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Check childbearing potential (no doxycycline), erythromycin preferred over clarithromycin in pregnancy, codeine POM/avoid &lt;18y.</p>
+          </div>
+        </div>
+
+        <!-- Desktop Matrix Table -->
+        <div class="hidden md:block print:block overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse min-w-[640px]">
+            <thead class="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-700 text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <tr>
+                <th class="py-2 px-4 font-semibold w-52">Stewardship Domain</th>
+                <th class="py-2 px-3 font-semibold text-center w-20">No Abx</th>
+                <th class="py-2 px-3 font-semibold text-center w-24">Back-Up Rx</th>
+                <th class="py-2 px-3 font-semibold text-center w-24">Immediate Rx</th>
+                <th class="py-2 px-4 font-semibold">Actionable NG120 Standard</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800 text-[11.5px]">
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Typical 3–4 Wk Course &amp; Self-Care</td>
+                <td class="py-2 px-3 text-center font-bold text-ink-900 dark:text-sky-300">●</td>
+                <td class="py-2 px-3 text-center font-bold text-ink-900 dark:text-sky-300">●</td>
+                <td class="py-2 px-3 text-center font-bold text-ink-900 dark:text-sky-300">●</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Advise expected 3–4 week duration, fluids, honey (&gt;1y) or OTC options (≥12y), and return red flags (1.1.5).</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Explain Why Antibiotic Not Needed</td>
+                <td class="py-2 px-3 text-center font-bold text-emerald-700 dark:text-emerald-400">●</td>
+                <td class="py-2 px-3 text-center font-bold text-emerald-700 dark:text-emerald-400">●</td>
+                <td class="py-2 px-3 text-center text-slate-400">—</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Explain viral cause; antibiotics shorten bronchitis by only ~0.5 day while driving AMR &amp; GI adverse effects (1.1.10/12).</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Side Effects: Diarrhoea &amp; Nausea</td>
+                <td class="py-2 px-3 text-center text-slate-400">—</td>
+                <td class="py-2 px-3 text-center font-bold text-amber-700 dark:text-amber-400">●</td>
+                <td class="py-2 px-3 text-center font-bold text-amber-700 dark:text-amber-400">●</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Warn about common GI side effects, photosensitivity/oesophagitis (doxycycline), and rash (amoxicillin in EBV).</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Clear Trigger to Dispense Back-Up Rx</td>
+                <td class="py-2 px-3 text-center text-slate-400">—</td>
+                <td class="py-2 px-3 text-center font-bold text-sky-700 dark:text-sky-400">●</td>
+                <td class="py-2 px-3 text-center text-slate-400">—</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Instruct patient to fill/use back-up prescription ONLY if symptoms worsen rapidly or significantly at any time (1.1.18).</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Pregnancy Check &amp; MHRA Safety</td>
+                <td class="py-2 px-3 text-center text-slate-400">—</td>
+                <td class="py-2 px-3 text-center font-bold text-red-700 dark:text-red-400">●</td>
+                <td class="py-2 px-3 text-center font-bold text-red-700 dark:text-red-400">●</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Check childbearing potential (no doxycycline), erythromycin preferred over clarithromycin in pregnancy, codeine POM/avoid &lt;18y.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Collapsible Clinical Pearls -->
+        <div class="divide-y divide-slate-200 dark:divide-slate-800 border-t border-slate-200 dark:border-slate-800 text-xs">
+          <details class="group px-4 sm:px-5 py-2.5">
+            <summary class="flex items-center justify-between cursor-pointer font-semibold text-slate-800 dark:text-slate-200">
+              <span>The Sputum Colour Myth &amp; Why Antibiotics Fail in Acute Bronchitis</span>
+              <svg class="summary-chevron w-3.5 h-3.5 text-slate-400 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <p class="pt-2 pb-1 text-slate-600 dark:text-slate-300 leading-relaxed">
+              Yellow or green sputum reflects <strong>neutrophil myeloperoxidase</strong> released during airway inflammation (whether viral OR bacterial), <strong>NOT</strong> a bacterial infection requiring antibiotics. Cochrane meta-analyses in uncomplicated acute bronchitis show an NNT of ~22 for modest cough reduction versus an NNH of ~16–24 for adverse effects (diarrhoea, nausea, rash), shortening cough duration by only <strong>~0.5 day</strong> on average.
+            </p>
+          </details>
+          <details class="group px-4 sm:px-5 py-2.5">
+            <summary class="flex items-center justify-between cursor-pointer font-semibold text-slate-800 dark:text-slate-200">
+              <span>NG237 ARI Hubs, Virtual Wards &amp; Subacute Cough (&gt;3–4 Weeks)</span>
+              <svg class="summary-chevron w-3.5 h-3.5 text-slate-400 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <p class="pt-2 pb-1 text-slate-600 dark:text-slate-300 leading-relaxed">
+              <strong>NICE NG237</strong> (updated Sep 2025) integrates <strong>NEWS2</strong>, point-of-care <strong>CRP</strong> (&lt;20 / 20–100 / &gt;100 mg/L), Acute Respiratory Infection (ARI) hubs, and virtual wards for adults ≥16y. If cough persists beyond <strong>3–4 weeks</strong>, reassess for post-infectious cough, pertussis, asthma, GORD, upper airway cough syndrome, ACE-inhibitor cough, TB, or <strong>NICE NG12</strong> urgent chest X-ray criteria for lung cancer.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 9: TABLE 2 — EMERGENCY & REFERRAL TRIAGE MATRIX             -->
+      <!-- =================================================================== -->
+      <section id="referrals" class="scroll-mt-16 pb-10">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+          <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-red-700 text-white rounded-xs shrink-0">Tbl 2</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Emergency, Urgent Assessment &amp; Specialist Referral Triage Matrix <span class="font-normal text-slate-500 text-xs">(Recs 1.1.20–21)</span></h2>
+            </div>
+          </div>
+
+          <div class="divide-y divide-slate-200 dark:divide-slate-800 text-xs">
+            <div class="flex flex-col md:flex-row">
+              <div class="md:w-44 shrink-0 px-4 py-2.5 md:py-3 bg-red-50 dark:bg-red-950/50 border-b md:border-b-0 md:border-r border-red-200 dark:border-red-900 flex md:block items-baseline justify-between gap-2">
+                <div class="font-mono text-[10px] font-bold uppercase text-red-700 dark:text-red-400">Priority 1</div>
+                <div class="font-bold text-red-950 dark:text-red-200 md:mt-0.5">Hospital / ED / 999</div>
+              </div>
+              <div class="flex-1 px-4 py-3 text-slate-700 dark:text-slate-200">
+                <ul class="grid sm:grid-cols-2 gap-x-6 gap-y-1.5">
+                  <li>• <strong>Suspected Sepsis:</strong> High-risk criteria per NICE <strong>NG253–255</strong></li>
+                  <li>• <strong>Cardiorespiratory Failure / Hypoxia:</strong> SpO₂ &lt;92% (or &lt;88% in COPD), severe tachypnoea, exhaustion</li>
+                  <li>• <strong>Acute Cardiopulmonary Red Flags:</strong> Acute haemoptysis, suspected PE, pneumothorax, or acute heart failure</li>
+                  <li>• <strong>Airway / Infant Emergency:</strong> Stridor, suspected foreign body inhalation, or febrile/unwell infant &lt;3 months</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row">
+              <div class="md:w-44 shrink-0 px-4 py-2.5 md:py-3 bg-amber-50 dark:bg-amber-950/40 border-b md:border-b-0 md:border-r border-amber-200 dark:border-amber-900 flex md:block items-baseline justify-between gap-2">
+                <div class="font-mono text-[10px] font-bold uppercase text-amber-700 dark:text-amber-400">Priority 2</div>
+                <div class="font-bold text-amber-950 dark:text-amber-200 md:mt-0.5">Urgent / 2WW / ARI Hub</div>
+              </div>
+              <div class="flex-1 px-4 py-3 text-slate-700 dark:text-slate-200">
+                <ul class="grid sm:grid-cols-2 gap-x-6 gap-y-1.5">
+                  <li>• <strong>Suspected Pneumonia:</strong> CRB65 ≥1, focal chest signs, elderly/frail → <strong>NG250</strong> / ARI virtual ward</li>
+                  <li>• <strong>Suspected Lung Cancer (NG12):</strong> Age ≥40y unexplained cough ≥3 wks + smoking history or ≥2 symptoms → urgent CXR within 2 wks</li>
+                  <li>• <strong>Severe Immunosuppression / CF:</strong> Specialist respiratory / haematology input</li>
+                  <li>• <strong>Non-Resolving / Deteriorating Cough:</strong> Persistent or worsening beyond 3–4 weeks</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row">
+              <div class="md:w-44 shrink-0 px-4 py-2.5 md:py-3 bg-slate-50 dark:bg-slate-800/60 border-b md:border-b-0 md:border-r border-slate-200 dark:border-slate-700 flex md:block items-baseline justify-between gap-2">
+                <div class="font-mono text-[10px] font-bold uppercase text-slate-500">Routine / MDT</div>
+                <div class="font-bold text-slate-900 dark:text-white md:mt-0.5">Primary Care / Pharmacy</div>
+              </div>
+              <div class="flex-1 px-4 py-3 text-slate-700 dark:text-slate-200">
+                Uncomplicated acute URTI/bronchitis managed via self-care &amp; Pharmacy First advice, smoking cessation, asthma/COPD diagnostic workup if recurrent wheeze/cough, and ACEi medication review if persistent dry cough.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="mt-5 text-[10.5px] text-slate-500 dark:text-slate-400 flex flex-col sm:flex-row justify-between gap-1 px-1">
+          <span>Source: <em>National Institute for Health and Care Excellence (NICE). Cough (acute): antimicrobial prescribing (NG120, Feb 2019; updated May 2021 &amp; Jan 2022), read alongside NG237 (Sep 2025) &amp; QS210, nice.org.uk.</em></span>
+          <span>For licensed clinicians — apply independent judgment, BNF/BNFc &amp; local formulary.</span>
+        </footer>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CLIPBOARD FALLBACK (IFRAME-SAFE)
+    // =========================================================================
+    function copyTextFallback(text, btnId) {
+      const btn = document.getElementById(btnId);
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        if (btn) {
+          const orig = btn.textContent;
+          btn.textContent = 'Copied';
+          setTimeout(() => { btn.textContent = orig; }, 1500);
+        }
+      } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    // =========================================================================
+    // TOOL 1A: NG120 RISK STRATIFIER & PRESCRIBING TRIAGE (1.1.8–18 + NG237)
+    // =========================================================================
+    const trState = {
+      pres: 'bronchitis', // 'urti' | 'bronchitis' | 'cap'
+      age: '12-65',       // '<1' | '1-11' | '12-65' | '>65' | '>80'
+      veryUnwell: false,
+      comorbid: false,
+      hosp: false,
+      dm: false,
+      chf: false,
+      steroids: false,
+      crp: 'none'         // 'none' | '<20' | '20-100' | '>100'
+    };
+    let lastTrSummary = '';
+
+    function setTrPres(v) { trState.pres = v; renderTriage(); }
+    function setTrAge(v) { trState.age = v; renderTriage(); }
+    function toggleTrKey(k) { trState[k] = !trState[k]; renderTriage(); }
+    function setTrCrp(v) { trState.crp = v; renderTriage(); }
+    function resetTriage() {
+      trState.pres = 'bronchitis'; trState.age = '12-65';
+      trState.veryUnwell = false; trState.comorbid = false;
+      trState.hosp = false; trState.dm = false; trState.chf = false; trState.steroids = false;
+      trState.crp = 'none';
+      renderTriage();
+    }
+
+    function renderTriage() {
+      const presBox = document.getElementById('tr-pres-btns');
+      const ageBox = document.getElementById('tr-age-btns');
+      const sevBox = document.getElementById('tr-sev-btns');
+      const eldBox = document.getElementById('tr-elderly-btns');
+      const crpBox = document.getElementById('tr-crp-btns');
+      const outBox = document.getElementById('tr-output');
+      if (!presBox || !outBox) return;
+
+      const presOpts = [
+        { id: 'urti', label: 'URTI / Cold' },
+        { id: 'bronchitis', label: 'Acute Bronchitis' },
+        { id: 'cap', label: 'Suspected CAP / Red Flag' }
+      ];
+      presBox.innerHTML = presOpts.map(o => {
+        const act = trState.pres === o.id;
+        const activeCls = o.id === 'cap' ? 'bg-red-700 text-white border-red-700' : 'bg-ink-900 dark:bg-sky-700 text-white border-ink-900 dark:border-sky-700';
+        return `<button type="button" onclick="setTrPres('${o.id}')" class="py-1.5 px-1.5 rounded-xs border text-[10.5px] font-semibold transition text-center leading-tight ${act ? activeCls : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">${o.label}</button>`;
+      }).join('');
+
+      const ageOpts = [
+        { id: '<1', label: '<1 yr' },
+        { id: '1-11', label: '1–11 yrs' },
+        { id: '12-65', label: '12–65 yrs' },
+        { id: '>65', label: '>65 yrs' },
+        { id: '>80', label: '>80 yrs' }
+      ];
+      ageBox.innerHTML = ageOpts.map(o => {
+        const act = trState.age === o.id;
+        return `<button type="button" onclick="setTrAge('${o.id}')" class="py-1.5 px-1 rounded-xs border font-mono text-[10px] font-semibold transition text-center ${act ? 'bg-ink-900 dark:bg-sky-700 text-white border-ink-900 dark:border-sky-700' : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">${o.label}</button>`;
+      }).join('');
+
+      sevBox.innerHTML = `
+        <button type="button" onclick="toggleTrKey('veryUnwell')" class="w-full text-left px-2.5 py-1.5 rounded-xs border text-[10.5px] font-semibold transition flex items-center justify-between gap-2 ${trState.veryUnwell ? 'bg-red-700 text-white border-red-700' : 'bg-slate-50/70 dark:bg-slate-800/50 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">
+          <span>Systemically Very Unwell (1.1.14)</span><span class="font-mono text-[9.5px]">${trState.veryUnwell ? 'YES' : 'No'}</span>
+        </button>
+        <button type="button" onclick="toggleTrKey('comorbid')" class="w-full text-left px-2.5 py-1.5 rounded-xs border text-[10.5px] font-semibold transition flex items-center justify-between gap-2 ${trState.comorbid ? 'bg-amber-600 text-white border-amber-600' : 'bg-slate-50/70 dark:bg-slate-800/50 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">
+          <span>Significant Comorbidity / Premature Child (1.1.15)</span><span class="font-mono text-[9.5px]">${trState.comorbid ? 'YES' : 'No'}</span>
+        </button>
+      `;
+
+      const eldOpts = [
+        { id: 'hosp', label: 'Hosp <1y' },
+        { id: 'dm', label: 'Diabetes' },
+        { id: 'chf', label: 'CHF' },
+        { id: 'steroids', label: 'Oral Steroids' }
+      ];
+      eldBox.innerHTML = eldOpts.map(e => {
+        const act = trState[e.id];
+        return `<button type="button" onclick="toggleTrKey('${e.id}')" class="py-1 px-1 rounded-xs border font-mono text-[9.5px] font-semibold transition text-center ${act ? 'bg-amber-600 text-white border-amber-600' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">${e.label}</button>`;
+      }).join('');
+
+      const crpOpts = [
+        { id: 'none', label: 'Not Done' },
+        { id: '<20', label: '<20' },
+        { id: '20-100', label: '20–100' },
+        { id: '>100', label: '>100' }
+      ];
+      crpBox.innerHTML = crpOpts.map(c => {
+        const act = trState.crp === c.id;
+        return `<button type="button" onclick="setTrCrp('${c.id}')" class="py-1 px-1 rounded-xs border font-mono text-[10px] font-semibold transition text-center ${act ? 'bg-ink-900 dark:bg-sky-700 text-white border-ink-900 dark:border-sky-700' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">${c.label}</button>`;
+      }).join('');
+
+      const eldCount = (trState.hosp ? 1 : 0) + (trState.dm ? 1 : 0) + (trState.chf ? 1 : 0) + (trState.steroids ? 1 : 0);
+      const isElderlyHighRisk = (trState.age === '>65' && eldCount >= 2) || (trState.age === '>80' && eldCount >= 1);
+      const isHighRisk = trState.comorbid || isElderlyHighRisk;
+      const isAdult = (trState.age === '12-65' || trState.age === '>65' || trState.age === '>80');
+
+      let badge = '';
+      let badgeCls = 'bg-emerald-700 text-white';
+      let boxCls = 'bg-emerald-50/60 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800';
+      let action = '';
+
+      if (trState.pres === 'cap') {
+        badge = 'Exclude NG120 → CAP / Urgent Assessment';
+        badgeCls = 'bg-red-700 text-white';
+        boxCls = 'bg-red-50/80 dark:bg-red-950/40 border-red-400 dark:border-red-700';
+        action = 'Follow NICE Pneumonia guideline (NG250/CRB65) or NG143 if <5y with fever. Consider urgent hospital/ED transfer if red flags, hypoxia, or sepsis.';
+      } else if (trState.veryUnwell) {
+        badge = 'Offer Immediate Antibiotic (1.1.14)';
+        badgeCls = 'bg-red-700 text-white';
+        boxCls = 'bg-red-50/80 dark:bg-red-950/40 border-red-400 dark:border-red-700';
+        action = 'Offer immediate oral antibiotic (ideally face-to-face examination). Assess for sepsis (NEWS2/PEWS) & hospital referral, especially if febrile infant <3 months.';
+      } else if (trState.crp === '>100' && trState.pres === 'bronchitis' && isAdult) {
+        badge = 'Offer Immediate Antibiotic (NG237 CRP >100)';
+        badgeCls = 'bg-red-700 text-white';
+        boxCls = 'bg-red-50/75 dark:bg-red-950/35 border-red-300 dark:border-red-800';
+        action = 'POC CRP >100 mg/L in adult LRTI: offer immediate antibiotic (Doxycycline 5d 1st-line unless pregnant) and rule out pneumonia/sepsis.';
+      } else if (isHighRisk) {
+        badge = 'Consider Immediate OR Back-Up Abx (1.1.16)';
+        badgeCls = 'bg-amber-600 text-white';
+        boxCls = 'bg-amber-50/75 dark:bg-amber-950/35 border-amber-300 dark:border-amber-800';
+        action = `Higher risk of complications (${trState.comorbid ? 'comorbidity/prematurity' : 'elderly criteria met'}). Consider immediate OR back-up antibiotic (ideally face-to-face). Counsel on GI side effects & worsening trigger.`;
+      } else if (trState.crp === '20-100' && trState.pres === 'bronchitis' && isAdult) {
+        badge = 'Consider Back-Up Antibiotic (NG237 CRP 20–100)';
+        badgeCls = 'bg-amber-600 text-white';
+        boxCls = 'bg-amber-50/75 dark:bg-amber-950/35 border-amber-300 dark:border-amber-800';
+        action = 'POC CRP 20–100 mg/L in adult LRTI: consider a back-up prescription to use ONLY if symptoms worsen rapidly or significantly.';
+      } else if (trState.pres === 'urti') {
+        badge = 'Do Not Offer Antibiotic (1.1.8)';
+        action = 'Uncomplicated URTI: do NOT offer antibiotic. Advise 3–4 week natural course, self-care, and safety-netting for red flags or non-improvement.';
+      } else {
+        badge = 'Do Not Routinely Offer Abx (1.1.9)';
+        action = 'Uncomplicated acute bronchitis (low risk): do NOT routinely offer antibiotic (~0.5 day benefit only; ↑diarrhoea/nausea). Offer self-care & safety-netting.';
+      }
+
+      let otc = '';
+      if (trState.age === '<1') otc = '<1 yr: NO honey (infant botulism), NO OTC cough medicines; fluids & supportive care (NG143 if febrile).';
+      else if (trState.age === '1-11') otc = '1–11 yrs: Honey may help; NO pelargonium, guaifenesin, dextromethorphan, or codeine (MHRA: avoid OTC cough/cold meds <6y).';
+      else otc = '≥12 yrs: Honey, pelargonium, guaifenesin, or non-codeine suppressant (dextromethorphan) if non-productive & no asthma. Avoid codeine/antihistamines.';
+
+      lastTrSummary = `NICE NG120 Triage (${trState.pres}, age ${trState.age}): ${badge}. ${action} Self-care: ${otc}`;
+
+      outBox.className = `p-3 rounded-xs border space-y-1.5 transition-colors ${boxCls}`;
+      outBox.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="px-1.5 py-0.5 rounded-xs font-mono text-[10px] font-bold uppercase ${badgeCls}">${badge}</span>
+          <button id="tr-copy-btn" type="button" onclick="copyTextFallback(lastTrSummary, 'tr-copy-btn')"
+            class="no-print px-2 py-0.5 rounded-xs bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono text-[10px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            Copy Note
+          </button>
+        </div>
+        <p class="text-[11px] text-slate-900 dark:text-white leading-snug">${action}</p>
+        <div class="pt-1 border-t border-slate-200/70 dark:border-slate-700/70 text-[10px] font-mono text-ink-800 dark:text-sky-300 leading-snug"><strong>Self-Care:</strong> ${otc}</div>
+      `;
+    }
+
+    // =========================================================================
+    // TOOL 1B: NG120 ANTIBIOTIC & PAEDIATRIC DOSE SELECTOR (REC 1.3.1)
+    // =========================================================================
+    const dcState = {
+      age: 'adult', // '1-11m' | '1-4y' | '5-11y' | '12-17y' | 'adult'
+      weight: 15,
+      penAllergy: false,
+      pregnant: false,
+      avoidDoxy: false
+    };
+    let lastDcSummary = '';
+
+    function setDcAge(v) {
+      dcState.age = v;
+      if (v === '1-11m' || v === '1-4y' || v === '5-11y') dcState.pregnant = false;
+      renderDoseCalc();
+    }
+    function setWeight(v) { dcState.weight = Math.max(4, Math.min(45, parseInt(v, 10) || 15)); renderDoseCalc(); }
+    function stepWeight(d) { setWeight(dcState.weight + d); }
+    function toggleDcMod(k) { dcState[k] = !dcState[k]; renderDoseCalc(); }
+    function resetDoseCalc() {
+      dcState.age = 'adult'; dcState.weight = 15; dcState.penAllergy = false; dcState.pregnant = false; dcState.avoidDoxy = false;
+      renderDoseCalc();
+    }
+
+    function getClarithroPaedDose(w) {
+      if (w < 8) {
+        const mg = Math.round(w * 7.5 * 2) / 2;
+        return `7.5 mg/kg BD (= ${mg} mg BD)`;
+      }
+      if (w <= 11) return '62.5 mg BD (8–11 kg band)';
+      if (w <= 19) return '125 mg BD (12–19 kg band)';
+      if (w <= 29) return '187.5 mg BD (20–29 kg band)';
+      if (w <= 40) return '250 mg BD (30–40 kg band)';
+      return '250–500 mg BD (>40 kg)';
+    }
+
+    function renderDoseCalc() {
+      const ageBox = document.getElementById('dc-age-btns');
+      const wtWrap = document.getElementById('dc-weight-wrap');
+      const wtVal = document.getElementById('dc-weight-val');
+      const wtSlider = document.getElementById('dc-weight-slider');
+      const modBox = document.getElementById('dc-mod-btns');
+      const outBox = document.getElementById('dc-output');
+      if (!ageBox || !outBox) return;
+
+      const ages = [
+        { id: '1-11m', label: '1–11 mo' },
+        { id: '1-4y', label: '1–4 yrs' },
+        { id: '5-11y', label: '5–11 yrs' },
+        { id: '12-17y', label: '12–17 yrs' },
+        { id: 'adult', label: 'Adult ≥18y' }
+      ];
+      ageBox.innerHTML = ages.map(a => {
+        const act = dcState.age === a.id;
+        return `<button type="button" onclick="setDcAge('${a.id}')" class="py-1.5 px-1 rounded-xs border font-mono text-[10px] font-semibold transition text-center ${act ? 'bg-ink-900 dark:bg-sky-700 text-white border-ink-900 dark:border-sky-700' : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">${a.label}</button>`;
+      }).join('');
+
+      const isPaedUnder12 = (dcState.age === '1-11m' || dcState.age === '1-4y' || dcState.age === '5-11y');
+      if (wtVal) wtVal.textContent = `${dcState.weight} kg`;
+      if (wtSlider) wtSlider.value = dcState.weight;
+      if (wtWrap) {
+        const highlightWt = isPaedUnder12 && dcState.penAllergy;
+        wtWrap.classList.toggle('opacity-50', !highlightWt);
+        wtWrap.classList.toggle('ring-1', highlightWt);
+        wtWrap.classList.toggle('ring-sky-500', highlightWt);
+      }
+
+      modBox.innerHTML = `
+        <button type="button" onclick="toggleDcMod('penAllergy')" class="py-1.5 px-1.5 rounded-xs border text-[10px] font-semibold transition leading-tight ${dcState.penAllergy ? 'bg-sky-700 text-white border-sky-700' : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700'}">Pen Allergy: ${dcState.penAllergy ? 'YES' : 'No'}</button>
+        <button type="button" ${isPaedUnder12 ? 'disabled' : ''} onclick="toggleDcMod('pregnant')" class="py-1.5 px-1.5 rounded-xs border text-[10px] font-semibold transition leading-tight ${isPaedUnder12 ? 'opacity-40 cursor-not-allowed bg-slate-100 dark:bg-slate-800 text-slate-400 border-slate-200 dark:border-slate-700' : (dcState.pregnant ? 'bg-amber-600 text-white border-amber-600' : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700')}">Pregnant: ${dcState.pregnant ? 'YES' : 'No'}</button>
+        <button type="button" onclick="toggleDcMod('avoidDoxy')" class="py-1.5 px-1.5 rounded-xs border text-[10px] font-semibold transition leading-tight ${dcState.avoidDoxy ? 'bg-amber-600 text-white border-amber-600' : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700'}">Avoid Doxy: ${dcState.avoidDoxy ? 'YES' : 'No'}</button>
+      `;
+
+      let primary = '';
+      let alts = '';
+      let note = '';
+      let badgeCls = 'bg-emerald-700 text-white';
+      let boxCls = 'bg-emerald-50/60 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800';
+
+      if (dcState.age === 'adult') {
+        if (dcState.pregnant) {
+          badgeCls = 'bg-amber-600 text-white';
+          boxCls = 'bg-amber-50/75 dark:bg-amber-950/35 border-amber-300 dark:border-amber-800';
+          if (!dcState.penAllergy) {
+            primary = 'Amoxicillin 500 mg TDS × 5 days';
+            alts = 'If pen-allergic: Erythromycin 250–500 mg QDS (or 500–1,000 mg BD) × 5 days.';
+          } else {
+            primary = 'Erythromycin 250–500 mg QDS (or 500–1,000 mg BD) × 5 days';
+            alts = 'Preferred macrolide in pregnancy (Jan 2022 MHRA update) — avoid Clarithromycin.';
+          }
+          note = 'Doxycycline is CONTRAINDICATED in pregnancy.';
+        } else if (!dcState.avoidDoxy) {
+          primary = 'Doxycycline 200 mg Day 1, then 100 mg OD × 4 days (5d total)';
+          alts = dcState.penAllergy
+            ? 'Alternatives: Clarithromycin 250–500 mg BD ×5d OR Erythromycin 250–500 mg QDS (or 500–1,000 mg BD) ×5d.'
+            : 'Alternatives: Amoxicillin 500 mg TDS ×5d · Clarithromycin 250–500 mg BD ×5d · Erythromycin 250–500 mg QDS (or 500–1,000 mg BD) ×5d.';
+          note = 'Take doxycycline upright with plenty of water (oesophagitis risk); photosensitivity; check pregnancy status.';
+        } else {
+          badgeCls = 'bg-sky-700 text-white';
+          boxCls = 'bg-sky-50/70 dark:bg-sky-950/30 border-sky-300 dark:border-sky-800';
+          if (!dcState.penAllergy) {
+            primary = 'Amoxicillin 500 mg TDS × 5 days';
+            alts = 'Alternatives: Clarithromycin 250–500 mg BD ×5d OR Erythromycin 250–500 mg QDS (or 500–1,000 mg BD) ×5d.';
+          } else {
+            primary = 'Clarithromycin 250–500 mg BD × 5 days';
+            alts = 'Alternative: Erythromycin 250–500 mg QDS (or 500–1,000 mg BD) ×5d.';
+          }
+          note = 'Check CYP3A4 interactions (statins, DOACs, warfarin) & QTc risk if using macrolides.';
+        }
+      } else {
+        // Children 1m–17y
+        if (!dcState.penAllergy) {
+          const amoxDose = dcState.age === '1-11m' ? '125 mg TDS' : (dcState.age === '1-4y' ? '250 mg TDS' : '500 mg TDS');
+          primary = `Amoxicillin ${amoxDose} × 5 days`;
+          alts = dcState.age === '12-17y'
+            ? (dcState.pregnant ? 'Pen allergy (pregnant): Erythromycin 250–500 mg QDS (or 500–1,000 mg BD) ×5d.' : 'Pen allergy: Doxycycline 200mg d1→100mg ×4d, Clarithromycin 250–500mg BD ×5d, or Erythromycin ×5d.')
+            : `Pen allergy (<12y, no doxy): Clarithromycin ${getClarithroPaedDose(dcState.weight)} ×5d OR Erythromycin ×5d.`;
+          note = dcState.age === '1-11m'
+            ? 'SAFETY: Infants <3 months who are febrile or systemically unwell require urgent paediatric hospital referral.'
+            : '1st-choice oral antibiotic for children 1m–17y (5-day course).';
+        } else if (dcState.age === '12-17y') {
+          if (dcState.pregnant) {
+            badgeCls = 'bg-amber-600 text-white';
+            boxCls = 'bg-amber-50/75 dark:bg-amber-950/35 border-amber-300 dark:border-amber-800';
+            primary = 'Erythromycin 250–500 mg QDS (or 500–1,000 mg BD) × 5 days';
+            alts = 'Doxycycline contraindicated in pregnancy; Erythromycin preferred over Clarithromycin.';
+            note = 'MHRA Jan 2022 pregnancy macrolide guidance.';
+          } else if (!dcState.avoidDoxy) {
+            badgeCls = 'bg-sky-700 text-white';
+            boxCls = 'bg-sky-50/70 dark:bg-sky-950/30 border-sky-300 dark:border-sky-800';
+            primary = 'Doxycycline 200 mg Day 1, then 100 mg OD × 4 days (5d total)';
+            alts = 'Alternatives: Clarithromycin 250–500 mg BD ×5d OR Erythromycin 250–500 mg QDS (or 500–1,000 mg BD) ×5d.';
+            note = 'Check pregnancy status in childbearing age; take upright with water.';
+          } else {
+            badgeCls = 'bg-sky-700 text-white';
+            boxCls = 'bg-sky-50/70 dark:bg-sky-950/30 border-sky-300 dark:border-sky-800';
+            primary = 'Clarithromycin 250–500 mg BD × 5 days';
+            alts = 'Alternative: Erythromycin 250–500 mg QDS (or 500–1,000 mg BD) ×5d.';
+            note = 'Check CYP3A4 & QTc interactions.';
+          }
+        } else {
+          // 1m–11y Penicillin Allergy (Doxycycline contraindicated <12y)
+          badgeCls = 'bg-sky-700 text-white';
+          boxCls = 'bg-sky-50/70 dark:bg-sky-950/30 border-sky-300 dark:border-sky-800';
+          primary = `Clarithromycin ${getClarithroPaedDose(dcState.weight)} × 5 days`;
+          if (dcState.age === '1-11m') {
+            alts = 'Alternative: Erythromycin (1m–1y): 125 mg QDS or 250 mg BD × 5 days.';
+            note = 'Doxycycline CONTRAINDICATED <12y. SAFETY: Febrile/unwell infants <3 months require urgent paediatric hospital referral.';
+          } else if (dcState.age === '1-4y') {
+            alts = 'Alternative Erythromycin (×5d): Age 1y: 125 mg QDS / 250 mg BD · Age 2–4y: 250 mg QDS / 500 mg BD.';
+            note = 'Doxycycline CONTRAINDICATED <12y (tooth discolouration).';
+          } else {
+            alts = 'Alternative Erythromycin (×5d): Age 5–7y: 250 mg QDS / 500 mg BD · Age 8–11y: 250–500 mg QDS / 500–1,000 mg BD.';
+            note = 'Doxycycline CONTRAINDICATED <12y (tooth discolouration).';
+          }
+        }
+      }
+
+      lastDcSummary = `NICE NG120 Rx (${dcState.age}${isPaedUnder12 && dcState.penAllergy ? ', ' + dcState.weight + 'kg' : ''}): ${primary}. ${alts} Note: ${note}`;
+
+      outBox.className = `p-3 rounded-xs border space-y-1.5 transition-colors ${boxCls}`;
+      outBox.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="px-1.5 py-0.5 rounded-xs font-mono text-[10px] font-bold uppercase ${badgeCls}">5-Day Course (Rec 1.3.1)</span>
+          <button id="dc-copy-btn" type="button" onclick="copyTextFallback(lastDcSummary, 'dc-copy-btn')"
+            class="no-print px-2 py-0.5 rounded-xs bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono text-[10px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            Copy Note
+          </button>
+        </div>
+        <div class="font-mono text-xs font-bold text-slate-900 dark:text-white leading-snug">${primary}</div>
+        <div class="text-[10.5px] text-slate-700 dark:text-slate-200 leading-snug">${alts}</div>
+        <div class="pt-1 border-t border-slate-200/70 dark:border-slate-700/70 text-[10px] font-mono text-ink-800 dark:text-sky-300 leading-snug">${note}</div>
+      `;
+    }
+
+    // =========================================================================
+    // DATA-DRIVEN ANTIMICROBIAL DOSING & PROHIBITED ADJUNCTS MATRIX (8 ROWS)
+    // =========================================================================
+    const drugData = [
+      {
+        name: 'Doxycycline',
+        tag: '1st-Line (Adult)',
+        regimen: '200 mg Day 1, then 100 mg OD ×4d (5d total)',
+        pop: 'Adults ≥18y (1st Choice); 12–17y (Alt)',
+        note: 'Contraindicated in pregnancy & children <12y (tooth discolouration). Ask about pregnancy in childbearing age. Take with plenty of water upright (oesophagitis risk); photosensitivity.'
+      },
+      {
+        name: 'Amoxicillin',
+        tag: '1st-Line (Child)',
+        regimen: '1–11m: 125mg TDS · 1–4y: 250mg TDS · 5–17y & Adult: 500mg TDS (×5d)',
+        pop: 'Children 1m–17y (1st Choice); Adults & Pregnancy (Alt)',
+        note: 'Preferred oral beta-lactam in children & pregnancy (when no penicillin allergy). Watch for maculopapular rash if EBV/glandular fever; advise GI upset.'
+      },
+      {
+        name: 'Clarithromycin',
+        tag: 'Alternative',
+        regimen: 'Adult & 12–17y: 250–500mg BD ×5d · <12y: weight-banded (<8kg 7.5mg/kg, 8–11kg 62.5mg, 12–19kg 125mg, 20–29kg 187.5mg, 30–40kg 250mg BD ×5d)',
+        pop: 'Penicillin-allergic / Doxy-intolerant (Non-pregnant)',
+        note: 'Strong CYP3A4 inhibitor (hold simvastatin/atorvastatin, check DOACs/warfarin) & QT prolongation risk. Avoid in pregnancy — use Erythromycin instead.'
+      },
+      {
+        name: 'Erythromycin',
+        tag: 'Alternative / Preg',
+        regimen: 'Adult & 8–17y: 250–500mg QDS (or 500–1000mg BD) · 2–7y: 250mg QDS / 500mg BD · 1m–1y: 125mg QDS / 250mg BD (×5d)',
+        pop: 'Preferred Macrolide in Pregnancy (Jan 2022 Δ)',
+        note: 'Preferred over clarithromycin in pregnancy (MHRA/NICE Jan 2022) if penicillin-allergic. Higher GI intolerance (nausea/cramps); CYP3A4 & QT interactions.'
+      },
+      {
+        name: 'Oral / Inhaled Bronchodilators',
+        tag: 'Do Not Offer',
+        regimen: 'e.g., Salbutamol, Terbutaline (Rec 1.1.6)',
+        pop: 'Acute Cough without Airways Disease',
+        note: 'No proven benefit in acute URTI/bronchitis without asthma or COPD; causes tremor, tachycardia & palpitations. Only use if underlying reactive airways disease.'
+      },
+      {
+        name: 'Oral / Inhaled Corticosteroids',
+        tag: 'Do Not Offer',
+        regimen: 'e.g., Prednisolone, Beclometasone (Rec 1.1.6)',
+        pop: 'Acute Cough without Airways Disease',
+        note: 'Ineffective in non-asthmatic acute bronchitis (OSAC trial); exposes patients to hyperglycaemia, mood changes, GI bleed & thrush.'
+      },
+      {
+        name: 'Mucolytics',
+        tag: 'Do Not Offer',
+        regimen: 'e.g., Carbocisteine, Acetylcysteine (Rec 1.1.7)',
+        pop: 'All Acute URTI / Acute Bronchitis',
+        note: 'Do NOT offer for acute cough associated with URTI or acute bronchitis — insufficient clinical benefit for acute self-limiting illness.'
+      },
+      {
+        name: 'Codeine / Antihistamines / Decongestants',
+        tag: 'Do Not Offer',
+        regimen: 'Codeine linctus, diphenhydramine, promethazine, pseudoephedrine (Rec 1.2.2)',
+        pop: 'All Ages (MHRA Strict Contraindications)',
+        note: 'Limited evidence shows NO benefit for cough. Codeine is contraindicated in <18y (CYP2D6 respiratory depression) and OTC codeine linctus reclassified POM (UK 2024). MHRA: avoid OTC cough/cold meds in <6y (caution 6–12y).'
+      }
+    ];
+
+    function renderDrugMatrix() {
+      const tbody = document.getElementById('drug-body');
+      const mobile = document.getElementById('drug-mobile');
+      if (!tbody || !mobile) return;
+
+      const tagCls = tag => {
+        if (tag.startsWith('1st-Line')) return 'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-200 dark:border-emerald-900 text-emerald-700 dark:text-emerald-300';
+        if (tag.startsWith('Alternative')) return 'bg-sky-50 dark:bg-sky-950/60 border-sky-200 dark:border-sky-900 text-sky-800 dark:text-sky-300';
+        return 'bg-red-50 dark:bg-red-950/60 border-red-200 dark:border-red-900 text-red-700 dark:text-red-300';
+      };
+
+      tbody.innerHTML = drugData.map(item => `
+        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+          <td class="py-2.5 px-4 align-top">
+            <div class="font-semibold text-slate-900 dark:text-white leading-tight">${item.name}</div>
+            <span class="inline-block mt-1 px-1.5 py-0.5 rounded-xs border font-mono text-[9.5px] font-semibold ${tagCls(item.tag)}">${item.tag}</span>
+          </td>
+          <td class="py-2.5 px-3 font-mono text-[10.5px] font-semibold text-ink-800 dark:text-sky-300 align-top leading-snug">${item.regimen}</td>
+          <td class="py-2.5 px-3 font-mono text-[10.5px] text-slate-700 dark:text-slate-300 align-top leading-snug">${item.pop}</td>
+          <td class="py-2.5 px-3 text-[11px] text-slate-600 dark:text-slate-300 leading-snug align-top">${item.note}</td>
+        </tr>
+      `).join('');
+
+      mobile.innerHTML = drugData.map(item => `
+        <div class="px-4 py-3 space-y-1.5 text-xs num">
+          <div class="flex items-start justify-between gap-2">
+            <div class="font-semibold text-slate-900 dark:text-white leading-tight">${item.name}</div>
+            <span class="px-1.5 py-0.5 rounded-xs border font-mono text-[9.5px] font-semibold shrink-0 ${tagCls(item.tag)}">${item.tag}</span>
+          </div>
+          <div class="font-mono text-[10.5px] font-semibold text-ink-800 dark:text-sky-300 bg-slate-50 dark:bg-slate-800/60 px-2 py-1 rounded-xs">${item.regimen}</div>
+          <div class="font-mono text-[10px] text-slate-500 dark:text-slate-400"><strong>Pop:</strong> ${item.pop}</div>
+          <p class="text-[10.5px] text-slate-600 dark:text-slate-300 leading-snug">${item.note}</p>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // PATHWAY HIGHLIGHTING, QUICK SEARCH, MODAL, THEME, MOBILE NAV & SCROLLSPY
+    // =========================================================================
+    const searchIndex = [
+      { title: 'Core NG120 Rules & Scope', tag: 'Overview', anchor: '#overview', kw: 'ng120 acute cough 3-4 weeks 18 days bronchitis urti 0.5 day doxycycline amoxicillin honey codeine ng237 qs210' },
+      { title: 'Fig 1: Course, NG237 POC CRP & Risk Criteria', tag: '1.1.1–15', anchor: '#assessment-risk', kw: 'timeline crp 20 100 high risk comorbidity premature >65 >80 diabetes chf steroids ng143 ng250 ng114 sputum colour' },
+      { title: 'Tool 1A & 1B: Risk Stratifier & Dose Selector', tag: 'Tools', anchor: '#calculators', kw: 'calculator tool 1a 1b risk stratifier crp paediatric weight clarithromycin erythromycin doxycycline amoxicillin pregnancy' },
+      { title: 'Fig 2: Stepped Prescribing Algorithm', tag: '1.1.1–21', anchor: '#algorithm', kw: 'algorithm urti acute bronchitis higher risk very unwell back up delayed reassessment bronchodilators steroids mucolytics' },
+      { title: 'Fig 3: Antimicrobial Dosing & Prohibited Adjuncts', tag: '1.3.1', anchor: '#pharmacology', kw: 'doxycycline amoxicillin clarithromycin erythromycin salbutamol prednisolone carbocisteine acetylcysteine codeine antihistamines decongestants' },
+      { title: 'Fig 4A & 4B: Self-Care & Differentials', tag: '1.2 / Mimics', anchor: '#self-care-exclusions', kw: 'honey botulism pelargonium guaifenesin dextromethorphan cap pneumonia aecopd asthma lung cancer ng12 pertussis whooping pe hf acei gord' },
+      { title: 'Fig 5: High-Risk, Paediatric & Safety-Netting', tag: '1.1.14–19', anchor: '#high-risk-reassessment', kw: 'paediatric <5y <3 months premature elderly >65 >80 very unwell news2 pews safety netting' },
+      { title: 'Table 1: Stewardship & MHRA Safety Matrix', tag: 'Stewardship', anchor: '#stewardship-safety', kw: 'stewardship diarrhoea nausea mhra pregnancy sputum myth ari hubs virtual wards subacute cough' },
+      { title: 'Table 2: Emergency & Referral Triage', tag: 'Referrals', anchor: '#referrals', kw: 'referral 999 ed sepsis ng253 hypoxia spo2 haemoptysis pe stridor crb65 ng12 cxr pharmacy first' }
+    ];
+
+    function highlightPath(path) {
+      document.querySelectorAll('.path-tab').forEach(btn => {
+        const active = btn.dataset.path === path;
+        btn.classList.toggle('bg-ink-900', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('border-ink-900', active);
+        btn.classList.toggle('font-medium', active);
+        btn.classList.toggle('border-slate-300', !active);
+        btn.classList.toggle('dark:border-slate-700', !active);
+        btn.classList.toggle('text-slate-600', !active);
+        btn.classList.toggle('dark:text-slate-300', !active);
+        btn.classList.toggle('hover:bg-slate-100', !active);
+        btn.classList.toggle('dark:hover:bg-slate-800', !active);
+      });
+
+      document.querySelectorAll('.algo-branch').forEach(card => {
+        const match = path === 'all' || card.id === `branch-${path}`;
+        card.classList.toggle('opacity-25', !match);
+        card.classList.toggle('ring-2', path !== 'all' && match);
+        card.classList.toggle('ring-ink-900', path !== 'all' && match);
+        card.classList.toggle('dark:ring-sky-400', path !== 'all' && match);
+      });
+    }
+
+    function bindSearchInput(inputId, boxId, isMobile) {
+      const input = document.getElementById(inputId);
+      const box = document.getElementById(boxId);
+      if (!input || !box) return;
+
+      input.addEventListener('input', () => {
+        const q = input.value.trim().toLowerCase();
+        if (!q) { box.classList.add('hidden'); return; }
+        const matches = searchIndex.filter(i =>
+          i.title.toLowerCase().includes(q) || i.tag.toLowerCase().includes(q) || i.kw.includes(q)
+        );
+        box.innerHTML = matches.length
+          ? matches.map(m => `
+              <a href="${m.anchor}" onclick="clearAllSearches()" class="flex items-center justify-between px-3 py-2.5 sm:py-2 text-xs hover:bg-slate-50 dark:hover:bg-slate-800 border-b border-slate-100 dark:border-slate-800 last:border-0">
+                <span class="font-medium text-slate-800 dark:text-slate-100">${m.title}</span>
+                <span class="font-mono text-[10px] text-slate-500 ml-2 shrink-0">${m.tag}</span>
+              </a>`).join('')
+          : `<div class="p-3 text-xs text-slate-500">No matches for "${q}"</div>`;
+        box.classList.remove('hidden');
+      });
+
+      document.addEventListener('click', e => {
+        if (!input.contains(e.target) && !box.contains(e.target) && !(isMobile && e.target.closest('[aria-label="Toggle search"]'))) {
+          box.classList.add('hidden');
+        }
+      });
+    }
+
+    function clearAllSearches() {
+      ['search-results', 'search-results-mobile'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
+      });
+      ['quick-search', 'quick-search-mobile'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      const mobileBar = document.getElementById('mobile-search-bar');
+      if (mobileBar) mobileBar.classList.add('hidden');
+    }
+
+    function toggleMobileSearch() {
+      const bar = document.getElementById('mobile-search-bar');
+      const input = document.getElementById('quick-search-mobile');
+      if (!bar) return;
+      if (bar.classList.contains('hidden')) {
+        bar.classList.remove('hidden');
+        if (input) setTimeout(() => input.focus(), 50);
+      } else {
+        bar.classList.add('hidden');
+        const res = document.getElementById('search-results-mobile');
+        if (res) res.classList.add('hidden');
+      }
+    }
+
+    function initQuickSearch() {
+      bindSearchInput('quick-search', 'search-results', false);
+      bindSearchInput('quick-search-mobile', 'search-results-mobile', true);
+
+      document.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement.tagName !== 'INPUT') {
+          e.preventDefault();
+          if (window.innerWidth < 768) {
+            toggleMobileSearch();
+          } else {
+            const el = document.getElementById('quick-search');
+            if (el) el.focus();
+          }
+        }
+        if (e.key === 'Escape') {
+          clearAllSearches();
+          closeEvidenceModal();
+        }
+      });
+    }
+
+    function openEvidenceModal() {
+      const m = document.getElementById('evidence-modal');
+      if (!m) return;
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeEvidenceModal() {
+      const m = document.getElementById('evidence-modal');
+      if (!m) return;
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('nice-ng120-theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light'); } catch (e) {}
+    }
+    function initTheme() {
+      try {
+        const s = localStorage.getItem('nice-ng120-theme');
+        if (s === 'dark') document.documentElement.classList.add('dark');
+      } catch (e) {}
+    }
+
+    function toggleMobileNav() {
+      const n = document.getElementById('sidebar-nav');
+      const b = document.getElementById('mobile-backdrop');
+      if (!n || !b) return;
+      if (n.classList.contains('-translate-x-full')) {
+        n.classList.remove('-translate-x-full'); b.classList.remove('hidden');
+      } else { closeMobileNav(); }
+    }
+    function closeMobileNav() {
+      const n = document.getElementById('sidebar-nav');
+      const b = document.getElementById('mobile-backdrop');
+      if (n) n.classList.add('-translate-x-full');
+      if (b) b.classList.add('hidden');
+    }
+
+    function initScrollSpy() {
+      const sections = document.querySelectorAll('main section[id]');
+      const links = document.querySelectorAll('.toc-link');
+      if (!sections.length || !('IntersectionObserver' in window)) return;
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            const id = e.target.getAttribute('id');
+            links.forEach(l => {
+              const active = l.getAttribute('href') === `#${id}`;
+              l.classList.toggle('border-ink-900', active);
+              l.classList.toggle('dark:border-sky-400', active);
+              l.classList.toggle('text-ink-900', active);
+              l.classList.toggle('dark:text-white', active);
+              l.classList.toggle('font-semibold', active);
+              l.classList.toggle('border-transparent', !active);
+            });
+          }
+        });
+      }, { rootMargin: '-15% 0px -70% 0px' });
+      sections.forEach(s => obs.observe(s));
+    }
+
+    function initApp() {
+      try { initTheme(); } catch (e) {}
+      try { renderTriage(); } catch (e) {}
+      try { renderDoseCalc(); } catch (e) {}
+      try { renderDrugMatrix(); } catch (e) {}
+      try { initQuickSearch(); } catch (e) {}
+      try { initScrollSpy(); } catch (e) {}
+    }
+
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,1686 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recent-Onset Chest Pain of Suspected Cardiac Origin — NICE CG95 Clinical Reference</title>
+  <!-- Crisp editorial clinical typography: Inter + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            ink: {
+              900: '#0f2942',
+              800: '#163a5c',
+              700: '#1e4e79',
+              50:  '#f0f4f8',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Tabular numerals for clinical precision */
+    body { font-feature-settings: "cv02", "cv03", "cv04", "cv11"; }
+    .num { font-variant-numeric: tabular-nums; }
+
+    /* Minimal hairline scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.45); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.7); }
+
+    /* Subtle hatch pattern for caution / transitional clinical chart bands */
+    .bg-hatch-amber {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(217, 119, 6, 0.16),
+        rgba(217, 119, 6, 0.16) 4px,
+        rgba(245, 158, 11, 0.05) 4px,
+        rgba(245, 158, 11, 0.05) 8px
+      );
+    }
+    .dark .bg-hatch-amber {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(245, 158, 11, 0.24),
+        rgba(245, 158, 11, 0.24) 4px,
+        rgba(245, 158, 11, 0.08) 4px,
+        rgba(245, 158, 11, 0.08) 8px
+      );
+    }
+
+    /* Crisp clinical range slider for interactive tools */
+    input[type="range"].clinical-range {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 5px;
+      border-radius: 2px;
+      outline: none;
+    }
+    input[type="range"].clinical-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 2px;
+      background: #0f2942;
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 1px 2px rgba(15, 41, 66, 0.35);
+      cursor: pointer;
+    }
+    .dark input[type="range"].clinical-range::-webkit-slider-thumb {
+      background: #38bdf8;
+      border-color: #0f172a;
+    }
+    input[type="range"].clinical-range::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 2px;
+      background: #0f2942;
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 1px 2px rgba(15, 41, 66, 0.35);
+      cursor: pointer;
+    }
+
+    /* Clean details accordion chevron */
+    details > summary { list-style: none; }
+    details > summary::-webkit-details-marker { display: none; }
+    details[open] .summary-chevron { transform: rotate(90deg); }
+
+    /* Publication-grade print styling (A4 clinic reference sheet) */
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; color: #0f172a !important; font-size: 10px !important; }
+      main { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
+      section { break-inside: avoid; page-break-inside: avoid; margin-bottom: 14px !important; }
+      details { display: block !important; }
+      .border { border-color: #cbd5e1 !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-[#0b1120] dark:text-slate-100 font-sans antialiased">
+
+  <!-- NICE CG95 EVIDENCE, 2016 PARADIGM SHIFT & CROSS-GUIDELINE KEY MODAL -->
+  <div id="evidence-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/50 p-4" role="dialog" aria-modal="true" aria-labelledby="ev-title">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-md border border-slate-300 dark:border-slate-700 shadow-lg overflow-hidden">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/70">
+        <h3 id="ev-title" class="text-sm font-semibold text-slate-900 dark:text-white">NICE CG95 Evidence, 2016 Paradigm Shift &amp; Cross-Guideline Key</h3>
+        <button type="button" onclick="closeEvidenceModal()" class="p-1 rounded text-slate-500 hover:text-slate-900 dark:hover:text-white" aria-label="Close">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-4 divide-y divide-slate-100 dark:divide-slate-800 text-xs">
+        <div class="pb-3 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[11px] font-semibold bg-amber-50 dark:bg-amber-950 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-800 rounded shrink-0">CG95 '16 Δ</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>Major 2016 Paradigm Shift:</strong> Abolished the 2010 pre-test probability table and calcium-score-only CT pathway; made <strong>64-slice (or above) CTCA first-line</strong> for ALL typical/atypical angina &amp; non-anginal pain with ECG ST-T/Q-waves; integrated high-sensitivity troponin (<strong>DG40</strong>).</p>
+        </div>
+        <div class="py-3 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[11px] font-semibold bg-emerald-50 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800 rounded shrink-0">Offer</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>Strong NICE Recommendation:</strong> 300 mg aspirin in suspected ACS, resting 12-lead ECG, 64-slice CTCA 1st-line, non-invasive functional imaging 2nd-line, and invasive coronary angiography (ICA) 3rd-line.</p>
+        </div>
+        <div class="py-3 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[11px] font-semibold bg-sky-50 dark:bg-sky-950 text-sky-800 dark:text-sky-300 border border-sky-300 dark:border-sky-800 rounded shrink-0">Consider</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>Clinical Judgement Option:</strong> Single high-sensitivity troponin at presentation if below limit of detection (&lt;LoD), interim aspirin while awaiting stable angina diagnosis, or HeartFlow FFRCT per <strong>MTG32</strong>.</p>
+        </div>
+        <div class="pt-3 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[11px] font-semibold bg-red-50 dark:bg-red-950 text-red-800 dark:text-red-300 border border-red-300 dark:border-red-800 rounded shrink-0">Do Not</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>Explicit CG95 Prohibitions:</strong> Do <strong>NOT</strong> give routine O<sub>2</sub> if SpO<sub>2</sub> ≥94%; do <strong>NOT</strong> use GTN response to diagnose ACS or angina; do <strong>NOT</strong> use exercise ECG to diagnose/exclude CAD in people without confirmed CAD; do <strong>NOT</strong> assess ACS differently by sex or ethnicity.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ULTRA-CLEAN STICKY HEADER (DYNAMED EDITORIAL BAR) -->
+  <header class="no-print sticky top-0 z-40 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-[1440px] mx-auto px-4 h-12 flex items-center justify-between gap-4">
+      <!-- Left: Mobile Drawer Button + Clinical Title -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <button type="button" onclick="toggleMobileNav()" class="lg:hidden p-1.5 -ml-1.5 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Contents">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="inline-block w-2 h-5 bg-ink-900 dark:bg-sky-400 rounded-xs shrink-0"></span>
+          <span class="font-semibold text-sm text-ink-900 dark:text-white tracking-tight truncate">NICE Clinical Reference</span>
+          <span class="hidden sm:inline text-slate-300 dark:text-slate-700">|</span>
+          <span class="hidden sm:inline text-xs text-slate-500 dark:text-slate-400 truncate">Chest Pain (CG95)</span>
+        </div>
+      </div>
+
+      <!-- Center: Minimal Jump Search -->
+      <div class="flex-1 max-w-sm hidden md:block relative">
+        <div class="relative">
+          <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <input id="quick-search" type="text" placeholder="Jump to CTCA, troponin, 300 mg, SpO2 94, atypical, ECG, FFRCT... (/)" class="w-full pl-8 pr-8 py-1 text-xs rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-ink-700 focus:bg-white dark:focus:bg-slate-900 transition" />
+        </div>
+        <div id="search-results" class="hidden absolute left-0 right-0 mt-1 bg-white dark:bg-slate-900 rounded border border-slate-300 dark:border-slate-700 shadow-lg max-h-72 overflow-y-auto z-50"></div>
+      </div>
+
+      <!-- Right: Concise Utility Actions -->
+      <div class="flex items-center gap-1 shrink-0">
+        <button type="button" onclick="toggleMobileSearch()" class="md:hidden p-1.5 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="Search" aria-label="Toggle search">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </button>
+        <button type="button" onclick="openEvidenceModal()" class="px-2 py-1 sm:px-2.5 text-[11px] sm:text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded transition"><span class="hidden sm:inline">NICE </span>Key</button>
+        <button type="button" onclick="window.print()" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded transition" title="Print A4 Sheet">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+          Print
+        </button>
+        <button type="button" onclick="toggleTheme()" class="p-1.5 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="Toggle theme" aria-label="Toggle dark mode">
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          <svg class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Mobile Jump Search Bar -->
+    <div id="mobile-search-bar" class="hidden md:hidden px-3 py-2 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 relative">
+      <div class="relative">
+        <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        <input id="quick-search-mobile" type="text" placeholder="Jump to CTCA, troponin, 300 mg, SpO2 94, atypical..." class="w-full pl-8 pr-8 py-1.5 text-xs rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-ink-700" />
+        <button type="button" onclick="toggleMobileSearch()" class="p-1 absolute right-1.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 dark:hover:text-white" aria-label="Close search">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="search-results-mobile" class="hidden absolute left-3 right-3 mt-1 bg-white dark:bg-slate-900 rounded border border-slate-300 dark:border-slate-700 shadow-lg max-h-64 overflow-y-auto z-50"></div>
+    </div>
+  </header>
+
+  <!-- Mobile Backdrop -->
+  <div id="mobile-backdrop" onclick="toggleMobileNav()" class="no-print fixed inset-0 bg-slate-950/40 z-40 hidden lg:hidden"></div>
+
+  <!-- MAIN EDITORIAL LAYOUT -->
+  <div class="max-w-[1440px] mx-auto flex items-start">
+
+    <!-- LEFT STICKY CONTENTS RAIL (DYNAMED STYLE) -->
+    <aside id="sidebar-nav" class="no-print fixed lg:sticky top-0 lg:top-12 left-0 z-50 lg:z-30 h-screen lg:h-[calc(100vh-3rem)] w-60 shrink-0 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 transform -translate-x-full lg:translate-x-0 transition-transform duration-150 flex flex-col">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-slate-800 lg:hidden">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Contents</span>
+        <button type="button" onclick="closeMobileNav()" class="p-1 text-slate-500 hover:text-slate-900 dark:hover:text-white">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <nav class="flex-1 overflow-y-auto py-4 px-2 space-y-0.5 text-[12.5px]" aria-label="Contents">
+        <div class="px-3 pb-2 text-[10px] font-semibold uppercase tracking-widest text-slate-400">On This Page</div>
+        <a href="#overview" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Core Rules &amp; 2016 Shifts</a>
+        <a href="#triage-typicality" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">ACS Windows, SpO<sub>2</sub> &amp; Angina</a>
+        <a href="#calculators" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Acute ACS &amp; Stable CTCA Tools</a>
+        <a href="#algorithm" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Stable Chest Pain Pathway</a>
+        <a href="#diagnostics" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Imaging &amp; Test Matrix</a>
+        <a href="#troponin-acs" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Acute ACS, ECG &amp; Troponin</a>
+        <a href="#differentials" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Acute Mimics &amp; Interim Care</a>
+        <a href="#workup-info" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Bloods, CXR &amp; Patient Info</a>
+        <a href="#referrals" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">999, Same-Day &amp; RACPC Triage</a>
+
+        <!-- Compact CG95 Section Index -->
+        <div class="mt-6 pt-4 mx-3 border-t border-slate-200 dark:border-slate-800">
+          <div class="text-[10px] font-semibold uppercase tracking-widest text-slate-400 mb-2">CG95 Sections</div>
+          <div class="grid grid-cols-2 gap-y-1 text-[10.5px] font-mono text-slate-500 dark:text-slate-400">
+            <span>1.1 Info</span><span>1.2.1 Triage</span>
+            <span>1.2.2 ECG</span><span>1.2.3 Care</span>
+            <span>1.2.4–6 Trop</span><span>1.3.1–3 Stable</span>
+            <span>1.3.4–6 Tests</span><span>DG40 / NG185</span>
+          </div>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- MAIN CLINICAL DOCUMENT COLUMN -->
+    <main class="flex-1 min-w-0 max-w-5xl px-3 sm:px-7 lg:px-10 py-4 sm:py-6 space-y-5 sm:space-y-8">
+
+      <!-- =================================================================== -->
+      <!-- SECTION 1: TOPIC HEADER + CORE PARAMETERS STRIP                     -->
+      <!-- =================================================================== -->
+      <section id="overview" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <!-- Editorial Header -->
+        <div class="px-4 sm:px-5 py-3.5 sm:py-4 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <div class="text-[10.5px] sm:text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">National Institute for Health and Care Excellence (NICE) · CG95 (Updated Nov 2016 · Reviewed &amp; Active)</div>
+            <h1 class="text-lg sm:text-2xl font-bold text-ink-900 dark:text-white tracking-tight mt-0.5 leading-snug">Recent-Onset Chest Pain of Suspected Cardiac Origin — Clinical Reference Guide</h1>
+          </div>
+          <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400 shrink-0">Adults · Acute ACS &amp; Stable Angina</span>
+        </div>
+
+        <!-- Mobile-First Core Numbers Grid (Zero horizontal scroll) -->
+        <div class="md:hidden print:hidden grid grid-cols-2 text-xs num border-b border-slate-200 dark:border-slate-800 bg-slate-200/70 dark:bg-slate-800 gap-px">
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Emergency 999</div>
+            <div class="font-mono font-bold text-xs text-red-700 dark:text-red-400 mt-0.5">Active OR &lt;12h</div>
+            <div class="text-[10px] text-slate-500">Abn / no ECG</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Suspected ACS</div>
+            <div class="font-mono font-bold text-xs text-ink-900 dark:text-sky-300 mt-0.5">Aspirin 300 mg</div>
+            <div class="text-[10px] text-emerald-700 dark:text-emerald-400">+ GTN / IV Opioid</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Acute O<sub>2</sub> Gate</div>
+            <div class="font-mono font-semibold text-xs text-amber-800 dark:text-amber-300 mt-1">Only if SpO<sub>2</sub> &lt;94%</div>
+            <div class="text-[10px] text-slate-500">88–92% in COPD</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Stable 1st-Line</div>
+            <div class="font-mono font-bold text-xs text-emerald-700 dark:text-emerald-400 mt-1">64-Slice CTCA</div>
+            <div class="text-[10px] text-slate-500">Typical / Atypical</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Stable 2nd-Line</div>
+            <div class="font-mono font-semibold text-xs text-sky-800 dark:text-sky-300 mt-1">Functional Imaging</div>
+            <div class="text-[10px] text-slate-500">Non-invasive</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Exercise ECG</div>
+            <div class="font-mono font-bold text-xs text-red-700 dark:text-red-400 mt-1">Do NOT Use</div>
+            <div class="text-[10px] text-slate-500">New CAD Dx</div>
+          </div>
+        </div>
+
+        <!-- Desktop Core Parameters Table -->
+        <div class="hidden md:block print:block overflow-x-auto border-b border-slate-200 dark:border-slate-800">
+          <table class="w-full text-xs text-left border-collapse num">
+            <thead class="bg-slate-50 dark:bg-slate-800/70 text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-700">
+              <tr>
+                <th class="py-2 px-4 font-semibold">CG95 Core</th>
+                <th class="py-2 px-3 font-semibold">Emergency 999</th>
+                <th class="py-2 px-3 font-semibold">Suspected ACS</th>
+                <th class="py-2 px-3 font-semibold">Acute O<sub>2</sub> Gate</th>
+                <th class="py-2 px-3 font-semibold">Stable 1st-Line</th>
+                <th class="py-2 px-3 font-semibold">Stable 2nd-Line</th>
+                <th class="py-2 px-4 font-semibold">Exercise ECG</th>
+              </tr>
+            </thead>
+            <tbody class="divide-x divide-slate-100 dark:divide-slate-800 font-mono">
+              <tr class="bg-white dark:bg-slate-900">
+                <td class="py-2.5 px-4 font-sans font-semibold text-slate-600 dark:text-slate-300">Standard Rule</td>
+                <td class="py-2.5 px-3 font-bold text-red-700 dark:text-red-400">Active OR &lt;12h abn/no ECG</td>
+                <td class="py-2.5 px-3 font-bold text-ink-900 dark:text-sky-300">Aspirin 300mg + GTN/Opioid</td>
+                <td class="py-2.5 px-3 font-bold text-amber-800 dark:text-amber-300">Only SpO<sub>2</sub> &lt;94% (88–92 COPD)</td>
+                <td class="py-2.5 px-3 font-bold text-emerald-700 dark:text-emerald-400">64-Slice CTCA</td>
+                <td class="py-2.5 px-3 text-slate-800 dark:text-slate-200">Functional Imaging</td>
+                <td class="py-2.5 px-4 font-bold text-red-700 dark:text-red-400">Do NOT Use (New Dx)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Bottom-Line Clinical Summary -->
+        <div class="px-4 sm:px-5 py-3.5 grid sm:grid-cols-2 gap-x-8 gap-y-2 text-[12.5px] text-slate-700 dark:text-slate-300">
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-amber-700 dark:text-amber-400 mt-0.5 shrink-0">[16 Δ]</span>
+            <span><strong>CTCA-First Strategy:</strong> Offer <strong>64-slice (or above) CTCA</strong> 1st-line for all typical or atypical angina, or non-anginal pain with resting ECG ST-T changes or Q waves — no pre-test probability table or calcium-score-only gate.</span>
+          </div>
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-emerald-700 dark:text-emerald-400 mt-0.5 shrink-0">[Offer]</span>
+            <span><strong>Immediate ACS Bundle:</strong> Check if currently in pain; transfer <strong>999 immediately</strong> without delaying for ECG. Give <strong>300 mg aspirin</strong> (unless allergic) + GTN/IV opioid pain relief; withhold O<sub>2</sub> unless SpO<sub>2</sub> &lt;94%.</span>
+          </div>
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-red-700 dark:text-red-400 mt-0.5 shrink-0">[Do Not]</span>
+            <span><strong>Zero Diagnostic Shortcuts:</strong> Never use response to GTN to confirm or rule out ACS/angina; never exclude ACS or stable angina on a normal resting 12-lead ECG; never assess ACS differently in women or ethnic groups.</span>
+          </div>
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-sky-700 dark:text-sky-400 mt-0.5 shrink-0">[DG40/NG185]</span>
+            <span><strong>Troponin &amp; Escalation:</strong> Use validated high-sensitivity troponin (0h / 1–3h rule-out) for suspected NSTEMI; if CTCA is non-diagnostic or uncertain, escalate to functional imaging (or FFR<sub>CT</sub>), then ICA if inconclusive.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 2: FIG 1 — ACS WINDOWS, SPO2 GATE & ANGINA TYPICALITY       -->
+      <!-- =================================================================== -->
+      <section id="triage-typicality" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 1</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">ACS Timing Windows, Acute SpO<sub>2</sub> Gate &amp; Angina Typicality <span class="font-normal text-slate-500 text-xs">(Sec. 1.2.1, 1.2.3, 1.3.3)</span></h2>
+          </div>
+          <span class="text-[10.5px] sm:text-[11px] font-mono text-slate-500">Time-Critical Triage · No Routine O<sub>2</sub></span>
+        </div>
+
+        <div class="p-4 sm:p-5 space-y-5">
+          <!-- Visual Diagnostic & Threshold Spectrum Bars -->
+          <div class="space-y-4 text-xs num">
+            <!-- Bar 1: Suspected ACS Timing Window -->
+            <div class="flex flex-col sm:grid sm:grid-cols-12 gap-1 sm:gap-3 sm:items-center">
+              <div class="sm:col-span-3 flex items-baseline justify-between sm:block gap-2">
+                <div>
+                  <div class="font-semibold text-slate-900 dark:text-white leading-tight">Suspected ACS Timing</div>
+                  <div class="text-[10px] sm:text-[10.5px] text-slate-500 font-mono">Pain-free duration &amp; ECG</div>
+                </div>
+                <span class="sm:hidden font-mono text-[9.5px] font-bold px-1.5 py-0.5 rounded-xs bg-red-100 dark:bg-red-950/70 text-red-800 dark:text-red-300 border border-red-200 dark:border-red-900 shrink-0">Active → 999</span>
+              </div>
+              <div class="sm:col-span-9">
+                <div class="relative h-7 flex rounded-xs overflow-hidden border border-slate-300 dark:border-slate-700 font-mono text-[9.5px] sm:text-[10px] font-bold">
+                  <div class="h-full bg-red-700/90 text-white flex items-center justify-center px-1 text-center" style="width: 35%">Active / &lt;12h abn ECG → 999</div>
+                  <div class="h-full bg-hatch-amber border-l-2 border-amber-600 text-amber-950 dark:text-amber-200 flex items-center justify-center px-1 text-center" style="width: 35%">&lt;12h norm ECG or 12–72h → Same-Day</div>
+                  <div class="h-full bg-emerald-600/90 border-l-2 border-white text-white flex items-center justify-center px-1 text-center" style="width: 30%">&gt;72h → Detailed Dx + ECG + Trop</div>
+                </div>
+                <div class="relative h-4 mt-0.5 text-[9.5px] sm:text-[10px] font-mono text-slate-500">
+                  <span class="absolute left-0">Active Pain</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-red-700 dark:text-red-400" style="left: 35%">12 h</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-amber-700 dark:text-amber-400" style="left: 70%">72 h</span>
+                  <span class="absolute right-0">Clinical Judgement</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bar 2: Acute Oxygen Gate (SpO2 %) -->
+            <div class="flex flex-col sm:grid sm:grid-cols-12 gap-1 sm:gap-3 sm:items-center">
+              <div class="sm:col-span-3">
+                <div class="font-semibold text-slate-900 dark:text-white leading-tight">Acute Oxygen Gate (SpO<sub>2</sub> %)</div>
+                <div class="text-[10px] sm:text-[10.5px] text-slate-500 font-mono">Pulse oximetry — no routine O<sub>2</sub></div>
+              </div>
+              <div class="sm:col-span-9">
+                <div class="relative h-7 flex rounded-xs overflow-hidden border border-slate-300 dark:border-slate-700 font-mono text-[9.5px] sm:text-[10px] font-bold">
+                  <div class="h-full bg-red-700/90 text-white flex items-center justify-center px-1 text-center" style="width: 24%">&lt;88%: O<sub>2</sub> Required</div>
+                  <div class="h-full bg-amber-500/85 border-l border-white/60 text-slate-950 flex items-center justify-center px-1 text-center" style="width: 26%">88–92%: COPD Target</div>
+                  <div class="h-full bg-sky-600/90 border-l border-white/60 text-white flex items-center justify-center px-1 text-center" style="width: 20%">92–93%: → 94–98%</div>
+                  <div class="h-full bg-emerald-600/90 border-l-2 border-white text-white flex items-center justify-center px-1 text-center" style="width: 30%">≥94%: Do NOT Give O<sub>2</sub></div>
+                </div>
+                <div class="relative h-4 mt-0.5 text-[9.5px] sm:text-[10px] font-mono text-slate-500">
+                  <span class="absolute left-0">Hypoxemic</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-red-700 dark:text-red-400" style="left: 24%">88%</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-amber-700 dark:text-amber-400" style="left: 50%">92%</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-emerald-700 dark:text-emerald-400" style="left: 70%">94%</span>
+                  <span class="absolute right-0">Avoid Hyperoxia</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2-Column Assessment Grid -->
+          <div class="grid md:grid-cols-2 gap-4 pt-3 border-t border-slate-200 dark:border-slate-800 text-[11px] num">
+            <!-- Box A: Clinical Angina Typicality Score (3 Features) -->
+            <div class="border border-slate-200 dark:border-slate-700 rounded-xs overflow-hidden flex flex-col">
+              <div class="px-3 py-1.5 bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-700 font-semibold text-[10.5px] uppercase tracking-wider text-slate-600 dark:text-slate-300 flex justify-between">
+                <span>Clinical Angina Typicality Score (3 Features)</span>
+                <span class="font-mono text-emerald-700 dark:text-emerald-400">Sec. 1.3.3</span>
+              </div>
+              <div class="p-2.5 space-y-2 flex-1 flex flex-col justify-between">
+                <ol class="text-[10.5px] text-slate-700 dark:text-slate-300 space-y-1 leading-snug">
+                  <li><strong>1.</strong> Constricting discomfort in the front of the chest, or in the neck, shoulders, jaw, or arms</li>
+                  <li><strong>2.</strong> Precipitated by physical exertion</li>
+                  <li><strong>3.</strong> Relieved by rest or GTN within about 5 minutes</li>
+                </ol>
+                <div class="grid grid-cols-3 gap-1.5 pt-1">
+                  <div class="p-2 rounded-xs bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-300 dark:border-emerald-800">
+                    <div class="font-mono font-bold text-[10.5px] text-emerald-800 dark:text-emerald-300">Typical (3/3)</div>
+                    <div class="text-[10px] text-slate-700 dark:text-slate-300 mt-0.5">→ 64-slice CTCA</div>
+                  </div>
+                  <div class="p-2 rounded-xs bg-sky-50/70 dark:bg-sky-950/30 border border-sky-300 dark:border-sky-800">
+                    <div class="font-mono font-bold text-[10.5px] text-sky-800 dark:text-sky-300">Atypical (2/3)</div>
+                    <div class="text-[10px] text-slate-700 dark:text-slate-300 mt-0.5">→ 64-slice CTCA</div>
+                  </div>
+                  <div class="p-2 rounded-xs bg-slate-100 dark:bg-slate-800/70 border border-slate-300 dark:border-slate-700">
+                    <div class="font-mono font-bold text-[10.5px] text-slate-800 dark:text-slate-200">Non-Ang (0–1)</div>
+                    <div class="text-[10px] text-slate-600 dark:text-slate-400 mt-0.5">No test unless ECG ST-T/Q</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Box B: Features Making Stable Angina Unlikely & Equality Rules -->
+            <div class="border border-slate-200 dark:border-slate-700 rounded-xs overflow-hidden">
+              <div class="px-3 py-1.5 bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-700 font-semibold text-[10.5px] uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                Features Making Stable Angina Unlikely &amp; Equality Rules
+              </div>
+              <ul class="p-3 space-y-1.5 text-slate-700 dark:text-slate-300 leading-snug">
+                <li>• <strong>Unlikely Stable Angina:</strong> Continuous or very prolonged pain, unrelated to activity, brought on by breathing in (pleuritic), or associated with dizziness, palpitations, tingling, or difficulty swallowing.</li>
+                <li>• <strong>Sex &amp; Ethnicity Equality (1.2.1.5–6):</strong> Do <strong>NOT</strong> assess symptoms of suspected ACS differently in men and women, or across different ethnic groups.</li>
+                <li>• <strong>GTN Response Prohibition:</strong> Do <strong>NOT</strong> use a person's response to glyceryl trinitrate (GTN) to make or exclude a diagnosis of ACS or stable angina (oesophageal spasm also responds).</li>
+                <li>• <strong>Normal ECG Caveat:</strong> Never exclude ACS or stable angina solely on a normal resting 12-lead ECG.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 3: INTERACTIVE CLINICAL TOOLS — TOOL 1A & TOOL 1B           -->
+      <!-- =================================================================== -->
+      <section id="calculators" class="scroll-mt-16 grid lg:grid-cols-2 gap-5">
+        <!-- Tool 1A: Acute Chest Pain & Suspected ACS Triage -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Tool 1A</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white truncate">Acute Chest Pain &amp; Suspected ACS Triage <span class="text-xs font-normal text-slate-500">(Sec. 1.2)</span></h2>
+            </div>
+            <button type="button" onclick="resetAcuteCalc()" class="no-print px-2 py-0.5 text-[10.5px] font-mono text-slate-600 dark:text-slate-300 border border-slate-300 dark:border-slate-700 rounded-xs hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0 transition">Reset</button>
+          </div>
+
+          <div class="p-4 space-y-3 text-xs flex-1 flex flex-col justify-between num">
+            <div class="space-y-2.5">
+              <!-- 1. Timing of Last Chest Pain -->
+              <div>
+                <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">1. Timing of Last Chest Pain</div>
+                <div id="acs-timing-btns" class="grid grid-cols-2 sm:grid-cols-4 gap-1"></div>
+              </div>
+
+              <!-- 2. Resting 12-Lead ECG -->
+              <div>
+                <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">2. Resting 12-Lead ECG</div>
+                <div id="acs-ecg-btns" class="grid grid-cols-3 gap-1.5"></div>
+              </div>
+
+              <!-- 3. ACS High-Risk Modifiers -->
+              <div>
+                <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">3. ACS High-Risk Modifiers</div>
+                <div id="acs-mod-btns" class="grid grid-cols-2 gap-1.5"></div>
+              </div>
+
+              <!-- 4. Pulse Oximetry SpO2 Slider + COPD Risk -->
+              <div class="p-2.5 rounded-xs border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/40 space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <div class="font-semibold text-slate-900 dark:text-white leading-tight">4. Pulse Oximetry (SpO<sub>2</sub> %)</div>
+                    <div id="acs-spo2-hint" class="text-[10px] font-mono text-emerald-700 dark:text-emerald-400">≥94%: Do NOT give supplementary O₂</div>
+                  </div>
+                  <div class="flex items-center gap-1 shrink-0">
+                    <button type="button" onclick="adjustSpo2(-1)" aria-label="Decrease SpO2" class="w-6 h-6 rounded-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-800 dark:text-white font-mono font-bold hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center">&minus;</button>
+                    <span id="acs-spo2-val" class="w-10 text-center font-mono font-bold text-sm text-ink-900 dark:text-white">96%</span>
+                    <button type="button" onclick="adjustSpo2(1)" aria-label="Increase SpO2" class="w-6 h-6 rounded-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-800 dark:text-white font-mono font-bold hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center">+</button>
+                  </div>
+                </div>
+                <input id="acs-spo2-slider" type="range" min="82" max="100" value="96" oninput="setAcsSpo2(this.value)" class="clinical-range w-full bg-slate-200 dark:bg-slate-700" />
+                <div class="pt-0.5 flex items-center justify-end">
+                  <button id="acs-copd-btn" type="button" onclick="toggleAcsCopd()" class="px-2 py-1 rounded-xs border text-[10px] font-mono font-semibold transition">COPD / Hypercapnic Risk</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Acute ACS Output -->
+            <div id="acs-output" class="p-3 rounded-xs border transition-colors"></div>
+          </div>
+        </div>
+
+        <!-- Tool 1B: Stable Chest Pain & Diagnostic Test Selector -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-emerald-700 text-white rounded-xs shrink-0">Tool 1B</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white truncate">Stable Chest Pain &amp; Diagnostic Test Selector <span class="text-xs font-normal text-slate-500">(Sec. 1.3)</span></h2>
+            </div>
+            <button type="button" onclick="resetStableCalc()" class="no-print px-2 py-0.5 text-[10.5px] font-mono text-slate-600 dark:text-slate-300 border border-slate-300 dark:border-slate-700 rounded-xs hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0 transition">Reset</button>
+          </div>
+
+          <div class="p-4 space-y-3 text-xs flex-1 flex flex-col justify-between num">
+            <div class="space-y-2.5">
+              <!-- 1. Coronary Disease History -->
+              <div>
+                <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">1. Coronary Disease History</div>
+                <div id="stable-cad-btns" class="grid grid-cols-2 gap-1.5"></div>
+              </div>
+
+              <!-- 2. Three Anginal Features Checklist -->
+              <div>
+                <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">2. Three Anginal Features Checklist</div>
+                <div id="stable-features" class="divide-y divide-slate-100 dark:divide-slate-800 border border-slate-200 dark:border-slate-700 rounded-xs overflow-hidden"></div>
+              </div>
+
+              <!-- 3. Resting 12-Lead ECG & Prior Test Stage -->
+              <div class="grid sm:grid-cols-2 gap-2">
+                <div>
+                  <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">3A. Resting 12-Lead ECG</div>
+                  <div id="stable-ecg-btns" class="grid grid-cols-2 gap-1"></div>
+                </div>
+                <div>
+                  <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">3B. Prior Testing Stage</div>
+                  <div id="stable-stage-btns" class="grid grid-cols-3 gap-1"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Stable Chest Pain Output -->
+            <div id="stable-output" class="p-3 rounded-xs border transition-colors"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 4: FIG 2 — STABLE CHEST PAIN DIAGNOSTIC ALGORITHM           -->
+      <!-- =================================================================== -->
+      <section id="algorithm" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 2</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Stable Chest Pain Diagnostic Algorithm <span class="font-normal text-slate-500 text-xs">(Sec. 1.3 · 2016 Update)</span></h2>
+          </div>
+          <!-- Touch-friendly Highlight Tabs -->
+          <div class="no-print flex flex-wrap items-center gap-1 text-[11px]">
+            <span class="text-slate-400 mr-1 hidden sm:inline">Highlight:</span>
+            <button type="button" onclick="highlightPath('all')" data-path="all" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-ink-900 bg-ink-900 text-white font-medium">All</button>
+            <button type="button" onclick="highlightPath('angina')" data-path="angina" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Typical / Atypical</button>
+            <button type="button" onclick="highlightPath('nonangecg')" data-path="nonangecg" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Non-Anginal + ECG</button>
+            <button type="button" onclick="highlightPath('nonangnorm')" data-path="nonangnorm" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Non-Anginal Normal</button>
+            <button type="button" onclick="highlightPath('knowncad')" data-path="knowncad" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Confirmed CAD</button>
+          </div>
+        </div>
+
+        <div class="p-4 sm:p-5">
+          <div class="flex flex-col items-center gap-0">
+            <!-- Step 1: Root Assessment Banner -->
+            <div class="w-full md:max-w-2xl bg-ink-900 text-white rounded-xs px-4 sm:px-5 py-2.5 text-center">
+              <div class="text-[10px] font-mono uppercase tracking-wider text-sky-200">Clinical Assessment + Resting 12-Lead ECG (All Patients)</div>
+              <div class="text-xs font-semibold mt-0.5 leading-snug">Exclude ACS First · Assess 3 Anginal Features · Check Anaemia/CV Risk · Never Exclude Angina on Normal ECG</div>
+            </div>
+
+            <!-- Side Callout Connector -->
+            <div class="w-full md:max-w-2xl flex flex-col md:flex-row items-center justify-center relative py-2 gap-1.5">
+              <div class="w-px h-4 md:h-5 bg-slate-400 dark:bg-slate-600"></div>
+              <div class="w-full md:w-auto md:absolute md:right-0 md:top-1/2 md:-translate-y-1/2 bg-red-50 dark:bg-red-950/60 border border-red-300 dark:border-red-800 px-2.5 py-1.5 md:py-1 rounded-xs text-[10.5px] text-center md:text-left text-red-900 dark:text-red-200">
+                <strong>Suspected ACS / Pain &lt;72h?</strong> → Acute ACS Pathway (999 / Same-Day)
+              </div>
+              <div class="md:hidden text-[10px] font-mono uppercase tracking-wider text-slate-400 pt-1">Stable Chest Pain Diagnostic Branches ↓</div>
+            </div>
+
+            <!-- Horizontal Distribution Bracket (Desktop only) -->
+            <div class="hidden md:block print:block w-[88%] h-3 border-t border-l border-r border-slate-400 dark:border-slate-600"></div>
+
+            <!-- 4 Parallel Branch Nodes -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 print:grid-cols-4 gap-2.5 md:gap-3 w-full">
+              <!-- Branch 1: Typical / Atypical -->
+              <div id="branch-angina" class="algo-branch border border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-emerald-800 dark:text-emerald-300 pb-1.5 mb-2 border-b border-emerald-200 dark:border-emerald-900">Typical (3/3) / Atypical (2/3)</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">Offer 64-Slice CTCA (1st-Line)</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• No pre-test probability score needed</li>
+                    <li>• Consider interim short-acting GTN + aspirin (if not already on it)</li>
+                    <li>• Manage modifiable CV risk factors</li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-emerald-200/70 dark:border-emerald-900/60 text-[10px] font-mono text-emerald-800 dark:text-emerald-300">RACPC 2-week pathway</div>
+              </div>
+
+              <!-- Branch 2: Non-Anginal + ECG ST-T / Q Waves -->
+              <div id="branch-nonangecg" class="algo-branch border border-sky-300 dark:border-sky-800 bg-sky-50/40 dark:bg-sky-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-sky-800 dark:text-sky-300 pb-1.5 mb-2 border-b border-sky-200 dark:border-sky-900">Non-Anginal + ECG ST-T / Q</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">Offer 64-Slice CTCA (1st-Line)</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• ST-T changes or pathological Q waves override low symptom typicality</li>
+                    <li>• Compare with previous ECGs if available</li>
+                    <li>• Exclude ACS if acute/dynamic changes</li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-sky-200/70 dark:border-sky-900/60 text-[10px] font-mono text-sky-800 dark:text-sky-300">ECG overrides 0–1/3 score</div>
+              </div>
+
+              <!-- Branch 3: Non-Anginal + Normal ECG -->
+              <div id="branch-nonangnorm" class="algo-branch border border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-amber-800 dark:text-amber-300 pb-1.5 mb-2 border-b border-amber-200 dark:border-amber-900">Non-Anginal + Normal ECG</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">No Routine Cardiac Testing</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• Investigate GI, MSK, respiratory, or anxiety causes</li>
+                    <li>• Optimise primary CV risk factors</li>
+                    <li>• Only consider testing if strong clinical concern / high-risk profile</li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-amber-200/70 dark:border-amber-900/60 text-[10px] font-mono text-amber-800 dark:text-amber-300">Avoid over-testing</div>
+              </div>
+
+              <!-- Branch 4: Confirmed CAD -->
+              <div id="branch-knowncad" class="algo-branch border border-red-300 dark:border-red-800 bg-red-50/40 dark:bg-red-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-red-800 dark:text-red-300 pb-1.5 mb-2 border-b border-red-200 dark:border-red-900">Confirmed CAD (MI / PCI / CABG)</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">Non-Invasive Functional Test</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• Offer functional imaging if uncertain whether pain is ischaemic</li>
+                    <li>• <strong>Exercise ECG</strong> may be used ONLY in this confirmed-CAD group</li>
+                    <li>• Optimise CG126 secondary prevention</li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-red-200/70 dark:border-red-900/60 text-[10px] font-mono text-red-700 dark:text-red-400">ICA if inconclusive</div>
+              </div>
+            </div>
+
+            <!-- Converging Bracket -->
+            <div class="hidden md:block print:block w-[88%] h-3 border-b border-l border-r border-slate-400 dark:border-slate-600"></div>
+            <div class="w-px h-4 md:h-3 bg-slate-400 dark:bg-slate-600"></div>
+
+            <!-- Escalation & Prohibition Summary Strips -->
+            <div class="w-full md:max-w-3xl space-y-2">
+              <div class="border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 rounded-xs px-4 py-2.5 text-[11.5px]">
+                <span class="font-mono text-[10px] font-bold uppercase text-ink-700 dark:text-sky-400 mr-1.5">Stepwise Diagnostic Escalation Ladder</span>
+                <strong>1st-Line:</strong> 64-Slice CTCA → <strong>2nd-Line:</strong> Non-Invasive Functional Imaging (or <strong>HeartFlow FFR<sub>CT</sub></strong> per MTG32) if uncertain functional significance or non-diagnostic → <strong>3rd-Line:</strong> Invasive Coronary Angiography (ICA) if functional imaging inconclusive.
+              </div>
+              <div class="border border-red-200 dark:border-red-900 bg-red-50/50 dark:bg-red-950/25 rounded-xs px-4 py-2 text-[11px] text-slate-700 dark:text-slate-300">
+                <span class="font-mono text-[10px] font-bold uppercase text-red-700 dark:text-red-400 mr-1.5">Do NOT Offer</span>
+                <strong>Exercise ECG</strong> to diagnose or exclude stable angina in people without confirmed CAD · <strong>Calcium-score-only CT pathway</strong> (retired 2016) · <strong>Routine CXR</strong> unless non-cardiac pathology suspected.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 5: FIG 3 — DIAGNOSTIC MODALITIES & FUNCTIONAL IMAGING       -->
+      <!-- =================================================================== -->
+      <section id="diagnostics" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 3</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Diagnostic Modalities &amp; Functional Imaging Matrix <span class="font-normal text-slate-500 text-xs">(Sec. 1.3.4 · MTG32)</span></h2>
+          </div>
+          <div class="flex items-center gap-2.5 text-[10.5px] text-slate-600 dark:text-slate-300">
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 bg-emerald-600 rounded-xs"></span>1st-Line / Core</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 bg-sky-600 rounded-xs"></span>2nd-Line / Adjunct</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 bg-amber-500 rounded-xs"></span>3rd-Line / Avoid</span>
+          </div>
+        </div>
+
+        <!-- Mobile-First Stacked Test Cards -->
+        <div id="test-mobile" class="md:hidden print:hidden divide-y divide-slate-200 dark:divide-slate-800"></div>
+
+        <!-- Desktop Editorial Diagnostic Table -->
+        <div class="hidden md:block print:block overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse num min-w-[760px]">
+            <thead class="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-700 text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <tr>
+                <th class="py-2.5 px-4 font-semibold w-52">Modality / Type</th>
+                <th class="py-2.5 px-3 font-semibold w-32">CG95 Role</th>
+                <th class="py-2.5 px-3 font-semibold w-44">Exact Indication / Trigger</th>
+                <th class="py-2.5 px-3 font-semibold">Clinical Pearls &amp; Limitations</th>
+              </tr>
+            </thead>
+            <tbody id="test-body" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+          </table>
+        </div>
+
+        <!-- Two-Column Footer Bar -->
+        <div class="px-4 sm:px-5 py-3 bg-slate-50/80 dark:bg-slate-800/40 border-t border-slate-200 dark:border-slate-800 grid sm:grid-cols-2 gap-3 text-[11px] num">
+          <div class="p-2.5 rounded-xs bg-white dark:bg-slate-900 border border-sky-200 dark:border-sky-900">
+            <div class="font-mono text-[10px] font-bold uppercase text-sky-800 dark:text-sky-300">Why CG95 (2016) Removed Pre-Test Probability &amp; Calcium Scoring</div>
+            <p class="text-slate-700 dark:text-slate-300 mt-0.5 leading-snug">Diamond-Forrester scores substantially overestimated CAD in modern UK populations. <strong>SCOT-HEART</strong> demonstrated that upfront CTCA clarifies diagnosis and reduces fatal/non-fatal MI via earlier targeted preventive therapy.</p>
+          </div>
+          <div class="p-2.5 rounded-xs bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-900">
+            <div class="font-mono text-[10px] font-bold uppercase text-emerald-800 dark:text-emerald-300">Significant CAD &amp; Normal Epicardial Arteries (INOCA / Syndrome X)</div>
+            <p class="text-slate-700 dark:text-slate-300 mt-0.5 leading-snug">Manage per <strong>NICE CG126</strong> if significant CAD or reversible ischaemia is confirmed. If typical angina persists with unobstructed epicardial arteries, investigate <strong>microvascular angina (Syndrome X)</strong> or hypertrophic cardiomyopathy.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 6: FIG 4A & 4B — ACUTE ACS, ECG & HS-TROPONIN               -->
+      <!-- =================================================================== -->
+      <section id="troponin-acs" class="scroll-mt-16 grid lg:grid-cols-2 gap-5">
+        <!-- Fig 4A: Immediate Suspected ACS Management -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-red-700 text-white rounded-xs shrink-0">Fig 4A</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white">Immediate Suspected ACS Management <span class="text-xs font-normal text-slate-500">(1.2.2–1.2.3)</span></h2>
+            </div>
+            <span class="font-mono text-[10.5px] font-bold text-red-700 dark:text-red-400">Pre-Hospital / ED</span>
+          </div>
+          <div class="p-4 space-y-2.5 text-xs flex-1 flex flex-col justify-between">
+            <div class="space-y-2">
+              <div class="p-2.5 rounded-xs border border-slate-200 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/40 flex items-start gap-2.5">
+                <span class="font-mono text-[10px] font-bold text-ink-800 dark:text-sky-300 mt-0.5 shrink-0">01</span>
+                <div><strong class="text-slate-900 dark:text-white">Pain Relief:</strong> Offer sublingual/buccal <strong>GTN</strong> and/or an <strong>IV opioid</strong> (e.g., morphine titrated to pain) plus an <strong>IV antiemetic</strong>.</div>
+              </div>
+              <div class="p-2.5 rounded-xs border border-emerald-200 dark:border-emerald-900 bg-emerald-50/40 dark:bg-emerald-950/25 flex items-start gap-2.5">
+                <span class="font-mono text-[10px] font-bold text-emerald-800 dark:text-emerald-300 mt-0.5 shrink-0">02</span>
+                <div><strong class="text-slate-900 dark:text-white">Aspirin 300 mg:</strong> Give a single <strong>300 mg loading dose</strong> ASAP (unless allergic) and send a written record to hospital; defer other antiplatelets to hospital (<strong>NG185</strong>).</div>
+              </div>
+              <div class="p-2.5 rounded-xs border border-sky-200 dark:border-sky-900 bg-sky-50/40 dark:bg-sky-950/25 flex items-start gap-2.5">
+                <span class="font-mono text-[10px] font-bold text-sky-800 dark:text-sky-300 mt-0.5 shrink-0">03</span>
+                <div><strong class="text-slate-900 dark:text-white">Targeted O<sub>2</sub>:</strong> Monitor SpO<sub>2</sub>; give O<sub>2</sub> <strong>ONLY if &lt;94%</strong> (target <strong>94–98%</strong>) or in COPD/hypercapnic risk (target <strong>88–92%</strong> until ABG).</div>
+              </div>
+              <div class="p-2.5 rounded-xs border border-slate-200 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/40 flex items-start gap-2.5">
+                <span class="font-mono text-[10px] font-bold text-ink-800 dark:text-sky-300 mt-0.5 shrink-0">04</span>
+                <div><strong class="text-slate-900 dark:text-white">Resting 12-Lead ECG:</strong> Record ASAP (<strong>never delay 999 transfer</strong>), transmit ahead to hospital, repeat serial ECGs if symptoms change, and compare with old traces.</div>
+              </div>
+            </div>
+            <div class="px-3 py-2 rounded-xs bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900 text-[10.5px] text-amber-900 dark:text-amber-200">
+              <strong>CG95 Prohibition:</strong> Do <strong>NOT</strong> use GTN pain relief to diagnose or rule out ACS.
+            </div>
+          </div>
+        </div>
+
+        <!-- Fig 4B: High-Sensitivity Troponin & Early Rule-Out (DG40) -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 4B</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white">High-Sensitivity Troponin &amp; Rule-Out <span class="text-xs font-normal text-slate-500">(1.2.4–6 · DG40)</span></h2>
+            </div>
+            <span class="font-mono text-[10.5px] font-bold text-ink-800 dark:text-sky-300">0h / 1–3h</span>
+          </div>
+          <div class="p-3 sm:p-4 flex-1 flex flex-col justify-between space-y-2.5">
+            <table class="w-full table-fixed text-[10px] sm:text-[10.5px] border-collapse text-left num">
+              <thead>
+                <tr class="bg-slate-50 dark:bg-slate-800/70 font-mono font-bold text-slate-700 dark:text-slate-200">
+                  <th class="w-[92px] sm:w-[114px] border border-slate-300 dark:border-slate-700 py-1.5 px-1.5">Protocol</th>
+                  <th class="border border-slate-300 dark:border-slate-700 py-1.5 px-1.5">CG95 / DG40 Clinical Application</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-emerald-50/40 dark:bg-emerald-950/25 px-1.5 py-2 align-top">
+                    <div class="font-bold text-slate-900 dark:text-white">Single HS-Trop</div>
+                    <div class="font-mono text-[9.5px] text-emerald-800 dark:text-emerald-300">&lt;LoD</div>
+                  </td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-700 dark:text-slate-300">Consider single test at presentation to rule out NSTEMI <strong>ONLY</strong> if validated assay is below limit of detection + onset <strong>&gt;3h</strong> &amp; low clinical risk.</td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-sky-50/50 dark:bg-sky-950/30 px-1.5 py-2 align-top">
+                    <div class="font-bold text-slate-900 dark:text-white">Serial HS-Trop</div>
+                    <div class="font-mono text-[9.5px] text-sky-800 dark:text-sky-300">0h &amp; 1–3h</div>
+                  </td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-700 dark:text-slate-300">Standard DG40/CG95 early rule-out protocol; evaluate <strong>absolute change (rise/fall)</strong> alongside clinical probability &amp; serial ECGs.</td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-amber-50/40 dark:bg-amber-950/25 px-1.5 py-2 align-top">
+                    <div class="font-bold text-slate-900 dark:text-white">Standard Trop</div>
+                    <div class="font-mono text-[9.5px] text-amber-800 dark:text-amber-300">Non-HS</div>
+                  </td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-700 dark:text-slate-300">Only if HS-troponin unavailable: baseline sample + repeat <strong>10–12 hours</strong> after symptom onset.</td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-red-50/40 dark:bg-red-950/25 px-1.5 py-2 align-top">
+                    <div class="font-bold text-slate-900 dark:text-white">Non-ACS Rise</div>
+                    <div class="font-mono text-[9.5px] text-red-700 dark:text-red-400">Type 2 / Injury</div>
+                  </td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-700 dark:text-slate-300">Always consider myocarditis, PE, aortic dissection, Takotsubo, tachyarrhythmia, acute HF, sepsis, severe AS, and CKD.</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="text-[10px] text-slate-500 leading-snug">
+              <strong>Do NOT</strong> use biochemical markers (e.g., CK-MB, myoglobin, natriuretic peptides) to diagnose ACS; if raised troponin confirms NSTEMI/STEMI, transition to <strong>NICE NG185</strong>.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 7: FIG 5 — ACUTE TIERS, MIMICS & INTERIM CARE               -->
+      <!-- =================================================================== -->
+      <section id="differentials" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-red-700 text-white rounded-xs shrink-0">Fig 5</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Acute Presentation Tiers, Life-Threatening Mimics &amp; Interim Care <span class="font-normal text-slate-500 text-xs">(Sec. 1.2–1.3)</span></h2>
+          </div>
+          <span class="font-mono text-[10.5px] font-bold text-amber-800 dark:text-amber-300">Exclude Dissection · PE · Pneumothorax</span>
+        </div>
+
+        <div class="p-4 sm:p-5 space-y-4">
+          <!-- 3-Tier Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs num">
+            <!-- Card 1: Red (ACS) -->
+            <div class="border border-red-300 dark:border-red-800 bg-red-50/50 dark:bg-red-950/35 rounded-xs p-3 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between border-b border-red-200 dark:border-red-900 pb-1.5 mb-2">
+                  <span class="font-mono text-[10px] font-bold uppercase text-red-800 dark:text-red-300">Acute Coronary Syndrome</span>
+                  <span class="font-mono text-[10px] font-bold text-red-700 dark:text-red-400">NG185</span>
+                </div>
+                <p class="text-[11px] text-red-950 dark:text-red-200 mb-2">Regional ST-elevation / presumed new LBBB or dynamic ischaemic ECG / positive HS-troponin.</p>
+                <ul class="text-[11px] text-slate-800 dark:text-slate-200 space-y-1 leading-snug">
+                  <li>• <strong>STEMI:</strong> Immediate primary PCI / reperfusion pathway (NG185).</li>
+                  <li>• <strong>NSTEMI / UA:</strong> Risk stratify (GRACE), dual antiplatelet &amp; antithrombin per NG185.</li>
+                  <li>• <strong>Pre-Hospital:</strong> 300 mg aspirin + analgesia + targeted O<sub>2</sub>.</li>
+                </ul>
+              </div>
+              <div class="mt-2.5 pt-2 border-t border-red-200/70 dark:border-red-900/60 text-[10px] font-mono text-red-800 dark:text-red-300">Immediate 999 / Cardiology</div>
+            </div>
+
+            <!-- Card 2: Amber (Life-Threatening Non-ACS Mimics) -->
+            <div class="border border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/25 rounded-xs p-3 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between border-b border-amber-200 dark:border-amber-900 pb-1.5 mb-2">
+                  <span class="font-mono text-[10px] font-bold uppercase text-amber-800 dark:text-amber-300">Life-Threatening Mimics</span>
+                  <span class="font-mono text-[10px] font-bold text-amber-800 dark:text-amber-300">Exclude First</span>
+                </div>
+                <p class="text-[11px] text-slate-600 dark:text-slate-300 mb-2">Always actively exclude before discharging any acute chest pain patient:</p>
+                <ul class="text-[11px] text-slate-800 dark:text-slate-200 space-y-1 leading-snug">
+                  <li>• <strong>Aortic Dissection:</strong> Tearing back pain, BP differential, widened mediastinum.</li>
+                  <li>• <strong>Pulmonary Embolism:</strong> Pleuritic pain, tachycardia, hypoxia, Wells/D-dimer.</li>
+                  <li>• <strong>Other:</strong> Tension pneumothorax, oesophageal rupture (Boerhaave), pericarditis/tamponade.</li>
+                </ul>
+              </div>
+              <div class="mt-2.5 pt-2 border-t border-amber-200/70 dark:border-amber-900/60 text-[10px] font-mono text-amber-800 dark:text-amber-300">Do not give aspirin if dissection suspected</div>
+            </div>
+
+            <!-- Card 3: Emerald (Stable Interim Care) -->
+            <div class="border border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/25 rounded-xs p-3 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between border-b border-emerald-200 dark:border-emerald-900 pb-1.5 mb-2">
+                  <span class="font-mono text-[10px] font-bold uppercase text-emerald-800 dark:text-emerald-300">Stable Interim Care</span>
+                  <span class="font-mono text-[10px] font-bold text-emerald-800 dark:text-emerald-300">Awaiting CTCA</span>
+                </div>
+                <p class="text-[11px] text-slate-600 dark:text-slate-300 mb-2">Symptom control and risk reduction while awaiting RACPC / 64-slice CTCA:</p>
+                <ul class="text-[11px] text-slate-800 dark:text-slate-200 space-y-1 leading-snug">
+                  <li>• <strong>Symptom Relief:</strong> Consider short-acting GTN spray + instructions.</li>
+                  <li>• <strong>Interim Aspirin:</strong> Consider 75 mg OD only if angina likely (not already on it / allergic).</li>
+                  <li>• <strong>Safety-Net:</strong> Clear 999 instructions if pain worsens or occurs at rest.</li>
+                </ul>
+              </div>
+              <div class="mt-2.5 pt-2 border-t border-emerald-200/70 dark:border-emerald-900/60 text-[10px] font-mono text-emerald-800 dark:text-emerald-300">Optimise BP, lipids, HbA1c &amp; smoking</div>
+            </div>
+          </div>
+
+          <!-- NICE CG95 Diagnostic Closure & Post-Test Pathway -->
+          <div class="border border-ink-700/30 dark:border-sky-800 bg-ink-50/70 dark:bg-slate-800/60 rounded-xs p-3.5 text-xs">
+            <div class="font-mono text-[10px] font-bold uppercase text-ink-900 dark:text-sky-300 mb-1.5">NICE CG95 Diagnostic Closure &amp; Post-Test Pathway</div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-[11px] text-slate-700 dark:text-slate-300">
+              <div><strong>1. Confirmed CAD / Ischaemia:</strong> Transition to <strong>NICE CG126</strong> (Stable Angina) for anti-anginals, secondary prevention &amp; revascularisation review.</div>
+              <div><strong>2. Non-Obstructive Atheroma on CTCA:</strong> Initiate aggressive primary CV prevention (high-intensity statin, BP, lifestyle) to cut future MI risk.</div>
+              <div><strong>3. Excluded CAD + Typical Pain:</strong> Investigate <strong>hypertrophic cardiomyopathy</strong>, severe aortic stenosis, or <strong>microvascular angina (Syndrome X)</strong>.</div>
+              <div><strong>4. Non-Cardiac Pain:</strong> Reassure clearly, explain negative cardiac test, stop unnecessary interim angina meds, and treat GI/MSK/anxiety cause.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 8: TABLE 1 — BASELINE WORKUP, AGGRAVATORS & COMMUNICATION   -->
+      <!-- =================================================================== -->
+      <section id="workup-info" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Tbl 1</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Baseline Workup, Aggravating Factors &amp; Communication <span class="font-normal text-slate-500 text-xs">(Sec. 1.1, 1.3.1–1.3.6)</span></h2>
+          </div>
+        </div>
+
+        <!-- Mobile-First List -->
+        <div class="md:hidden print:hidden divide-y divide-slate-100 dark:divide-slate-800 text-xs">
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Resting 12-Lead ECG</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-ink-900 text-white shrink-0">Acute + Stable</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Record ASAP in all patients; compare with prior ECGs. Never exclude ACS or stable angina solely on a normal resting ECG.</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Blood Tests</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-emerald-100 dark:bg-emerald-950 text-emerald-900 dark:text-emerald-200 border border-emerald-200 dark:border-emerald-800 shrink-0">Core Workup</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Acute: HS-troponin, FBC, U&amp;Es. Stable: Hb (exclude anaemia), fasting lipids, glucose/HbA1c, U&amp;Es (before CTCA contrast), and TFTs if indicated.</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Chest X-Ray (CXR)</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-amber-100 dark:bg-amber-950 text-amber-900 dark:text-amber-200 border border-amber-200 dark:border-amber-800 shrink-0">Targeted Only</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Only if lung cancer, heart failure, pneumonia, pneumothorax, or widened mediastinum (aortic dissection) is suspected.</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Physical Exam &amp; Non-Coronary Causes</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-sky-100 dark:bg-sky-950 text-sky-900 dark:text-sky-200 border border-sky-200 dark:border-sky-800 shrink-0">All Patients</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Assess vitals, HF signs, cardiac murmurs (severe aortic stenosis, HCM), anaemia, tachycardia, and hypertension.</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Patient Information &amp; Anxiety (1.1)</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-ink-900 text-white shrink-0">Mandatory</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Address anxiety when cause is unknown, explain the diagnostic journey &amp; test purpose, check understanding, and give written 999 safety-netting.</p>
+          </div>
+        </div>
+
+        <!-- Desktop Matrix Table -->
+        <div class="hidden md:block print:block overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse min-w-[600px]">
+            <thead class="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-700 text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <tr>
+                <th class="py-2 px-4 font-semibold w-52">Assessment Domain</th>
+                <th class="py-2 px-3 font-semibold text-center w-24">Acute ACS</th>
+                <th class="py-2 px-3 font-semibold text-center w-28">Stable Pain</th>
+                <th class="py-2 px-4 font-semibold">Actionable NICE CG95 Standard</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800 text-[11.5px]">
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Resting 12-Lead ECG</td>
+                <td class="py-2 px-3 text-center font-bold text-ink-900 dark:text-sky-300">●</td>
+                <td class="py-2 px-3 text-center font-bold text-ink-900 dark:text-sky-300">●</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Record ASAP; compare with previous traces. Never exclude ACS or stable angina on a normal ECG alone.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Blood Tests</td>
+                <td class="py-2 px-3 text-center font-mono text-[10px] text-red-700 dark:text-red-400">Trop+FBC/U&amp;E</td>
+                <td class="py-2 px-3 text-center font-bold text-ink-900 dark:text-sky-300">●</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Hb (exclude anaemia), fasting lipids, glucose/HbA1c, U&amp;Es (renal function pre-CTCA), and TFTs if indicated.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Chest X-Ray (CXR)</td>
+                <td class="py-2 px-3 text-center font-mono text-[10px] text-amber-700 dark:text-amber-400">Targeted</td>
+                <td class="py-2 px-3 text-center font-mono text-[10px] text-slate-500">Only if other dx</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Only if lung cancer, heart failure, pneumonia, pneumothorax, or widened mediastinum (dissection) suspected.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Physical Exam &amp; Non-CAD</td>
+                <td class="py-2 px-3 text-center font-mono text-[10px] text-sky-700 dark:text-sky-400">Vitals / HF</td>
+                <td class="py-2 px-3 text-center font-mono text-[10px] text-sky-700 dark:text-sky-400">Murmurs / BP</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Examine for severe aortic stenosis, hypertrophic cardiomyopathy, anaemia, tachycardia, and hypertension.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Patient Info &amp; Anxiety (1.1)</td>
+                <td class="py-2 px-3 text-center font-bold text-ink-900 dark:text-sky-300">●</td>
+                <td class="py-2 px-3 text-center font-bold text-ink-900 dark:text-sky-300">●</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Address anxiety when cause unknown, explain diagnostic journey &amp; test purpose, check understanding, give written 999 safety-netting.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Collapsible Practical Pearls -->
+        <div class="divide-y divide-slate-200 dark:divide-slate-800 border-t border-slate-200 dark:border-slate-800 text-xs">
+          <details class="group px-4 sm:px-5 py-2.5">
+            <summary class="flex items-center justify-between cursor-pointer font-semibold text-slate-800 dark:text-slate-200">
+              <span>Sex, Ethnicity &amp; Atypical ACS Presentations (Sec. 1.2.1.5–1.2.1.6)</span>
+              <svg class="summary-chevron w-3.5 h-3.5 text-slate-400 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <p class="pt-2 pb-1 text-slate-600 dark:text-slate-300 leading-relaxed">
+              CG95 explicitly mandates <strong>not assessing symptoms of suspected ACS differently in men vs women or across different ethnic groups</strong>. While central chest pain remains the most common symptom across all groups, clinicians must maintain a high index of suspicion in elderly, diabetic, and female patients who may present with predominant dyspnoea, jaw/neck/back or epigastric discomfort, unexplained fatigue, or nausea/sweating without classic crushing substernal pain.
+            </p>
+          </details>
+          <details class="group px-4 sm:px-5 py-2.5">
+            <summary class="flex items-center justify-between cursor-pointer font-semibold text-slate-800 dark:text-slate-200">
+              <span>Confirmed CAD, Microvascular Angina (Syndrome X) &amp; Post-Exclusion Safety-Netting</span>
+              <svg class="summary-chevron w-3.5 h-3.5 text-slate-400 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <p class="pt-2 pb-1 text-slate-600 dark:text-slate-300 leading-relaxed">
+              In patients with <strong>confirmed CAD</strong> (prior MI, PCI, or CABG), CG95 recommends non-invasive functional imaging (and permits <strong>exercise ECG strictly in this group</strong>) to determine if recurrent chest pain is ischaemic. Conversely, if epicardial CAD is excluded on CTCA or ICA in a patient with persistent typical exertional angina, consider <strong>coronary microvascular dysfunction (Syndrome X)</strong> or vasospastic angina rather than dismissing symptoms. Once non-cardiac pain is confirmed, communicate the negative result clearly to prevent diagnostic drift and persistent cardiac anxiety.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 9: TABLE 2 — 999, SAME-DAY ACUTE & RACPC REFERRAL TRIAGE    -->
+      <!-- =================================================================== -->
+      <section id="referrals" class="scroll-mt-16 pb-10">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+          <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-red-700 text-white rounded-xs shrink-0">Tbl 2</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Emergency 999, Same-Day Acute &amp; RACPC Referral Triage Matrix <span class="font-normal text-slate-500 text-xs">(Sec. 1.2–1.3)</span></h2>
+            </div>
+          </div>
+
+          <div class="divide-y divide-slate-200 dark:divide-slate-800 text-xs">
+            <div class="flex flex-col md:flex-row">
+              <div class="md:w-44 shrink-0 px-4 py-2.5 md:py-3 bg-red-50 dark:bg-red-950/50 border-b md:border-b-0 md:border-r border-red-200 dark:border-red-900 flex md:block items-baseline justify-between gap-2">
+                <div class="font-mono text-[10px] font-bold uppercase text-red-700 dark:text-red-400">Priority 1</div>
+                <div class="font-bold text-red-950 dark:text-red-200 md:mt-0.5">Immediate 999 Transfer</div>
+              </div>
+              <div class="flex-1 px-4 py-3 text-slate-700 dark:text-slate-200">
+                <ul class="grid sm:grid-cols-2 gap-x-6 gap-y-1.5">
+                  <li>• <strong>Active Suspected ACS:</strong> Currently in chest pain (do NOT delay transfer for ECG)</li>
+                  <li>• <strong>Pain-Free &lt;12h:</strong> With abnormal resting 12-lead ECG or ECG unavailable</li>
+                  <li>• <strong>Acute STEMI / LBBB:</strong> Regional ST elevation or presumed new LBBB (<strong>NG185</strong>)</li>
+                  <li>• <strong>Instability / Mimics:</strong> Hypotension, pulmonary oedema, syncope, or suspected aortic dissection / PE / pneumothorax</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row">
+              <div class="md:w-44 shrink-0 px-4 py-2.5 md:py-3 bg-amber-50 dark:bg-amber-950/40 border-b md:border-b-0 md:border-r border-amber-200 dark:border-amber-900 flex md:block items-baseline justify-between gap-2">
+                <div class="font-mono text-[10px] font-bold uppercase text-amber-700 dark:text-amber-400">Priority 2</div>
+                <div class="font-bold text-amber-950 dark:text-amber-200 md:mt-0.5">Urgent Same-Day Hospital</div>
+              </div>
+              <div class="flex-1 px-4 py-3 text-slate-700 dark:text-slate-200">
+                <ul class="grid sm:grid-cols-2 gap-x-6 gap-y-1.5">
+                  <li>• <strong>Pain-Free &lt;12h + Normal ECG:</strong> Suspected ACS requiring same-day hospital assessment</li>
+                  <li>• <strong>Last Episode 12–72h Ago:</strong> Needs urgent same-day serial ECG &amp; high-sensitivity troponin rule-out (<strong>DG40</strong>)</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row">
+              <div class="md:w-44 shrink-0 px-4 py-2.5 md:py-3 bg-slate-50 dark:bg-slate-800/60 border-b md:border-b-0 md:border-r border-slate-200 dark:border-slate-700 flex md:block items-baseline justify-between gap-2">
+                <div class="font-mono text-[10px] font-bold uppercase text-slate-500">Routine / RACPC</div>
+                <div class="font-bold text-slate-900 dark:text-white md:mt-0.5">RACPC (2-Wk) / Primary Care</div>
+              </div>
+              <div class="flex-1 px-4 py-3 text-slate-700 dark:text-slate-200">
+                Refer recent-onset stable <strong>typical or atypical angina</strong> (or non-anginal pain with ECG ST-T/Q-waves) to <strong>Rapid Access Chest Pain Clinic (2-week target)</strong> for 64-slice CTCA. For pain <strong>&gt;72h ago</strong>, perform full clinical + ECG + troponin assessment to decide urgency. Manage non-anginal pain with normal ECG in primary care (GI/MSK/respiratory/anxiety + CV risk optimisation).
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="mt-5 text-[10.5px] text-slate-500 dark:text-slate-400 flex flex-col sm:flex-row justify-between gap-1 px-1">
+          <span>Source: <em>National Institute for Health and Care Excellence (NICE). Recent-onset chest pain of suspected cardiac origin: assessment and diagnosis (CG95, updated Nov 2016; cross-referenced with NG185, CG126, DG40, MTG32)</em>, nice.org.uk/guidance/cg95.</span>
+          <span>For licensed clinicians — apply independent judgment &amp; local acute/RACPC pathways.</span>
+        </footer>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    // =========================================================================
+    // IFRAME-SAFE CLIPBOARD FALLBACK
+    // =========================================================================
+    function copyTextFallback(text, btnId) {
+      const btn = document.getElementById(btnId);
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        if (btn) {
+          const orig = btn.textContent;
+          btn.textContent = 'Copied';
+          setTimeout(() => { btn.textContent = orig; }, 1500);
+        }
+      } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    // =========================================================================
+    // TOOL 1A: ACUTE CHEST PAIN & SUSPECTED ACS TRIAGE (SEC. 1.2)
+    // =========================================================================
+    const acsState = {
+      timing: 'active',   // 'active' | 'lt12h' | '12to72h' | 'gt72h'
+      ecg: 'normal',      // 'normal' | 'abnormal' | 'unavail'
+      pain15: false,
+      autonomic: false,
+      unstable: false,
+      abrupt: false,
+      spo2: 96,
+      copd: false
+    };
+    let lastAcsSummary = '';
+
+    function setAcsTiming(v) { acsState.timing = v; renderAcuteCalc(); }
+    function setAcsEcg(v) { acsState.ecg = v; renderAcuteCalc(); }
+    function toggleAcsMod(k) { acsState[k] = !acsState[k]; renderAcuteCalc(); }
+    function setAcsSpo2(v) {
+      acsState.spo2 = Math.max(82, Math.min(100, parseInt(v, 10) || 82));
+      renderAcuteCalc();
+    }
+    function adjustSpo2(d) { setAcsSpo2(acsState.spo2 + d); }
+    function toggleAcsCopd() { acsState.copd = !acsState.copd; renderAcuteCalc(); }
+    function resetAcuteCalc() {
+      acsState.timing = 'active'; acsState.ecg = 'normal';
+      acsState.pain15 = false; acsState.autonomic = false; acsState.unstable = false; acsState.abrupt = false;
+      acsState.spo2 = 96; acsState.copd = false;
+      renderAcuteCalc();
+    }
+
+    function renderAcuteCalc() {
+      const timeBox = document.getElementById('acs-timing-btns');
+      const ecgBox = document.getElementById('acs-ecg-btns');
+      const modBox = document.getElementById('acs-mod-btns');
+      const spo2Val = document.getElementById('acs-spo2-val');
+      const spo2Slider = document.getElementById('acs-spo2-slider');
+      const spo2Hint = document.getElementById('acs-spo2-hint');
+      const copdBtn = document.getElementById('acs-copd-btn');
+      const outBox = document.getElementById('acs-output');
+      if (!timeBox || !ecgBox || !modBox || !outBox) return;
+
+      const timings = [
+        { id: 'active', label: 'Active Pain' },
+        { id: 'lt12h', label: '<12h (Pain-Free)' },
+        { id: '12to72h', label: '12–72h Ago' },
+        { id: 'gt72h', label: '>72h Ago' }
+      ];
+      timeBox.innerHTML = timings.map(t => {
+        const act = acsState.timing === t.id;
+        return `<button type="button" onclick="setAcsTiming('${t.id}')" class="py-1.5 px-1 rounded-xs border text-[10px] font-semibold transition ${act ? (t.id === 'active' ? 'bg-red-700 text-white border-red-700' : 'bg-ink-900 text-white border-ink-900 dark:bg-sky-700 dark:border-sky-700') : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">${t.label}</button>`;
+      }).join('');
+
+      const ecgs = [
+        { id: 'normal', label: 'Normal ECG' },
+        { id: 'abnormal', label: 'Abnormal (ST/T/LBBB)' },
+        { id: 'unavail', label: 'Unavailable' }
+      ];
+      ecgBox.innerHTML = ecgs.map(e => {
+        const act = acsState.ecg === e.id;
+        return `<button type="button" onclick="setAcsEcg('${e.id}')" class="py-1.5 px-1.5 rounded-xs border text-[10px] font-semibold transition ${act ? (e.id === 'abnormal' ? 'bg-red-700 text-white border-red-700' : 'bg-ink-900 text-white border-ink-900 dark:bg-sky-700 dark:border-sky-700') : 'bg-slate-50/70 dark:bg-slate-800/50 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">${e.label}</button>`;
+      }).join('');
+
+      const mods = [
+        { id: 'pain15', label: 'Pain >15 min' },
+        { id: 'autonomic', label: 'Nausea/Sweat/SOB' },
+        { id: 'unstable', label: 'Unstable Vitals' },
+        { id: 'abrupt', label: 'Abrupt Worsening' }
+      ];
+      modBox.innerHTML = mods.map(m => {
+        const act = acsState[m.id];
+        return `<button type="button" onclick="toggleAcsMod('${m.id}')" class="px-2 py-1.5 rounded-xs border text-[10px] font-semibold transition text-center ${act ? 'bg-amber-600 text-white border-amber-600' : 'bg-slate-50/70 dark:bg-slate-800/50 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">${act ? '✓ ' : ''}${m.label}</button>`;
+      }).join('');
+
+      if (spo2Val) spo2Val.textContent = `${acsState.spo2}%`;
+      if (spo2Slider) spo2Slider.value = acsState.spo2;
+      if (copdBtn) {
+        copdBtn.className = `px-2 py-1 rounded-xs border text-[10px] font-mono font-semibold transition ${acsState.copd ? 'bg-amber-600 text-white border-amber-600' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}`;
+        copdBtn.textContent = `${acsState.copd ? '✓ ' : ''}COPD / Hypercapnic Risk`;
+      }
+
+      // Compute Oxygen Instruction
+      let o2Msg = '';
+      if (acsState.copd) {
+        if (acsState.spo2 < 88) {
+          o2Msg = `SpO2 ${acsState.spo2}% (COPD): Give controlled O2 — target 88–92% until ABG.`;
+          if (spo2Hint) { spo2Hint.textContent = '<88% (COPD): Start controlled O2 → target 88–92%'; spo2Hint.className = 'text-[10px] font-mono font-bold text-red-700 dark:text-red-400'; }
+        } else if (acsState.spo2 <= 92) {
+          o2Msg = `SpO2 ${acsState.spo2}% (COPD): Within 88–92% target; titrate carefully & check ABG.`;
+          if (spo2Hint) { spo2Hint.textContent = '88–92% (COPD): Within target range'; spo2Hint.className = 'text-[10px] font-mono font-bold text-amber-700 dark:text-amber-400'; }
+        } else {
+          o2Msg = `SpO2 ${acsState.spo2}% (COPD): Do NOT give supplementary O2 (target 88–92% to avoid hypercapnia).`;
+          if (spo2Hint) { spo2Hint.textContent = '>92% (COPD): Do NOT give O2 (risk of hypercapnia)'; spo2Hint.className = 'text-[10px] font-mono text-emerald-700 dark:text-emerald-400'; }
+        }
+      } else {
+        if (acsState.spo2 < 94) {
+          o2Msg = `SpO2 ${acsState.spo2}%: Give supplementary O2 — target 94–98%.`;
+          if (spo2Hint) { spo2Hint.textContent = '<94%: Give supplementary O2 → target 94–98%'; spo2Hint.className = 'text-[10px] font-mono font-bold text-red-700 dark:text-red-400'; }
+        } else {
+          o2Msg = `SpO2 ${acsState.spo2}%: Do NOT give supplementary O2 (≥94% normoxic).`;
+          if (spo2Hint) { spo2Hint.textContent = '≥94%: Do NOT give supplementary O2'; spo2Hint.className = 'text-[10px] font-mono text-emerald-700 dark:text-emerald-400'; }
+        }
+      }
+
+      // Compute Triage Urgency
+      const is999 = acsState.timing === 'active' || acsState.unstable || acsState.ecg === 'abnormal' || (acsState.timing === 'lt12h' && acsState.ecg === 'unavail');
+      const isSameDay = !is999 && (acsState.timing === 'lt12h' || acsState.timing === '12to72h');
+
+      let badge = '';
+      let badgeCls = '';
+      let boxCls = '';
+      let action = '';
+      let alerts = [];
+
+      if (is999) {
+        badge = '999 EMERGENCY TRANSFER';
+        badgeCls = 'bg-red-700 text-white';
+        boxCls = 'bg-red-50/80 dark:bg-red-950/40 border-red-400 dark:border-red-700';
+        action = 'Immediate 999 ambulance transfer to hospital (do NOT delay transfer for ECG). Give Aspirin 300 mg single loading dose (unless allergic) + GTN / IV opioid + IV antiemetic.';
+        if (acsState.ecg === 'abnormal') alerts.push('Abnormal ECG (ST/T/LBBB): Activate STEMI / NSTE-ACS pathway (NICE NG185) & transmit ECG ahead.');
+      } else if (isSameDay) {
+        badge = 'URGENT SAME-DAY ASSESSMENT';
+        badgeCls = 'bg-amber-600 text-white';
+        boxCls = 'bg-amber-50/75 dark:bg-amber-950/35 border-amber-300 dark:border-amber-800';
+        action = 'Refer for urgent same-day hospital assessment for serial 12-lead ECGs & high-sensitivity troponin rule-out (DG40). Give Aspirin 300 mg if ACS suspected & not already given.';
+      } else {
+        badge = 'CLINICAL DX + ECG + TROPONIN';
+        badgeCls = 'bg-emerald-700 text-white';
+        boxCls = 'bg-emerald-50/60 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800';
+        action = 'Pain >72h ago: Perform full clinical assessment, resting 12-lead ECG & troponin measurement to decide whether hospital referral or RACPC stable angina pathway is needed.';
+      }
+
+      alerts.push(o2Msg);
+      if (acsState.pain15 || acsState.autonomic || acsState.abrupt) {
+        alerts.push('High-risk ACS features present — maintain low threshold for immediate hospital escalation.');
+      }
+
+      lastAcsSummary = `NICE CG95 Acute Triage (${badge}): ${action} ${alerts.join(' ')}`;
+
+      outBox.className = `p-3 rounded-xs border space-y-1.5 transition-colors ${boxCls}`;
+      outBox.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="px-1.5 py-0.5 rounded-xs font-mono text-[10px] font-bold uppercase ${badgeCls}">${badge}</span>
+          <button id="acs-copy-btn" type="button" onclick="copyTextFallback(lastAcsSummary, 'acs-copy-btn')"
+            class="no-print px-2 py-0.5 rounded-xs bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono text-[10px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            Copy Note
+          </button>
+        </div>
+        <div class="font-semibold text-[11px] text-slate-900 dark:text-white leading-snug">${action}</div>
+        <div class="pt-1 border-t border-slate-200/70 dark:border-slate-700/70 text-[10px] font-mono text-slate-700 dark:text-slate-200 leading-snug space-y-0.5">${alerts.map(a => `<div>• ${a}</div>`).join('')}</div>
+      `;
+    }
+
+    // =========================================================================
+    // TOOL 1B: STABLE CHEST PAIN & DIAGNOSTIC TEST SELECTOR (SEC. 1.3)
+    // =========================================================================
+    const anginalFeatures = [
+      { id: 'f1', label: 'Constricting discomfort (front chest, neck, shoulders, jaw, arms)' },
+      { id: 'f2', label: 'Precipitated by physical exertion' },
+      { id: 'f3', label: 'Relieved by rest or GTN within ~5 minutes' }
+    ];
+
+    const stableState = {
+      knownCad: false,
+      f1: true,
+      f2: true,
+      f3: false,
+      ecgAbn: false,
+      stage: 'initial'   // 'initial' | 'ctca_uncertain' | 'func_inconc'
+    };
+    let lastStableSummary = '';
+
+    function setStableCad(v) { stableState.knownCad = v; renderStableCalc(); }
+    function setStableFeature(id, v) { stableState[id] = v; renderStableCalc(); }
+    function setStableEcg(v) { stableState.ecgAbn = v; renderStableCalc(); }
+    function setStableStage(v) { stableState.stage = v; renderStableCalc(); }
+    function resetStableCalc() {
+      stableState.knownCad = false; stableState.f1 = true; stableState.f2 = true; stableState.f3 = false;
+      stableState.ecgAbn = false; stableState.stage = 'initial';
+      renderStableCalc();
+    }
+
+    function renderStableCalc() {
+      const cadBox = document.getElementById('stable-cad-btns');
+      const featBox = document.getElementById('stable-features');
+      const ecgBox = document.getElementById('stable-ecg-btns');
+      const stageBox = document.getElementById('stable-stage-btns');
+      const outBox = document.getElementById('stable-output');
+      if (!cadBox || !featBox || !ecgBox || !stageBox || !outBox) return;
+
+      cadBox.innerHTML = [
+        { val: false, label: 'No Confirmed CAD' },
+        { val: true, label: 'Confirmed CAD (MI/PCI/CABG)' }
+      ].map(c => {
+        const act = stableState.knownCad === c.val;
+        return `<button type="button" onclick="setStableCad(${c.val})" class="py-1.5 px-2 rounded-xs border text-[10px] font-semibold transition ${act ? 'bg-ink-900 text-white border-ink-900 dark:bg-sky-700 dark:border-sky-700' : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">${c.label}</button>`;
+      }).join('');
+
+      featBox.innerHTML = anginalFeatures.map((f, i) => {
+        const isYes = stableState[f.id];
+        return `
+          <div class="px-3 py-1.5 flex items-center justify-between gap-2 bg-white dark:bg-slate-900">
+            <div class="min-w-0 font-semibold text-[10.5px] text-slate-900 dark:text-white leading-snug">
+              <span class="font-mono text-ink-700 dark:text-sky-400 mr-1">${i + 1}.</span>${f.label}
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" onclick="setStableFeature('${f.id}', false)"
+                class="px-2 py-0.5 rounded-xs font-mono text-[10px] font-semibold border transition ${!isYes ? 'bg-slate-700 text-white border-slate-700' : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700'}">
+                No
+              </button>
+              <button type="button" onclick="setStableFeature('${f.id}', true)"
+                class="px-2 py-0.5 rounded-xs font-mono text-[10px] font-semibold border transition ${isYes ? 'bg-emerald-700 text-white border-emerald-700' : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700'}">
+                Yes
+              </button>
+            </div>
+          </div>`;
+      }).join('');
+
+      ecgBox.innerHTML = [
+        { val: false, label: 'Normal ECG' },
+        { val: true, label: 'ST-T / Q Waves' }
+      ].map(e => {
+        const act = stableState.ecgAbn === e.val;
+        return `<button type="button" onclick="setStableEcg(${e.val})" class="py-1.5 px-1 rounded-xs border text-[10px] font-semibold transition ${act ? (e.val ? 'bg-amber-600 text-white border-amber-600' : 'bg-ink-900 text-white border-ink-900 dark:bg-sky-700 dark:border-sky-700') : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">${e.label}</button>`;
+      }).join('');
+
+      stageBox.innerHTML = [
+        { id: 'initial', label: 'Initial' },
+        { id: 'ctca_uncertain', label: 'CTCA Unc.' },
+        { id: 'func_inconc', label: 'Func Inc.' }
+      ].map(s => {
+        const act = stableState.stage === s.id;
+        return `<button type="button" onclick="setStableStage('${s.id}')" class="py-1.5 px-1 rounded-xs border text-[10px] font-semibold transition ${act ? 'bg-ink-900 text-white border-ink-900 dark:bg-sky-700 dark:border-sky-700' : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">${s.label}</button>`;
+      }).join('');
+
+      const score = (stableState.f1 ? 1 : 0) + (stableState.f2 ? 1 : 0) + (stableState.f3 ? 1 : 0);
+      let clsBadge = '';
+      let badgeCls = 'bg-emerald-700 text-white';
+      let boxCls = 'bg-emerald-50/60 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800';
+      let recTest = '';
+      let interim = '';
+
+      if (stableState.stage === 'func_inconc') {
+        clsBadge = '3rd-Line Escalation';
+        badgeCls = 'bg-red-700 text-white';
+        boxCls = 'bg-red-50/70 dark:bg-red-950/35 border-red-300 dark:border-red-800';
+        recTest = 'Offer Invasive Coronary Angiography (ICA) [3rd-Line]';
+        interim = 'Functional imaging inconclusive: proceed to ICA to define coronary anatomy and revascularisation need.';
+      } else if (stableState.stage === 'ctca_uncertain') {
+        clsBadge = '2nd-Line Escalation';
+        badgeCls = 'bg-sky-700 text-white';
+        boxCls = 'bg-sky-50/70 dark:bg-sky-950/30 border-sky-300 dark:border-sky-800';
+        recTest = 'Offer Non-Invasive Functional Imaging (or Consider HeartFlow FFRCT per MTG32)';
+        interim = 'CTCA showed CAD of uncertain functional significance or was non-diagnostic: offer Stress Echo, MPS-SPECT, or Stress CMR.';
+      } else if (stableState.knownCad) {
+        clsBadge = 'Confirmed CAD';
+        badgeCls = 'bg-sky-700 text-white';
+        boxCls = 'bg-sky-50/70 dark:bg-sky-950/30 border-sky-300 dark:border-sky-800';
+        recTest = 'Offer Non-Invasive Functional Imaging (Exercise ECG Permitted ONLY in Confirmed CAD)';
+        interim = 'Assess whether recurrent pain is ischaemic; optimise CG126 secondary prevention & anti-anginal therapy.';
+      } else if (score === 3) {
+        clsBadge = 'Typical Angina (3/3)';
+        recTest = 'Offer 64-Slice (or above) CTCA [1st-Line]';
+        interim = 'Consider interim short-acting GTN + aspirin 75 mg (if not already on it/allergic) & manage CV risk factors.';
+      } else if (score === 2) {
+        clsBadge = 'Atypical Angina (2/3)';
+        recTest = 'Offer 64-Slice (or above) CTCA [1st-Line]';
+        interim = 'Consider interim short-acting GTN + aspirin 75 mg if angina likely; do NOT use exercise ECG to diagnose/exclude CAD.';
+      } else if (stableState.ecgAbn) {
+        clsBadge = `Non-Anginal (${score}/3) + Abn ECG`;
+        badgeCls = 'bg-amber-600 text-white';
+        boxCls = 'bg-amber-50/75 dark:bg-amber-950/35 border-amber-300 dark:border-amber-800';
+        recTest = 'Offer 64-Slice (or above) CTCA [1st-Line]';
+        interim = 'ST-T changes or Q waves on resting ECG override low symptom typicality; arrange RACPC / CTCA.';
+      } else {
+        clsBadge = `Non-Anginal (${score}/3) · Norm ECG`;
+        badgeCls = 'bg-slate-700 text-white';
+        boxCls = 'bg-slate-100/80 dark:bg-slate-800/60 border-slate-300 dark:border-slate-700';
+        recTest = 'No Routine Diagnostic Testing — Explore Non-Cardiac Causes';
+        interim = 'Investigate GI, MSK, respiratory, or anxiety causes; manage modifiable CV risk factors & safety-net.';
+      }
+
+      lastStableSummary = `NICE CG95 Stable Chest Pain (${clsBadge}): ${recTest}. ${interim}`;
+
+      outBox.className = `p-3 rounded-xs border space-y-1.5 transition-colors ${boxCls}`;
+      outBox.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="px-1.5 py-0.5 rounded-xs font-mono text-[10px] font-bold uppercase ${badgeCls}">${clsBadge}</span>
+          <button id="stable-copy-btn" type="button" onclick="copyTextFallback(lastStableSummary, 'stable-copy-btn')"
+            class="no-print px-2 py-0.5 rounded-xs bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono text-[10px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            Copy Note
+          </button>
+        </div>
+        <div class="font-semibold text-[11.5px] text-slate-900 dark:text-white leading-snug">${recTest}</div>
+        <p class="text-[10.5px] text-slate-700 dark:text-slate-200 leading-snug">${interim}</p>
+      `;
+    }
+
+    // =========================================================================
+    // DATA-DRIVEN DIAGNOSTIC MODALITIES & FUNCTIONAL IMAGING MATRIX
+    // =========================================================================
+    const testData = [
+      {
+        name: '64-Slice (or above) CTCA',
+        type: 'Anatomical CT Angiography',
+        tag: '1st-Line',
+        indication: 'All typical/atypical angina & non-anginal pain with ECG ST-T/Q-waves',
+        note: 'High negative predictive value; detects non-obstructive atheroma (guiding statins). Limited by heavy calcification, high HR/AF, or severe CKD (contrast).'
+      },
+      {
+        name: 'Stress Echocardiography',
+        type: 'Exercise or Dobutamine',
+        tag: '2nd-Line',
+        indication: 'CTCA uncertain/non-diagnostic, or confirmed CAD ischaemia check',
+        note: 'Zero ionising radiation; assesses wall-motion abnormalities & valvular disease (e.g., AS). Operator-dependent; limited by poor acoustic windows.'
+      },
+      {
+        name: 'Myocardial Perfusion Scintigraphy',
+        type: 'MPS-SPECT (Nuclear)',
+        tag: '2nd-Line',
+        indication: 'CTCA uncertain/non-diagnostic, or confirmed CAD ischaemia check',
+        note: 'Well-validated for inducible ischaemia & viability; uses ionising radiation. Caution with adenosine/regadenoson in severe asthma/COPD or AV block.'
+      },
+      {
+        name: 'Stress Cardiac MRI (CMR)',
+        type: 'First-Pass Perfusion / Wall Motion',
+        tag: '2nd-Line',
+        indication: 'CTCA uncertain/non-diagnostic, or confirmed CAD / HCM / myocarditis',
+        note: 'Zero radiation, high spatial resolution, detects scar/LGE & microvascular dysfunction. Avoid in severe claustrophobia or non-MRI-conditional devices.'
+      },
+      {
+        name: 'HeartFlow FFRCT',
+        type: 'CT-Derived FFR (NICE MTG32)',
+        tag: 'Adjunct',
+        indication: 'Optional functional assessment of borderline stenoses on CTCA',
+        note: 'Computed from existing CTCA images without extra radiation or stress; can avoid unnecessary invasive angiography in selected pathways.'
+      },
+      {
+        name: 'Invasive Coronary Angiography (ICA)',
+        type: 'Invasive Catheterisation',
+        tag: '3rd-Line',
+        indication: 'Non-invasive functional imaging is inconclusive (or high-risk ACS)',
+        note: 'Gold-standard anatomical definition with option for invasive FFR/iFR & PCI. Invasive procedure with small vascular/contrast/stroke risk.'
+      },
+      {
+        name: 'Resting 12-Lead ECG',
+        type: 'Core Baseline Screen',
+        tag: 'Core Screen',
+        indication: 'ALL patients with acute or recent-onset stable chest pain',
+        note: 'Identifies STEMI, NSTE-ACS, pathological Q waves, LBBB, or arrhythmia. Never exclude ACS or stable angina on a normal resting ECG alone.'
+      },
+      {
+        name: 'Exercise ECG (Treadmill)',
+        type: 'Functional Stress ECG',
+        tag: 'Avoid New Dx',
+        indication: 'ONLY permitted in patients with CONFIRMED CAD (prev MI/PCI/CABG)',
+        note: 'Do NOT offer to diagnose or exclude stable angina in people without confirmed CAD due to inferior sensitivity/specificity vs CTCA/imaging.'
+      }
+    ];
+
+    function renderTestMatrix() {
+      const tbody = document.getElementById('test-body');
+      const mobile = document.getElementById('test-mobile');
+      if (!tbody || !mobile) return;
+
+      const tagCls = tag => {
+        if (tag === '1st-Line' || tag === 'Core Screen') return 'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-200 dark:border-emerald-900 text-emerald-700 dark:text-emerald-300';
+        if (tag === '2nd-Line' || tag === 'Adjunct') return 'bg-sky-50 dark:bg-sky-950/60 border-sky-200 dark:border-sky-900 text-sky-800 dark:text-sky-300';
+        if (tag === 'Avoid New Dx') return 'bg-red-50 dark:bg-red-950/60 border-red-200 dark:border-red-900 text-red-700 dark:text-red-300';
+        return 'bg-amber-50 dark:bg-amber-950/60 border-amber-200 dark:border-amber-900 text-amber-800 dark:text-amber-300';
+      };
+
+      tbody.innerHTML = testData.map(item => `
+        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+          <td class="py-2.5 px-4 align-top">
+            <div class="font-semibold text-slate-900 dark:text-white leading-tight">${item.name}</div>
+            <div class="text-[10px] font-mono text-slate-500 dark:text-slate-400 mt-0.5">${item.type}</div>
+          </td>
+          <td class="py-2.5 px-3 align-top">
+            <span class="inline-block px-1.5 py-0.5 rounded-xs border font-mono text-[9.5px] font-semibold ${tagCls(item.tag)}">${item.tag}</span>
+          </td>
+          <td class="py-2.5 px-3 text-[11px] font-medium text-slate-800 dark:text-slate-200 leading-snug align-top">${item.indication}</td>
+          <td class="py-2.5 px-3 text-[11px] text-slate-600 dark:text-slate-300 leading-snug align-top">${item.note}</td>
+        </tr>
+      `).join('');
+
+      mobile.innerHTML = testData.map(item => `
+        <div class="px-4 py-3 space-y-1.5 text-xs num">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="font-semibold text-slate-900 dark:text-white leading-tight">${item.name}</div>
+              <div class="text-[10px] font-mono text-slate-500 dark:text-slate-400">${item.type}</div>
+            </div>
+            <span class="px-1.5 py-0.5 rounded-xs border font-mono text-[9.5px] font-semibold shrink-0 ${tagCls(item.tag)}">${item.tag}</span>
+          </div>
+          <div class="text-[10.5px] font-medium text-slate-800 dark:text-slate-200"><strong>Trigger:</strong> ${item.indication}</div>
+          <p class="text-[10.5px] text-slate-600 dark:text-slate-300 leading-snug">${item.note}</p>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // PATHWAY HIGHLIGHTING, QUICK SEARCH, MODAL, THEME, MOBILE NAV & SCROLLSPY
+    // =========================================================================
+    const searchIndex = [
+      { title: 'Core CG95 Rules & 2016 Paradigm Shifts', tag: 'Overview', anchor: '#overview', kw: 'cg95 2016 ctca 64-slice aspirin 300mg spo2 94 exercise ecg gtn ng185 dg40' },
+      { title: 'Fig 1: ACS Timing Windows, SpO2 Gate & Typicality', tag: 'Triage', anchor: '#triage-typicality', kw: '12h 72h 999 same-day spo2 94 88 92 copd typical atypical non-anginal gtn sex ethnicity' },
+      { title: 'Tool 1A & 1B: Acute ACS & Stable CTCA Selectors', tag: 'Tools', anchor: '#calculators', kw: 'calculator tool 1a 1b acute acs triage spo2 slider stable chest pain ctca ffrct ica' },
+      { title: 'Fig 2: Stable Chest Pain Diagnostic Algorithm', tag: 'Sec. 1.3', anchor: '#algorithm', kw: 'algorithm typical atypical non-anginal ecg confirmed cad ctca functional imaging ffrct ica calcium score' },
+      { title: 'Fig 3: Diagnostic Modalities & Functional Imaging', tag: 'Imaging', anchor: '#diagnostics', kw: 'ctca stress echo mps spect cardiac mri cmr heartflow ffrct mtg32 ica exercise ecg scot-heart inoca syndrome x' },
+      { title: 'Fig 4A & 4B: Immediate ACS Care & HS-Troponin (DG40)', tag: 'ACS/Trop', anchor: '#troponin-acs', kw: 'aspirin 300mg opioid antiemetic gtn oxygen ecg troponin hs-troponin lod 0h 1h 3h ck-mb ng185' },
+      { title: 'Fig 5: Acute Tiers, Life-Threatening Mimics & Interim Care', tag: 'Mimics', anchor: '#differentials', kw: 'stemi nstemi aortic dissection pulmonary embolism pe pneumothorax boerhaave pericarditis interim gtn cg126' },
+      { title: 'Table 1: Baseline Workup, CXR & Patient Info', tag: 'Workup', anchor: '#workup-info', kw: 'ecg bloods hb lipids hba1c ues tfts cxr aortic stenosis hcm anxiety sex ethnicity microvascular' },
+      { title: 'Table 2: 999, Same-Day Acute & RACPC Referrals', tag: 'Referrals', anchor: '#referrals', kw: '999 emergency transfer same-day hospital racpc 2-week primary care' }
+    ];
+
+    function highlightPath(path) {
+      document.querySelectorAll('.path-tab').forEach(btn => {
+        const active = btn.dataset.path === path;
+        btn.classList.toggle('bg-ink-900', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('border-ink-900', active);
+        btn.classList.toggle('font-medium', active);
+        btn.classList.toggle('border-slate-300', !active);
+        btn.classList.toggle('dark:border-slate-700', !active);
+        btn.classList.toggle('text-slate-600', !active);
+        btn.classList.toggle('dark:text-slate-300', !active);
+        btn.classList.toggle('hover:bg-slate-100', !active);
+        btn.classList.toggle('dark:hover:bg-slate-800', !active);
+      });
+
+      document.querySelectorAll('.algo-branch').forEach(card => {
+        const match = path === 'all' || card.id === `branch-${path}`;
+        card.classList.toggle('opacity-25', !match);
+        card.classList.toggle('ring-2', path !== 'all' && match);
+        card.classList.toggle('ring-ink-900', path !== 'all' && match);
+        card.classList.toggle('dark:ring-sky-400', path !== 'all' && match);
+      });
+    }
+
+    function bindSearchInput(inputId, boxId, isMobile) {
+      const input = document.getElementById(inputId);
+      const box = document.getElementById(boxId);
+      if (!input || !box) return;
+
+      input.addEventListener('input', () => {
+        const q = input.value.trim().toLowerCase();
+        if (!q) { box.classList.add('hidden'); return; }
+        const matches = searchIndex.filter(i =>
+          i.title.toLowerCase().includes(q) || i.tag.toLowerCase().includes(q) || i.kw.includes(q)
+        );
+        box.innerHTML = matches.length
+          ? matches.map(m => `
+              <a href="${m.anchor}" onclick="clearAllSearches()" class="flex items-center justify-between px-3 py-2.5 sm:py-2 text-xs hover:bg-slate-50 dark:hover:bg-slate-800 border-b border-slate-100 dark:border-slate-800 last:border-0">
+                <span class="font-medium text-slate-800 dark:text-slate-100">${m.title}</span>
+                <span class="font-mono text-[10px] text-slate-500 ml-2 shrink-0">${m.tag}</span>
+              </a>`).join('')
+          : `<div class="p-3 text-xs text-slate-500">No matches for "${q}"</div>`;
+        box.classList.remove('hidden');
+      });
+
+      document.addEventListener('click', e => {
+        if (!input.contains(e.target) && !box.contains(e.target) && !(isMobile && e.target.closest('[aria-label="Toggle search"]'))) {
+          box.classList.add('hidden');
+        }
+      });
+    }
+
+    function clearAllSearches() {
+      ['search-results', 'search-results-mobile'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
+      });
+      ['quick-search', 'quick-search-mobile'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      const mobileBar = document.getElementById('mobile-search-bar');
+      if (mobileBar) mobileBar.classList.add('hidden');
+    }
+
+    function toggleMobileSearch() {
+      const bar = document.getElementById('mobile-search-bar');
+      const input = document.getElementById('quick-search-mobile');
+      if (!bar) return;
+      if (bar.classList.contains('hidden')) {
+        bar.classList.remove('hidden');
+        if (input) setTimeout(() => input.focus(), 50);
+      } else {
+        bar.classList.add('hidden');
+        const res = document.getElementById('search-results-mobile');
+        if (res) res.classList.add('hidden');
+      }
+    }
+
+    function initQuickSearch() {
+      bindSearchInput('quick-search', 'search-results', false);
+      bindSearchInput('quick-search-mobile', 'search-results-mobile', true);
+
+      document.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement.tagName !== 'INPUT') {
+          e.preventDefault();
+          if (window.innerWidth < 768) {
+            toggleMobileSearch();
+          } else {
+            const el = document.getElementById('quick-search');
+            if (el) el.focus();
+          }
+        }
+        if (e.key === 'Escape') {
+          clearAllSearches();
+          closeEvidenceModal();
+        }
+      });
+    }
+
+    function openEvidenceModal() {
+      const m = document.getElementById('evidence-modal');
+      if (!m) return;
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeEvidenceModal() {
+      const m = document.getElementById('evidence-modal');
+      if (!m) return;
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('nice-cg95-theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light'); } catch (e) {}
+    }
+    function initTheme() {
+      try {
+        const s = localStorage.getItem('nice-cg95-theme');
+        if (s === 'dark') document.documentElement.classList.add('dark');
+      } catch (e) {}
+    }
+
+    function toggleMobileNav() {
+      const n = document.getElementById('sidebar-nav');
+      const b = document.getElementById('mobile-backdrop');
+      if (!n || !b) return;
+      if (n.classList.contains('-translate-x-full')) {
+        n.classList.remove('-translate-x-full'); b.classList.remove('hidden');
+      } else { closeMobileNav(); }
+    }
+    function closeMobileNav() {
+      const n = document.getElementById('sidebar-nav');
+      const b = document.getElementById('mobile-backdrop');
+      if (n) n.classList.add('-translate-x-full');
+      if (b) b.classList.add('hidden');
+    }
+
+    function initScrollSpy() {
+      const sections = document.querySelectorAll('main section[id]');
+      const links = document.querySelectorAll('.toc-link');
+      if (!sections.length || !('IntersectionObserver' in window)) return;
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            const id = e.target.getAttribute('id');
+            links.forEach(l => {
+              const active = l.getAttribute('href') === `#${id}`;
+              l.classList.toggle('border-ink-900', active);
+              l.classList.toggle('dark:border-sky-400', active);
+              l.classList.toggle('text-ink-900', active);
+              l.classList.toggle('dark:text-white', active);
+              l.classList.toggle('font-semibold', active);
+              l.classList.toggle('border-transparent', !active);
+            });
+          }
+        });
+      }, { rootMargin: '-15% 0px -70% 0px' });
+      sections.forEach(s => obs.observe(s));
+    }
+
+    function initApp() {
+      try { initTheme(); } catch (e) {}
+      try { renderAcuteCalc(); } catch (e) {}
+      try { renderStableCalc(); } catch (e) {}
+      try { renderTestMatrix(); } catch (e) {}
+      try { initQuickSearch(); } catch (e) {}
+      try { initScrollSpy(); } catch (e) {}
+    }
+
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>

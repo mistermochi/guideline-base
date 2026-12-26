@@ -1,0 +1,1668 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anemia in Chronic Kidney Disease — KDIGO 2026 Clinical Reference</title>
+  <!-- Crisp editorial clinical typography: Inter + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            ink: {
+              900: '#0f2942',
+              800: '#163a5c',
+              700: '#1e4e79',
+              50:  '#f0f4f8',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Tabular numerals for clinical precision */
+    body { font-feature-settings: "cv02", "cv03", "cv04", "cv11"; }
+    .num { font-variant-numeric: tabular-nums; }
+
+    /* Minimal hairline scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.45); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.7); }
+
+    /* Subtle hatch pattern for caution / transitional clinical chart bands */
+    .bg-hatch-amber {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(217, 119, 6, 0.16),
+        rgba(217, 119, 6, 0.16) 4px,
+        rgba(245, 158, 11, 0.05) 4px,
+        rgba(245, 158, 11, 0.05) 8px
+      );
+    }
+    .dark .bg-hatch-amber {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(245, 158, 11, 0.24),
+        rgba(245, 158, 11, 0.24) 4px,
+        rgba(245, 158, 11, 0.08) 4px,
+        rgba(245, 158, 11, 0.08) 8px
+      );
+    }
+
+    /* Crisp clinical range slider for interactive tools */
+    input[type="range"].clinical-range {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 5px;
+      border-radius: 2px;
+      outline: none;
+    }
+    input[type="range"].clinical-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 2px;
+      background: #0f2942;
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 1px 2px rgba(15, 41, 66, 0.35);
+      cursor: pointer;
+    }
+    .dark input[type="range"].clinical-range::-webkit-slider-thumb {
+      background: #38bdf8;
+      border-color: #0f172a;
+    }
+    input[type="range"].clinical-range::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 2px;
+      background: #0f2942;
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 1px 2px rgba(15, 41, 66, 0.35);
+      cursor: pointer;
+    }
+
+    /* Clean details accordion chevron */
+    details > summary { list-style: none; }
+    details > summary::-webkit-details-marker { display: none; }
+    details[open] .summary-chevron { transform: rotate(90deg); }
+
+    /* Publication-grade print styling (A4 clinic reference sheet) */
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; color: #0f172a !important; font-size: 10px !important; }
+      main { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
+      section { break-inside: avoid; page-break-inside: avoid; margin-bottom: 14px !important; }
+      details { display: block !important; }
+      .border { border-color: #cbd5e1 !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-[#0b1120] dark:text-slate-100 font-sans antialiased">
+
+  <!-- KDIGO GRADE & 2026 REVISION KEY MODAL -->
+  <div id="evidence-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/50 p-4" role="dialog" aria-modal="true" aria-labelledby="ev-title">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-md border border-slate-300 dark:border-slate-700 shadow-lg overflow-hidden">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/70">
+        <h3 id="ev-title" class="text-sm font-semibold text-slate-900 dark:text-white">KDIGO GRADE Ratings &amp; 2026 Update Key</h3>
+        <button type="button" onclick="closeEvidenceModal()" class="p-1 rounded text-slate-500 hover:text-slate-900 dark:hover:text-white" aria-label="Close">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-4 divide-y divide-slate-100 dark:divide-slate-800 text-xs">
+        <div class="pb-3 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[11px] font-semibold bg-emerald-50 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800 rounded shrink-0">Level 1</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>"We recommend" (Strong):</strong> Most patients should receive this course of action. In KDIGO 2026, <strong>Rec 3.3.1 (1D)</strong> strongly recommends targeting <strong>Hb &lt;11.5 g/dL</strong> in adults on ESAs despite very low certainty (D), reflecting consistent thrombotic/stroke harm at higher targets.</p>
+        </div>
+        <div class="py-3 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[11px] font-semibold bg-sky-50 dark:bg-sky-950 text-sky-800 dark:text-sky-300 border border-sky-300 dark:border-sky-800 rounded shrink-0">Level 2</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>"We suggest" (Conditional):</strong> Decisions require shared decision-making with patient values &amp; preferences (7 of the 8 graded recommendations — Recs 2.1–2.4, 3.1.1, 3.2.1–3.2.2 — are rated <strong>2D</strong>). Evidence certainty: <strong>A</strong> (High), <strong>B</strong> (Moderate), <strong>C</strong> (Low), <strong>D</strong> (Very Low).</p>
+        </div>
+        <div class="py-3 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-600 rounded shrink-0">PP</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>Practice Points (49 total):</strong> Ungraded expert consensus guidance where formal systematic review was unavailable or infeasible (e.g., proactive IV iron in HD, withholding iron at ferritin &gt;700 or TSAT ≥40%, RBC transfusion rules).</p>
+        </div>
+        <div class="pt-3 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[11px] font-semibold bg-amber-50 dark:bg-amber-950 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-800 rounded shrink-0">2026 Δ</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>Key Shifts vs KDIGO 2012:</strong> Renamed ID to <strong>Systemic Iron Deficiency</strong> &amp; <strong>Iron-Restricted Erythropoiesis</strong>; proactive IV iron in HD (PIVOTAL; hold &gt;700 / ≥40%); distinct ND-CKD/PD iron thresholds (&lt;100+&lt;40% or 100–299+&lt;25%); <strong>ESAs preferred 1st-line over HIF-PHIs (2D)</strong>; B12/folate moved from mandatory initial screen to targeted workup.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ULTRA-CLEAN STICKY HEADER (DYNAMED EDITORIAL BAR) -->
+  <header class="no-print sticky top-0 z-40 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-[1440px] mx-auto px-4 h-12 flex items-center justify-between gap-4">
+      <!-- Left: Mobile Drawer Button + Clinical Title -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <button type="button" onclick="toggleMobileNav()" class="lg:hidden p-1.5 -ml-1.5 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Contents">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="inline-block w-2 h-5 bg-ink-900 dark:bg-sky-400 rounded-xs shrink-0"></span>
+          <span class="font-semibold text-sm text-ink-900 dark:text-white tracking-tight truncate">KDIGO Clinical Reference</span>
+          <span class="hidden sm:inline text-slate-300 dark:text-slate-700">|</span>
+          <span class="hidden sm:inline text-xs text-slate-500 dark:text-slate-400 truncate">Anemia in CKD (2026 Guideline)</span>
+        </div>
+      </div>
+
+      <!-- Center: Minimal Jump Search -->
+      <div class="flex-1 max-w-sm hidden md:block relative">
+        <div class="relative">
+          <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <input id="quick-search" type="text" placeholder="Jump to PIVOTAL, ferritin 700, ESA 11.5, HIF-PHI, Ganzoni... (/)" class="w-full pl-8 pr-8 py-1 text-xs rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-ink-700 focus:bg-white dark:focus:bg-slate-900 transition" />
+        </div>
+        <div id="search-results" class="hidden absolute left-0 right-0 mt-1 bg-white dark:bg-slate-900 rounded border border-slate-300 dark:border-slate-700 shadow-lg max-h-72 overflow-y-auto z-50"></div>
+      </div>
+
+      <!-- Right: Concise Utility Actions -->
+      <div class="flex items-center gap-1 shrink-0">
+        <button type="button" onclick="toggleMobileSearch()" class="md:hidden p-1.5 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="Search" aria-label="Toggle search">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </button>
+        <button type="button" onclick="openEvidenceModal()" class="px-2 py-1 sm:px-2.5 text-[11px] sm:text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded transition"><span class="hidden sm:inline">KDIGO </span>Key</button>
+        <button type="button" onclick="window.print()" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded transition" title="Print A4 Sheet">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+          Print
+        </button>
+        <button type="button" onclick="toggleTheme()" class="p-1.5 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="Toggle theme" aria-label="Toggle dark mode">
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          <svg class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Mobile Jump Search Bar -->
+    <div id="mobile-search-bar" class="hidden md:hidden px-3 py-2 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 relative">
+      <div class="relative">
+        <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        <input id="quick-search-mobile" type="text" placeholder="Jump to ferritin, TSAT, ESA 11.5, HIF-PHI, Ganzoni..." class="w-full pl-8 pr-8 py-1.5 text-xs rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-ink-700" />
+        <button type="button" onclick="toggleMobileSearch()" class="p-1 absolute right-1.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 dark:hover:text-white" aria-label="Close search">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="search-results-mobile" class="hidden absolute left-3 right-3 mt-1 bg-white dark:bg-slate-900 rounded border border-slate-300 dark:border-slate-700 shadow-lg max-h-64 overflow-y-auto z-50"></div>
+    </div>
+  </header>
+
+  <!-- Mobile Backdrop -->
+  <div id="mobile-backdrop" onclick="toggleMobileNav()" class="no-print fixed inset-0 bg-slate-950/40 z-40 hidden lg:hidden"></div>
+
+  <!-- MAIN EDITORIAL LAYOUT -->
+  <div class="max-w-[1440px] mx-auto flex items-start">
+
+    <!-- LEFT STICKY CONTENTS RAIL (DYNAMED STYLE) -->
+    <aside id="sidebar-nav" class="no-print fixed lg:sticky top-0 lg:top-12 left-0 z-50 lg:z-30 h-screen lg:h-[calc(100vh-3rem)] w-60 shrink-0 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 transform -translate-x-full lg:translate-x-0 transition-transform duration-150 flex flex-col">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-slate-800 lg:hidden">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Contents</span>
+        <button type="button" onclick="closeMobileNav()" class="p-1 text-slate-500 hover:text-slate-900 dark:hover:text-white">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <nav class="flex-1 overflow-y-auto py-4 px-2 space-y-0.5 text-[12.5px]" aria-label="Contents">
+        <div class="px-3 pb-2 text-[10px] font-semibold uppercase tracking-widest text-slate-400">On This Page</div>
+        <a href="#overview" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Core Rules &amp; 2026 Shifts</a>
+        <a href="#diagnosis-iron" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Diagnosis &amp; Iron States</a>
+        <a href="#calculators" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Iron/ESA &amp; Ganzoni Tools</a>
+        <a href="#algorithm" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Stepwise CKD Algorithm</a>
+        <a href="#pharmacology" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Iron, ESAs &amp; HIF-PHIs</a>
+        <a href="#esa-hif-safety" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Hyporesponse &amp; Safety Gate</a>
+        <a href="#transfusions" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">RBC Transfusions (Ch. 4)</a>
+        <a href="#monitoring-special" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Monitoring &amp; Special Groups</a>
+        <a href="#referrals" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Escalation &amp; Referral Triage</a>
+
+        <!-- Compact Chapter Index -->
+        <div class="mt-6 pt-4 mx-3 border-t border-slate-200 dark:border-slate-800">
+          <div class="text-[10px] font-semibold uppercase tracking-widest text-slate-400 mb-2">KDIGO 2026 Structure</div>
+          <div class="grid grid-cols-2 gap-y-1 text-[10.5px] font-mono text-slate-500 dark:text-slate-400">
+            <span>Ch.1 Dx/ID</span><span>Ch.3 ESA/HIF</span>
+            <span>Ch.2 Iron</span><span>Ch.4 RBCs</span>
+            <span>8 Graded</span><span>49 PPs</span>
+          </div>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- MAIN CLINICAL DOCUMENT COLUMN -->
+    <main class="flex-1 min-w-0 max-w-5xl px-3 sm:px-7 lg:px-10 py-4 sm:py-6 space-y-5 sm:space-y-8">
+
+      <!-- =================================================================== -->
+      <!-- SECTION 1: TOPIC HEADER + CORE PARAMETERS STRIP                     -->
+      <!-- =================================================================== -->
+      <section id="overview" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <!-- Editorial Header -->
+        <div class="px-4 sm:px-5 py-3.5 sm:py-4 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <div class="text-[10.5px] sm:text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">Kidney Disease: Improving Global Outcomes (KDIGO) · Kidney Int 2026;109(1S):S1–S99</div>
+            <h1 class="text-lg sm:text-2xl font-bold text-ink-900 dark:text-white tracking-tight mt-0.5 leading-snug">Management of Anemia in Chronic Kidney Disease — Clinical Reference Guide</h1>
+          </div>
+          <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400 shrink-0">ND-CKD · G5PD · G5HD · Paed</span>
+        </div>
+
+        <!-- Mobile-First Core Numbers Grid (Zero horizontal scroll) -->
+        <div class="md:hidden print:hidden grid grid-cols-2 text-xs num border-b border-slate-200 dark:border-slate-800 bg-slate-200/70 dark:bg-slate-800 gap-px">
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Adult Anemia Dx</div>
+            <div class="font-mono font-bold text-sm text-ink-900 dark:text-sky-300 mt-0.5">&lt;13 M · &lt;12 F</div>
+            <div class="text-[10px] text-slate-500">g/dL (WHO)</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Adult ESA Cap [1D]</div>
+            <div class="font-mono font-bold text-sm text-red-700 dark:text-red-400 mt-0.5">Target &lt;11.5 g/dL</div>
+            <div class="text-[10px] text-slate-500">Strong Rec (Stroke/VTE)</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">HD Iron Start [2D]</div>
+            <div class="font-mono font-semibold text-xs text-emerald-800 dark:text-emerald-300 mt-1">Fer ≤500 &amp; TSAT ≤30%</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">ND/PD Iron Start [2D]</div>
+            <div class="font-mono font-semibold text-xs text-sky-800 dark:text-sky-300 mt-1">&lt;100(&lt;40%) / &lt;300(&lt;25%)</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Hold Iron (PP 2.2)</div>
+            <div class="font-mono font-semibold text-xs text-amber-800 dark:text-amber-300 mt-1">Fer &gt;700 or TSAT ≥40%</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">1st-Line Stimulant</div>
+            <div class="font-mono font-semibold text-xs text-slate-800 dark:text-slate-200 mt-1">ESA &gt; HIF-PHI [2D]</div>
+          </div>
+        </div>
+
+        <!-- Desktop Core Parameters Table -->
+        <div class="hidden md:block print:block overflow-x-auto border-b border-slate-200 dark:border-slate-800">
+          <table class="w-full text-xs text-left border-collapse num">
+            <thead class="bg-slate-50 dark:bg-slate-800/70 text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-700">
+              <tr>
+                <th class="py-2 px-4 font-semibold">KDIGO 2026 Core</th>
+                <th class="py-2 px-3 font-semibold">Adult Anemia Dx</th>
+                <th class="py-2 px-3 font-semibold">G5HD Iron Start</th>
+                <th class="py-2 px-3 font-semibold">ND-CKD / PD Iron</th>
+                <th class="py-2 px-3 font-semibold">Hold Iron Limit</th>
+                <th class="py-2 px-3 font-semibold">ESA Start (1st-Line)</th>
+                <th class="py-2 px-4 font-semibold">Adult ESA Ceiling</th>
+              </tr>
+            </thead>
+            <tbody class="divide-x divide-slate-100 dark:divide-slate-800 font-mono">
+              <tr class="bg-white dark:bg-slate-900">
+                <td class="py-2.5 px-4 font-sans font-semibold text-slate-600 dark:text-slate-300">Standard Rule</td>
+                <td class="py-2.5 px-3 font-bold text-ink-900 dark:text-sky-300">&lt;13 M / &lt;12 F</td>
+                <td class="py-2.5 px-3 font-bold text-emerald-700 dark:text-emerald-400">≤500 &amp; ≤30% <span class="font-normal text-[10px]">[2D]</span></td>
+                <td class="py-2.5 px-3 text-slate-800 dark:text-slate-200">&lt;100(&lt;40%)/&lt;300(&lt;25%)</td>
+                <td class="py-2.5 px-3 font-bold text-amber-800 dark:text-amber-300">&gt;700 or ≥40%</td>
+                <td class="py-2.5 px-3 text-slate-800 dark:text-slate-200">≤9–10 D / 8.5–10 ND</td>
+                <td class="py-2.5 px-4 font-bold text-red-700 dark:text-red-400">&lt;11.5 g/dL <span class="font-normal text-[10px]">[1D]</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Bottom-Line Clinical Summary -->
+        <div class="px-4 sm:px-5 py-3.5 grid sm:grid-cols-2 gap-x-8 gap-y-2 text-[12.5px] text-slate-700 dark:text-slate-300">
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-emerald-700 dark:text-emerald-400 mt-0.5 shrink-0">[Ch 2]</span>
+            <span><strong>Proactive IV Iron in HD (PIVOTAL):</strong> Start IV iron in CKD G5HD at <strong>ferritin ≤500 &amp; TSAT ≤30%</strong> [2D]; proactive monthly dosing improves CV outcomes &amp; cuts ESA dose. Pause if <strong>ferritin &gt;700</strong>, <strong>TSAT ≥40%</strong>, or <strong>active infection</strong>.</span>
+          </div>
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-sky-700 dark:text-sky-400 mt-0.5 shrink-0">[2026 Δ]</span>
+            <span><strong>New ND-CKD / PD Iron Gates:</strong> Start oral or IV iron if <strong>ferritin &lt;100 &amp; TSAT &lt;40%</strong>, OR <strong>ferritin 100–299 &amp; TSAT &lt;25%</strong> [2D]. Always check for occult GI/GU bleeding if <strong>ferritin &lt;45 ng/mL</strong> or MCV &lt;80 fL.</span>
+          </div>
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-amber-700 dark:text-amber-400 mt-0.5 shrink-0">[Rec 3.1.1]</span>
+            <span><strong>ESAs First-Line Over HIF-PHIs [2D]:</strong> Correct reversible causes first. Initiate <strong>ESA</strong> (lowest effective dose) before considering <strong>HIF-PHIs</strong> (reserved for oral preference, ESA intolerance, no refrigeration, or hyporesponse trial).</span>
+          </div>
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-red-700 dark:text-red-400 mt-0.5 shrink-0">[1D / Ch 4]</span>
+            <span><strong>Strict Ceiling &amp; Transfusion Restraint:</strong> Target <strong>Hb &lt;11.5 g/dL</strong> in adults on ESAs/HIF-PHIs [1D]. Base RBC transfusions on clinical symptoms — <strong>strictly minimize in kidney transplant candidates</strong> to prevent HLA allosensitization.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 2: FIG 1 — DIAGNOSIS, NEW IRON NOMENCLATURE & THRESHOLDS    -->
+      <!-- =================================================================== -->
+      <section id="diagnosis-iron" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 1</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Diagnostic Cutoffs, Iron Thresholds &amp; 2026 Nomenclature <span class="font-normal text-slate-500 text-xs">(Ch. 1–2)</span></h2>
+          </div>
+          <span class="text-[10.5px] sm:text-[11px] font-mono text-slate-500">Basic Panel: CBC · Retics · Ferritin · TSAT</span>
+        </div>
+
+        <div class="p-4 sm:p-5 space-y-5">
+          <!-- Visual Diagnostic & Iron Threshold Bars -->
+          <div class="space-y-4 text-xs num">
+            <!-- Bar 1: Serum Ferritin Operational Zones (ng/mL) -->
+            <div class="flex flex-col sm:grid sm:grid-cols-12 gap-1 sm:gap-3 sm:items-center">
+              <div class="sm:col-span-3 flex items-baseline justify-between sm:block gap-2">
+                <div>
+                  <div class="font-semibold text-slate-900 dark:text-white leading-tight">Serum Ferritin Zones</div>
+                  <div class="text-[10px] sm:text-[10.5px] text-slate-500 font-mono">ng/mL (µg/L) · Ch. 2</div>
+                </div>
+                <span class="sm:hidden font-mono text-[9.5px] font-bold px-1.5 py-0.5 rounded-xs bg-red-100 dark:bg-red-950/70 text-red-800 dark:text-red-300 border border-red-200 dark:border-red-900 shrink-0">&lt;45 = Bleed W/U</span>
+              </div>
+              <div class="sm:col-span-9">
+                <div class="relative h-7 flex rounded-xs overflow-hidden border border-slate-300 dark:border-slate-700 font-mono text-[9px] sm:text-[10px] font-bold">
+                  <!-- <45 (16%) | 45-99 (14%) | 100-299 (22%) | 300-500 (18%) | 501-700 (14%) | >700 (16%) -->
+                  <div class="h-full bg-red-700/90 text-white flex items-center justify-center px-0.5 text-center" style="width: 16%" title="Severe ID: GI/GU bleed workup">&lt;45 Severe</div>
+                  <div class="h-full bg-emerald-700/90 border-l border-white/60 text-white flex items-center justify-center px-0.5 text-center" style="width: 14%" title="Treat ND/PD/HD">&lt;100</div>
+                  <div class="h-full bg-emerald-600/85 border-l border-white/60 text-white flex items-center justify-center px-0.5 text-center" style="width: 22%" title="ND/PD if TSAT <25%; HD if TSAT <=30%">100–299*</div>
+                  <div class="h-full bg-sky-600/85 border-l border-white/60 text-white flex items-center justify-center px-0.5 text-center" style="width: 18%" title="HD start if TSAT <=30%">300–500 HD</div>
+                  <div class="h-full bg-hatch-amber border-l border-amber-600 text-amber-950 dark:text-amber-200 flex items-center justify-center px-0.5 text-center" style="width: 14%" title="Proactive HD maintenance ceiling">501–700</div>
+                  <div class="h-full bg-slate-700 dark:bg-slate-600 border-l border-white/60 text-white flex items-center justify-center px-0.5 text-center" style="width: 16%" title="Withhold routine iron">&gt;700 HOLD</div>
+                </div>
+                <div class="relative h-4 mt-0.5 text-[9.5px] sm:text-[10px] font-mono text-slate-500">
+                  <span class="absolute left-0 text-red-700 dark:text-red-400 font-bold">45</span>
+                  <span class="absolute -translate-x-1/2" style="left: 30%">100</span>
+                  <span class="absolute -translate-x-1/2" style="left: 52%">300</span>
+                  <span class="absolute -translate-x-1/2 text-sky-700 dark:text-sky-400 font-bold" style="left: 70%">500</span>
+                  <span class="absolute -translate-x-1/2 text-amber-700 dark:text-amber-400 font-bold" style="left: 84%">700</span>
+                  <span class="absolute right-0">*ND/PD: TSAT&lt;25%</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bar 2: Hemoglobin Therapeutic Window (Adults on ESA/HIF-PHI) -->
+            <div class="flex flex-col sm:grid sm:grid-cols-12 gap-1 sm:gap-3 sm:items-center">
+              <div class="sm:col-span-3">
+                <div class="font-semibold text-slate-900 dark:text-white leading-tight">Adult Hb Target Window</div>
+                <div class="text-[10px] sm:text-[10.5px] text-slate-500 font-mono">g/dL (ESA / HIF-PHI)</div>
+              </div>
+              <div class="sm:col-span-9">
+                <div class="relative h-7 flex rounded-xs overflow-hidden border border-slate-300 dark:border-slate-700 font-mono text-[9px] sm:text-[10px] font-bold">
+                  <!-- <8.5 (22%) | 8.5-10.0 Start Zone (26%) | 10.0-11.4 Target Maint (26%) | >=11.5 Do Not Maintain (26%) -->
+                  <div class="h-full bg-orange-600/90 text-white flex items-center justify-center px-1 text-center" style="width: 22%">&lt;8.5–9: Treat</div>
+                  <div class="h-full bg-hatch-amber border-l border-amber-600 text-amber-950 dark:text-amber-200 flex items-center justify-center px-1 text-center" style="width: 26%">8.5–10: Initiate ESA</div>
+                  <div class="h-full bg-emerald-600/90 border-l-2 border-white text-white flex items-center justify-center px-1 text-center" style="width: 26%">10–11.4: Safe Maint.</div>
+                  <div class="h-full bg-red-700/90 border-l-2 border-white text-white flex items-center justify-center px-1 text-center" style="width: 26%">≥11.5: AVOID [1D]</div>
+                </div>
+                <div class="relative h-4 mt-0.5 text-[9.5px] sm:text-[10px] font-mono text-slate-500">
+                  <span class="absolute left-0">Transfuse only if Sx</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-amber-700 dark:text-amber-400" style="left: 48%">10.0</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-red-700 dark:text-red-400" style="left: 74%">11.5 g/dL [1D]</span>
+                  <span class="absolute right-0">Dx: &lt;12 F / &lt;13 M</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2-Column Assessment Grid: 2026 Renamed Iron States + Initial vs Expanded Workup -->
+          <div class="grid md:grid-cols-2 gap-4 pt-3 border-t border-slate-200 dark:border-slate-800 text-[11px] num">
+            <!-- Box A: 2026 Renamed Iron Deficiency States -->
+            <div class="border border-slate-200 dark:border-slate-700 rounded-xs overflow-hidden flex flex-col">
+              <div class="px-3 py-1.5 bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-700 font-semibold text-[10.5px] uppercase tracking-wider text-slate-600 dark:text-slate-300 flex justify-between">
+                <span>2026 Renamed Iron Deficiency States</span>
+                <span class="font-mono text-amber-700 dark:text-amber-400">Ch. 1 Fig 2</span>
+              </div>
+              <div class="p-2.5 space-y-2 flex-1 flex flex-col justify-between">
+                <div class="p-2.5 rounded-xs bg-red-50/60 dark:bg-red-950/30 border border-red-200 dark:border-red-900">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-bold text-slate-900 dark:text-white">Systemic Iron Deficiency</span>
+                    <span class="font-mono text-[9.5px] text-slate-500">formerly "Absolute ID"</span>
+                  </div>
+                  <p class="text-[10.5px] text-slate-700 dark:text-slate-300 mt-1 leading-snug">Depleted total body iron stores (↓ferritin &amp; ↓TSAT). Driven by GI/HD blood loss, poor intake, &amp; PPI/binder malabsorption. <strong>If ferritin &lt;45 ng/mL or MCV &lt;80 fL → work up bleeding source!</strong></p>
+                </div>
+                <div class="p-2.5 rounded-xs bg-sky-50/60 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-900">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-bold text-slate-900 dark:text-white">Iron-Restricted Erythropoiesis</span>
+                    <span class="font-mono text-[9.5px] text-slate-500">formerly "Functional ID"</span>
+                  </div>
+                  <p class="text-[10.5px] text-slate-700 dark:text-slate-300 mt-1 leading-snug">Adequate/elevated ferritin but inadequate iron delivery to marrow (↓TSAT). Driven by <strong>elevated hepcidin</strong> (inflammation/↓clearance) &amp; accelerated ESA-driven marrow demand — explains why IV iron helps despite normal ferritin.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Box B: Initial vs Expanded Diagnostic Evaluation -->
+            <div class="border border-slate-200 dark:border-slate-700 rounded-xs overflow-hidden">
+              <div class="px-3 py-1.5 bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-700 font-semibold text-[10.5px] uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                Comprehensive Anemia Evaluation (Ch. 1 · 2026 Δ)
+              </div>
+              <ul class="p-3 space-y-1.5 text-slate-700 dark:text-slate-300 leading-snug">
+                <li>• <strong>Core Initial Panel (All Patients):</strong> <strong>CBC</strong> (Hb, MCV, WBC, Plt), <strong>reticulocyte count</strong>, <strong>serum ferritin</strong>, and <strong>TSAT</strong>. <em>(Hb preferred over Hct due to volume-shift artifact.)</em></li>
+                <li>• <strong>2026 Change (B12 &amp; Folate):</strong> No longer mandatory for every initial screen — test selectively if <strong>macrocytosis</strong>, malnutrition, frailty, metformin use, or unexplained anemia.</li>
+                <li>• <strong>Expanded Panel (If Cause Unclear / Hyporesponse):</strong> Peripheral smear, LDH &amp; haptoglobin (hemolysis), CRP, LFTs, <strong>SPEP/SFLC/Bence-Jones</strong> (myeloma), TSH, PTH, stool parasites.</li>
+                <li>• <strong>Pediatric WHO Cutoffs:</strong> 0.5–4y <strong>&lt;11.0</strong> · 5–11y <strong>&lt;11.5</strong> · 12–14y <strong>&lt;12.0 g/dL</strong>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- INTERACTIVE CLINICAL TOOLS: TOOL 1A & TOOL 1B                       -->
+      <!-- =================================================================== -->
+      <section id="calculators" class="scroll-mt-16 grid lg:grid-cols-2 gap-5">
+        <!-- Tool 1A: KDIGO 2026 Iron & ESA / HIF-PHI Decision Engine -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Tool 1A</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white truncate">Iron &amp; ESA / HIF-PHI Decision Engine <span class="text-xs font-normal text-slate-500">(Ch. 2–3)</span></h2>
+            </div>
+            <button type="button" onclick="resetDecisionTool()" class="no-print px-2 py-0.5 text-[10.5px] font-mono text-slate-600 dark:text-slate-300 border border-slate-300 dark:border-slate-700 rounded-xs hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0 transition">Reset</button>
+          </div>
+
+          <div class="p-4 space-y-3 text-xs flex-1 flex flex-col justify-between num">
+            <div class="space-y-2.5">
+              <!-- 1. CKD Modality -->
+              <div>
+                <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">1. Adult CKD Modality</div>
+                <div id="dec-mod-btns" class="grid grid-cols-3 gap-1.5"></div>
+              </div>
+
+              <!-- 2. Hemoglobin Slider -->
+              <div class="p-2.5 rounded-xs border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/40 space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-semibold text-slate-900 dark:text-white">2. Hemoglobin (g/dL)</span>
+                  <div class="flex items-center gap-1">
+                    <button type="button" onclick="stepDec('hb', -0.2)" aria-label="Decrease Hb" class="w-6 h-6 rounded-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 font-mono font-bold hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center">&minus;</button>
+                    <span id="dec-hb-val" class="w-11 text-center font-mono font-bold text-sm text-ink-900 dark:text-white">9.4</span>
+                    <button type="button" onclick="stepDec('hb', 0.2)" aria-label="Increase Hb" class="w-6 h-6 rounded-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 font-mono font-bold hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center">+</button>
+                  </div>
+                </div>
+                <input id="dec-hb-slider" type="range" min="6.0" max="13.5" step="0.1" value="9.4" oninput="setDec('hb', this.value)" class="clinical-range w-full bg-slate-200 dark:bg-slate-700" />
+              </div>
+
+              <!-- 3. Ferritin & TSAT Sliders (Side-by-Side) -->
+              <div class="grid sm:grid-cols-2 gap-2">
+                <div class="p-2.5 rounded-xs border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/40 space-y-1.5">
+                  <div class="flex items-center justify-between gap-1">
+                    <span class="font-semibold text-slate-900 dark:text-white text-[11px]">3. Ferritin (ng/mL)</span>
+                    <span id="dec-fer-val" class="font-mono font-bold text-xs text-ink-900 dark:text-sky-300">180</span>
+                  </div>
+                  <input id="dec-fer-slider" type="range" min="10" max="900" step="5" value="180" oninput="setDec('fer', this.value)" class="clinical-range w-full bg-slate-200 dark:bg-slate-700" />
+                  <div class="flex justify-between font-mono text-[9px] text-slate-400"><span>10</span><span>45</span><span>300</span><span>700</span><span>900</span></div>
+                </div>
+
+                <div class="p-2.5 rounded-xs border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/40 space-y-1.5">
+                  <div class="flex items-center justify-between gap-1">
+                    <span class="font-semibold text-slate-900 dark:text-white text-[11px]">4. TSAT (%)</span>
+                    <span id="dec-tsat-val" class="font-mono font-bold text-xs text-ink-900 dark:text-sky-300">20%</span>
+                  </div>
+                  <input id="dec-tsat-slider" type="range" min="5" max="55" step="1" value="20" oninput="setDec('tsat', this.value)" class="clinical-range w-full bg-slate-200 dark:bg-slate-700" />
+                  <div class="flex justify-between font-mono text-[9px] text-slate-400"><span>5%</span><span>20%</span><span>30%</span><span>40%</span><span>55%</span></div>
+                </div>
+              </div>
+
+              <!-- 5. Safety & Clinical Modifiers -->
+              <div id="dec-flags" class="grid grid-cols-3 gap-1.5"></div>
+            </div>
+
+            <!-- Live Output Card -->
+            <div id="dec-output" class="p-3 rounded-xs border transition-colors"></div>
+          </div>
+        </div>
+
+        <!-- Tool 1B: IV Iron Dosing (Ganzoni / PIVOTAL) & Monitoring Planner -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Tool 1B</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white truncate">IV Iron Deficit (Ganzoni) &amp; Lab Schedule <span class="text-xs font-normal text-slate-500">(Ch. 1–2)</span></h2>
+            </div>
+            <button type="button" onclick="resetIronCalc()" class="no-print px-2 py-0.5 text-[10.5px] font-mono text-slate-600 dark:text-slate-300 border border-slate-300 dark:border-slate-700 rounded-xs hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0 transition">Reset</button>
+          </div>
+
+          <div class="p-4 space-y-3 text-xs flex-1 flex flex-col justify-between num">
+            <div class="space-y-2.5">
+              <!-- 1. CKD Stage -->
+              <div>
+                <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">1. CKD Stage (Sets Monitoring &amp; Regimen)</div>
+                <div id="iron-stage-btns" class="grid grid-cols-4 gap-1"></div>
+              </div>
+
+              <!-- 2. Body Weight Slider -->
+              <div class="p-2.5 rounded-xs border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/40 space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <div class="font-semibold text-slate-900 dark:text-white leading-tight">2. Body Weight (kg)</div>
+                    <div class="text-[9.5px] font-mono text-slate-500 dark:text-slate-400">Ganzoni: Wt × (Target − Actual Hb) × 2.4 + 500 mg</div>
+                  </div>
+                  <div class="flex items-center gap-1 shrink-0">
+                    <button type="button" onclick="stepIron('wt', -5)" aria-label="Decrease weight" class="w-6 h-6 rounded-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 font-mono font-bold hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center">&minus;</button>
+                    <span id="iron-wt-val" class="w-10 text-center font-mono font-bold text-sm text-ink-900 dark:text-white">70</span>
+                    <button type="button" onclick="stepIron('wt', 5)" aria-label="Increase weight" class="w-6 h-6 rounded-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 font-mono font-bold hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center">+</button>
+                  </div>
+                </div>
+                <input id="iron-wt-slider" type="range" min="35" max="130" step="1" value="70" oninput="setIron('wt', this.value)" class="clinical-range w-full bg-slate-200 dark:bg-slate-700" />
+              </div>
+
+              <!-- 3. Actual Hb & Target Hb -->
+              <div class="grid sm:grid-cols-2 gap-2">
+                <div class="p-2.5 rounded-xs border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/40 space-y-1.5">
+                  <div class="flex items-center justify-between">
+                    <span class="font-semibold text-slate-900 dark:text-white text-[11px]">3. Actual Hb (g/dL)</span>
+                    <span id="iron-act-val" class="font-mono font-bold text-xs text-ink-900 dark:text-sky-300">9.2</span>
+                  </div>
+                  <input id="iron-act-slider" type="range" min="6.5" max="11.4" step="0.1" value="9.2" oninput="setIron('actHb', this.value)" class="clinical-range w-full bg-slate-200 dark:bg-slate-700" />
+                </div>
+
+                <div class="p-2.5 rounded-xs border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/40 space-y-1.5">
+                  <div class="flex items-center justify-between">
+                    <span class="font-semibold text-slate-900 dark:text-white text-[11px]">4. Target Hb (&lt;11.5)</span>
+                    <span id="iron-tgt-val" class="font-mono font-bold text-xs text-emerald-700 dark:text-emerald-400">11.0</span>
+                  </div>
+                  <input id="iron-tgt-slider" type="range" min="10.0" max="11.4" step="0.1" value="11.0" oninput="setIron('tgtHb', this.value)" class="clinical-range w-full bg-slate-200 dark:bg-slate-700" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Dosing & Monitoring Output -->
+            <div id="iron-output" class="p-3 rounded-xs border transition-colors"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 3: FIG 2 — KDIGO 2026 STEPWISE TREATMENT FLOWCHART          -->
+      <!-- =================================================================== -->
+      <section id="algorithm" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 2</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Stepwise Anemia Management Algorithm <span class="font-normal text-slate-500 text-xs">(Ch. 1–3 Central Illustration)</span></h2>
+          </div>
+          <!-- Touch-friendly Highlight Tabs -->
+          <div class="no-print flex flex-wrap items-center gap-1 text-[11px]">
+            <span class="text-slate-400 mr-1 hidden sm:inline">Highlight:</span>
+            <button type="button" onclick="highlightPath('all')" data-path="all" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-ink-900 bg-ink-900 text-white font-medium">All</button>
+            <button type="button" onclick="highlightPath('hd')" data-path="hd" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">CKD G5HD</button>
+            <button type="button" onclick="highlightPath('ndpd')" data-path="ndpd" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">ND-CKD / PD</button>
+            <button type="button" onclick="highlightPath('esa')" data-path="esa" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">ESA 1st-Line</button>
+            <button type="button" onclick="highlightPath('hif')" data-path="hif" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">HIF-PHI Alt</button>
+          </div>
+        </div>
+
+        <div class="p-4 sm:p-5">
+          <div class="flex flex-col items-center gap-0">
+            <!-- Step 1: Root Diagnostic Gate -->
+            <div class="w-full md:max-w-2xl bg-ink-900 text-white rounded-xs px-4 sm:px-5 py-2.5 text-center">
+              <div class="text-[10px] font-mono uppercase tracking-wider text-sky-200">Step 1 · Diagnose &amp; Rule Out Reversible Causes (Ch. 1)</div>
+              <div class="text-xs font-semibold mt-0.5 leading-snug">Hb &lt;13 M / &lt;12 F → CBC, Retics, Ferritin, TSAT · Correct Bleeding, Inflammation, Hyper-PTH, Hypothyroid &amp; Deficits First</div>
+            </div>
+
+            <!-- Severe ID Callout Connector -->
+            <div class="w-full md:max-w-2xl flex flex-col md:flex-row items-center justify-center relative py-2 gap-1.5">
+              <div class="w-px h-4 md:h-5 bg-slate-400 dark:bg-slate-600"></div>
+              <div class="w-full md:w-auto md:absolute md:right-0 md:top-1/2 md:-translate-y-1/2 bg-red-50 dark:bg-red-950/60 border border-red-300 dark:border-red-800 px-2.5 py-1.5 md:py-1 rounded-xs text-[10.5px] text-center md:text-left text-red-900 dark:text-red-200">
+                <strong>Ferritin &lt;45 ng/mL?</strong> → Treat ID + GI / GU / Gyn Bleeding Workup
+              </div>
+              <div class="md:hidden text-[10px] font-mono uppercase tracking-wider text-slate-400 pt-1">Step 2 (Iron) → Step 3 (ESA / HIF-PHI) ↓</div>
+            </div>
+
+            <!-- Horizontal Distribution Bracket (Desktop only) -->
+            <div class="hidden md:block print:block w-[88%] h-3 border-t border-l border-r border-slate-400 dark:border-slate-600"></div>
+
+            <!-- 4 Parallel Branch Nodes -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 print:grid-cols-4 gap-2.5 md:gap-3 w-full">
+              <!-- Branch 1: CKD G5HD Iron -->
+              <div id="branch-hd" class="algo-branch border border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-emerald-800 dark:text-emerald-300 pb-1.5 mb-2 border-b border-emerald-200 dark:border-emerald-900">Iron · CKD G5HD [2D]</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">Proactive IV Iron Preferred</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• Start if <strong>Fer ≤500 &amp; TSAT ≤30%</strong></li>
+                    <li>• <strong>IV over oral</strong> iron (Rec 2.2 [2D])</li>
+                    <li>• Proactive (e.g., 400 mg/mo) cuts MACE/HF &amp; ESA dose (PIVOTAL)</li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-emerald-200/70 dark:border-emerald-900/60 text-[10px] font-mono text-emerald-800 dark:text-emerald-300">Check iron q1–3 mo</div>
+              </div>
+
+              <!-- Branch 2: ND-CKD & G5PD Iron -->
+              <div id="branch-ndpd" class="algo-branch border border-sky-300 dark:border-sky-800 bg-sky-50/40 dark:bg-sky-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-sky-800 dark:text-sky-300 pb-1.5 mb-2 border-b border-sky-200 dark:border-sky-900">Iron · ND-CKD / PD [2D]</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">Oral or IV Iron (Shared)</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• Start if <strong>Fer &lt;100 &amp; TSAT &lt;40%</strong></li>
+                    <li>• OR <strong>Fer 100–299 &amp; TSAT &lt;25%</strong></li>
+                    <li>• Switch oral → IV if intolerant or poor response at 1–3 mo</li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-sky-200/70 dark:border-sky-900/60 text-[10px] font-mono text-sky-800 dark:text-sky-300">Check iron q3 mo</div>
+              </div>
+
+              <!-- Branch 3: ESA First-Line -->
+              <div id="branch-esa" class="algo-branch border border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-amber-800 dark:text-amber-300 pb-1.5 mb-2 border-b border-amber-200 dark:border-amber-900">1st-Line · ESA [2D / 1D]</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">ESA Preferred Over HIF-PHI</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• <strong>G5D:</strong> Start at <strong>Hb ≤9.0–10.0</strong></li>
+                    <li>• <strong>ND-CKD:</strong> Individualize (<strong>≤8.5–10</strong>)</li>
+                    <li>• Lowest effective dose; SC in ND/PD, IV or SC in HD; <strong>Target &lt;11.5 [1D]</strong></li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-amber-200/70 dark:border-amber-900/60 text-[10px] font-mono text-amber-800 dark:text-amber-300">Monitor Hb q2–4 wks</div>
+              </div>
+
+              <!-- Branch 4: HIF-PHI Alternative -->
+              <div id="branch-hif" class="algo-branch border border-red-300 dark:border-red-800 bg-red-50/40 dark:bg-red-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-red-800 dark:text-red-300 pb-1.5 mb-2 border-b border-red-200 dark:border-red-900">2nd-Line · HIF-PHI (Oral)</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">Selected Alternative Only</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• Oral preference, no refrigeration, ESA intolerance, or <strong>hyporesponse trial</strong></li>
+                    <li>• <strong>AVOID:</strong> Active cancer, recent CV/VTE, ADPKD, proliferative retinopathy</li>
+                    <li>• Stop at <strong>3–4 mo</strong> if poor response</li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-red-200/70 dark:border-red-900/60 text-[10px] font-mono text-red-700 dark:text-red-400">Same Hb &lt;11.5 cap</div>
+              </div>
+            </div>
+
+            <!-- Converging Bracket -->
+            <div class="hidden md:block print:block w-[88%] h-3 border-b border-l border-r border-slate-400 dark:border-slate-600"></div>
+            <div class="w-px h-4 md:h-3 bg-slate-400 dark:bg-slate-600"></div>
+
+            <!-- Universal Safety Holds Strip -->
+            <div class="w-full md:max-w-3xl space-y-2">
+              <div class="border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 rounded-xs px-4 py-2.5 text-[11.5px]">
+                <span class="font-mono text-[10px] font-bold uppercase text-ink-700 dark:text-sky-400 mr-1.5">Iron Safety Holds (PP 2.2)</span>
+                Withhold routine iron if <strong>ferritin &gt;700 ng/mL</strong> or <strong>TSAT ≥40%</strong>, and suspend during <strong>active systemic infection</strong>. <em>Exception:</em> cautious trial if ferritin &gt;700 + TSAT &lt;20% with severe anemia or high ESA demand.
+              </div>
+              <div class="border border-red-200 dark:border-red-900 bg-red-50/50 dark:bg-red-950/25 rounded-xs px-4 py-2 text-[11px] text-slate-700 dark:text-slate-300">
+                <span class="font-mono text-[10px] font-bold uppercase text-red-700 dark:text-red-400 mr-1.5">ESA / HIF-PHI Suspension Rules</span>
+                <strong>Suspend immediately</strong> during hospitalization for <strong>acute stroke, vascular access thrombosis, or VTE</strong> (individualize restart). Avoid sharp Hb rise <strong>&gt;1–2 g/dL/month</strong>. Never combine ESA + HIF-PHI!
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 4: FIG 3 — IRON, ESA & HIF-PHI FORMULATIONS MATRIX          -->
+      <!-- =================================================================== -->
+      <section id="pharmacology" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 3</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Iron Formulations, ESAs &amp; HIF-PHIs Prescribing Matrix <span class="font-normal text-slate-500 text-xs">(Ch. 2–3)</span></h2>
+          </div>
+          <div class="flex items-center gap-2.5 text-[10.5px] text-slate-600 dark:text-slate-300">
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 bg-emerald-600 rounded-xs"></span>Iron</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 bg-sky-600 rounded-xs"></span>ESA (1st)</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 bg-amber-500 rounded-xs"></span>HIF-PHI (Alt)</span>
+          </div>
+        </div>
+
+        <!-- Mobile-First Stacked Drug Cards (Zero horizontal scroll) -->
+        <div id="drug-mobile" class="md:hidden print:hidden divide-y divide-slate-200 dark:divide-slate-800"></div>
+
+        <!-- Desktop Editorial Pharmacology Table -->
+        <div class="hidden md:block print:block overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse num min-w-[760px]">
+            <thead class="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-700 text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <tr>
+                <th class="py-2.5 px-4 font-semibold w-52">Class / Prototype Agents</th>
+                <th class="py-2.5 px-3 font-semibold w-36">Typical Regimen</th>
+                <th class="py-2.5 px-3 font-semibold w-32">KDIGO 2026 Role</th>
+                <th class="py-2.5 px-3 font-semibold">Clinical Pearls, Interactions &amp; Safety</th>
+              </tr>
+            </thead>
+            <tbody id="drug-body" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+          </table>
+        </div>
+
+        <!-- Regional Approvals & Hypophosphatemia Footer Bar -->
+        <div class="px-4 sm:px-5 py-3 bg-slate-50/80 dark:bg-slate-800/40 border-t border-slate-200 dark:border-slate-800 grid sm:grid-cols-2 gap-3 text-[11px] num">
+          <div class="p-2.5 rounded-xs bg-white dark:bg-slate-900 border border-amber-200 dark:border-amber-900">
+            <div class="font-mono text-[10px] font-bold uppercase text-amber-800 dark:text-amber-300">HIF-PHI Regional Licensing Note (Table 8)</div>
+            <p class="text-slate-700 dark:text-slate-300 mt-0.5 leading-snug"><strong>US FDA:</strong> Daprodustat &amp; vadadustat (dialysis ≥3–4 mo only). <strong>EMA:</strong> Roxadustat (ND/D) &amp; vadadustat (D). <strong>Japan/Asia:</strong> Roxadustat, daprodustat, vadadustat, molidustat, enarodustat, desidustat (India). Always verify local approval &amp; polyvalent cation spacing.</p>
+          </div>
+          <div class="p-2.5 rounded-xs bg-white dark:bg-slate-900 border border-sky-200 dark:border-sky-900">
+            <div class="font-mono text-[10px] font-bold uppercase text-sky-800 dark:text-sky-300">IV Iron Safety &amp; Infusion Reactions</div>
+            <p class="text-slate-700 dark:text-slate-300 mt-0.5 leading-snug">Observe for hypersensitivity (resuscitation available; avoid diphenhydramine which mimics anaphylaxis). Most mild reactions are complement-mediated (Fishbane) — pause 15 min &amp; restart slower. Monitor <strong>serum phosphate</strong> with repeat <strong>FCM</strong> in ND-CKD.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 5: FIG 4 — ESA HYPORESPONSIVENESS & ESA vs HIF-PHI SAFETY   -->
+      <!-- =================================================================== -->
+      <section id="esa-hif-safety" class="scroll-mt-16 grid lg:grid-cols-2 gap-5">
+        <!-- Fig 4A: ESA Hyporesponsiveness & PRCA Workup -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 4A</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white">ESA Hyporesponsiveness &amp; PRCA <span class="text-xs font-normal text-slate-500">(Ch. 3)</span></h2>
+            </div>
+            <span class="font-mono text-[10.5px] font-bold text-red-700 dark:text-red-400">Avoid Dose Escalation</span>
+          </div>
+          <div class="p-4 space-y-2.5 text-xs flex-1 flex flex-col justify-between">
+            <div class="space-y-2">
+              <div class="p-2.5 rounded-xs border border-slate-200 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/40 flex items-start gap-2.5">
+                <span class="font-mono text-[10px] font-bold text-ink-800 dark:text-sky-300 mt-0.5 shrink-0">01</span>
+                <div><strong class="text-slate-900 dark:text-white">Recognize Acute vs Chronic (&gt;4 Mo):</strong> Failure to increase Hb after 1st month of weight-based ESA, or requiring markedly escalated ESA doses to maintain Hb. Avoid escalating ESA &gt;2× standard initial/maintenance dose (↑CV mortality).</div>
+              </div>
+              <div class="p-2.5 rounded-xs border border-amber-200 dark:border-amber-900 bg-amber-50/40 dark:bg-amber-950/25 flex items-start gap-2.5">
+                <span class="font-mono text-[10px] font-bold text-amber-800 dark:text-amber-300 mt-0.5 shrink-0">02</span>
+                <div><strong class="text-slate-900 dark:text-white">Systematic Cause Checklist:</strong> Check <strong>iron deficiency</strong> (most common!), occult infection/catheter inflammation (CRP), <strong>secondary hyperparathyroidism</strong> (marrow fibrosis), occult GI bleeding, under-dialysis, ACEi/ARB, B12/folate deficit, &amp; malignancy/myeloma.</div>
+              </div>
+              <div class="p-2.5 rounded-xs border border-red-200 dark:border-red-900 bg-red-50/40 dark:bg-red-950/25 flex items-start gap-2.5">
+                <span class="font-mono text-[10px] font-bold text-red-700 dark:text-red-400 mt-0.5 shrink-0">03</span>
+                <div><strong class="text-slate-900 dark:text-white">Suspect Anti-EPO PRCA:</strong> Sudden Hb drop &gt;0.5–1 g/dL/wk after &gt;8 wks of ESA + <strong>reticulocytes &lt;10,000/µL</strong> with normal WBC/Plt. Confirm with <strong>anti-EPO antibodies</strong> &amp; marrow biopsy. <strong>Stop ALL ESAs permanently</strong> (do not switch ESAs!).</div>
+              </div>
+              <div class="p-2.5 rounded-xs border border-sky-200 dark:border-sky-900 bg-sky-50/40 dark:bg-sky-950/25 flex items-start gap-2.5">
+                <span class="font-mono text-[10px] font-bold text-sky-800 dark:text-sky-300 mt-0.5 shrink-0">04</span>
+                <div><strong class="text-slate-900 dark:text-white">2026 Rescue Option:</strong> If hyporesponsiveness persists despite fixing reversible causes (e.g., chronic inflammation), a monitored <strong>trial of a HIF-PHI</strong> may be considered — discontinue after <strong>3–4 months</strong> if no response.</div>
+              </div>
+            </div>
+            <div class="px-3 py-2 rounded-xs bg-slate-100 dark:bg-slate-800/80 border border-slate-300 dark:border-slate-700 text-[10.5px] text-slate-700 dark:text-slate-200">
+              <strong>Note:</strong> ~30% of ESA hyporesponsiveness remains unexplained despite thorough workup; prioritize iron optimization and lowest safe ESA dose over chasing high Hb targets.
+            </div>
+          </div>
+        </div>
+
+        <!-- Fig 4B: ESA vs HIF-PHI Selection & Contraindications Matrix -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 4B</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white">ESA vs HIF-PHI Safety Gate <span class="text-xs font-normal text-slate-500">(Ch. 3)</span></h2>
+            </div>
+            <span class="font-mono text-[10.5px] font-bold text-ink-800 dark:text-sky-300">Rec 3.1.1 [2D]</span>
+          </div>
+          <div class="p-3 sm:p-4 flex-1 flex flex-col justify-between space-y-2.5">
+            <table class="w-full table-fixed text-[10px] sm:text-[10.5px] border-collapse text-left num">
+              <thead>
+                <tr class="bg-slate-50 dark:bg-slate-800/70 font-mono font-bold text-slate-700 dark:text-slate-200">
+                  <th class="w-[82px] sm:w-[96px] border border-slate-300 dark:border-slate-700 py-1.5 px-1.5">Domain</th>
+                  <th class="border border-slate-300 dark:border-slate-700 py-1.5 px-1.5">ESAs (First-Line)</th>
+                  <th class="border border-slate-300 dark:border-slate-700 py-1.5 px-1.5">HIF-PHIs (Alternative)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-emerald-50/40 dark:bg-emerald-950/25 px-1.5 py-2 align-top font-bold text-slate-900 dark:text-white">Preferred / Consider</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-700 dark:text-slate-300"><strong>Default 1st-line [2D]</strong> in ND-CKD, G5PD, G5HD &amp; children (long-term safety known)</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-700 dark:text-slate-300">Oral preference, needle-phobia, no cold chain, ESA intolerance/PRCA recovery, ESA hyporesponse trial</td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-red-50/50 dark:bg-red-950/30 px-1.5 py-2 align-top font-bold text-red-900 dark:text-red-300">Avoid / Contraind.</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-700 dark:text-slate-300"><strong>Anti-EPO PRCA</strong>; active cancer w/ curative intent; acute stroke/VTE/access thrombosis (suspend); uncontrolled HTN</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-700 dark:text-slate-300"><strong>Active cancer</strong> (or &lt;2–5y remission), recent CV/VTE, <strong>ADPKD</strong> (cyst growth), <strong>proliferative retinopathy</strong>, <strong>PAH</strong>, children</td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-amber-50/40 dark:bg-amber-950/25 px-1.5 py-2 align-top font-bold text-amber-900 dark:text-amber-300">Use With Caution</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-700 dark:text-slate-300">Prior stroke, prior malignancy, high thrombotic vascular access (use lower Hb target)</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-700 dark:text-slate-300">Prior MI/stroke/VTE/AVF clot, hepatic impairment (roxadustat/daprodustat), GI drug interactions (phosphate binders/statins)</td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 px-1.5 py-2 align-top font-bold text-slate-900 dark:text-white">Targets &amp; Monitoring</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-700 dark:text-slate-300"><strong>Hb &lt;11.5 [1D]</strong>; check Hb q2–4 wks after start/change, BP &amp; iron stores</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-700 dark:text-slate-300"><strong>Same Hb &lt;11.5</strong> &amp; q2–4 wk check; monitor iron (↓hepcidin depletes stores), K⁺, LFTs, TSH; <strong>stop at 3–4 mo</strong> if no response</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="text-[10px] text-slate-500"><strong>Never co-administer</strong> an ESA and a HIF-PHI simultaneously. Separate oral HIF-PHIs from calcium/iron/sevelamer binders by ≥1–2 hours per label.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 6: FIG 5 — RED BLOOD CELL TRANSFUSIONS (CHAPTER 4)          -->
+      <!-- =================================================================== -->
+      <section id="transfusions" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-red-700 text-white rounded-xs shrink-0">Fig 5</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Restrictive Red Blood Cell (RBC) Transfusion Strategy <span class="font-normal text-slate-500 text-xs">(Ch. 4)</span></h2>
+          </div>
+          <span class="font-mono text-[10.5px] font-bold text-red-700 dark:text-red-400">Avoid in Transplant Candidates (HLA Allosensitization)</span>
+        </div>
+
+        <div class="p-4 sm:p-5 space-y-4">
+          <!-- 3-Column Transfusion Framework Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs num">
+            <!-- Chronic Stable Anemia -->
+            <div class="border border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/25 rounded-xs p-3 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between border-b border-emerald-200 dark:border-emerald-900 pb-1.5 mb-2">
+                  <span class="font-mono text-[10px] font-bold uppercase text-emerald-800 dark:text-emerald-300">Chronic Non-Acute</span>
+                  <span class="font-mono text-[10px] font-bold text-slate-700 dark:text-slate-200">Avoid Routine</span>
+                </div>
+                <ul class="text-[11px] text-slate-800 dark:text-slate-200 space-y-1 leading-snug">
+                  <li>• Do <strong>NOT</strong> transfuse based on an arbitrary Hb cutoff alone — base on <strong>symptoms &amp; signs</strong>.</li>
+                  <li>• Prioritize proactive iron &amp; ESA therapy to prevent transfusion dependence.</li>
+                  <li>• Avoid volume overload (TACO), hyperkalemia &amp; iron overload.</li>
+                </ul>
+              </div>
+              <div class="mt-2.5 pt-2 border-t border-emerald-200/70 dark:border-emerald-900/60 text-[10px] font-mono text-emerald-800 dark:text-emerald-300">Single-unit policy if needed</div>
+            </div>
+
+            <!-- Transplant Candidates -->
+            <div class="border border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/25 rounded-xs p-3 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between border-b border-amber-200 dark:border-amber-900 pb-1.5 mb-2">
+                  <span class="font-mono text-[10px] font-bold uppercase text-amber-800 dark:text-amber-300">Transplant Eligible</span>
+                  <span class="font-mono text-[10px] font-bold text-red-700 dark:text-red-400">High Priority Avoid</span>
+                </div>
+                <ul class="text-[11px] text-slate-800 dark:text-slate-200 space-y-1 leading-snug">
+                  <li>• Even 1 RBC unit triggers <strong>anti-HLA antibodies</strong> → prolonged waitlist &amp; ↑rejection risk.</li>
+                  <li>• Consider slightly <strong>earlier ESA initiation</strong> to maintain safe buffer against transfusions.</li>
+                  <li>• If unavoidable: use <strong>leukoreduced</strong> RBCs &amp; notify transplant team to re-test PRA.</li>
+                </ul>
+              </div>
+              <div class="mt-2.5 pt-2 border-t border-amber-200/70 dark:border-amber-900/60 text-[10px] font-mono text-amber-800 dark:text-amber-300">Minimize HLA sensitization</div>
+            </div>
+
+            <!-- Acute / Urgent Indications -->
+            <div class="border border-red-300 dark:border-red-800 bg-red-50/50 dark:bg-red-950/35 rounded-xs p-3 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between border-b border-red-200 dark:border-red-900 pb-1.5 mb-2">
+                  <span class="font-mono text-[10px] font-bold uppercase text-red-800 dark:text-red-300">Urgent / ESA-Ineffective</span>
+                  <span class="font-mono text-[10px] font-bold text-red-700 dark:text-red-400">Transfuse Now</span>
+                </div>
+                <ul class="text-[11px] text-slate-800 dark:text-slate-200 space-y-1 leading-snug">
+                  <li>• <strong>Rapid stabilization needed:</strong> Acute hemorrhage, unstable coronary ischemia, or severe symptomatic hypoxia.</li>
+                  <li>• <strong>ESA ineffective / high-risk:</strong> Active malignancy with curative intent, prior stroke, or confirmed <strong>PRCA</strong>.</li>
+                  <li>• In HD: transfuse <strong>during dialysis</strong> to control K⁺ &amp; volume.</li>
+                </ul>
+              </div>
+              <div class="mt-2.5 pt-2 border-t border-red-200/70 dark:border-red-900/60 text-[10px] font-mono text-red-800 dark:text-red-300">Document shared decision &amp; K⁺</div>
+            </div>
+          </div>
+
+          <!-- Post-Transfusion Clinical Action Strip -->
+          <div class="border border-ink-700/30 dark:border-sky-800 bg-ink-50/70 dark:bg-slate-800/60 rounded-xs p-3 text-xs text-slate-700 dark:text-slate-300">
+            <span class="font-mono text-[10px] font-bold uppercase text-ink-900 dark:text-sky-300 mr-1.5">Post-Transfusion Audit</span>
+            Every RBC transfusion in a CKD patient should trigger a root-cause review: Was iron repletion adequate? Was an occult GI bleed missed? Should ESA/maintenance anemia therapy be initiated or optimized to prevent repeat events?
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 7: TABLE 1 — MONITORING SCHEDULE & SPECIAL POPULATIONS      -->
+      <!-- =================================================================== -->
+      <section id="monitoring-special" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Tbl 1</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Anemia &amp; Iron Monitoring Schedule <span class="font-normal text-slate-500 text-xs">(Ch. 1–3)</span></h2>
+          </div>
+        </div>
+
+        <!-- Mobile-First List -->
+        <div class="md:hidden print:hidden divide-y divide-slate-100 dark:divide-slate-800 text-xs">
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">CKD G3 (No Anemia / Stable)</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-emerald-100 dark:bg-emerald-950 text-emerald-900 dark:text-emerald-200 border border-emerald-200 dark:border-emerald-800 shrink-0">At least Annually</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Screen CBC, retics, ferritin &amp; TSAT at referral, whenever symptomatic, and ≥1×/yr.</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">CKD G4 (Non-Dialysis)</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-sky-100 dark:bg-sky-950 text-sky-900 dark:text-sky-200 border border-sky-200 dark:border-sky-800 shrink-0">Twice Yearly (q6m)</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Anemia prevalence &gt;50% in G4–G5; check iron q3m once on iron therapy.</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">CKD G5 Non-Dialysis &amp; G5PD</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-amber-100 dark:bg-amber-950 text-amber-900 dark:text-amber-200 border border-amber-200 dark:border-amber-800 shrink-0">Every 3 Months</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Hb, ferritin &amp; TSAT q3m; increase Hb monitoring to q2–4 wks after starting/adjusting ESA.</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">CKD G5HD (Hemodialysis)</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-ink-900 text-white shrink-0">Hb q1m · Iron q1–3m</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Monthly Hb &amp; iron checks during proactive IV iron (hold if ferritin &gt;700 or TSAT ≥40%).</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">ESA / HIF-PHI Initiation or Dose Change</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-red-100 dark:bg-red-950 text-red-900 dark:text-red-200 border border-red-200 dark:border-red-800 shrink-0">Hb q2–4 Weeks</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Also check BP, rate of Hb rise (&lt;1–2 g/dL/mo), &amp; reassess HIF-PHI response at 3–4 mo.</p>
+          </div>
+        </div>
+
+        <!-- Desktop Matrix Table -->
+        <div class="hidden md:block print:block overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse min-w-[600px] num">
+            <thead class="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-700 text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <tr>
+                <th class="py-2 px-4 font-semibold w-52">Patient Cohort / Phase</th>
+                <th class="py-2 px-3 font-semibold text-center w-28">Hemoglobin</th>
+                <th class="py-2 px-3 font-semibold text-center w-28">Ferritin &amp; TSAT</th>
+                <th class="py-2 px-4 font-semibold">Clinical Action &amp; Timing Pearl</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800 text-[11.5px]">
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">CKD G3 (Baseline / Stable)</td>
+                <td class="py-2 px-3 text-center font-mono font-bold text-emerald-700 dark:text-emerald-400">≥ Annually</td>
+                <td class="py-2 px-3 text-center font-mono text-slate-600 dark:text-slate-300">≥ Annually</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Test at initial referral, whenever symptoms suggest anemia, and annually thereafter.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">CKD G4 (Non-Dialysis)</td>
+                <td class="py-2 px-3 text-center font-mono font-bold text-sky-700 dark:text-sky-400">q6 Months</td>
+                <td class="py-2 px-3 text-center font-mono text-slate-600 dark:text-slate-300">q6m (q3m on Fe)</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Check ferritin/TSAT at least 1–2 wks after large IV iron infusion (avoids false elevation).</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">CKD G5 ND &amp; G5PD</td>
+                <td class="py-2 px-3 text-center font-mono font-bold text-amber-700 dark:text-amber-400">q3 Months</td>
+                <td class="py-2 px-3 text-center font-mono text-slate-600 dark:text-slate-300">q3 Months</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Screen proactively before dialysis start; evaluate transplant candidacy early.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">CKD G5HD (Hemodialysis)</td>
+                <td class="py-2 px-3 text-center font-mono font-bold text-ink-900 dark:text-sky-300">Monthly (q1m)</td>
+                <td class="py-2 px-3 text-center font-mono font-bold text-ink-900 dark:text-sky-300">q1–3 Months</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Monthly Hb/ferritin/TSAT during proactive IV iron (hold if ferritin &gt;700 or TSAT ≥40%).</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">ESA / HIF-PHI Start or Titration</td>
+                <td class="py-2 px-3 text-center font-mono font-bold text-red-700 dark:text-red-400">q2–4 Weeks</td>
+                <td class="py-2 px-3 text-center font-mono text-slate-600 dark:text-slate-300">q1–3 Months</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Track Hb slope (&lt;1–2 g/dL/mo) &amp; BP; stop HIF-PHI at 3–4 mo if insufficient response.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Collapsible Practical Pearls -->
+        <div class="divide-y divide-slate-200 dark:divide-slate-800 border-t border-slate-200 dark:border-slate-800 text-xs">
+          <details class="group px-4 sm:px-5 py-2.5">
+            <summary class="flex items-center justify-between cursor-pointer font-semibold text-slate-800 dark:text-slate-200">
+              <span>Pediatric CKD Anemia &amp; Kidney Transplant Recipients (Ch. 1–4)</span>
+              <svg class="summary-chevron w-3.5 h-3.5 text-slate-400 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <p class="pt-2 pb-1 text-slate-600 dark:text-slate-300 leading-relaxed">
+              <strong>Children (&lt;15y):</strong> Diagnose using age-specific WHO thresholds (0.5–4y &lt;11.0; 5–11y &lt;11.5; 12–14y &lt;12.0 g/dL). Children have lower baseline CV/stroke risk than adults and benefit from higher Hb targets for linear growth, exercise capacity, and neurocognitive development — individualize ESA initiation &amp; maintenance target (commonly 11.0–12.0 g/dL) while avoiding &gt;13.0 g/dL. <strong>HIF-PHIs are NOT recommended in children</strong> due to lack of pediatric trial data. <strong>Kidney Transplant Recipients (KTRs):</strong> Manage post-transplant anemia similarly to ND-CKD; review immunosuppressants (mycophenolate, azathioprine, mTORi), viral infections (parvovirus B19, CMV), and allograft rejection as reversible causes.
+            </p>
+          </details>
+          <details class="group px-4 sm:px-5 py-2.5">
+            <summary class="flex items-center justify-between cursor-pointer font-semibold text-slate-800 dark:text-slate-200">
+              <span>SGLT2 Inhibitors, Pregnancy &amp; Heart Failure Interactions (2026 Commentary Pearls)</span>
+              <svg class="summary-chevron w-3.5 h-3.5 text-slate-400 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <p class="pt-2 pb-1 text-slate-600 dark:text-slate-300 leading-relaxed">
+              <strong>SGLT2 Inhibitors:</strong> Commonly used in CKD/HF; they induce mild erythropoiesis &amp; hemoconcentration (+0.5–0.7 g/dL Hb) and lower ferritin/hepcidin — verify iron status before attributing falling ferritin solely to bleeding, and reassess ESA doses to prevent Hb overshooting ≥11.5 g/dL. <strong>CKD + Heart Failure (HFrEF):</strong> IV iron improves functional capacity and reduces HF hospitalizations in iron-deficient HFrEF (ferritin &lt;100 or 100–299 + TSAT &lt;20%); avoid high-target ESA therapy (RED-HF showed ↑thromboembolism without CV benefit). <strong>Pregnancy:</strong> Physiological hemodilution lowers Hb; prefer iron optimization &amp; ESA if needed (<strong>avoid HIF-PHIs</strong> in pregnancy/lactation).
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 8: TABLE 2 — ESCALATION & SPECIALIST REFERRAL TRIAGE        -->
+      <!-- =================================================================== -->
+      <section id="referrals" class="scroll-mt-16 pb-10">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+          <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-red-700 text-white rounded-xs shrink-0">Tbl 2</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Urgent Hold &amp; Specialist Referral Triage Matrix <span class="font-normal text-slate-500 text-xs">(Ch. 1–4)</span></h2>
+            </div>
+          </div>
+
+          <div class="divide-y divide-slate-200 dark:divide-slate-800 text-xs">
+            <div class="flex flex-col md:flex-row">
+              <div class="md:w-44 shrink-0 px-4 py-2.5 md:py-3 bg-red-50 dark:bg-red-950/50 border-b md:border-b-0 md:border-r border-red-200 dark:border-red-900 flex md:block items-baseline justify-between gap-2">
+                <div class="font-mono text-[10px] font-bold uppercase text-red-700 dark:text-red-400">Priority 1</div>
+                <div class="font-bold text-red-950 dark:text-red-200 md:mt-0.5">Immediate ED / Hold Rx</div>
+              </div>
+              <div class="flex-1 px-4 py-3 text-slate-700 dark:text-slate-200">
+                <ul class="grid sm:grid-cols-2 gap-x-6 gap-y-1.5">
+                  <li>• <strong>Acute Hemorrhage / Unstable Ischemia:</strong> Emergency stabilization &amp; symptom-guided RBC transfusion</li>
+                  <li>• <strong>Acute Stroke / VTE / AVF Thrombosis:</strong> <strong>Suspend ESA or HIF-PHI immediately</strong>; manage event &amp; individualize restart</li>
+                  <li>• <strong>Active Systemic Infection / Sepsis:</strong> <strong>Suspend IV/oral iron immediately</strong> until infection resolves</li>
+                  <li>• <strong>Severe IV Iron Anaphylaxis:</strong> Stop infusion, IM epinephrine &amp; airway/hemodynamic resuscitation</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row">
+              <div class="md:w-44 shrink-0 px-4 py-2.5 md:py-3 bg-amber-50 dark:bg-amber-950/40 border-b md:border-b-0 md:border-r border-amber-200 dark:border-amber-900 flex md:block items-baseline justify-between gap-2">
+                <div class="font-mono text-[10px] font-bold uppercase text-amber-700 dark:text-amber-400">Priority 2</div>
+                <div class="font-bold text-amber-950 dark:text-amber-200 md:mt-0.5">GI / Heme / Nephrology</div>
+              </div>
+              <div class="flex-1 px-4 py-3 text-slate-700 dark:text-slate-200">
+                <ul class="grid sm:grid-cols-2 gap-x-6 gap-y-1.5">
+                  <li>• <strong>GI / Urology / Gynecology:</strong> Severe systemic ID (<strong>ferritin &lt;45 ng/mL</strong> or MCV &lt;80 fL), hematuria, or heavy menstrual bleeding</li>
+                  <li>• <strong>Hematology:</strong> Suspected <strong>anti-EPO PRCA</strong> (retics &lt;10k/µL), hemolysis, pancytopenia, MDS, or abnormal SPEP/free light chains</li>
+                  <li>• <strong>Nephrology Anemia Clinic:</strong> Chronic ESA hyporesponsiveness (&gt;4 mo), HIF-PHI eligibility review, or ND-CKD IV iron infusion access</li>
+                  <li>• <strong>Transplant Team:</strong> Any blood transfusion given to a waitlisted candidate (requires repeat HLA/PRA panel)</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row">
+              <div class="md:w-44 shrink-0 px-4 py-2.5 md:py-3 bg-slate-50 dark:bg-slate-800/60 border-b md:border-b-0 md:border-r border-slate-200 dark:border-slate-700 flex md:block items-baseline justify-between gap-2">
+                <div class="font-mono text-[10px] font-bold uppercase text-slate-500">Routine / MDT</div>
+                <div class="font-bold text-slate-900 dark:text-white md:mt-0.5">CKD / Dialysis Care Team</div>
+              </div>
+              <div class="flex-1 px-4 py-3 text-slate-700 dark:text-slate-200">
+                Coordinate nephrology nurses, renal pharmacists (ESA/HIF-PHI titration, binder spacing, cold-chain checks), and renal dietitians for shared decision-making and proactive iron protocols.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="mt-5 text-[10.5px] text-slate-500 dark:text-slate-400 flex flex-col sm:flex-row justify-between gap-1 px-1">
+          <span>Source: <em>KDIGO 2026 Clinical Practice Guideline for the Management of Anemia in Chronic Kidney Disease (CKD)</em>, Kidney Int 2026;109(1S):S1–S99 &amp; <em>Executive Summary</em> (Jan 2026), kdigo.org.</span>
+          <span>For licensed clinicians — apply independent judgment &amp; local regulatory approvals.</span>
+        </footer>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    // =========================================================================
+    // SHARED CLIPBOARD HELPER (IFRAME-SAFE EXEC-COMMAND)
+    // =========================================================================
+    function copyTextFallback(text, btnId) {
+      const btn = document.getElementById(btnId);
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        if (btn) {
+          const orig = btn.textContent;
+          btn.textContent = 'Copied';
+          setTimeout(() => { btn.textContent = orig; }, 1500);
+        }
+      } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    // =========================================================================
+    // TOOL 1A: KDIGO 2026 IRON & ESA / HIF-PHI DECISION ENGINE (CH. 2–3)
+    // =========================================================================
+    const decState = {
+      mod: 'nd',        // 'nd' | 'pd' | 'hd'
+      hb: 9.4,          // 6.0..13.5
+      fer: 180,         // 10..900
+      tsat: 20,         // 5..55
+      infection: false,
+      sympTx: false,
+      thromb: false
+    };
+    let lastDecSummary = '';
+
+    function setDecMod(mod) { decState.mod = mod; renderDecisionTool(); }
+    function setDec(key, val) {
+      const num = parseFloat(val);
+      if (isNaN(num)) return;
+      if (key === 'hb') decState.hb = Math.max(6.0, Math.min(13.5, Math.round(num * 10) / 10));
+      if (key === 'fer') decState.fer = Math.max(10, Math.min(900, Math.round(num)));
+      if (key === 'tsat') decState.tsat = Math.max(5, Math.min(55, Math.round(num)));
+      renderDecisionTool();
+    }
+    function stepDec(key, delta) { setDec(key, decState[key] + delta); }
+    function toggleDecFlag(flag) { decState[flag] = !decState[flag]; renderDecisionTool(); }
+    function resetDecisionTool() {
+      decState.mod = 'nd'; decState.hb = 9.4; decState.fer = 180; decState.tsat = 20;
+      decState.infection = false; decState.sympTx = false; decState.thromb = false;
+      renderDecisionTool();
+    }
+
+    function renderDecisionTool() {
+      const modBox = document.getElementById('dec-mod-btns');
+      const flagsBox = document.getElementById('dec-flags');
+      const outBox = document.getElementById('dec-output');
+      if (!modBox || !flagsBox || !outBox) return;
+
+      const modOpts = [
+        { id: 'nd', label: 'ND-CKD', sub: 'G3–G5' },
+        { id: 'pd', label: 'CKD G5PD', sub: 'Peritoneal' },
+        { id: 'hd', label: 'CKD G5HD', sub: 'Hemodialysis' }
+      ];
+      modBox.innerHTML = modOpts.map(m => {
+        const act = decState.mod === m.id;
+        return `
+          <button type="button" onclick="setDecMod('${m.id}')" class="px-2 py-1.5 rounded-xs border text-center transition ${act ? 'bg-ink-900 text-white border-ink-900 dark:bg-sky-700 dark:border-sky-700' : 'bg-slate-50/70 dark:bg-slate-800/50 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">
+            <div class="font-semibold text-[10.5px] leading-tight">${m.label}</div>
+            <div class="font-mono text-[9px] ${act ? 'text-sky-200' : 'text-slate-500 dark:text-slate-400'} mt-0.5">${m.sub}</div>
+          </button>`;
+      }).join('');
+
+      document.getElementById('dec-hb-val').textContent = decState.hb.toFixed(1);
+      document.getElementById('dec-hb-slider').value = decState.hb;
+      document.getElementById('dec-fer-val').textContent = decState.fer;
+      document.getElementById('dec-fer-slider').value = decState.fer;
+      document.getElementById('dec-tsat-val').textContent = `${decState.tsat}%`;
+      document.getElementById('dec-tsat-slider').value = decState.tsat;
+
+      const flagDefs = [
+        { id: 'infection', label: 'Active Infection', activeCls: 'bg-red-700 text-white border-red-700' },
+        { id: 'sympTx', label: 'Sx / Tx Candidate', activeCls: 'bg-sky-700 text-white border-sky-700' },
+        { id: 'thromb', label: 'Stroke / VTE / Ca', activeCls: 'bg-amber-600 text-white border-amber-600' }
+      ];
+      flagsBox.innerHTML = flagDefs.map(f => {
+        const act = decState[f.id];
+        return `
+          <button type="button" onclick="toggleDecFlag('${f.id}')" class="px-1.5 py-1.5 rounded-xs border text-[10px] font-semibold text-center transition leading-tight ${act ? f.activeCls : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800'}">
+            ${act ? '✓ ' : ''}${f.label}
+          </button>`;
+      }).join('');
+
+      // --- 1. Evaluate Iron Action (KDIGO 2026 Ch. 2) ---
+      const isHD = decState.mod === 'hd';
+      let ironTag = '';
+      let ironPlan = '';
+      let ironMeetsStart = false;
+
+      if (decState.infection) {
+        ironTag = 'SUSPEND IRON (Infection)';
+        ironPlan = 'Pause IV/oral iron during active systemic infection (PP). Re-evaluate ferritin & TSAT after infection resolves.';
+      } else if (decState.fer > 700 || decState.tsat >= 40) {
+        if (decState.fer > 700 && decState.tsat < 20 && decState.hb < 10.0) {
+          ironTag = 'HOLD ROUTINE (Caution Trial)';
+          ironPlan = 'Ferritin >700 ng/mL: withhold routine iron (PP 2.2), though a cautious trial may be considered given TSAT <20% + severe anemia/high ESA need.';
+        } else {
+          ironTag = 'WITHHOLD IRON (PP 2.2)';
+          ironPlan = `Ferritin >700 or TSAT ≥40%: withhold routine iron therapy to avoid iron overload; recheck in ${isHD ? '1 mo' : '3 mo'}.`;
+        }
+      } else if (decState.fer < 45) {
+        ironMeetsStart = true;
+        ironTag = 'SEVERE SYSTEMIC ID';
+        ironPlan = `${isHD ? 'Start IV iron immediately [2D]' : 'Start oral or IV iron immediately [2D]'} AND evaluate for occult GI / urologic / gynecologic blood loss (ferritin <45 ng/mL)!`;
+      } else if (isHD && decState.fer <= 500 && decState.tsat <= 30) {
+        ironMeetsStart = true;
+        ironTag = 'START PROACTIVE IV IRON [2D]';
+        ironPlan = 'CKD G5HD meets Rec 2.1 (Fer ≤500 & TSAT ≤30%): initiate IV over oral iron [2D] using proactive monthly regimen (PIVOTAL; hold >700 or ≥40%).';
+      } else if (!isHD && ((decState.fer < 100 && decState.tsat < 40) || (decState.fer >= 100 && decState.fer < 300 && decState.tsat < 25))) {
+        ironMeetsStart = true;
+        ironTag = decState.fer < 100 ? 'SYSTEMIC ID → START IRON [2D]' : 'IRON-RESTRICTED → START IRON [2D]';
+        ironPlan = `${decState.mod === 'pd' ? 'CKD G5PD' : 'ND-CKD'} meets Rec 2.3: start oral or IV iron based on values/tolerability [2D]. Switch oral → IV if no response at 1–3 mo.`;
+      } else if (isHD && decState.fer <= 700 && decState.tsat < 40) {
+        ironTag = 'PROACTIVE HD MAINT.';
+        ironPlan = 'Above initial start cutoff (500/30%) but below PIVOTAL hold cap (700/40%): may continue proactive maintenance IV iron if already established, monitoring monthly.';
+      } else {
+        ironTag = 'IRON ADEQUATE';
+        ironPlan = `Does not meet KDIGO 2026 iron initiation thresholds for ${isHD ? 'G5HD' : 'ND-CKD/G5PD'}. Monitor every ${isHD ? '1–3 mo' : '3 mo'}.`;
+      }
+
+      // --- 2. Evaluate ESA / HIF-PHI Action (KDIGO 2026 Ch. 3) ---
+      let esaTag = '';
+      let esaPlan = '';
+      let boxCls = 'bg-emerald-50/60 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800';
+      let badgeCls = 'bg-emerald-700 text-white';
+
+      if (decState.thromb) {
+        esaTag = 'HOLD / AVOID ESA & HIF-PHI';
+        esaPlan = 'Suspend ESA/HIF-PHI during acute stroke/VTE/access thrombosis; avoid HIF-PHI in active malignancy or recent CV event. Prioritize iron & symptom-guided RBCs if critical.';
+        boxCls = 'bg-red-50/80 dark:bg-red-950/40 border-red-400 dark:border-red-700';
+        badgeCls = 'bg-red-700 text-white';
+      } else if (decState.hb >= 11.5) {
+        esaTag = 'DO NOT MAINTAIN ≥11.5 [1D]';
+        esaPlan = 'Hb ≥11.5 g/dL: do NOT start ESA/HIF-PHI; if currently receiving ESA/HIF-PHI, reduce dose or hold to keep Hb <11.5 g/dL [Rec 3.3.1, 1D].';
+        boxCls = 'bg-red-50/75 dark:bg-red-950/35 border-red-300 dark:border-red-800';
+        badgeCls = 'bg-red-700 text-white';
+      } else if (decState.hb > 10.0) {
+        esaTag = decState.sympTx ? 'INDIVIDUALIZE (10.1–11.4)' : 'DEFER ESA START';
+        esaPlan = decState.sympTx
+          ? 'Hb >10.0 g/dL: generally defer ESA, though symptomatic patients or transplant candidates (avoiding transfusions) may individualize after iron optimization. Never target ≥11.5 [1D].'
+          : 'Hb 10.1–11.4 g/dL: safe maintenance zone if already on ESA; if ESA-naive, optimize iron & monitor without starting ESA.';
+        boxCls = ironMeetsStart ? 'bg-amber-50/70 dark:bg-amber-950/30 border-amber-300 dark:border-amber-800' : 'bg-emerald-50/60 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800';
+        badgeCls = ironMeetsStart ? 'bg-amber-600 text-white' : 'bg-emerald-700 text-white';
+      } else if (ironMeetsStart && !decState.infection && decState.hb >= 8.5) {
+        esaTag = 'REPLETION FIRST → REASSESS ESA';
+        esaPlan = 'Address iron deficiency first before starting ESA/HIF-PHI (PP 3.1.2). If Hb remains ≤9–10 (dialysis) or symptomatic ≤8.5–10 (ND-CKD) after iron repletion, start ESA 1st-line [2D].';
+        boxCls = 'bg-amber-50/75 dark:bg-amber-950/35 border-amber-300 dark:border-amber-800';
+        badgeCls = 'bg-amber-600 text-white';
+      } else {
+        const startGate = isHD || decState.mod === 'pd' ? '≤9.0–10.0 g/dL [Rec 3.2.1]' : '≤8.5–10.0 g/dL [Rec 3.2.2]';
+        esaTag = 'INITIATE ESA 1ST-LINE [2D]';
+        esaPlan = `Meets ${startGate} threshold: start ESA (preferred over HIF-PHI [Rec 3.1.1]) at lowest dose (${isHD ? 'IV or SC' : 'SC'}), monitor Hb q2–4 wks, target <11.5 [1D].${decState.hb < 8.0 && decState.sympTx ? ' Assess need for symptom-driven RBC transfusion (avoid if transplant candidate unless unstable).' : ''}`;
+        boxCls = 'bg-sky-50/75 dark:bg-sky-950/35 border-sky-300 dark:border-sky-800';
+        badgeCls = 'bg-sky-700 text-white';
+      }
+
+      const modLabel = decState.mod === 'hd' ? 'CKD G5HD' : decState.mod === 'pd' ? 'CKD G5PD' : 'ND-CKD';
+      lastDecSummary = `KDIGO 2026 Anemia Assessment (${modLabel}; Hb ${decState.hb.toFixed(1)} g/dL, Ferritin ${decState.fer} ng/mL, TSAT ${decState.tsat}%): Iron — ${ironTag}: ${ironPlan} Stimulant — ${esaTag}: ${esaPlan}`;
+
+      outBox.className = `p-3 rounded-xs border space-y-2 transition-colors ${boxCls}`;
+      outBox.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-1.5">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="px-1.5 py-0.5 rounded-xs font-mono text-[9.5px] font-bold uppercase ${badgeCls}">${esaTag}</span>
+            <span class="px-1.5 py-0.5 rounded-xs font-mono text-[9.5px] font-bold uppercase bg-white/85 dark:bg-slate-900/85 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-100">${ironTag}</span>
+          </div>
+          <button id="dec-copy-btn" type="button" onclick="copyTextFallback(lastDecSummary, 'dec-copy-btn')"
+            class="no-print px-2 py-0.5 rounded-xs bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono text-[10px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            Copy Note
+          </button>
+        </div>
+        <div class="space-y-1 text-[11px] text-slate-800 dark:text-slate-200 leading-snug">
+          <div><strong class="font-mono text-[10px] uppercase text-ink-800 dark:text-sky-300 mr-1">Iron:</strong>${ironPlan}</div>
+          <div><strong class="font-mono text-[10px] uppercase text-ink-800 dark:text-sky-300 mr-1">ESA/HIF:</strong>${esaPlan}</div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // TOOL 1B: IV IRON DEFICIT (GANZONI / PIVOTAL) & LAB SCHEDULE PLANNER
+    // =========================================================================
+    const ironState = {
+      stage: 'g4',   // 'g3' | 'g4' | 'g5nd' | 'g5hd'
+      wt: 70,        // 35..130 kg
+      actHb: 9.2,    // 6.5..11.4
+      tgtHb: 11.0    // 10.0..11.4
+    };
+    let lastIronSummary = '';
+
+    function setIronStage(stage) { ironState.stage = stage; renderIronCalc(); }
+    function setIron(key, val) {
+      const num = parseFloat(val);
+      if (isNaN(num)) return;
+      if (key === 'wt') ironState.wt = Math.max(35, Math.min(130, Math.round(num)));
+      if (key === 'actHb') ironState.actHb = Math.max(6.5, Math.min(11.4, Math.round(num * 10) / 10));
+      if (key === 'tgtHb') ironState.tgtHb = Math.max(10.0, Math.min(11.4, Math.round(num * 10) / 10));
+      if (ironState.tgtHb < ironState.actHb) ironState.tgtHb = Math.min(11.4, ironState.actHb);
+      renderIronCalc();
+    }
+    function stepIron(key, delta) { setIron(key, ironState[key] + delta); }
+    function resetIronCalc() {
+      ironState.stage = 'g4'; ironState.wt = 70; ironState.actHb = 9.2; ironState.tgtHb = 11.0;
+      renderIronCalc();
+    }
+
+    function renderIronCalc() {
+      const stageBox = document.getElementById('iron-stage-btns');
+      const outBox = document.getElementById('iron-output');
+      if (!stageBox || !outBox) return;
+
+      const stageOpts = [
+        { id: 'g3', label: 'CKD G3', mon: '≥1× / yr' },
+        { id: 'g4', label: 'CKD G4', mon: 'q6 mo' },
+        { id: 'g5nd', label: 'G5 / PD', mon: 'q3 mo' },
+        { id: 'g5hd', label: 'G5HD', mon: 'Monthly' }
+      ];
+      stageBox.innerHTML = stageOpts.map(s => {
+        const act = ironState.stage === s.id;
+        return `
+          <button type="button" onclick="setIronStage('${s.id}')" class="px-1.5 py-1.5 rounded-xs border text-center transition ${act ? 'bg-ink-900 text-white border-ink-900 dark:bg-sky-700 dark:border-sky-700' : 'bg-slate-50/70 dark:bg-slate-800/50 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">
+            <div class="font-semibold text-[10.5px] leading-tight">${s.label}</div>
+            <div class="font-mono text-[9px] ${act ? 'text-sky-200' : 'text-slate-500 dark:text-slate-400'} mt-0.5">${s.mon}</div>
+          </button>`;
+      }).join('');
+
+      document.getElementById('iron-wt-val').textContent = ironState.wt;
+      document.getElementById('iron-wt-slider').value = ironState.wt;
+      document.getElementById('iron-act-val').textContent = ironState.actHb.toFixed(1);
+      document.getElementById('iron-act-slider').value = ironState.actHb;
+      document.getElementById('iron-tgt-val').textContent = ironState.tgtHb.toFixed(1);
+      document.getElementById('iron-tgt-slider').value = ironState.tgtHb;
+
+      const stageInfo = stageOpts.find(s => s.id === ironState.stage);
+      const hbDiff = Math.max(0, ironState.tgtHb - ironState.actHb);
+      const rawDeficit = Math.round(ironState.wt * hbDiff * 2.4 + 500);
+      const roundedDeficit = Math.round(rawDeficit / 100) * 100;
+      const sucroseDoses = Math.max(1, Math.ceil(roundedDeficit / 200));
+
+      if (ironState.stage === 'g5hd') {
+        lastIronSummary = `KDIGO 2026 CKD G5HD Iron Plan: Proactive IV iron preferred (PIVOTAL protocol: e.g., iron sucrose 400 mg/month IV — 100 mg/wk or 200 mg q2w), withholding if ferritin >700 ng/mL or TSAT ≥40% or active infection. Monitor Hb, ferritin & TSAT monthly.`;
+        outBox.className = 'p-3 rounded-xs border bg-emerald-50/65 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800 space-y-2 transition-colors';
+        outBox.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <div class="text-[9.5px] font-mono uppercase tracking-wider text-emerald-800 dark:text-emerald-300">CKD G5HD · Proactive Protocol (PIVOTAL)</div>
+              <div class="font-mono text-sm font-bold text-slate-900 dark:text-white">400 mg / month IV <span class="text-[11px] font-normal text-slate-500">(hold &gt;700 / ≥40%)</span></div>
+            </div>
+            <button id="iron-copy-btn" type="button" onclick="copyTextFallback(lastIronSummary, 'iron-copy-btn')"
+              class="no-print px-2 py-0.5 rounded-xs bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono text-[10px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+              Copy Plan
+            </button>
+          </div>
+          <div class="grid grid-cols-2 gap-1.5 font-mono text-[10.5px]">
+            <div class="px-2 py-1 rounded-xs bg-white/80 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700">
+              <div class="text-[9px] font-sans text-slate-500">Screen / Lab Interval</div>
+              <div class="font-bold text-slate-900 dark:text-white">Hb &amp; Iron q1m</div>
+            </div>
+            <div class="px-2 py-1 rounded-xs bg-white/80 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700">
+              <div class="text-[9px] font-sans text-slate-500">Ganzoni Est. (Ref)</div>
+              <div class="font-bold text-slate-900 dark:text-white">~${roundedDeficit} mg total</div>
+            </div>
+          </div>
+          <p class="text-[11px] text-slate-700 dark:text-slate-200 leading-snug">In HD, proactive monthly IV iron (e.g., 100 mg/wk or 200 mg q2w) is preferred over reactive dosing (PP 2.1); avoid oral iron [2D].</p>
+        `;
+      } else {
+        const highDoseCount = roundedDeficit <= 1000 ? '1 infusion (1,000 mg)' : '2 infusions (e.g., 1,000 + ' + Math.min(1000, roundedDeficit - 1000) + ' mg)';
+        lastIronSummary = `KDIGO 2026 ${stageInfo.label} Iron Deficit (Ganzoni; ${ironState.wt} kg, Hb ${ironState.actHb.toFixed(1)} → ${ironState.tgtHb.toFixed(1)} g/dL): ${rawDeficit} mg (~${roundedDeficit} mg). Options: Iron sucrose 200 mg × ${sucroseDoses} doses, or high-dose FDI/FCM (${highDoseCount}). Screen baseline ${stageInfo.mon}; recheck ferritin/TSAT q3m on iron (≥1–2 wks post-IV).`;
+
+        outBox.className = 'p-3 rounded-xs border bg-sky-50/65 dark:bg-sky-950/30 border-sky-300 dark:border-sky-800 space-y-2 transition-colors';
+        outBox.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <div class="text-[9.5px] font-mono uppercase tracking-wider text-sky-800 dark:text-sky-300">${stageInfo.label} · Ganzoni Cumulative Deficit</div>
+              <div class="font-mono text-sm font-bold text-slate-900 dark:text-white">${rawDeficit} mg <span class="text-[11px] font-normal text-slate-500">(~${roundedDeficit} mg total)</span></div>
+            </div>
+            <button id="iron-copy-btn" type="button" onclick="copyTextFallback(lastIronSummary, 'iron-copy-btn')"
+              class="no-print px-2 py-0.5 rounded-xs bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono text-[10px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+              Copy Plan
+            </button>
+          </div>
+          <div class="grid grid-cols-2 gap-1.5 font-mono text-[10.5px]">
+            <div class="px-2 py-1 rounded-xs bg-white/80 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700">
+              <div class="text-[9px] font-sans text-slate-500">Iron Sucrose (200 mg)</div>
+              <div class="font-bold text-slate-900 dark:text-white">${sucroseDoses} × 200 mg IV</div>
+            </div>
+            <div class="px-2 py-1 rounded-xs bg-white/80 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700">
+              <div class="text-[9px] font-sans text-slate-500">KDIGO Monitoring</div>
+              <div class="font-bold text-slate-900 dark:text-white">Base ${stageInfo.mon} · On Fe q3m</div>
+            </div>
+          </div>
+          <p class="text-[11px] text-slate-700 dark:text-slate-200 leading-snug">High-dose IV option (FDI/FCM): <strong>${highDoseCount}</strong> (watch hypophosphatemia w/ FCM). Or trial oral iron 1–3 mo first [2D].</p>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // DATA-DRIVEN IRON, ESA & HIF-PHI FORMULATIONS MATRIX (CH. 2–3)
+    // =========================================================================
+    const drugData = [
+      {
+        name: 'IV Iron — Low-Dose / HD Standard',
+        examples: 'Iron Sucrose · Sodium Ferric Gluconate',
+        tag: 'Iron (G5HD 1st)',
+        regimen: '100–200 mg IV/dose (HD: 400 mg/mo)',
+        role: 'G5HD 1st-Line [2D]',
+        note: 'Core agent of PIVOTAL trial (400 mg/mo iron sucrose). Very low anaphylaxis rate; requires multiple sessions for 1,000 mg ND-CKD repletion.'
+      },
+      {
+        name: 'IV Iron — High-Dose / Single-Session',
+        examples: 'Ferric Derisomaltose (FDI) · Ferric Carboxymaltose (FCM) · Ferumoxytol',
+        tag: 'Iron (ND/PD)',
+        regimen: '510–1,000 mg IV in 1–2 infusions',
+        role: 'ND-CKD / G5PD Option',
+        note: 'Ideal for outpatient ND-CKD/PD (spares veins & visits). FCM carries significant FGF23-mediated hypophosphatemia risk; Ferumoxytol affects MRI signal.'
+      },
+      {
+        name: 'Oral Iron Formulations',
+        examples: 'Ferrous Sulfate/Fumarate · Ferric Citrate · Ferric Maltol',
+        tag: 'Iron (ND/PD)',
+        regimen: '60–200 mg elem./d (or alt-day)',
+        role: 'ND-CKD / G5PD [2D]',
+        note: 'Alternate-day dosing improves absorption & GI tolerance. Ferric citrate also binds phosphate in CKD. Switch to IV if no response or intolerant at 1–3 mo.'
+      },
+      {
+        name: 'Short-Acting ESAs',
+        examples: 'Epoetin alfa · Epoetin beta (incl. biosimilars)',
+        tag: 'ESA (1st-Line)',
+        regimen: '50–100 U/kg 1–3×/wk (SC or IV)',
+        role: '1st-Line [2D]',
+        note: 'SC preferred in ND-CKD & PD (20–30% lower dose than IV); IV or SC in HD. Monitor BP & Hb q2–4 wks; target Hb <11.5 g/dL [1D].'
+      },
+      {
+        name: 'Long-Acting ESAs',
+        examples: 'Darbepoetin alfa · Methoxy PEG-epoetin beta (CERA)',
+        tag: 'ESA (1st-Line)',
+        regimen: 'Darb q1–2w (up to q4w); CERA q2–4w',
+        role: '1st-Line [2D]',
+        note: 'Less frequent outpatient dosing improves convenience in ND-CKD/PD. No proven mortality difference between short- vs long-acting ESAs.'
+      },
+      {
+        name: 'HIF-PHIs (Oral)',
+        examples: 'Daprodustat · Vadadustat · Roxadustat · Molidustat · Enarodustat · Desidustat',
+        tag: 'HIF-PHI (Alt)',
+        regimen: 'Oral daily or 3×/wk (agent-specific)',
+        role: '2nd-Line Alt [2D]',
+        note: 'Stimulates endogenous EPO & lowers hepcidin. Consider for oral preference, no cold chain, or ESA hyporesponse trial. Stop at 3–4 mo if poor response. Check local license.'
+      }
+    ];
+
+    function renderDrugMatrix() {
+      const tbody = document.getElementById('drug-body');
+      const mobile = document.getElementById('drug-mobile');
+      if (!tbody || !mobile) return;
+
+      const tagCls = tag => {
+        if (tag.includes('Iron')) return 'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-200 dark:border-emerald-900 text-emerald-700 dark:text-emerald-300';
+        if (tag.includes('ESA')) return 'bg-sky-50 dark:bg-sky-950/60 border-sky-200 dark:border-sky-900 text-sky-800 dark:text-sky-300';
+        return 'bg-amber-50 dark:bg-amber-950/60 border-amber-200 dark:border-amber-900 text-amber-800 dark:text-amber-300';
+      };
+
+      tbody.innerHTML = drugData.map(item => `
+        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+          <td class="py-2.5 px-4 align-top">
+            <div class="font-semibold text-slate-900 dark:text-white leading-tight">${item.name}</div>
+            <div class="text-[10px] font-mono text-slate-500 dark:text-slate-400 mt-0.5">${item.examples}</div>
+            <span class="inline-block mt-1 px-1.5 py-0.5 rounded-xs border font-mono text-[9.5px] font-semibold ${tagCls(item.tag)}">${item.tag}</span>
+          </td>
+          <td class="py-2.5 px-3 font-mono text-[10.5px] text-slate-800 dark:text-slate-200 align-top">${item.regimen}</td>
+          <td class="py-2.5 px-3 font-semibold text-ink-800 dark:text-sky-300 align-top">${item.role}</td>
+          <td class="py-2.5 px-3 text-[11px] text-slate-600 dark:text-slate-300 leading-snug align-top">${item.note}</td>
+        </tr>
+      `).join('');
+
+      mobile.innerHTML = drugData.map(item => `
+        <div class="px-4 py-3 space-y-1.5 text-xs num">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="font-semibold text-slate-900 dark:text-white leading-tight">${item.name}</div>
+              <div class="text-[10px] font-mono text-slate-500 dark:text-slate-400">${item.examples}</div>
+            </div>
+            <span class="px-1.5 py-0.5 rounded-xs border font-mono text-[9.5px] font-semibold shrink-0 ${tagCls(item.tag)}">${item.tag}</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5 font-mono text-[10px]">
+            <span class="px-1.5 py-0.5 rounded-xs bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200"><strong>Dose:</strong> ${item.regimen}</span>
+            <span class="px-1.5 py-0.5 rounded-xs bg-sky-50 dark:bg-sky-950/50 text-sky-800 dark:text-sky-300"><strong>Role:</strong> ${item.role}</span>
+          </div>
+          <p class="text-[10.5px] text-slate-600 dark:text-slate-300 leading-snug">${item.note}</p>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // PATHWAY HIGHLIGHTING, QUICK SEARCH, MODAL, THEME, MOBILE NAV & SCROLLSPY
+    // =========================================================================
+    const searchIndex = [
+      { title: 'Core KDIGO 2026 Rules & Key Shifts', tag: 'Overview', anchor: '#overview', kw: 'kdigo 2026 anemia ckd 13 12 ferritin 500 700 tsat 30 40 11.5 1d esa hif-phi pivotal' },
+      { title: 'Fig 1: Diagnosis, Ferritin Zones & 2026 Nomenclature', tag: 'Ch. 1–2', anchor: '#diagnosis-iron', kw: 'systemic iron deficiency iron-restricted erythropoiesis absolute functional ferritin 45 bleeding b12 folate smear children who' },
+      { title: 'Tool 1A & 1B: Iron/ESA Decision Engine & Ganzoni Calc', tag: 'Tools', anchor: '#calculators', kw: 'calculator tool 1a 1b decision iron esa hif-phi ganzoni deficit weight proactive pivotal monitoring schedule' },
+      { title: 'Fig 2: Stepwise Treatment Algorithm (HD / ND / PD)', tag: 'Ch. 1–3', anchor: '#algorithm', kw: 'algorithm hd hemodialysis pd peritoneal nd-ckd proactive iv iron oral esa first-line hif-phi hold infection stroke thrombosis' },
+      { title: 'Fig 3: Iron, ESA & HIF-PHI Formulations Matrix', tag: 'Ch. 2–3', anchor: '#pharmacology', kw: 'iron sucrose ferric derisomaltose carboxymaltose fcm hypophosphatemia ferumoxytol citrate maltol epoetin darbepoetin cera daprodustat vadadustat roxadustat molidustat enarodustat desidustat' },
+      { title: 'Fig 4A & 4B: ESA Hyporesponsiveness, PRCA & Safety Gate', tag: 'Ch. 3', anchor: '#esa-hif-safety', kw: 'hyporesponsiveness prca pure red cell aplasia anti-epo pth inflammation adpkd cancer retinopathy pah contraindications' },
+      { title: 'Fig 5: Restrictive RBC Transfusions & Transplant Rule', tag: 'Ch. 4', anchor: '#transfusions', kw: 'rbc transfusion restrictive transplant candidate hla allosensitization pra leukoreduced acute bleeding' },
+      { title: 'Table 1: Monitoring Schedule, Pediatrics & SGLT2i', tag: 'Ch. 1–3', anchor: '#monitoring-special', kw: 'monitoring g3 g4 g5 g5hd annual 6 months 3 months monthly 2-4 weeks children pediatric transplant ktr sglt2i pregnancy heart failure' },
+      { title: 'Table 2: Urgent Holds & Specialist Referral Triage', tag: 'Ch. 1–4', anchor: '#referrals', kw: 'referral gastroenterology hematology prca myeloma nephrology transplant anaphylaxis infection hold' }
+    ];
+
+    function highlightPath(path) {
+      document.querySelectorAll('.path-tab').forEach(btn => {
+        const active = btn.dataset.path === path;
+        btn.classList.toggle('bg-ink-900', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('border-ink-900', active);
+        btn.classList.toggle('font-medium', active);
+        btn.classList.toggle('border-slate-300', !active);
+        btn.classList.toggle('dark:border-slate-700', !active);
+        btn.classList.toggle('text-slate-600', !active);
+        btn.classList.toggle('dark:text-slate-300', !active);
+        btn.classList.toggle('hover:bg-slate-100', !active);
+        btn.classList.toggle('dark:hover:bg-slate-800', !active);
+      });
+
+      document.querySelectorAll('.algo-branch').forEach(card => {
+        const match = path === 'all' || card.id === `branch-${path}`;
+        card.classList.toggle('opacity-25', !match);
+        card.classList.toggle('ring-2', path !== 'all' && match);
+        card.classList.toggle('ring-ink-900', path !== 'all' && match);
+        card.classList.toggle('dark:ring-sky-400', path !== 'all' && match);
+      });
+    }
+
+    function bindSearchInput(inputId, boxId, isMobile) {
+      const input = document.getElementById(inputId);
+      const box = document.getElementById(boxId);
+      if (!input || !box) return;
+
+      input.addEventListener('input', () => {
+        const q = input.value.trim().toLowerCase();
+        if (!q) { box.classList.add('hidden'); return; }
+        const matches = searchIndex.filter(i =>
+          i.title.toLowerCase().includes(q) || i.tag.toLowerCase().includes(q) || i.kw.includes(q)
+        );
+        box.innerHTML = matches.length
+          ? matches.map(m => `
+              <a href="${m.anchor}" onclick="clearAllSearches()" class="flex items-center justify-between px-3 py-2.5 sm:py-2 text-xs hover:bg-slate-50 dark:hover:bg-slate-800 border-b border-slate-100 dark:border-slate-800 last:border-0">
+                <span class="font-medium text-slate-800 dark:text-slate-100">${m.title}</span>
+                <span class="font-mono text-[10px] text-slate-500 ml-2 shrink-0">${m.tag}</span>
+              </a>`).join('')
+          : `<div class="p-3 text-xs text-slate-500">No matches for "${q}"</div>`;
+        box.classList.remove('hidden');
+      });
+
+      document.addEventListener('click', e => {
+        if (!input.contains(e.target) && !box.contains(e.target) && !(isMobile && e.target.closest('[aria-label="Toggle search"]'))) {
+          box.classList.add('hidden');
+        }
+      });
+    }
+
+    function clearAllSearches() {
+      ['search-results', 'search-results-mobile'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
+      });
+      ['quick-search', 'quick-search-mobile'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      const mobileBar = document.getElementById('mobile-search-bar');
+      if (mobileBar) mobileBar.classList.add('hidden');
+    }
+
+    function toggleMobileSearch() {
+      const bar = document.getElementById('mobile-search-bar');
+      const input = document.getElementById('quick-search-mobile');
+      if (!bar) return;
+      if (bar.classList.contains('hidden')) {
+        bar.classList.remove('hidden');
+        if (input) setTimeout(() => input.focus(), 50);
+      } else {
+        bar.classList.add('hidden');
+        const res = document.getElementById('search-results-mobile');
+        if (res) res.classList.add('hidden');
+      }
+    }
+
+    function initQuickSearch() {
+      bindSearchInput('quick-search', 'search-results', false);
+      bindSearchInput('quick-search-mobile', 'search-results-mobile', true);
+
+      document.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement.tagName !== 'INPUT') {
+          e.preventDefault();
+          if (window.innerWidth < 768) {
+            toggleMobileSearch();
+          } else {
+            const el = document.getElementById('quick-search');
+            if (el) el.focus();
+          }
+        }
+        if (e.key === 'Escape') {
+          clearAllSearches();
+          closeEvidenceModal();
+        }
+      });
+    }
+
+    function openEvidenceModal() {
+      const m = document.getElementById('evidence-modal');
+      if (!m) return;
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeEvidenceModal() {
+      const m = document.getElementById('evidence-modal');
+      if (!m) return;
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('kdigo-anemia-2026-theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light'); } catch (e) {}
+    }
+    function initTheme() {
+      try {
+        const s = localStorage.getItem('kdigo-anemia-2026-theme');
+        if (s === 'dark') document.documentElement.classList.add('dark');
+      } catch (e) {}
+    }
+
+    function toggleMobileNav() {
+      const n = document.getElementById('sidebar-nav');
+      const b = document.getElementById('mobile-backdrop');
+      if (!n || !b) return;
+      if (n.classList.contains('-translate-x-full')) {
+        n.classList.remove('-translate-x-full'); b.classList.remove('hidden');
+      } else { closeMobileNav(); }
+    }
+    function closeMobileNav() {
+      const n = document.getElementById('sidebar-nav');
+      const b = document.getElementById('mobile-backdrop');
+      if (n) n.classList.add('-translate-x-full');
+      if (b) b.classList.add('hidden');
+    }
+
+    function initScrollSpy() {
+      const sections = document.querySelectorAll('main section[id]');
+      const links = document.querySelectorAll('.toc-link');
+      if (!sections.length || !('IntersectionObserver' in window)) return;
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            const id = e.target.getAttribute('id');
+            links.forEach(l => {
+              const active = l.getAttribute('href') === `#${id}`;
+              l.classList.toggle('border-ink-900', active);
+              l.classList.toggle('dark:border-sky-400', active);
+              l.classList.toggle('text-ink-900', active);
+              l.classList.toggle('dark:text-white', active);
+              l.classList.toggle('font-semibold', active);
+              l.classList.toggle('border-transparent', !active);
+            });
+          }
+        });
+      }, { rootMargin: '-15% 0px -70% 0px' });
+      sections.forEach(s => obs.observe(s));
+    }
+
+    function initApp() {
+      try { initTheme(); } catch (e) {}
+      try { renderDecisionTool(); } catch (e) {}
+      try { renderIronCalc(); } catch (e) {}
+      try { renderDrugMatrix(); } catch (e) {}
+      try { initQuickSearch(); } catch (e) {}
+      try { initScrollSpy(); } catch (e) {}
+    }
+
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>

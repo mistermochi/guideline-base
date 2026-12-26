@@ -1,0 +1,1691 @@
+html_content = r'''<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diarrhoea &amp; Vomiting in Under 5s (Gastroenteritis) — NICE CG84 Clinical Reference</title>
+  <!-- Crisp editorial clinical typography: Inter + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            ink: {
+              900: '#0f2942',
+              800: '#163a5c',
+              700: '#1e4e79',
+              50:  '#f0f4f8',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Tabular numerals for clinical precision */
+    body { font-feature-settings: "cv02", "cv03", "cv04", "cv11"; }
+    .num { font-variant-numeric: tabular-nums; }
+
+    /* Minimal hairline scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.45); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.7); }
+
+    /* Subtle hatch pattern for caution / transitional clinical chart bands */
+    .bg-hatch-amber {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(217, 119, 6, 0.16),
+        rgba(217, 119, 6, 0.16) 4px,
+        rgba(245, 158, 11, 0.05) 4px,
+        rgba(245, 158, 11, 0.05) 8px
+      );
+    }
+    .dark .bg-hatch-amber {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(245, 158, 11, 0.24),
+        rgba(245, 158, 11, 0.24) 4px,
+        rgba(245, 158, 11, 0.08) 4px,
+        rgba(245, 158, 11, 0.08) 8px
+      );
+    }
+
+    /* Crisp clinical range slider for interactive tools */
+    input[type="range"].clinical-range {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 5px;
+      border-radius: 2px;
+      outline: none;
+    }
+    input[type="range"].clinical-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 2px;
+      background: #0f2942;
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 1px 2px rgba(15, 41, 66, 0.35);
+      cursor: pointer;
+    }
+    .dark input[type="range"].clinical-range::-webkit-slider-thumb {
+      background: #38bdf8;
+      border-color: #0f172a;
+    }
+    input[type="range"].clinical-range::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 2px;
+      background: #0f2942;
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 1px 2px rgba(15, 41, 66, 0.35);
+      cursor: pointer;
+    }
+
+    /* Clean details accordion chevron */
+    details > summary { list-style: none; }
+    details > summary::-webkit-details-marker { display: none; }
+    details[open] .summary-chevron { transform: rotate(90deg); }
+
+    /* Publication-grade print styling (A4 clinic reference sheet) */
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; color: #0f172a !important; font-size: 10px !important; }
+      main { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
+      section { break-inside: avoid; page-break-inside: avoid; margin-bottom: 14px !important; }
+      details { display: block !important; }
+      .border { border-color: #cbd5e1 !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-[#0b1120] dark:text-slate-100 font-sans antialiased">
+
+  <!-- NICE CG84 EVIDENCE & 2019-2022 REVISION KEY MODAL -->
+  <div id="evidence-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/50 p-4" role="dialog" aria-modal="true" aria-labelledby="ev-title">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-md border border-slate-300 dark:border-slate-700 shadow-lg overflow-hidden">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/70">
+        <h3 id="ev-title" class="text-sm font-semibold text-slate-900 dark:text-white">NICE CG84 Evidence &amp; 2019–2022 Revision Key</h3>
+        <button type="button" onclick="closeEvidenceModal()" class="p-1 rounded text-slate-500 hover:text-slate-900 dark:hover:text-white" aria-label="Close">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-4 divide-y divide-slate-100 dark:divide-slate-800 text-xs">
+        <div class="pb-3 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[11px] font-semibold bg-emerald-50 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800 rounded shrink-0">CG84 Core</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>Published April 2009 (Surveillance Confirmed):</strong> Covers diagnosis, dehydration/shock assessment, fluid &amp; nutritional therapy, antimicrobial stewardship, and escalation for infective gastroenteritis in children under 5 years.</p>
+        </div>
+        <div class="py-3 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[11px] font-semibold bg-amber-50 dark:bg-amber-950 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-800 rounded shrink-0">Jan 2019 Δ</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong><em>E. coli</em> O157:H7 / HUS Monitoring:</strong> Updated Rec 1.1.2.6 — if <em>E. coli</em> O157:H7 (STEC) is identified in stool, seek specialist advice on monitoring for <strong>haemolytic uraemic syndrome (HUS)</strong> and avoid antibiotics.</p>
+        </div>
+        <div class="py-3 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[11px] font-semibold bg-red-50 dark:bg-red-950 text-red-800 dark:text-red-300 border border-red-300 dark:border-red-800 rounded shrink-0">Oct 2022 Δ</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>Shock Fluid Bolus Halved (20 → 10 ml/kg):</strong> Recs 1.3.3.2 &amp; 1.3.3.3 updated initial and repeat rapid IV fluid boluses for suspected/confirmed shock from 20 ml/kg to <strong>10 ml/kg of 0.9% sodium chloride</strong>, aligning with NICE NG29.</p>
+        </div>
+        <div class="pt-3 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[11px] font-semibold bg-sky-50 dark:bg-sky-950 text-sky-800 dark:text-sky-300 border border-sky-300 dark:border-sky-800 rounded shrink-0">Safety Key</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>Critical Traps:</strong> Never use <strong>antidiarrhoeal drugs</strong> (§1.6.1.1); never give routine antibiotics; avoid <strong>fruit juices / carbonated drinks</strong>; correct IV <strong>hypernatraemic dehydration slowly over 48h</strong> (Na⁺ drop &lt;0.5 mmol/L/h).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ULTRA-CLEAN STICKY HEADER (DYNAMED EDITORIAL BAR) -->
+  <header class="no-print sticky top-0 z-40 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-[1440px] mx-auto px-4 h-12 flex items-center justify-between gap-4">
+      <!-- Left: Mobile Drawer Button + Clinical Title -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <button type="button" onclick="toggleMobileNav()" class="lg:hidden p-1.5 -ml-1.5 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Contents">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="inline-block w-2 h-5 bg-ink-900 dark:bg-sky-400 rounded-xs shrink-0"></span>
+          <span class="font-semibold text-sm text-ink-900 dark:text-white tracking-tight truncate">NICE Clinical Reference</span>
+          <span class="hidden sm:inline text-slate-300 dark:text-slate-700">|</span>
+          <span class="hidden sm:inline text-xs text-slate-500 dark:text-slate-400 truncate">Gastroenteritis in Under 5s (CG84)</span>
+        </div>
+      </div>
+
+      <!-- Center: Minimal Jump Search -->
+      <div class="flex-1 max-w-sm hidden md:block relative">
+        <div class="relative">
+          <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <input id="quick-search" type="text" placeholder="Jump to red flags, ORS, 10 ml/kg, hyperNa, stool, 48h... (/)" class="w-full pl-8 pr-8 py-1 text-xs rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-ink-700 focus:bg-white dark:focus:bg-slate-900 transition" />
+        </div>
+        <div id="search-results" class="hidden absolute left-0 right-0 mt-1 bg-white dark:bg-slate-900 rounded border border-slate-300 dark:border-slate-700 shadow-lg max-h-72 overflow-y-auto z-50"></div>
+      </div>
+
+      <!-- Right: Concise Utility Actions -->
+      <div class="flex items-center gap-1 shrink-0">
+        <button type="button" onclick="toggleMobileSearch()" class="md:hidden p-1.5 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="Search" aria-label="Toggle search">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </button>
+        <button type="button" onclick="openEvidenceModal()" class="px-2 py-1 sm:px-2.5 text-[11px] sm:text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded transition"><span class="hidden sm:inline">NICE </span>Key</button>
+        <button type="button" onclick="window.print()" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded transition" title="Print A4 Sheet">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+          Print
+        </button>
+        <button type="button" onclick="toggleTheme()" class="p-1.5 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="Toggle theme" aria-label="Toggle dark mode">
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          <svg class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Mobile Jump Search Bar -->
+    <div id="mobile-search-bar" class="hidden md:hidden px-3 py-2 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 relative">
+      <div class="relative">
+        <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        <input id="quick-search-mobile" type="text" placeholder="Jump to red flags, ORS, 10 ml/kg, hyperNa, 48h..." class="w-full pl-8 pr-8 py-1.5 text-xs rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-ink-700" />
+        <button type="button" onclick="toggleMobileSearch()" class="p-1 absolute right-1.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 dark:hover:text-white" aria-label="Close search">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="search-results-mobile" class="hidden absolute left-3 right-3 mt-1 bg-white dark:bg-slate-900 rounded border border-slate-300 dark:border-slate-700 shadow-lg max-h-64 overflow-y-auto z-50"></div>
+    </div>
+  </header>
+
+  <!-- Mobile Backdrop -->
+  <div id="mobile-backdrop" onclick="toggleMobileNav()" class="no-print fixed inset-0 bg-slate-950/40 z-40 hidden lg:hidden"></div>
+
+  <!-- MAIN EDITORIAL LAYOUT -->
+  <div class="max-w-[1440px] mx-auto flex items-start">
+
+    <!-- LEFT STICKY CONTENTS RAIL (DYNAMED STYLE) -->
+    <aside id="sidebar-nav" class="no-print fixed lg:sticky top-0 lg:top-12 left-0 z-50 lg:z-30 h-screen lg:h-[calc(100vh-3rem)] w-60 shrink-0 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 transform -translate-x-full lg:translate-x-0 transition-transform duration-150 flex flex-col">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-slate-800 lg:hidden">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Contents</span>
+        <button type="button" onclick="closeMobileNav()" class="p-1 text-slate-500 hover:text-slate-900 dark:hover:text-white">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <nav class="flex-1 overflow-y-auto py-4 px-2 space-y-0.5 text-[12.5px]" aria-label="Contents">
+        <div class="px-3 pb-2 text-[10px] font-semibold uppercase tracking-widest text-slate-400">On This Page</div>
+        <a href="#overview" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Core Rules &amp; 2022 Shifts</a>
+        <a href="#assessment" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Dehydration &amp; Shock Table</a>
+        <a href="#calculators" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Hydration &amp; Fluid Tools</a>
+        <a href="#algorithm" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Fluid Management Pathway</a>
+        <a href="#pharmacology" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Fluids, Antibiotics &amp; Bans</a>
+        <a href="#diagnosis" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Alt Dx, Stool &amp; HyperNa⁺</a>
+        <a href="#nutrition" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Feeding &amp; Post-Rehydration</a>
+        <a href="#home-care" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Hygiene, Exclusions &amp; Home</a>
+        <a href="#referrals" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Escalation &amp; Referral Triage</a>
+
+        <!-- Compact Section Index -->
+        <div class="mt-6 pt-4 mx-3 border-t border-slate-200 dark:border-slate-800">
+          <div class="text-[10px] font-semibold uppercase tracking-widest text-slate-400 mb-2">CG84 Sections</div>
+          <div class="grid grid-cols-2 gap-y-1 text-[10.5px] font-mono text-slate-500 dark:text-slate-400">
+            <span>§1.1 Dx/Stool</span><span>§1.5 Abx</span>
+            <span>§1.2 Assess</span><span>§1.6 Other</span>
+            <span>§1.3 Fluids</span><span>§1.7 Escal</span>
+            <span>§1.4 Feeds</span><span>§1.8 Home</span>
+          </div>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- MAIN CLINICAL DOCUMENT COLUMN -->
+    <main class="flex-1 min-w-0 max-w-5xl px-3 sm:px-7 lg:px-10 py-4 sm:py-6 space-y-5 sm:space-y-8">
+
+      <!-- =================================================================== -->
+      <!-- SECTION 1: TOPIC HEADER + CORE PARAMETERS STRIP                     -->
+      <!-- =================================================================== -->
+      <section id="overview" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <!-- Editorial Header -->
+        <div class="px-4 sm:px-5 py-3.5 sm:py-4 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <div class="text-[10.5px] sm:text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">NICE Clinical Guideline CG84 · Published Apr 2009 · Amended Jan 2019 &amp; Oct 2022</div>
+            <h1 class="text-lg sm:text-2xl font-bold text-ink-900 dark:text-white tracking-tight mt-0.5 leading-snug">Diarrhoea &amp; Vomiting Caused by Gastroenteritis in Under 5s — Clinical Reference</h1>
+          </div>
+          <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400 shrink-0">Age &lt;5 Years · ORT First · NG29 Aligned</span>
+        </div>
+
+        <!-- Mobile-First Core Numbers Grid (Zero horizontal scroll) -->
+        <div class="md:hidden print:hidden grid grid-cols-2 text-xs num border-b border-slate-200 dark:border-slate-800 bg-slate-200/70 dark:bg-slate-800 gap-px">
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Low-Osmolarity ORS</div>
+            <div class="font-mono font-bold text-sm text-emerald-700 dark:text-emerald-400 mt-0.5">240–250 mOsm/L</div>
+            <div class="text-[10px] text-slate-500">50 ml/kg over 4h + maint</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Shock Bolus ('22 Δ)</div>
+            <div class="font-mono font-bold text-sm text-red-700 dark:text-red-400 mt-0.5">10 ml/kg NaCl</div>
+            <div class="text-[10px] text-slate-500">0.9% rapid IV (repeat if shocked)</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">IV Deficit Add-On</div>
+            <div class="font-mono font-semibold text-xs text-ink-900 dark:text-sky-300 mt-1">50 or 100 ml/kg</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">HyperNa⁺ Ceiling</div>
+            <div class="font-mono font-semibold text-xs text-amber-800 dark:text-amber-300 mt-1">&lt;0.5 mmol/L/h (48h)</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Post-Stool ORS</div>
+            <div class="font-mono font-semibold text-xs text-slate-800 dark:text-slate-200 mt-1">5 ml/kg (High Risk)</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Exclusion Rules</div>
+            <div class="font-mono font-semibold text-xs text-red-700 dark:text-red-400 mt-1">48h School · 2w Swim</div>
+          </div>
+        </div>
+
+        <!-- Desktop Core Parameters Table -->
+        <div class="hidden md:block print:block overflow-x-auto border-b border-slate-200 dark:border-slate-800">
+          <table class="w-full text-xs text-left border-collapse num">
+            <thead class="bg-slate-50 dark:bg-slate-800/70 text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-700">
+              <tr>
+                <th class="py-2 px-4 font-semibold">CG84 Core</th>
+                <th class="py-2 px-3 font-semibold">ORS Osmolarity</th>
+                <th class="py-2 px-3 font-semibold">Oral Rehydration</th>
+                <th class="py-2 px-3 font-semibold">Shock Bolus ('22 Δ)</th>
+                <th class="py-2 px-3 font-semibold">IV Deficit (+Maint)</th>
+                <th class="py-2 px-3 font-semibold">HyperNa⁺ Drop</th>
+                <th class="py-2 px-4 font-semibold">Exclusion Gates</th>
+              </tr>
+            </thead>
+            <tbody class="divide-x divide-slate-100 dark:divide-slate-800 font-mono">
+              <tr class="bg-white dark:bg-slate-900">
+                <td class="py-2.5 px-4 font-sans font-semibold text-slate-600 dark:text-slate-300">Standard Rule</td>
+                <td class="py-2.5 px-3 font-bold text-emerald-700 dark:text-emerald-400">240–250 mOsm/L</td>
+                <td class="py-2.5 px-3 font-bold text-ink-900 dark:text-sky-300">50 ml/kg / 4h</td>
+                <td class="py-2.5 px-3 font-bold text-red-700 dark:text-red-400">10 ml/kg 0.9% NaCl</td>
+                <td class="py-2.5 px-3 font-bold text-slate-800 dark:text-slate-200">50 (100 if shock)</td>
+                <td class="py-2.5 px-3 font-bold text-amber-800 dark:text-amber-300">&lt;0.5 mmol/L/h</td>
+                <td class="py-2.5 px-4 text-red-700 dark:text-red-400 font-bold">48h School / 2w Swim</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Bottom-Line Clinical Summary -->
+        <div class="px-4 sm:px-5 py-3.5 grid sm:grid-cols-2 gap-x-8 gap-y-2 text-[12.5px] text-slate-700 dark:text-slate-300">
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-emerald-700 dark:text-emerald-400 mt-0.5 shrink-0">[1.3 ORT]</span>
+            <span><strong>Oral Rehydration First:</strong> Use low-osmolarity ORS (<strong>240–250 mOsm/L</strong>) at <strong>50 ml/kg over 4 hours</strong> plus maintenance, given little and often. Use an <strong>NG tube</strong> if unable to drink or persistently vomiting before escalating to IV.</span>
+          </div>
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-red-700 dark:text-red-400 mt-0.5 shrink-0">[22 Δ IV]</span>
+            <span><strong>10 ml/kg Shock Bolus &amp; Isotonic IV:</strong> Oct 2022 reduced shock bolus to <strong>10 ml/kg 0.9% NaCl</strong>. If IV rehydration needed, use <strong>0.9% NaCl ± 5% glucose</strong>; add <strong>100 ml/kg</strong> deficit if shocked vs <strong>50 ml/kg</strong> if non-shocked.</span>
+          </div>
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-amber-700 dark:text-amber-400 mt-0.5 shrink-0">[1.4 FEED]</span>
+            <span><strong>Milk On, Juice Off:</strong> Continue <strong>breastfeeding</strong> throughout rehydration. Immediately after rehydration, restart <strong>full-strength milk</strong> and usual solid foods; avoid <strong>fruit juices &amp; carbonated drinks</strong> until diarrhoea stops.</span>
+          </div>
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-sky-700 dark:text-sky-400 mt-0.5 shrink-0">[1.5–1.6]</span>
+            <span><strong>Strict Drug Stewardship:</strong> <strong>NEVER</strong> give antidiarrhoeal medications (§1.6.1.1). Do <strong>NOT</strong> give routine antibiotics — reserve strictly for septicaemia, extra-intestinal spread, &lt;6m or immunocompromised/malnourished <em>Salmonella</em>, or specialist-advised pathogens.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 2: FIG 1 — CLINICAL DEHYDRATION, RED FLAGS & SHOCK TABLE    -->
+      <!-- =================================================================== -->
+      <section id="assessment" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 1</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Assessing Clinical Dehydration, Red Flags &amp; Shock <span class="font-normal text-slate-500 text-xs">(§1.2 · Table 1)</span></h2>
+          </div>
+          <span class="text-[10.5px] sm:text-[11px] font-mono text-slate-500">If in Doubt, Manage as Red Flag Present</span>
+        </div>
+
+        <div class="p-4 sm:p-5 space-y-5">
+          <!-- Visual Clinical Threshold Bars -->
+          <div class="space-y-4 text-xs num">
+            <!-- Bar 1: Expected Illness Timeline -->
+            <div class="flex flex-col sm:grid sm:grid-cols-12 gap-1 sm:gap-3 sm:items-center">
+              <div class="sm:col-span-3 flex items-baseline justify-between sm:block gap-2">
+                <div>
+                  <div class="font-semibold text-slate-900 dark:text-white leading-tight">Expected Symptom Course</div>
+                  <div class="text-[10px] sm:text-[10.5px] text-slate-500 font-mono">days since onset (§1.1.1.3)</div>
+                </div>
+                <span class="sm:hidden font-mono text-[9.5px] font-bold px-1.5 py-0.5 rounded-xs bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-900 shrink-0">Day 7 = Stool Test</span>
+              </div>
+              <div class="sm:col-span-9">
+                <div class="relative h-7 flex rounded-xs overflow-hidden border border-slate-300 dark:border-slate-700 font-mono text-[9.5px] sm:text-[10px] font-bold">
+                  <div class="h-full bg-sky-700/90 text-white flex items-center justify-center px-1 text-center" style="width: 24%">Vomit: 1–2d (≤3d)</div>
+                  <div class="h-full bg-emerald-600/90 border-l border-white/60 text-white flex items-center justify-center px-1 text-center" style="width: 36%">Diarrhoea: 5–7d (Usual)</div>
+                  <div class="h-full bg-hatch-amber border-l-2 border-amber-600 text-amber-950 dark:text-amber-200 flex items-center justify-center px-1 text-center" style="width: 40%">Day 7–14: Consider Stool Micro (§1.1.2)</div>
+                </div>
+                <div class="relative h-4 mt-0.5 text-[9.5px] sm:text-[10px] font-mono text-slate-500">
+                  <span class="absolute left-0">Day 0</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-sky-700 dark:text-sky-400" style="left: 24%">Day 3</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-amber-700 dark:text-amber-400" style="left: 60%">Day 7 Gate</span>
+                  <span class="absolute right-0">Most stop ≤14d</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bar 2: Fluid Deficit & Resuscitation Scale -->
+            <div class="flex flex-col sm:grid sm:grid-cols-12 gap-1 sm:gap-3 sm:items-center">
+              <div class="sm:col-span-3">
+                <div class="font-semibold text-slate-900 dark:text-white leading-tight">Fluid Deficit Scale</div>
+                <div class="text-[10px] sm:text-[10.5px] text-slate-500 font-mono">ml/kg replacement (§1.3)</div>
+              </div>
+              <div class="sm:col-span-9">
+                <div class="relative h-7 flex rounded-xs overflow-hidden border border-slate-300 dark:border-slate-700 font-mono text-[9.5px] sm:text-[10px] font-bold">
+                  <div class="h-full bg-emerald-600/90 text-white flex items-center justify-center px-1 text-center" style="width: 28%">No Dehy: Maint (+ORS if HR)</div>
+                  <div class="h-full bg-hatch-amber border-l-2 border-amber-600 text-amber-950 dark:text-amber-200 flex items-center justify-center px-1 text-center" style="width: 36%">Clinical Dehy: 50 ml/kg (5%)</div>
+                  <div class="h-full bg-red-700/90 border-l-2 border-white text-white flex items-center justify-center px-1 text-center" style="width: 36%">Shock: 10 ml/kg Bolus + 100 ml/kg</div>
+                </div>
+                <div class="relative h-4 mt-0.5 text-[9.5px] sm:text-[10px] font-mono text-slate-500">
+                  <span class="absolute left-0">0%</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-amber-700 dark:text-amber-400" style="left: 28%">50 ml/kg</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-red-700 dark:text-red-400" style="left: 64%">Shock (10%)</span>
+                  <span class="absolute right-0">+ Maintenance Fluids</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bar 3: Hypernatraemic Sodium Reduction Safety Bar -->
+            <div class="flex flex-col sm:grid sm:grid-cols-12 gap-1 sm:gap-3 sm:items-center">
+              <div class="sm:col-span-3">
+                <div class="font-semibold text-slate-900 dark:text-white leading-tight">IV HyperNa⁺ Correction</div>
+                <div class="text-[10px] sm:text-[10.5px] text-slate-500 font-mono">max Na⁺ fall / hr (§1.3.3.6)</div>
+              </div>
+              <div class="sm:col-span-9">
+                <div class="relative h-7 flex rounded-xs overflow-hidden border border-slate-300 dark:border-slate-700 font-mono text-[9.5px] sm:text-[10px] font-bold">
+                  <div class="h-full bg-emerald-600/90 text-white flex items-center justify-center px-1 text-center" style="width: 48%">SAFE ZONE: &lt;0.5 mmol/L per hour (Over 48h)</div>
+                  <div class="h-full bg-red-700/90 border-l-2 border-white text-white flex items-center justify-center px-1 text-center" style="width: 52%">DANGER (≥0.5 mmol/L/h): Cerebral Oedema Risk</div>
+                </div>
+                <div class="relative h-4 mt-0.5 text-[9.5px] sm:text-[10px] font-mono text-slate-500">
+                  <span class="absolute left-0">0 mmol/L/h</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-red-700 dark:text-red-400" style="left: 48%">0.5 mmol/L/h Max</span>
+                  <span class="absolute right-0">Isotonic IV + Urgent Expert Advice</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Full NICE CG84 Table 1: Clinical Dehydration & Shock Matrix -->
+          <div class="pt-3 border-t border-slate-200 dark:border-slate-800">
+            <div class="overflow-x-auto border border-slate-200 dark:border-slate-700 rounded-xs">
+              <table class="w-full text-[11px] text-left border-collapse min-w-[640px]">
+                <thead>
+                  <tr class="font-mono text-[10px] uppercase tracking-wider border-b border-slate-200 dark:border-slate-700">
+                    <th class="py-2 px-3 bg-slate-50 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 w-36">Clinical Feature</th>
+                    <th class="py-2 px-3 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-900 dark:text-emerald-300 border-l border-slate-200 dark:border-slate-700 w-[26%]">No Clinical Dehydration</th>
+                    <th class="py-2 px-3 bg-amber-50 dark:bg-amber-950/60 text-amber-900 dark:text-amber-300 border-l border-slate-200 dark:border-slate-700 w-[31%]">Clinical Dehydration <span class="text-red-700 dark:text-red-400">(⚑ = Red Flag)</span></th>
+                    <th class="py-2 px-3 bg-red-50 dark:bg-red-950/60 text-red-900 dark:text-red-300 border-l border-slate-200 dark:border-slate-700">Clinical Shock (Emergency)</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 dark:divide-slate-700 align-top">
+                  <tr>
+                    <td class="py-1.5 px-3 font-semibold bg-slate-50/70 dark:bg-slate-800/40 text-slate-900 dark:text-white">General / Remote</td>
+                    <td class="py-1.5 px-3 border-l border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300">Appears well</td>
+                    <td class="py-1.5 px-3 border-l border-slate-200 dark:border-slate-700 font-semibold text-red-900 dark:text-red-300 bg-red-50/25 dark:bg-red-950/15">⚑ Appears unwell or deteriorating</td>
+                    <td class="py-1.5 px-3 border-l border-slate-200 dark:border-slate-700 bg-red-50/40 dark:bg-red-950/25 font-medium text-red-950 dark:text-red-200">Markedly unwell / collapsing</td>
+                  </tr>
+                  <tr>
+                    <td class="py-1.5 px-3 font-semibold bg-slate-50/70 dark:bg-slate-800/40 text-slate-900 dark:text-white">Responsiveness</td>
+                    <td class="py-1.5 px-3 border-l border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300">Alert and responsive</td>
+                    <td class="py-1.5 px-3 border-l border-slate-200 dark:border-slate-700 font-semibold text-red-900 dark:text-red-300 bg-red-50/25 dark:bg-red-950/15">⚑ Altered responsiveness (irritable, lethargic)</td>
+                    <td class="py-1.5 px-3 border-l border-slate-200 dark:border-slate-700 bg-red-50/40 dark:bg-red-950/25 font-medium text-red-950 dark:text-red-200">Decreased level of consciousness</td>
+                  </tr>
+                  <tr>
+                    <td class="py-1.5 px-3 font-semibold bg-slate-50/70 dark:bg-slate-800/40 text-slate-900 dark:text-white">Urine Output</td>
+                    <td class="py-1.5 px-3 border-l border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300">Normal urine output</td>
+                    <td class="py-1.5 px-3 border-l border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300">Decreased urine output</td>
+                    <td class="py-1.5 px-3 border-l border-slate-200 dark:border-slate-700 bg-red-50/40 dark:bg-red-950/25 text-slate-500">— (Oliguric / anuric)</td>
+                  </tr>
+                  <tr>
+                    <td class="py-1.5 px-3 font-semibold bg-slate-50/70 dark:bg-slate-800/40 text-slate-900 dark:text-white">Skin &amp; Extremities</td>
+                    <td class="py-1.5 px-3 border-l border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300">Colour unchanged · Warm extremities</td>
+                    <td class="py-1.5 px-3 border-l border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300">Colour unchanged · Warm extremities</td>
+                    <td class="py-1.5 px-3 border-l border-slate-200 dark:border-slate-700 bg-red-50/40 dark:bg-red-950/25 font-medium text-red-950 dark:text-red-200">Pale or mottled skin · Cold extremities</td>
+                  </tr>
+                  <tr>
+                    <td class="py-1.5 px-3 font-semibold bg-slate-50/70 dark:bg-slate-800/40 text-slate-900 dark:text-white">Eyes &amp; Mucosa</td>
+                    <td class="py-1.5 px-3 border-l border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300">Eyes not sunken · Moist mucosa</td>
+                    <td class="py-1.5 px-3 border-l border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300"><strong class="text-red-900 dark:text-red-300">⚑ Sunken eyes</strong> · Dry mucosa (except mouth breather)</td>
+                    <td class="py-1.5 px-3 border-l border-slate-200 dark:border-slate-700 bg-red-50/40 dark:bg-red-950/25 text-slate-500">—</td>
+                  </tr>
+                  <tr>
+                    <td class="py-1.5 px-3 font-semibold bg-slate-50/70 dark:bg-slate-800/40 text-slate-900 dark:text-white">Heart &amp; Breathing</td>
+                    <td class="py-1.5 px-3 border-l border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300">Normal HR · Normal breathing</td>
+                    <td class="py-1.5 px-3 border-l border-slate-200 dark:border-slate-700 font-semibold text-red-900 dark:text-red-300 bg-red-50/25 dark:bg-red-950/15">⚑ Tachycardia · ⚑ Tachypnoea</td>
+                    <td class="py-1.5 px-3 border-l border-slate-200 dark:border-slate-700 bg-red-50/40 dark:bg-red-950/25 font-medium text-red-950 dark:text-red-200">Tachycardia · Tachypnoea</td>
+                  </tr>
+                  <tr>
+                    <td class="py-1.5 px-3 font-semibold bg-slate-50/70 dark:bg-slate-800/40 text-slate-900 dark:text-white">Pulses, CRT &amp; BP</td>
+                    <td class="py-1.5 px-3 border-l border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300">Normal pulses · Normal CRT · Normal BP</td>
+                    <td class="py-1.5 px-3 border-l border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300">Normal pulses · Normal CRT · Normal BP</td>
+                    <td class="py-1.5 px-3 border-l border-slate-200 dark:border-slate-700 bg-red-50/40 dark:bg-red-950/25 font-medium text-red-950 dark:text-red-200">Weak peripheral pulses · Prolonged CRT · Hypotension (late/decompensated)</td>
+                  </tr>
+                  <tr>
+                    <td class="py-1.5 px-3 font-semibold bg-slate-50/70 dark:bg-slate-800/40 text-slate-900 dark:text-white">Skin Turgor</td>
+                    <td class="py-1.5 px-3 border-l border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300">Normal skin turgor</td>
+                    <td class="py-1.5 px-3 border-l border-slate-200 dark:border-slate-700 font-semibold text-red-900 dark:text-red-300 bg-red-50/25 dark:bg-red-950/15">⚑ Reduced skin turgor</td>
+                    <td class="py-1.5 px-3 border-l border-slate-200 dark:border-slate-700 bg-red-50/40 dark:bg-red-950/25 text-slate-500">—</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- 7 High-Risk Factors Strip -->
+          <div class="p-3 rounded-xs bg-amber-50/60 dark:bg-amber-950/25 border border-amber-200 dark:border-amber-900 text-[11px] text-slate-700 dark:text-slate-300">
+            <span class="font-mono text-[10px] font-bold uppercase text-amber-800 dark:text-amber-300 mr-1.5">7 High-Risk Factors for Dehydration (§1.2.1.2)</span>
+            <strong>(1)</strong> Age &lt;1 year (especially <strong>&lt;6 months</strong>); <strong>(2)</strong> Low birth weight infant; <strong>(3)</strong> <strong>&gt;5 diarrhoeal stools</strong> in past 24h; <strong>(4)</strong> <strong>&gt;2 vomits</strong> in past 24h; <strong>(5)</strong> Not offered or unable to tolerate supplementary fluids; <strong>(6)</strong> Stopped breastfeeding during illness; <strong>(7)</strong> Signs of malnutrition.
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- INTERACTIVE CLINICAL TOOLS: TOOL 1A & TOOL 1B                       -->
+      <!-- =================================================================== -->
+      <section id="calculators" class="scroll-mt-16 grid lg:grid-cols-2 gap-5">
+        <!-- Tool 1A: Hydration Status, Red Flag & Disposition Triage -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Tool 1A</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white truncate">Hydration Status &amp; Red Flag Triage <span class="text-xs font-normal text-slate-500">(§1.2, §1.7)</span></h2>
+            </div>
+            <button type="button" onclick="resetHydrationCalc()" class="no-print px-2 py-0.5 text-[10.5px] font-mono text-slate-600 dark:text-slate-300 border border-slate-300 dark:border-slate-700 rounded-xs hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0 transition">Reset</button>
+          </div>
+
+          <div class="p-4 space-y-3 text-xs flex-1 flex flex-col justify-between num">
+            <div class="space-y-2.5">
+              <!-- Shock Features -->
+              <div>
+                <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-red-700 dark:text-red-400 mb-1">1. Clinical Shock Signs (Immediate 999 / IV Bolus)</div>
+                <div id="hy-shock-grid" class="grid grid-cols-2 gap-1.5"></div>
+              </div>
+
+              <!-- Red Flag Clinical Dehydration Features -->
+              <div>
+                <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-amber-800 dark:text-amber-300 mb-1">2. Clinical Dehydration (⚑ = Red Flag for Progression)</div>
+                <div id="hy-dehy-grid" class="grid grid-cols-2 gap-1.5"></div>
+              </div>
+
+              <!-- High-Risk & HyperNa Modifiers -->
+              <div>
+                <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">3. High-Risk Factors &amp; Hypernatraemic Neuro Signs</div>
+                <div id="hy-risk-grid" class="grid grid-cols-2 gap-1.5"></div>
+              </div>
+            </div>
+
+            <!-- Live Triage Output -->
+            <div id="hy-output" class="p-3 rounded-xs border transition-colors"></div>
+          </div>
+        </div>
+
+        <!-- Tool 1B: Paediatric Rehydration & IV Fluid Volume Calculator -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-red-700 text-white rounded-xs shrink-0">Tool 1B</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white truncate">ORS &amp; IV Fluid Volume Calculator <span class="text-xs font-normal text-slate-500">(§1.3 · '22 Δ)</span></h2>
+            </div>
+            <button type="button" onclick="resetFluidCalc()" class="no-print px-2 py-0.5 text-[10.5px] font-mono text-slate-600 dark:text-slate-300 border border-slate-300 dark:border-slate-700 rounded-xs hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0 transition">Reset</button>
+          </div>
+
+          <div class="p-4 space-y-3 text-xs flex-1 flex flex-col justify-between num">
+            <div class="space-y-2.5">
+              <!-- Weight Control -->
+              <div class="p-2.5 rounded-xs border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/40 space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <div class="font-semibold text-slate-900 dark:text-white leading-tight">1. Child Weight (kg)</div>
+                    <div class="text-[10px] font-mono text-slate-500 dark:text-slate-400">Holliday–Segar maintenance + CG84 deficit</div>
+                  </div>
+                  <div class="flex items-center gap-1 shrink-0">
+                    <button type="button" onclick="adjustWt(-0.5)" aria-label="Decrease weight" class="w-6 h-6 rounded-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-800 dark:text-white font-mono font-bold hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center">&minus;</button>
+                    <span id="fl-wt-val" class="w-12 text-center font-mono font-bold text-sm text-ink-900 dark:text-white">10.0 kg</span>
+                    <button type="button" onclick="adjustWt(0.5)" aria-label="Increase weight" class="w-6 h-6 rounded-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-800 dark:text-white font-mono font-bold hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center">+</button>
+                  </div>
+                </div>
+                <input id="fl-wt-slider" type="range" min="3.0" max="25.0" step="0.5" value="10.0" oninput="setFluidWt(this.value)" class="clinical-range w-full bg-slate-200 dark:bg-slate-700" />
+              </div>
+
+              <!-- Fluid Mode Selector -->
+              <div>
+                <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">2. Clinical Rehydration Pathway</div>
+                <div id="fl-mode-btns" class="grid grid-cols-2 gap-1.5"></div>
+              </div>
+
+              <!-- Quick Reference Readout Strip -->
+              <div id="fl-metrics-strip" class="grid grid-cols-3 gap-1.5 text-center"></div>
+            </div>
+
+            <!-- Live Fluid Prescription Output -->
+            <div id="fl-output" class="p-3 rounded-xs border transition-colors"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 3: FIG 2 — FLUID MANAGEMENT & ESCALATION ALGORITHM (§1.3)   -->
+      <!-- =================================================================== -->
+      <section id="algorithm" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 2</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">CG84 Fluid Management &amp; Route Escalation Algorithm <span class="font-normal text-slate-500 text-xs">(§1.3 &amp; §1.7)</span></h2>
+          </div>
+          <!-- Touch-friendly Highlight Tabs -->
+          <div class="no-print flex flex-wrap items-center gap-1 text-[11px]">
+            <span class="text-slate-400 mr-1 hidden sm:inline">Highlight:</span>
+            <button type="button" onclick="highlightPath('all')" data-path="all" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-ink-900 bg-ink-900 text-white font-medium">All</button>
+            <button type="button" onclick="highlightPath('shock')" data-path="shock" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Shock</button>
+            <button type="button" onclick="highlightPath('iv')" data-path="iv" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">IV Rehydration</button>
+            <button type="button" onclick="highlightPath('ort')" data-path="ort" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Oral / NG ORT</button>
+            <button type="button" onclick="highlightPath('prevent')" data-path="prevent" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">No Dehydration</button>
+          </div>
+        </div>
+
+        <div class="p-4 sm:p-5">
+          <div class="flex flex-col items-center gap-0">
+            <!-- Step 1: Root Assessment Step -->
+            <div class="w-full md:max-w-2xl bg-ink-900 text-white rounded-xs px-4 sm:px-5 py-2.5 text-center">
+              <div class="text-[10px] font-mono uppercase tracking-wider text-sky-200">Initial Assessment (§1.1–1.2)</div>
+              <div class="text-xs font-semibold mt-0.5 leading-snug">Exclude Alternative Serious Diagnoses (§1.1.1.4) · Classify Hydration Status via Table 1 · Screen for Hypernatraemia</div>
+            </div>
+
+            <!-- Side Callout Connector -->
+            <div class="w-full md:max-w-2xl flex flex-col md:flex-row items-center justify-center relative py-2 gap-1.5">
+              <div class="w-px h-4 md:h-5 bg-slate-400 dark:bg-slate-600"></div>
+              <div class="w-full md:w-auto md:absolute md:right-0 md:top-1/2 md:-translate-y-1/2 bg-amber-50 dark:bg-amber-950/60 border border-amber-300 dark:border-amber-800 px-2.5 py-1.5 md:py-1 rounded-xs text-[10.5px] text-center md:text-left text-amber-900 dark:text-amber-200">
+                <strong>Unable to Drink / Persistent Vomiting?</strong> → Try <strong>NG Tube ORS</strong> before IV
+              </div>
+              <div class="md:hidden text-[10px] font-mono uppercase tracking-wider text-slate-400 pt-1">Management by Hydration Tier ↓</div>
+            </div>
+
+            <!-- Horizontal Distribution Bracket (Desktop only) -->
+            <div class="hidden md:block print:block w-[88%] h-3 border-t border-l border-r border-slate-400 dark:border-slate-600"></div>
+
+            <!-- 4 Parallel Branch Nodes -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 print:grid-cols-4 gap-2.5 md:gap-3 w-full">
+              <!-- Branch 1: Clinical Shock -->
+              <div id="branch-shock" class="algo-branch border border-red-400 dark:border-red-700 bg-red-50/70 dark:bg-red-950/40 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-red-800 dark:text-red-300 pb-1.5 mb-2 border-b border-red-200 dark:border-red-900">1 · Clinical Shock</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">Rapid 10 ml/kg NaCl ('22 Δ)</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• Emergency 999 transfer &amp; IV/IO access</li>
+                    <li>• Rapid <strong>10 ml/kg 0.9% NaCl</strong> bolus; repeat <strong>10 ml/kg</strong> if still shocked &amp; seek non-dehydration causes</li>
+                    <li>• Follow with IV isotonic + <strong>100 ml/kg</strong> deficit</li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-red-200/70 dark:border-red-900/60 text-[10px] font-mono text-red-800 dark:text-red-300">Check U&amp;Es, glucose, gas, Cl⁻</div>
+              </div>
+
+              <!-- Branch 2: IV Therapy (Non-Shock) -->
+              <div id="branch-iv" class="algo-branch border border-red-300 dark:border-red-800 bg-red-50/35 dark:bg-red-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-red-800 dark:text-red-300 pb-1.5 mb-2 border-b border-red-200 dark:border-red-900">2 · Failed ORT / Deteriorating</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">Isotonic IV Rehydration</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• Trigger: Red-flag deterioration on ORT OR persistent vomiting of oral &amp; NG ORS</li>
+                    <li>• Use <strong>0.9% NaCl</strong> (± 5% glucose): add <strong>50 ml/kg</strong> deficit to maintenance</li>
+                    <li>• Check U&amp;Es/glucose; add K⁺ once K⁺ known</li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-red-200/70 dark:border-red-900/60 text-[10px] font-mono text-red-700 dark:text-red-400">If HyperNa⁺: replace over 48h</div>
+              </div>
+
+              <!-- Branch 3: Oral / NG ORT -->
+              <div id="branch-ort" class="algo-branch border border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-amber-800 dark:text-amber-300 pb-1.5 mb-2 border-b border-amber-200 dark:border-amber-900">3 · Clinical Dehydration</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">Low-Osmolarity ORS (4h)</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• Give <strong>50 ml/kg ORS</strong> (240–250 mOsm/L) over <strong>4h</strong> + maintenance in small frequent sips</li>
+                    <li>• Safe even in non-shocked hypernatraemia</li>
+                    <li>• Keep breastfeeding; pause solids during 4h</li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-amber-200/70 dark:border-amber-900/60 text-[10px] font-mono text-amber-800 dark:text-amber-300">Red flags → closely monitor/refer</div>
+              </div>
+
+              <!-- Branch 4: Prevent Dehydration -->
+              <div id="branch-prevent" class="algo-branch border border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-emerald-800 dark:text-emerald-300 pb-1.5 mb-2 border-b border-emerald-200 dark:border-emerald-900">4 · No Dehydration</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">Prevent &amp; Home Care</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• Continue breastfeeding, usual milk &amp; diet</li>
+                    <li>• Offer supplemental <strong>ORS</strong> if high risk (§1.2.1.2)</li>
+                    <li>• Discourage fruit juices &amp; carbonated drinks</li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-emerald-200/70 dark:border-emerald-900/60 text-[10px] font-mono text-emerald-800 dark:text-emerald-300">Safety net + 48h exclusion advice</div>
+              </div>
+            </div>
+
+            <!-- Converging Bracket -->
+            <div class="hidden md:block print:block w-[88%] h-3 border-b border-l border-r border-slate-400 dark:border-slate-600"></div>
+            <div class="w-px h-4 md:h-3 bg-slate-400 dark:bg-slate-600"></div>
+
+            <!-- Post-Rehydration & Ongoing Loss Rules -->
+            <div class="w-full md:max-w-3xl space-y-2">
+              <div class="border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 rounded-xs px-4 py-2.5 text-[11.5px]">
+                <span class="font-mono text-[10px] font-bold uppercase text-ink-700 dark:text-sky-400 mr-1.5">Preventing Recurrence After Rehydration (§1.3.4)</span>
+                Encourage breastfeeding, full-strength milk &amp; usual fluids. In high-risk children (<strong>&lt;1y</strong>, low birth weight, <strong>&gt;5 loose stools/24h</strong>, <strong>&gt;2 vomits/24h</strong>), consider giving <strong>5 ml/kg ORS</strong> after each large watery stool. Restart 4h ORT if dehydration recurs.
+              </div>
+              <div class="border border-amber-200 dark:border-amber-900 bg-amber-50/50 dark:bg-amber-950/25 rounded-xs px-4 py-2 text-[11px] text-slate-700 dark:text-slate-300">
+                <span class="font-mono text-[10px] font-bold uppercase text-amber-800 dark:text-amber-300 mr-1.5">Early IV-to-Oral Transition (§1.3.3.7)</span>
+                Once IV rehydration is underway and shock/vomiting resolves, transition early to <strong>oral rehydration therapy (ORS)</strong> as soon as the child tolerates oral fluids — avoiding prolonged IV access and electrolyte drift.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 4: FIG 3 — FLUIDS, ANTIBIOTICS & PROHIBITED THERAPIES       -->
+      <!-- =================================================================== -->
+      <section id="pharmacology" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 3</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Fluids, Electrolytes, Antibiotics &amp; Contraindicated Therapies <span class="font-normal text-slate-500 text-xs">(§1.3–1.6)</span></h2>
+          </div>
+          <div class="flex items-center gap-2.5 text-[10.5px] text-slate-600 dark:text-slate-300">
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 bg-emerald-600 rounded-xs"></span>1st-Line Fluid</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 bg-sky-600 rounded-xs"></span>Hospital IV/Abx</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 bg-red-600 rounded-xs"></span>Avoid / Do Not Use</span>
+          </div>
+        </div>
+
+        <!-- Mobile-First Stacked Drug Cards (Zero horizontal scroll) -->
+        <div id="drug-mobile" class="md:hidden print:hidden divide-y divide-slate-200 dark:divide-slate-800"></div>
+
+        <!-- Desktop Editorial Pharmacology Table -->
+        <div class="hidden md:block print:block overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse num min-w-[760px]">
+            <thead class="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-700 text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <tr>
+                <th class="py-2.5 px-4 font-semibold w-56">Fluid / Therapy</th>
+                <th class="py-2.5 px-3 font-semibold w-36">CG84 Status</th>
+                <th class="py-2.5 px-3 font-semibold w-44">Dose / Gate</th>
+                <th class="py-2.5 px-3 font-semibold">Clinical Pearls &amp; Safety Rules</th>
+              </tr>
+            </thead>
+            <tbody id="drug-body" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+          </table>
+        </div>
+
+        <!-- Antibiotic Stewardship & Ondansetron Context Footer -->
+        <div class="px-4 sm:px-5 py-3 bg-slate-50/80 dark:bg-slate-800/40 border-t border-slate-200 dark:border-slate-800 grid sm:grid-cols-2 gap-3 text-[11px] num">
+          <div class="p-2.5 rounded-xs bg-white dark:bg-slate-900 border border-red-200 dark:border-red-900">
+            <div class="font-mono text-[10px] font-bold uppercase text-red-800 dark:text-red-300">Strict Antibiotic Criteria (§1.5.1.1–1.5.1.3)</div>
+            <p class="text-slate-700 dark:text-slate-300 mt-0.5 leading-snug"><strong>Do NOT routinely give antibiotics.</strong> Give ONLY for: <strong>(1)</strong> suspected/confirmed septicaemia; <strong>(2)</strong> extra-intestinal bacterial spread; <strong>(3)</strong> <em>Salmonella</em> in <strong>&lt;6 months</strong> OR malnourished/immunocompromised; <strong>(4)</strong> <em>C. difficile</em>, cholera, shigellosis, or giardiasis (seek specialist advice). Always draw <strong>blood culture</strong> if giving abx.</p>
+          </div>
+          <div class="p-2.5 rounded-xs bg-white dark:bg-slate-900 border border-amber-200 dark:border-amber-900">
+            <div class="font-mono text-[10px] font-bold uppercase text-amber-800 dark:text-amber-300">Antiemetics &amp; Antidiarrhoeals (§1.6)</div>
+            <p class="text-slate-700 dark:text-slate-300 mt-0.5 leading-snug"><strong>Do NOT use antidiarrhoeals</strong> (loperamide, bismuth, etc.) — risk of ileus &amp; masked fluid loss. CG84 does not routinely recommend antiemetics; where UK paediatric EDs use single-dose oral <strong>ondansetron</strong> (off-label/local protocol) to facilitate ORT, note transient diarrhoea increase &amp; QT caution.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 5: FIG 4 — ALTERNATIVE DX, STOOL MICROBIOLOGY & HYPERNA+    -->
+      <!-- =================================================================== -->
+      <section id="diagnosis" class="scroll-mt-16 grid lg:grid-cols-2 gap-5">
+        <!-- Fig 4A: Alternative Diagnoses & Stool Culture Gates (§1.1) -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 4A</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white">Alternative Diagnoses &amp; Stool Testing <span class="text-xs font-normal text-slate-500">(§1.1)</span></h2>
+            </div>
+            <span class="font-mono text-[10.5px] font-bold text-red-700 dark:text-red-400">Think Beyond Gastro</span>
+          </div>
+          <div class="p-4 space-y-2.5 text-xs flex-1 flex flex-col justify-between">
+            <div class="space-y-2">
+              <div class="p-2.5 rounded-xs border border-red-200 dark:border-red-900 bg-red-50/40 dark:bg-red-950/25 flex items-start gap-2.5">
+                <span class="font-mono text-[10px] font-bold text-red-700 dark:text-red-400 mt-0.5 shrink-0">ALT</span>
+                <div><strong class="text-slate-900 dark:text-white">Surgical &amp; Non-Gastro Red Flags (§1.1.1.4):</strong> <strong>Bilious (green) vomit</strong>, severe/localised abdominal pain, abdominal distension or rebound tenderness (intussusception, appendicitis, volvulus); <strong>fever ≥38°C (&lt;3m) or ≥39°C (≥3m)</strong>; SOB/tachypnoea (DKA, pneumonia); altered GCS, neck stiffness, bulging fontanelle, or non-blanching rash (meningitis/sepsis).</div>
+              </div>
+              <div class="p-2.5 rounded-xs border border-amber-200 dark:border-amber-900 bg-amber-50/40 dark:bg-amber-950/25 flex items-start gap-2.5">
+                <span class="font-mono text-[10px] font-bold text-amber-800 dark:text-amber-300 mt-0.5 shrink-0">MUST</span>
+                <div><strong class="text-slate-900 dark:text-white">PERFORM Stool Microbiology (§1.1.2.1):</strong> <strong>(1)</strong> Suspected septicaemia; <strong>(2)</strong> <strong>Blood and/or mucus</strong> in stool; <strong>(3)</strong> Child is <strong>immunocompromised</strong>.</div>
+              </div>
+              <div class="p-2.5 rounded-xs border border-sky-200 dark:border-sky-900 bg-sky-50/40 dark:bg-sky-950/25 flex items-start gap-2.5">
+                <span class="font-mono text-[10px] font-bold text-sky-800 dark:text-sky-300 mt-0.5 shrink-0">CONS</span>
+                <div><strong class="text-slate-900 dark:text-white">CONSIDER Stool Microbiology (§1.1.2.2):</strong> <strong>(1)</strong> Recent <strong>travel abroad</strong>; <strong>(2)</strong> Diarrhoea <strong>not improved by day 7</strong>; <strong>(3)</strong> Uncertainty about the diagnosis of gastroenteritis.</div>
+              </div>
+            </div>
+            <div class="px-3 py-2 rounded-xs bg-red-50/70 dark:bg-red-950/35 border border-red-300 dark:border-red-800 text-[10.5px] text-red-950 dark:text-red-200">
+              <strong>STEC / <em>E. coli</em> O157:H7 ('19 Δ · §1.1.2.6):</strong> Seek specialist advice &amp; monitor closely for <strong>haemolytic uraemic syndrome (HUS)</strong> (pallor, oliguria, ↓Hb, ↓platelets, ↑creatinine). Notify public health authorities for suspected outbreaks.
+            </div>
+          </div>
+        </div>
+
+        <!-- Fig 4B: Hypernatraemic Dehydration & Lab Blood Gate -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-amber-600 text-white rounded-xs shrink-0">Fig 4B</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white">Hypernatraemic Dehydration &amp; Lab Gate <span class="text-xs font-normal text-slate-500">(§1.2.1.4, §1.2.2)</span></h2>
+            </div>
+            <span class="font-mono text-[10.5px] font-bold text-amber-800 dark:text-amber-300">Slow 48h IV Rule</span>
+          </div>
+          <div class="p-3 sm:p-4 flex-1 flex flex-col justify-between space-y-2.5">
+            <table class="w-full table-fixed text-[10px] sm:text-[10.5px] border-collapse text-left num">
+              <thead>
+                <tr class="bg-slate-50 dark:bg-slate-800/70 font-mono font-bold text-slate-700 dark:text-slate-200">
+                  <th class="w-[106px] sm:w-[122px] border border-slate-300 dark:border-slate-700 py-1.5 px-1.5">Clinical Domain</th>
+                  <th class="border border-slate-300 dark:border-slate-700 py-1.5 px-1.5">NICE CG84 Action Standard</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-amber-50/50 dark:bg-amber-950/25 px-1.5 py-1.5 font-bold text-slate-900 dark:text-white">5 Neuro Signs (§1.2.1.4)</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-1.5 text-slate-700 dark:text-slate-300"><strong>Jittery movements</strong> · <strong>Increased muscle tone</strong> · <strong>Hyperreflexia</strong> · <strong>Convulsions</strong> · <strong>Drowsiness or coma</strong> (classic skin turgor may appear falsely preserved / doughy!)</td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 px-1.5 py-1.5 font-semibold text-slate-900 dark:text-white">Routine Bloods?</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-1.5 text-slate-700 dark:text-slate-300"><strong>Do NOT routinely perform blood tests</strong> (§1.2.2.1). Draw <strong>Na⁺, K⁺, Urea, Creatinine &amp; Glucose</strong> ONLY if starting IV fluids or hypernatraemia suspected.</td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 px-1.5 py-1.5 font-semibold text-slate-900 dark:text-white">Shock Bloods</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-1.5 text-slate-700 dark:text-slate-300">Measure <strong>venous blood acid–base status &amp; chloride</strong> if shock is suspected or confirmed (§1.2.2.3).</td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 px-1.5 py-1.5 font-semibold text-slate-900 dark:text-white">Oral vs IV HyperNa⁺</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-1.5 text-slate-700 dark:text-slate-300"><strong>Oral ORS</strong> (240–250 mOsm/L) is safe if not shocked. If <strong>IV required</strong>: get urgent expert advice, use isotonic 0.9% NaCl (±5% dex), replace deficit over <strong>48 hours</strong>, aim Na⁺ fall <strong>&lt;0.5 mmol/L/h</strong>.</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="p-2.5 rounded-xs bg-sky-50/70 dark:bg-sky-950/35 border border-sky-200 dark:border-sky-900 text-[10.5px] text-sky-950 dark:text-sky-200 leading-snug">
+              <strong>Electrolyte Monitoring Rule (§1.3.3.5):</strong> Monitor plasma Na⁺, K⁺, urea, creatinine &amp; glucose regularly on IV therapy; add IV potassium supplementation once plasma K⁺ is known and urine output is established.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 6: FIG 5 — NUTRITIONAL MANAGEMENT BY PHASE (§1.4)           -->
+      <!-- =================================================================== -->
+      <section id="nutrition" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 5</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Nutritional &amp; Milk Feeding Management by Phase <span class="font-normal text-slate-500 text-xs">(§1.4)</span></h2>
+          </div>
+          <span class="font-mono text-[10.5px] font-bold text-emerald-800 dark:text-emerald-300">Never Dilute Formula · Never Stop Breastfeeding</span>
+        </div>
+
+        <div class="p-4 sm:p-5 space-y-4">
+          <!-- 3 Phase Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs num">
+            <!-- Phase 1: No Clinical Dehydration -->
+            <div class="border border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/25 rounded-xs p-3 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between border-b border-emerald-200 dark:border-emerald-900 pb-1.5 mb-2">
+                  <span class="font-mono text-[10px] font-bold uppercase text-emerald-800 dark:text-emerald-300">Phase 1 · Not Dehydrated</span>
+                  <span class="font-mono text-[10px] font-bold text-emerald-700 dark:text-emerald-400">Continue Diet</span>
+                </div>
+                <ul class="text-[11px] text-slate-800 dark:text-slate-200 space-y-1 leading-snug">
+                  <li>• <strong>Continue breastfeeding</strong> &amp; usual full-strength milk feeds.</li>
+                  <li>• Encourage normal fluid intake &amp; usual solid food as tolerated.</li>
+                  <li>• Offer supplemental <strong>ORS</strong> if at increased risk of dehydration (§1.2.1.2).</li>
+                  <li>• Discourage <strong>fruit juices &amp; fizzy drinks</strong> (hyperosmolar osmotic diarrhoea).</li>
+                </ul>
+              </div>
+              <div class="mt-2.5 pt-2 border-t border-emerald-200/70 dark:border-emerald-900/60 text-[10px] font-mono text-emerald-800 dark:text-emerald-300">No need to starve or dilute milk</div>
+            </div>
+
+            <!-- Phase 2: During 4h Rehydration Therapy -->
+            <div class="border border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/25 rounded-xs p-3 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between border-b border-amber-200 dark:border-amber-900 pb-1.5 mb-2">
+                  <span class="font-mono text-[10px] font-bold uppercase text-amber-800 dark:text-amber-300">Phase 2 · During 4h ORT</span>
+                  <span class="font-mono text-[10px] font-bold text-amber-800 dark:text-amber-300">Focus on ORS</span>
+                </div>
+                <ul class="text-[11px] text-slate-800 dark:text-slate-200 space-y-1 leading-snug">
+                  <li>• <strong>Continue breastfeeding</strong> alongside ORS.</li>
+                  <li>• <strong>Do NOT give solid foods</strong> during active 4-hour rehydration.</li>
+                  <li>• In children <strong>with red flags</strong>: give ORS ONLY (no other oral fluids).</li>
+                  <li>• In children <strong>without red flags</strong> who consistently refuse ORS: may supplement with usual milk or water (never fruit juice/fizzy drinks).</li>
+                </ul>
+              </div>
+              <div class="mt-2.5 pt-2 border-t border-amber-200/70 dark:border-amber-900/60 text-[10px] font-mono text-amber-800 dark:text-amber-300">Small sips / syringe every 5–10 min</div>
+            </div>
+
+            <!-- Phase 3: Immediately After Rehydration -->
+            <div class="border border-sky-300 dark:border-sky-800 bg-sky-50/40 dark:bg-sky-950/25 rounded-xs p-3 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between border-b border-sky-200 dark:border-sky-900 pb-1.5 mb-2">
+                  <span class="font-mono text-[10px] font-bold uppercase text-sky-800 dark:text-sky-300">Phase 3 · Post-Rehydration</span>
+                  <span class="font-mono text-[10px] font-bold text-sky-800 dark:text-sky-300">Immediate Refeed</span>
+                </div>
+                <ul class="text-[11px] text-slate-800 dark:text-slate-200 space-y-1 leading-snug">
+                  <li>• Give <strong>full-strength milk straight away</strong> (do NOT dilute formula or switch routinely to lactose-free).</li>
+                  <li>• <strong>Reintroduce usual solid food</strong> straight away.</li>
+                  <li>• Keep avoiding <strong>fruit juices &amp; carbonated drinks</strong> until diarrhoea completely stops.</li>
+                  <li>• High-risk children: give <strong>5 ml/kg ORS</strong> after each large watery stool.</li>
+                </ul>
+              </div>
+              <div class="mt-2.5 pt-2 border-t border-sky-200/70 dark:border-sky-900/60 text-[10px] font-mono text-sky-800 dark:text-sky-300">Restart 4h ORT if dehydration recurs</div>
+            </div>
+          </div>
+
+          <!-- Clinical Reassessment & Lactose Note Strip -->
+          <div class="border border-ink-700/30 dark:border-sky-800 bg-ink-50/70 dark:bg-slate-800/60 rounded-xs p-3.5 text-xs">
+            <div class="font-mono text-[10px] font-bold uppercase text-ink-900 dark:text-sky-300 mb-1.5">Practical Rehydration Execution &amp; Reassessment Bundle</div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-[11px] text-slate-700 dark:text-slate-300">
+              <div><strong>1. Syringe / Spoon Method:</strong> Offer 5–10 ml every 5–10 min via oral syringe or teaspoon — gulping large volumes triggers reflex emesis.</div>
+              <div><strong>2. NG Tube Bridge:</strong> If an alert dehydrated child refuses ORS or vomits orally, a fine-bore NG tube delivering continuous ORS avoids IV cannulation.</div>
+              <div><strong>3. Track Clinical Signs:</strong> Reassess responsiveness, HR, RR, urine output, and weight frequently during 4h ORT; escalate immediately if red flags worsen.</div>
+              <div><strong>4. Transient Lactose Issue:</strong> Routine lactose-free formula is NOT needed; consider only if prolonged watery diarrhoea persists (&gt;2 weeks) post-gastroenteritis.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 7: TABLE 1 — PARENT ADVICE, HYGIENE & EXCLUSION RULES (§1.8)-->
+      <!-- =================================================================== -->
+      <section id="home-care" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Tbl 1</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Infection Control, Exclusion Rules &amp; Parent Advice <span class="font-normal text-slate-500 text-xs">(§1.8)</span></h2>
+          </div>
+        </div>
+
+        <!-- Mobile-First List -->
+        <div class="md:hidden print:hidden divide-y divide-slate-100 dark:divide-slate-800 text-xs">
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Hand Hygiene &amp; Towels</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-emerald-100 dark:bg-emerald-950 text-emerald-900 dark:text-emerald-200 border border-emerald-200 dark:border-emerald-800 shrink-0">Soap + Warm Water</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Wash hands with <strong>liquid soap in warm running water</strong> &amp; dry carefully after toilet/nappies and before food. Do <strong>NOT</strong> share towels used by infected children.</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">School / Childcare Exclusion</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-red-100 dark:bg-red-950 text-red-900 dark:text-red-200 border border-red-200 dark:border-red-800 shrink-0">≥48 Hours Clear</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Keep off nursery, school, or childcare until <strong>at least 48 hours after the last episode</strong> of diarrhoea or vomiting.</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Swimming Pool Exclusion</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-amber-100 dark:bg-amber-950 text-amber-900 dark:text-amber-200 border border-amber-200 dark:border-amber-800 shrink-0">2 Weeks Clear</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Do <strong>NOT</strong> swim in swimming pools for <strong>2 weeks after the last episode of diarrhoea</strong> (prevents <em>Cryptosporidium</em> &amp; enteric transmission).</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">5 Dehydration Warning Signs</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-ink-900 text-white shrink-0">Seek Help</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Teach parents to seek medical help if child: appears more unwell, becomes irritable/lethargic, has ↓urine output, pale/mottled skin, cold extremities, or refuses/vomits ORS.</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Expected Duration Advice</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-sky-100 dark:bg-sky-950 text-sky-900 dark:text-sky-200 border border-sky-200 dark:border-sky-800 shrink-0">V 1–2d · D 5–7d</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Vomiting usually settles in <strong>1–2 days</strong> (most ≤3 days); diarrhoea lasts <strong>5–7 days</strong> (most ≤2 weeks). Review if diarrhoea is not improving by day 7.</p>
+          </div>
+        </div>
+
+        <!-- Desktop Matrix Table -->
+        <div class="hidden md:block print:block overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse min-w-[600px]">
+            <thead class="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-700 text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <tr>
+                <th class="py-2 px-4 font-semibold w-52">Advice Domain</th>
+                <th class="py-2 px-3 font-semibold text-center w-28">CG84 Rule</th>
+                <th class="py-2 px-4 font-semibold">Actionable Parent &amp; Carer Instruction (§1.8)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800 text-[11.5px]">
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Handwashing &amp; Towels</td>
+                <td class="py-2 px-3 text-center font-mono text-[10px] font-bold text-emerald-700 dark:text-emerald-400">Soap + Water</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Wash hands with <strong>liquid soap in warm running water</strong> &amp; dry carefully after toilet/nappy changes and before food (alcohol gel is less effective vs norovirus/<em>C. diff</em>). Do NOT share towels.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Nursery / School Exclusion</td>
+                <td class="py-2 px-3 text-center font-mono text-[10px] font-bold text-red-700 dark:text-red-400">≥48 Hours</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Do not attend school or any childcare facility while symptomatic, and do not return until <strong>at least 48 hours after the last episode</strong> of diarrhoea or vomiting.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Swimming Pool Exclusion</td>
+                <td class="py-2 px-3 text-center font-mono text-[10px] font-bold text-amber-700 dark:text-amber-400">2 Weeks</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Do <strong>not</strong> swim in swimming pools for <strong>2 weeks after the last episode of diarrhoea</strong>.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">ORS Mixing &amp; Delivery</td>
+                <td class="py-2 px-3 text-center font-mono text-[10px] font-bold text-sky-700 dark:text-sky-400">Exact Packet</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Make up ORS strictly per packaging instructions; give <strong>50 ml/kg + maintenance over 4h</strong> in small, frequent amounts; seek advice if child refuses ORS or vomits persistently.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">5 Dehydration Triggers</td>
+                <td class="py-2 px-3 text-center font-mono text-[10px] font-bold text-red-700 dark:text-red-400">Seek Help</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Contact HCP promptly if child: <strong>appears more unwell</strong>, shows <strong>altered responsiveness</strong> (irritable/lethargic), <strong>↓urine output</strong>, <strong>pale/mottled skin</strong>, or <strong>cold extremities</strong>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Collapsible Practical Pearls -->
+        <div class="divide-y divide-slate-200 dark:divide-slate-800 border-t border-slate-200 dark:border-slate-800 text-xs">
+          <details class="group px-4 sm:px-5 py-2.5">
+            <summary class="flex items-center justify-between cursor-pointer font-semibold text-slate-800 dark:text-slate-200">
+              <span>Why CG84 Prohibits Fruit Juices, Carbonated Drinks &amp; Hypotonic IV Fluids</span>
+              <svg class="summary-chevron w-3.5 h-3.5 text-slate-400 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <p class="pt-2 pb-1 text-slate-600 dark:text-slate-300 leading-relaxed">
+              Fruit juices and carbonated soft drinks have <strong>very high osmolarity</strong> (high sugar) and <strong>negligible sodium</strong>, drawing water osmotically into the gut lumen and worsening diarrhoea while risking hyponatraemia. Similarly, hospital IV therapy must use <strong>isotonic solutions (0.9% NaCl ± 5% glucose)</strong> rather than hypotonic fluids (e.g. 0.18% or 0.45% NaCl) because non-osmotic ADH release in acutely ill children causes fatal <strong>hospital-acquired hyponatraemic encephalopathy</strong> (aligned with NICE NG29).
+            </p>
+          </details>
+          <details class="group px-4 sm:px-5 py-2.5">
+            <summary class="flex items-center justify-between cursor-pointer font-semibold text-slate-800 dark:text-slate-200">
+              <span><em>E. coli</em> O157:H7 (STEC) &amp; Public Health Outbreak Notification (§1.1.2.4–1.1.2.6)</span>
+              <svg class="summary-chevron w-3.5 h-3.5 text-slate-400 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <p class="pt-2 pb-1 text-slate-600 dark:text-slate-300 leading-relaxed">
+              Always ask about contacts, contaminated food/water, farm/petting-zoo exposure, and travel. Notify local <strong>public health authorities (UKHSA Health Protection Team)</strong> if an outbreak or notifiable pathogen (e.g. STEC, <em>Shigella</em>, typhoid/paratyphoid, cholera) is suspected. In STEC (<em>E. coli</em> O157:H7), <strong>antibiotics and antidiarrhoeals increase HUS risk</strong>; arrange specialist paediatric monitoring of FBC (haemolysis/thrombocytopenia) and renal function.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 8: TABLE 2 — ESCALATION & REFERRAL TRIAGE (§1.7)            -->
+      <!-- =================================================================== -->
+      <section id="referrals" class="scroll-mt-16 pb-10">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+          <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-red-700 text-white rounded-xs shrink-0">Tbl 2</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Emergency, Secondary Care &amp; Primary Care Escalation Triage <span class="font-normal text-slate-500 text-xs">(§1.7)</span></h2>
+            </div>
+          </div>
+
+          <div class="divide-y divide-slate-200 dark:divide-slate-800 text-xs">
+            <div class="flex flex-col md:flex-row">
+              <div class="md:w-44 shrink-0 px-4 py-2.5 md:py-3 bg-red-50 dark:bg-red-950/50 border-b md:border-b-0 md:border-r border-red-200 dark:border-red-900 flex md:block items-baseline justify-between gap-2">
+                <div class="font-mono text-[10px] font-bold uppercase text-red-700 dark:text-red-400">Priority 1</div>
+                <div class="font-bold text-red-950 dark:text-red-200 md:mt-0.5">Emergency 999 / Resus</div>
+              </div>
+              <div class="flex-1 px-4 py-3 text-slate-700 dark:text-slate-200">
+                <ul class="grid sm:grid-cols-2 gap-x-6 gap-y-1.5">
+                  <li>• <strong>Suspected or Confirmed Shock:</strong> Decreased consciousness, pale/mottled skin, cold extremities, weak pulses, prolonged CRT, or hypotension</li>
+                  <li>• <strong>Hypernatraemic Crisis:</strong> Convulsions, coma, marked hypertonia/jitteriness → urgent IV resuscitation &amp; specialist input</li>
+                  <li>• <strong>Surgical / Sepsis Emergency:</strong> Bilious (green) vomiting, peritonism/distension, non-blanching rash, neck stiffness, or bulging fontanelle</li>
+                  <li>• <strong>Immediate Resus Action:</strong> Rapid <strong>10 ml/kg 0.9% NaCl</strong> IV/IO bolus (Oct 2022 Δ); repeat 10 ml/kg if still shocked</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row">
+              <div class="md:w-44 shrink-0 px-4 py-2.5 md:py-3 bg-amber-50 dark:bg-amber-950/40 border-b md:border-b-0 md:border-r border-amber-200 dark:border-amber-900 flex md:block items-baseline justify-between gap-2">
+                <div class="font-mono text-[10px] font-bold uppercase text-amber-700 dark:text-amber-400">Priority 2</div>
+                <div class="font-bold text-amber-950 dark:text-amber-200 md:mt-0.5">Face-to-Face / Paed Unit</div>
+              </div>
+              <div class="flex-1 px-4 py-3 text-slate-700 dark:text-slate-200">
+                <ul class="grid sm:grid-cols-2 gap-x-6 gap-y-1.5">
+                  <li>• <strong>From Remote Triage:</strong> Refer for face-to-face review if clinical dehydration, high dehydration risk (§1.2.1.2), alternative serious dx, or unreliable social setting</li>
+                  <li>• <strong>From Face-to-Face Review:</strong> Consider repeat review or secondary care referral if <strong>red flag signs</strong> present (Table 1) or alternative diagnosis suspected</li>
+                  <li>• <strong>Failed Oral Therapy:</strong> Persistent vomiting or refusal of ORS requiring <strong>NG tube</strong> or <strong>IV fluid therapy</strong></li>
+                  <li>• <strong>High-Risk / Social Factors:</strong> Infants &lt;6 months with high losses, malnutrition, or family unable to safely administer/monitor ORT at home</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row">
+              <div class="md:w-44 shrink-0 px-4 py-2.5 md:py-3 bg-slate-50 dark:bg-slate-800/60 border-b md:border-b-0 md:border-r border-slate-200 dark:border-slate-700 flex md:block items-baseline justify-between gap-2">
+                <div class="font-mono text-[10px] font-bold uppercase text-slate-500">Priority 3</div>
+                <div class="font-bold text-slate-900 dark:text-white md:mt-0.5">Home Care + Safety Net</div>
+              </div>
+              <div class="flex-1 px-4 py-3 text-slate-700 dark:text-slate-200">
+                Children with <strong>no clinical dehydration</strong> (or mild dehydration without red flags tolerating ORS in reliable home circumstances) can be safely managed at home with structured safety netting: how to spot red flags, how to access urgent care, ORS/feeding plan, and 48h/2w exclusion advice.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="mt-5 text-[10.5px] text-slate-500 dark:text-slate-400 flex flex-col sm:flex-row justify-between gap-1 px-1">
+          <span>Source: <em>NICE Clinical Guideline CG84: Diarrhoea and vomiting caused by gastroenteritis in under 5s: diagnosis and management</em> (Apr 2009; HUS updated Jan 2019; 10 ml/kg shock bolus updated Oct 2022), nice.org.uk/guidance/cg84.</span>
+          <span>For licensed clinicians — cross-check NICE NG29 (Paediatric IV Fluids), NG143 (Fever &lt;5s), NG254 (Sepsis) &amp; BNFC.</span>
+        </footer>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    // =========================================================================
+    // TOOL 1A: HYDRATION STATUS, RED FLAG & DISPOSITION TRIAGE (§1.2, §1.7)
+    // =========================================================================
+    const hyShockFlags = [
+      { id: 'sh_gcs',    label: 'Decreased consciousness' },
+      { id: 'sh_skin',   label: 'Pale / mottled skin or cold hands/feet' },
+      { id: 'sh_pulse',  label: 'Weak pulses or prolonged CRT' },
+      { id: 'sh_bp',     label: 'Hypotension (decompensated)' }
+    ];
+
+    const hyDehyFlags = [
+      { id: 'rf_unwell', red: true,  label: '⚑ Appears unwell / deteriorating' },
+      { id: 'rf_resp',   red: true,  label: '⚑ Altered responsiveness (irritable/lethargic)' },
+      { id: 'rf_eyes',   red: true,  label: '⚑ Sunken eyes' },
+      { id: 'rf_hr_rr',  red: true,  label: '⚑ Tachycardia or Tachypnoea' },
+      { id: 'rf_turgor', red: true,  label: '⚑ Reduced skin turgor' },
+      { id: 'de_minor',  red: false, label: 'Dry mucosa / ↓ urine output only' }
+    ];
+
+    const hyRiskFlags = [
+      { id: 'rk_age',    type: 'risk',  label: 'Age <1y (<6m) or low birth wt' },
+      { id: 'rk_losses', type: 'risk',  label: '>5 loose stools or >2 vomits / 24h' },
+      { id: 'rk_feed',   type: 'risk',  label: 'Stopped BF / poor fluids / malnourished' },
+      { id: 'rk_hyper',  type: 'hyper', label: 'HyperNa⁺ neuro (jittery/hypertonia/fits)' }
+    ];
+
+    const hyState = {};
+    let lastHySummary = '';
+
+    function toggleHyFlag(id) {
+      hyState[id] = !hyState[id];
+      renderHydrationCalc();
+    }
+
+    function resetHydrationCalc() {
+      Object.keys(hyState).forEach(k => delete hyState[k]);
+      renderHydrationCalc();
+    }
+
+    function copyTextFallback(text, btnId) {
+      const btn = document.getElementById(btnId);
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        if (btn) {
+          const orig = btn.textContent;
+          btn.textContent = 'Copied';
+          setTimeout(() => { btn.textContent = orig; }, 1500);
+        }
+      } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function renderHydrationCalc() {
+      const shBox = document.getElementById('hy-shock-grid');
+      const deBox = document.getElementById('hy-dehy-grid');
+      const rkBox = document.getElementById('hy-risk-grid');
+      const outBox = document.getElementById('hy-output');
+      if (!shBox || !deBox || !rkBox || !outBox) return;
+
+      shBox.innerHTML = hyShockFlags.map(f => {
+        const on = !!hyState[f.id];
+        return `
+          <button type="button" onclick="toggleHyFlag('${f.id}')" class="text-left px-2 py-1.5 rounded-xs border transition flex items-start gap-1.5 ${on ? 'bg-red-50 dark:bg-red-950/60 border-red-500 dark:border-red-600 text-red-950 dark:text-red-100' : 'bg-slate-50/70 dark:bg-slate-800/40 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}">
+            <span class="mt-0.5 w-3 h-3 rounded-xs border flex items-center justify-center shrink-0 font-mono text-[8.5px] font-bold ${on ? 'bg-red-700 border-red-700 text-white' : 'border-slate-400 dark:border-slate-600 text-transparent'}">&#10003;</span>
+            <span class="text-[10px] leading-tight font-medium">${f.label}</span>
+          </button>`;
+      }).join('');
+
+      deBox.innerHTML = hyDehyFlags.map(f => {
+        const on = !!hyState[f.id];
+        const onCls = f.red
+          ? 'bg-amber-50 dark:bg-amber-950/60 border-amber-500 dark:border-amber-600 text-amber-950 dark:text-amber-100'
+          : 'bg-sky-50 dark:bg-sky-950/50 border-sky-400 dark:border-sky-600 text-sky-950 dark:text-sky-100';
+        const tickCls = f.red ? 'bg-amber-600 border-amber-600 text-white' : 'bg-sky-700 border-sky-700 text-white';
+        return `
+          <button type="button" onclick="toggleHyFlag('${f.id}')" class="text-left px-2 py-1.5 rounded-xs border transition flex items-start gap-1.5 ${on ? onCls : 'bg-slate-50/70 dark:bg-slate-800/40 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}">
+            <span class="mt-0.5 w-3 h-3 rounded-xs border flex items-center justify-center shrink-0 font-mono text-[8.5px] font-bold ${on ? tickCls : 'border-slate-400 dark:border-slate-600 text-transparent'}">&#10003;</span>
+            <span class="text-[10px] leading-tight font-medium">${f.label}</span>
+          </button>`;
+      }).join('');
+
+      rkBox.innerHTML = hyRiskFlags.map(f => {
+        const on = !!hyState[f.id];
+        const onCls = f.type === 'hyper'
+          ? 'bg-red-50 dark:bg-red-950/50 border-red-400 dark:border-red-700 text-red-950 dark:text-red-100'
+          : 'bg-slate-100 dark:bg-slate-800 border-ink-700 dark:border-sky-500 text-ink-900 dark:text-white';
+        const tickCls = f.type === 'hyper' ? 'bg-red-700 border-red-700 text-white' : 'bg-ink-900 dark:bg-sky-600 border-ink-900 dark:border-sky-600 text-white';
+        return `
+          <button type="button" onclick="toggleHyFlag('${f.id}')" class="text-left px-2 py-1.5 rounded-xs border transition flex items-start gap-1.5 ${on ? onCls : 'bg-slate-50/70 dark:bg-slate-800/40 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}">
+            <span class="mt-0.5 w-3 h-3 rounded-xs border flex items-center justify-center shrink-0 font-mono text-[8.5px] font-bold ${on ? tickCls : 'border-slate-400 dark:border-slate-600 text-transparent'}">&#10003;</span>
+            <span class="text-[10px] leading-tight font-medium">${f.label}</span>
+          </button>`;
+      }).join('');
+
+      const shockCount = hyShockFlags.filter(f => hyState[f.id]).length;
+      const rfCount = hyDehyFlags.filter(f => f.red && hyState[f.id]).length;
+      const minorDehy = !!hyState.de_minor;
+      const riskCount = hyRiskFlags.filter(f => f.type === 'risk' && hyState[f.id]).length;
+      const hyperNa = !!hyState.rk_hyper;
+
+      let status = 'NO CLINICAL DEHYDRATION';
+      let badgeCls = 'bg-emerald-700 text-white';
+      let boxCls = 'bg-emerald-50/60 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800';
+      let plan = 'Manage at home: continue breastfeeding, full-strength milk & usual diet; avoid fruit juices/carbonated drinks; provide safety net & 48h/2w hygiene exclusions.';
+
+      if (shockCount > 0) {
+        status = 'CLINICAL SHOCK — EMERGENCY';
+        badgeCls = 'bg-red-700 text-white';
+        boxCls = 'bg-red-50/85 dark:bg-red-950/45 border-red-400 dark:border-red-700';
+        plan = 'IMMEDIATE 999 / RESUS: Give rapid 10 ml/kg IV/IO bolus of 0.9% NaCl (Oct 2022 Δ); repeat 10 ml/kg if still shocked & evaluate non-dehydration shock. Draw U&Es, glucose, venous gas & Cl⁻. Follow with IV isotonic + 100 ml/kg deficit.';
+      } else if (rfCount > 0 || hyperNa) {
+        status = hyperNa ? 'SUSPECTED HYPERNATRAEMIC DEHYDRATION' : 'CLINICAL DEHYDRATION + RED FLAGS';
+        badgeCls = 'bg-red-700 text-white';
+        boxCls = 'bg-red-50/75 dark:bg-red-950/35 border-red-400 dark:border-red-700';
+        plan = hyperNa
+          ? 'URGENT SECONDARY CARE: Check plasma Na⁺/K⁺/U/Cr/glucose. Low-osmolarity ORS (50 ml/kg over 4h) is safe if tolerating & not shocked; if IV needed, obtain urgent expert advice & replace slowly over 48h (Na⁺ drop <0.5 mmol/L/h).'
+          : 'FACE-TO-FACE / SECONDARY CARE: High risk of progression to shock. Start low-osmolarity ORS (50 ml/kg over 4h + maintenance) — ORS ONLY (no other drinks except breast milk), frequent clinical review, NG tube if vomiting, IV if deteriorating.';
+      } else if (minorDehy) {
+        status = 'CLINICAL DEHYDRATION (NO RED FLAGS)';
+        badgeCls = 'bg-amber-600 text-white';
+        boxCls = 'bg-amber-50/75 dark:bg-amber-950/35 border-amber-300 dark:border-amber-800';
+        plan = 'Face-to-face assessment & low-osmolarity ORS (240–250 mOsm/L): 50 ml/kg over 4h + maintenance in small frequent sips. Keep breastfeeding, pause solids during 4h. If refusing ORS, may supplement with usual milk/water (no juice/fizzy).';
+      } else if (riskCount > 0) {
+        status = 'NO DEHYDRATION — HIGH RISK';
+        badgeCls = 'bg-sky-700 text-white';
+        boxCls = 'bg-sky-50/70 dark:bg-sky-950/30 border-sky-300 dark:border-sky-800';
+        plan = 'Face-to-face assessment advised from remote triage. Continue breastfeeding/usual feeds, avoid fruit juices/fizzy drinks, and offer supplemental ORS (consider 5 ml/kg after each large watery stool). Clear written safety net.';
+      }
+
+      const activeLabels = [...hyShockFlags, ...hyDehyFlags, ...hyRiskFlags].filter(f => hyState[f.id]).map(f => f.label);
+      const trigStr = activeLabels.length ? activeLabels.join('; ') : 'No shock, dehydration, or high-risk markers selected';
+      lastHySummary = `NICE CG84 Hydration Triage: ${status}. Findings: ${trigStr}. Plan: ${plan}`;
+
+      outBox.className = `p-3 rounded-xs border space-y-1.5 transition-colors ${boxCls}`;
+      outBox.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="px-1.5 py-0.5 rounded-xs font-mono text-[10px] font-bold uppercase ${badgeCls}">${status}</span>
+          <button id="hy-copy-btn" type="button" onclick="copyTextFallback(lastHySummary, 'hy-copy-btn')"
+            class="no-print px-2 py-0.5 rounded-xs bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono text-[10px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            Copy Note
+          </button>
+        </div>
+        <div class="text-[10px] font-mono text-slate-600 dark:text-slate-300 leading-snug">${trigStr}</div>
+        <p class="text-[11px] text-slate-800 dark:text-slate-100 leading-snug">${plan}</p>
+      `;
+    }
+
+    // =========================================================================
+    // TOOL 1B: PAEDIATRIC REHYDRATION & IV FLUID VOLUME CALCULATOR (§1.3)
+    // =========================================================================
+    const flModes = [
+      { id: 'ort',     label: 'Oral / NG ORS (4h)',      sub: '50 ml/kg + 4h maint' },
+      { id: 'iv_std',  label: 'IV Non-Shock (24h)',      sub: '50 ml/kg + 24h maint' },
+      { id: 'iv_shk',  label: 'IV Post-Shock (24h)',     sub: '10 ml/kg bolus + 100 ml/kg' },
+      { id: 'iv_hna',  label: 'IV HyperNa⁺ (48h)',       sub: 'Slow 48h (<0.5 mmol/L/h)' }
+    ];
+
+    const flState = { wt: 10.0, mode: 'ort' };
+    let lastFlSummary = '';
+
+    function setFluidWt(v) {
+      flState.wt = Math.max(3.0, Math.min(25.0, Math.round(parseFloat(v) * 2) / 2));
+      renderFluidCalc();
+    }
+    function adjustWt(d) { setFluidWt(flState.wt + d); }
+    function setFluidMode(m) { flState.mode = m; renderFluidCalc(); }
+    function resetFluidCalc() { flState.wt = 10.0; flState.mode = 'ort'; renderFluidCalc(); }
+
+    function calcMaint24h(wt) {
+      // Standard Holliday-Segar paediatric maintenance (ml/24h)
+      if (wt <= 10) return wt * 100;
+      if (wt <= 20) return 1000 + (wt - 10) * 50;
+      return 1500 + (wt - 20) * 20;
+    }
+
+    function renderFluidCalc() {
+      const wtVal = document.getElementById('fl-wt-val');
+      const wtSl = document.getElementById('fl-wt-slider');
+      const modeBox = document.getElementById('fl-mode-btns');
+      const metricsBox = document.getElementById('fl-metrics-strip');
+      const outBox = document.getElementById('fl-output');
+      if (!modeBox || !metricsBox || !outBox) return;
+
+      if (wtVal) wtVal.textContent = `${flState.wt.toFixed(1)} kg`;
+      if (wtSl) wtSl.value = flState.wt;
+
+      modeBox.innerHTML = flModes.map(m => {
+        const act = flState.mode === m.id;
+        return `
+          <button type="button" onclick="setFluidMode('${m.id}')" class="text-left px-2.5 py-1.5 rounded-xs border transition ${act ? 'bg-ink-900 text-white border-ink-900 dark:bg-sky-700 dark:border-sky-700' : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">
+            <div class="font-mono text-[10px] font-bold leading-tight">${m.label}</div>
+            <div class="text-[9.5px] ${act ? 'text-sky-200' : 'text-slate-500 dark:text-slate-400'}">${m.sub}</div>
+          </button>`;
+      }).join('');
+
+      const wt = flState.wt;
+      const maint24 = Math.round(calcMaint24h(wt));
+      const maint4 = Math.round(maint24 / 6);
+      const bolus10 = Math.round(wt * 10);
+      const stool5 = Math.round(wt * 5);
+
+      let badge = '';
+      let badgeCls = '';
+      let boxCls = '';
+      let m1 = {}, m2 = {}, m3 = {};
+      let rxHtml = '';
+
+      if (flState.mode === 'ort') {
+        const def50 = Math.round(wt * 50);
+        const total4h = def50 + maint4;
+        const perHr = Math.round(total4h / 4);
+        const per10min = Math.max(5, Math.round(perHr / 6));
+        badge = 'LOW-OSMOLARITY ORS (4 HOURS)';
+        badgeCls = 'bg-emerald-700 text-white';
+        boxCls = 'bg-emerald-50/60 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800';
+        m1 = { lbl: '50 ml/kg Deficit', val: `${def50} ml` };
+        m2 = { lbl: 'Total 4h (+Maint)', val: `${total4h} ml` };
+        m3 = { lbl: 'Target / 10 min', val: `~${per10min} ml` };
+        rxHtml = `
+          <div><strong>Regimen:</strong> Give <strong>${def50} ml</strong> deficit + <strong>${maint4} ml</strong> (4h maint) = <strong>${total4h} ml</strong> low-osmolarity ORS (240–250 mOsm/L) over 4 hours (~<strong>${perHr} ml/h</strong>, or ~<strong>${per10min} ml every 10 min</strong>).</div>
+          <div><strong>Ongoing Losses:</strong> After rehydration, consider <strong>${stool5} ml</strong> (5 ml/kg) ORS per large watery stool if high risk.</div>`;
+        lastFlSummary = `NICE CG84 ORT (${wt.toFixed(1)} kg): 50 ml/kg deficit (${def50} ml) + 4h maint (${maint4} ml) = ${total4h} ml low-osmolarity ORS over 4h (${perHr} ml/h; ~${per10min} ml q10min). Post-rehydration stool replacement if high risk: ${stool5} ml/stool.`;
+      } else if (flState.mode === 'iv_std') {
+        const def50 = Math.round(wt * 50);
+        const total24 = def50 + maint24;
+        const hrRate = (total24 / 24).toFixed(1);
+        badge = 'IV ISOTONIC — NON-SHOCKED (24H)';
+        badgeCls = 'bg-amber-600 text-white';
+        boxCls = 'bg-amber-50/75 dark:bg-amber-950/35 border-amber-300 dark:border-amber-800';
+        m1 = { lbl: '50 ml/kg Deficit', val: `${def50} ml` };
+        m2 = { lbl: '24h Maint + Def', val: `${total24} ml` };
+        m3 = { lbl: 'IV Rate (24h)', val: `${hrRate} ml/h` };
+        rxHtml = `
+          <div><strong>Fluid:</strong> Isotonic <strong>0.9% NaCl</strong> (or <strong>0.9% NaCl + 5% glucose</strong>): ${def50} ml deficit + ${maint24} ml maintenance = <strong>${total24} ml / 24h</strong> (<strong>${hrRate} ml/h</strong>).</div>
+          <div><strong>Safety:</strong> Check baseline &amp; serial Na⁺, K⁺, U, Cr, glucose; add K⁺ once K⁺ known; transition early to oral ORS.</div>`;
+        lastFlSummary = `NICE CG84 IV Non-Shock (${wt.toFixed(1)} kg): 0.9% NaCl ± 5% glucose — 50 ml/kg deficit (${def50} ml) + 24h maint (${maint24} ml) = ${total24} ml/24h (${hrRate} ml/h). Monitor U&Es/glucose & add K+ once level known.`;
+      } else if (flState.mode === 'iv_shk') {
+        const def100 = Math.round(wt * 100);
+        const total24 = def100 + maint24;
+        const hrRate = (total24 / 24).toFixed(1);
+        badge = 'IV SHOCK RESUS + 100 ML/KG (24H)';
+        badgeCls = 'bg-red-700 text-white';
+        boxCls = 'bg-red-50/80 dark:bg-red-950/40 border-red-400 dark:border-red-700';
+        m1 = { lbl: '10 ml/kg Bolus', val: `${bolus10} ml` };
+        m2 = { lbl: '100 ml/kg + Maint', val: `${total24} ml` };
+        m3 = { lbl: 'IV Rate (24h)', val: `${hrRate} ml/h` };
+        rxHtml = `
+          <div><strong>Step 1 (Oct 2022 Δ):</strong> Rapid IV bolus of <strong>${bolus10} ml</strong> (10 ml/kg) <strong>0.9% NaCl</strong>; repeat <strong>${bolus10} ml</strong> immediately if still shocked &amp; seek non-dehydration causes.</div>
+          <div><strong>Step 2 (Post-Bolus):</strong> Isotonic 0.9% NaCl (±5% dex): <strong>${def100} ml</strong> deficit (100 ml/kg) + <strong>${maint24} ml</strong> maint = <strong>${total24} ml/24h</strong> (<strong>${hrRate} ml/h</strong>). Check U&amp;Es, glucose, venous gas &amp; Cl⁻.</div>`;
+        lastFlSummary = `NICE CG84 Shock Resus (${wt.toFixed(1)} kg): Rapid 10 ml/kg bolus (${bolus10} ml 0.9% NaCl, repeat if shocked). Post-bolus isotonic IV: 100 ml/kg deficit (${def100} ml) + 24h maint (${maint24} ml) = ${total24} ml/24h (${hrRate} ml/h). Check U&Es, glucose, venous gas & Cl-.`;
+      } else {
+        const def50 = Math.round(wt * 50);
+        const maint48 = maint24 * 2;
+        const total48 = def50 + maint48;
+        const hrRate = (total48 / 48).toFixed(1);
+        badge = 'IV HYPERNATRAEMIC — SLOW 48H';
+        badgeCls = 'bg-red-700 text-white';
+        boxCls = 'bg-red-50/75 dark:bg-red-950/35 border-red-400 dark:border-red-700';
+        m1 = { lbl: '48h Maint + 50/kg', val: `${total48} ml` };
+        m2 = { lbl: 'IV Rate (48h)', val: `${hrRate} ml/h` };
+        m3 = { lbl: 'Max Na⁺ Drop', val: '<0.5/h' };
+        rxHtml = `
+          <div><strong>Urgent Expert Advice:</strong> Use isotonic <strong>0.9% NaCl</strong> (±5% dex). Replacing 50 ml/kg deficit (${def50} ml) + 48h maint (${maint48} ml) = <strong>${total48} ml / 48h</strong> (<strong>${hrRate} ml/h</strong>; adjust to 100 ml/kg deficit if shocked).</div>
+          <div><strong>Sodium Ceiling:</strong> Check plasma Na⁺ frequently; reduce Na⁺ at <strong>&lt;0.5 mmol/L per hour</strong> to prevent cerebral oedema.</div>`;
+        lastFlSummary = `NICE CG84 IV Hypernatraemic (${wt.toFixed(1)} kg): Urgent expert advice. Isotonic 0.9% NaCl ± 5% glucose over 48h: 50 ml/kg deficit (${def50} ml) + 48h maint (${maint48} ml) = ${total48} ml/48h (${hrRate} ml/h). Monitor Na+ frequently (max drop <0.5 mmol/L/h).`;
+      }
+
+      metricsBox.innerHTML = [m1, m2, m3].map(m => `
+        <div class="p-1.5 rounded-xs border border-slate-200 dark:border-slate-700 bg-slate-50/80 dark:bg-slate-800/60">
+          <div class="text-[9.5px] font-mono uppercase text-slate-500 dark:text-slate-400 truncate">${m.lbl}</div>
+          <div class="font-mono font-bold text-xs text-ink-900 dark:text-sky-300 mt-0.5">${m.val}</div>
+        </div>`).join('');
+
+      outBox.className = `p-3 rounded-xs border space-y-1.5 transition-colors ${boxCls}`;
+      outBox.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="px-1.5 py-0.5 rounded-xs font-mono text-[10px] font-bold uppercase ${badgeCls}">${badge}</span>
+          <button id="fl-copy-btn" type="button" onclick="copyTextFallback(lastFlSummary, 'fl-copy-btn')"
+            class="no-print px-2 py-0.5 rounded-xs bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono text-[10px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            Copy Note
+          </button>
+        </div>
+        <div class="text-[11px] text-slate-800 dark:text-slate-100 space-y-1 leading-snug">${rxHtml}</div>
+      `;
+    }
+
+    // =========================================================================
+    // DATA-DRIVEN FLUIDS, ANTIBIOTICS & CONTRAINDICATED THERAPIES MATRIX
+    // =========================================================================
+    const drugData = [
+      {
+        name: 'Low-Osmolarity ORS Solution',
+        examples: '240–250 mOsm/L (e.g. Dioralyte, Electrolade)',
+        tag: '1st-Line Fluid',
+        status: 'Oral / NG Rehydration',
+        target: '50 ml/kg over 4h + maint (§1.3.2)',
+        note: 'First-line for clinical dehydration (including non-shocked hypernatraemic dehydration). Give little & often; deliver via NG tube if unable to drink or persistently vomiting. Give 5 ml/kg per watery stool in high-risk children post-rehydration.'
+      },
+      {
+        name: '0.9% Sodium Chloride Bolus',
+        examples: 'Rapid IV / IO Infusion (Oct 2022 Δ)',
+        tag: 'Hospital IV [22 Δ]',
+        status: 'Shock Resuscitation',
+        target: '10 ml/kg Rapid Bolus (§1.3.3.2–3)',
+        note: 'Updated from 20 ml/kg → 10 ml/kg (aligned with NG29). If still shocked after first bolus, immediately give a second 10 ml/kg bolus and actively consider causes of shock other than dehydration (e.g. sepsis).'
+      },
+      {
+        name: '0.9% NaCl (± 5% Glucose)',
+        examples: 'Isotonic IV Deficit + Maintenance',
+        tag: 'Hospital IV',
+        status: 'IV Rehydration',
+        target: '+50 ml/kg (or +100 ml/kg if shock)',
+        note: 'Use strictly isotonic fluid for IV deficit & maintenance (never hypotonic 0.18%/0.45% NaCl). In hypernatraemic dehydration, replace deficit slowly over 48h keeping Na⁺ fall <0.5 mmol/L/h.'
+      },
+      {
+        name: 'IV Potassium Supplementation',
+        examples: 'KCl Additive to Isotonic IV Fluid',
+        tag: 'Hospital IV',
+        status: 'Electrolyte Support',
+        target: 'Once Plasma K⁺ Known (§1.3.3.5)',
+        note: 'Measure plasma Na⁺, K⁺, urea, creatinine & glucose at IV start and monitor regularly; consider IV potassium once plasma K⁺ is confirmed and urine output is established.'
+      },
+      {
+        name: 'Targeted Antibiotics (Rare)',
+        examples: 'Per Local Policy / BNFC + Blood Culture',
+        tag: 'Hospital Abx',
+        status: 'Restricted Indications',
+        target: '4 Specific Criteria Only (§1.5)',
+        note: 'ONLY for: (1) suspected/confirmed septicaemia; (2) extra-intestinal spread; (3) Salmonella in <6m or malnourished/immunocompromised; (4) specialist-advised C. difficile, cholera, shigellosis, or giardiasis.'
+      },
+      {
+        name: 'E. coli O157:H7 (STEC) Caution',
+        examples: 'No Antibiotics · Monitor for HUS (Jan 2019 Δ)',
+        tag: 'Avoid / Monitor',
+        status: 'Specialist HUS Watch',
+        target: 'Bloody Diarrhoea / STEC+ (§1.1.2.6)',
+        note: 'Avoid antibiotics & antidiarrhoeals in suspected/confirmed STEC as they increase HUS risk. Seek specialist advice to monitor FBC, blood film, and renal function for haemolytic uraemic syndrome.'
+      },
+      {
+        name: 'Antidiarrhoeal Medications',
+        examples: 'Loperamide, Racecadotril, Kaolin, Bismuth',
+        tag: 'Do Not Use',
+        status: 'Contraindicated',
+        target: 'Never Use in Under 5s (§1.6.1.1)',
+        note: 'Explicit NICE CG84 "Do not use" recommendation — ineffective for fluid loss and associated with ileus, CNS sedation, and masking of third-space fluid sequestration.'
+      },
+      {
+        name: 'Fruit Juices & Carbonated Drinks',
+        examples: 'Apple/Orange Juice, Cola, Lemonade',
+        tag: 'Do Not Use',
+        status: 'Discourage / Avoid',
+        target: 'Until Diarrhoea Stops (§1.3–1.4)',
+        note: 'High sugar osmolarity worsens osmotic diarrhoea and negligible sodium risks hyponatraemia. Especially hazardous in children at high risk of dehydration.'
+      },
+      {
+        name: 'Antiemetics (e.g. Ondansetron)',
+        examples: 'Not Routine in CG84 (Local ED Protocol Only)',
+        tag: 'Caution / Local',
+        status: 'Not Routine',
+        target: 'Check Local Paed ED & BNFC',
+        note: 'CG84 does not routinely recommend antiemetics. Where UK EDs consider a single oral dose of ondansetron in persistent vomiting to enable ORT, counsel on transient diarrhoea increase & avoid if prolonged QT.'
+      }
+    ];
+
+    function renderDrugMatrix() {
+      const tbody = document.getElementById('drug-body');
+      const mobile = document.getElementById('drug-mobile');
+      if (!tbody || !mobile) return;
+
+      const tagCls = tag => {
+        if (tag.includes('1st-Line')) return 'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-200 dark:border-emerald-900 text-emerald-700 dark:text-emerald-300';
+        if (tag.includes('Hospital')) return 'bg-sky-50 dark:bg-sky-950/60 border-sky-200 dark:border-sky-900 text-sky-800 dark:text-sky-300';
+        if (tag.includes('Caution')) return 'bg-amber-50 dark:bg-amber-950/60 border-amber-200 dark:border-amber-900 text-amber-800 dark:text-amber-300';
+        return 'bg-red-50 dark:bg-red-950/60 border-red-200 dark:border-red-900 text-red-700 dark:text-red-300';
+      };
+
+      tbody.innerHTML = drugData.map(item => `
+        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+          <td class="py-2.5 px-4 align-top">
+            <div class="font-semibold text-slate-900 dark:text-white leading-tight">${item.name}</div>
+            <div class="text-[10px] font-mono text-slate-500 dark:text-slate-400 mt-0.5">${item.examples}</div>
+            <span class="inline-block mt-1 px-1.5 py-0.5 rounded-xs border font-mono text-[9.5px] font-semibold ${tagCls(item.tag)}">${item.tag}</span>
+          </td>
+          <td class="py-2.5 px-3 font-semibold text-slate-800 dark:text-slate-200 align-top">${item.status}</td>
+          <td class="py-2.5 px-3 font-mono text-[10.5px] text-ink-800 dark:text-sky-300 align-top">${item.target}</td>
+          <td class="py-2.5 px-3 text-[11px] text-slate-600 dark:text-slate-300 leading-snug align-top">${item.note}</td>
+        </tr>
+      `).join('');
+
+      mobile.innerHTML = drugData.map(item => `
+        <div class="px-4 py-3 space-y-1.5 text-xs num">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="font-semibold text-slate-900 dark:text-white leading-tight">${item.name}</div>
+              <div class="text-[10px] font-mono text-slate-500 dark:text-slate-400">${item.examples}</div>
+            </div>
+            <span class="px-1.5 py-0.5 rounded-xs border font-mono text-[9.5px] font-semibold shrink-0 ${tagCls(item.tag)}">${item.tag}</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5 font-mono text-[10px]">
+            <span class="px-1.5 py-0.5 rounded-xs bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200"><strong>Status:</strong> ${item.status}</span>
+            <span class="px-1.5 py-0.5 rounded-xs bg-sky-50 dark:bg-sky-950/50 text-sky-800 dark:text-sky-300"><strong>Gate:</strong> ${item.target}</span>
+          </div>
+          <p class="text-[10.5px] text-slate-600 dark:text-slate-300 leading-snug">${item.note}</p>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // PATHWAY HIGHLIGHTING, QUICK SEARCH, MODAL, THEME, MOBILE NAV & SCROLLSPY
+    // =========================================================================
+    const searchIndex = [
+      { title: 'Core CG84 Rules & Oct 2022 Shifts', tag: 'Overview', anchor: '#overview', kw: 'cg84 nice 2009 2019 2022 ors 240 250 50 ml/kg 100 ml/kg 10 ml/kg shock bolus hypernatraemic 0.5 48h 2 weeks' },
+      { title: 'Fig 1: Dehydration, Red Flags & Shock Table', tag: '§1.2 Tbl 1', anchor: '#assessment', kw: 'dehydration shock red flags sunken eyes turgor tachycardia tachypnoea crt pulses hypotension risk factors 6 months 5 stools 2 vomits' },
+      { title: 'Tool 1A & 1B: Hydration Triage & Fluid Calculator', tag: 'Tools', anchor: '#calculators', kw: 'calculator tool 1a 1b weight holliday segar maintenance deficit ors ml/hr bolus 10 ml/kg 5 ml/kg' },
+      { title: 'Fig 2: Fluid Management & Route Escalation Pathway', tag: '§1.3 & §1.7', anchor: '#algorithm', kw: 'algorithm pathway shock iv ng tube nasogastric ors 4 hours 5 ml/kg watery stool recurrence' },
+      { title: 'Fig 3: Fluids, Electrolytes, Antibiotics & Contraindications', tag: '§1.3–1.6', anchor: '#pharmacology', kw: 'dioralyte ors 0.9 nacl glucose potassium kcl antibiotics salmonella septicaemia antidiarrhoeal loperamide ondansetron fruit juice' },
+      { title: 'Fig 4A & 4B: Alternative Dx, Stool Micro & HyperNa⁺', tag: '§1.1–1.2', anchor: '#diagnosis', kw: 'bilious green vomit abdominal pain intussusception stool culture blood mucus day 7 travel hus e coli o157 stec hypernatraemia jittery hyperreflexia bloods' },
+      { title: 'Fig 5: Nutritional & Milk Feeding Management by Phase', tag: '§1.4', anchor: '#nutrition', kw: 'nutrition feeding breastfeeding full strength milk solids dilute formula lactose fruit juice carbonated syringe' },
+      { title: 'Table 1: Hygiene, Exclusion Rules & Parent Advice', tag: '§1.8', anchor: '#home-care', kw: 'handwashing soap towels 48 hours school nursery childcare 2 weeks swimming pool duration 5 7 days hypotonic' },
+      { title: 'Table 2: Emergency, Secondary & Primary Care Triage', tag: '§1.7', anchor: '#referrals', kw: 'referral 999 resus shock secondary care face to face remote safety net home care' }
+    ];
+
+    function highlightPath(path) {
+      document.querySelectorAll('.path-tab').forEach(btn => {
+        const active = btn.dataset.path === path;
+        btn.classList.toggle('bg-ink-900', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('border-ink-900', active);
+        btn.classList.toggle('font-medium', active);
+        btn.classList.toggle('border-slate-300', !active);
+        btn.classList.toggle('dark:border-slate-700', !active);
+        btn.classList.toggle('text-slate-600', !active);
+        btn.classList.toggle('dark:text-slate-300', !active);
+        btn.classList.toggle('hover:bg-slate-100', !active);
+        btn.classList.toggle('dark:hover:bg-slate-800', !active);
+      });
+
+      document.querySelectorAll('.algo-branch').forEach(card => {
+        const match = path === 'all' || card.id === `branch-${path}`;
+        card.classList.toggle('opacity-25', !match);
+        card.classList.toggle('ring-2', path !== 'all' && match);
+        card.classList.toggle('ring-ink-900', path !== 'all' && match);
+        card.classList.toggle('dark:ring-sky-400', path !== 'all' && match);
+      });
+    }
+
+    function bindSearchInput(inputId, boxId, isMobile) {
+      const input = document.getElementById(inputId);
+      const box = document.getElementById(boxId);
+      if (!input || !box) return;
+
+      input.addEventListener('input', () => {
+        const q = input.value.trim().toLowerCase();
+        if (!q) { box.classList.add('hidden'); return; }
+        const matches = searchIndex.filter(i =>
+          i.title.toLowerCase().includes(q) || i.tag.toLowerCase().includes(q) || i.kw.includes(q)
+        );
+        box.innerHTML = matches.length
+          ? matches.map(m => `
+              <a href="${m.anchor}" onclick="clearAllSearches()" class="flex items-center justify-between px-3 py-2.5 sm:py-2 text-xs hover:bg-slate-50 dark:hover:bg-slate-800 border-b border-slate-100 dark:border-slate-800 last:border-0">
+                <span class="font-medium text-slate-800 dark:text-slate-100">${m.title}</span>
+                <span class="font-mono text-[10px] text-slate-500 ml-2 shrink-0">${m.tag}</span>
+              </a>`).join('')
+          : `<div class="p-3 text-xs text-slate-500">No matches for "${q}"</div>`;
+        box.classList.remove('hidden');
+      });
+
+      document.addEventListener('click', e => {
+        if (!input.contains(e.target) && !box.contains(e.target) && !(isMobile && e.target.closest('[aria-label="Toggle search"]'))) {
+          box.classList.add('hidden');
+        }
+      });
+    }
+
+    function clearAllSearches() {
+      ['search-results', 'search-results-mobile'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
+      });
+      ['quick-search', 'quick-search-mobile'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      const mobileBar = document.getElementById('mobile-search-bar');
+      if (mobileBar) mobileBar.classList.add('hidden');
+    }
+
+    function toggleMobileSearch() {
+      const bar = document.getElementById('mobile-search-bar');
+      const input = document.getElementById('quick-search-mobile');
+      if (!bar) return;
+      if (bar.classList.contains('hidden')) {
+        bar.classList.remove('hidden');
+        if (input) setTimeout(() => input.focus(), 50);
+      } else {
+        bar.classList.add('hidden');
+        const res = document.getElementById('search-results-mobile');
+        if (res) res.classList.add('hidden');
+      }
+    }
+
+    function initQuickSearch() {
+      bindSearchInput('quick-search', 'search-results', false);
+      bindSearchInput('quick-search-mobile', 'search-results-mobile', true);
+
+      document.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement.tagName !== 'INPUT') {
+          e.preventDefault();
+          if (window.innerWidth < 768) {
+            toggleMobileSearch();
+          } else {
+            const el = document.getElementById('quick-search');
+            if (el) el.focus();
+          }
+        }
+        if (e.key === 'Escape') {
+          clearAllSearches();
+          closeEvidenceModal();
+        }
+      });
+    }
+
+    function openEvidenceModal() {
+      const m = document.getElementById('evidence-modal');
+      if (!m) return;
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeEvidenceModal() {
+      const m = document.getElementById('evidence-modal');
+      if (!m) return;
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('nice-cg84-theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light'); } catch (e) {}
+    }
+    function initTheme() {
+      try {
+        const s = localStorage.getItem('nice-cg84-theme');
+        if (s === 'dark') document.documentElement.classList.add('dark');
+      } catch (e) {}
+    }
+
+    function toggleMobileNav() {
+      const n = document.getElementById('sidebar-nav');
+      const b = document.getElementById('mobile-backdrop');
+      if (!n || !b) return;
+      if (n.classList.contains('-translate-x-full')) {
+        n.classList.remove('-translate-x-full'); b.classList.remove('hidden');
+      } else { closeMobileNav(); }
+    }
+    function closeMobileNav() {
+      const n = document.getElementById('sidebar-nav');
+      const b = document.getElementById('mobile-backdrop');
+      if (n) n.classList.add('-translate-x-full');
+      if (b) b.classList.add('hidden');
+    }
+
+    function initScrollSpy() {
+      const sections = document.querySelectorAll('main section[id]');
+      const links = document.querySelectorAll('.toc-link');
+      if (!sections.length || !('IntersectionObserver' in window)) return;
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            const id = e.target.getAttribute('id');
+            links.forEach(l => {
+              const active = l.getAttribute('href') === `#${id}`;
+              l.classList.toggle('border-ink-900', active);
+              l.classList.toggle('dark:border-sky-400', active);
+              l.classList.toggle('text-ink-900', active);
+              l.classList.toggle('dark:text-white', active);
+              l.classList.toggle('font-semibold', active);
+              l.classList.toggle('border-transparent', !active);
+            });
+          }
+        });
+      }, { rootMargin: '-15% 0px -70% 0px' });
+      sections.forEach(s => obs.observe(s));
+    }
+
+    function initApp() {
+      try { initTheme(); } catch (e) {}
+      try { renderHydrationCalc(); } catch (e) {}
+      try { renderFluidCalc(); } catch (e) {}
+      try { renderDrugMatrix(); } catch (e) {}
+      try { initQuickSearch(); } catch (e) {}
+      try { initScrollSpy(); } catch (e) {}
+    }
+
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
+'''
+
+filename = "NICE CG84 Diarrhoea and Vomiting in Under 5s Clinical Reference.html"
+with open(filename, "w", encoding="utf-8") as f:
+    f.write(html_content)
+
+import re
+sections = re.findall(r'<section id="([^"]+)"', html_content)
+toc_links = re.findall(r'href="#([^"]+)" onclick="closeMobileNav\(\)"', html_content)
+print(f"Saved: {filename} ({len(html_content):,} bytes)")
+print(f"Sections ({len(sections)}): {sections}")
+print(f"TOC links match sections: {sections == toc_links}")
+print(f"Contains cite tags: {'[cite:' in html_content}")

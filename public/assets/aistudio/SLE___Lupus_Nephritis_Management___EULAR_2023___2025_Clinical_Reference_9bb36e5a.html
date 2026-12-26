@@ -1,0 +1,1697 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SLE &amp; Lupus Nephritis Management — EULAR 2023 / 2025 Clinical Reference</title>
+  <!-- Crisp editorial clinical typography: Inter + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            ink: {
+              900: '#0f2942',
+              800: '#163a5c',
+              700: '#1e4e79',
+              50:  '#f0f4f8',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Tabular numerals for clinical precision */
+    body { font-feature-settings: "cv02", "cv03", "cv04", "cv11"; }
+    .num { font-variant-numeric: tabular-nums; }
+
+    /* Minimal hairline scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.45); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.7); }
+
+    /* Subtle hatch pattern for caution / transitional clinical chart bands */
+    .bg-hatch-amber {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(217, 119, 6, 0.16),
+        rgba(217, 119, 6, 0.16) 4px,
+        rgba(245, 158, 11, 0.05) 4px,
+        rgba(245, 158, 11, 0.05) 8px
+      );
+    }
+    .dark .bg-hatch-amber {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(245, 158, 11, 0.24),
+        rgba(245, 158, 11, 0.24) 4px,
+        rgba(245, 158, 11, 0.08) 4px,
+        rgba(245, 158, 11, 0.08) 8px
+      );
+    }
+
+    /* Crisp clinical range slider for interactive tools */
+    input[type="range"].clinical-range {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 5px;
+      border-radius: 2px;
+      outline: none;
+    }
+    input[type="range"].clinical-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 2px;
+      background: #0f2942;
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 1px 2px rgba(15, 41, 66, 0.35);
+      cursor: pointer;
+    }
+    .dark input[type="range"].clinical-range::-webkit-slider-thumb {
+      background: #38bdf8;
+      border-color: #0f172a;
+    }
+    input[type="range"].clinical-range::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 2px;
+      background: #0f2942;
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 1px 2px rgba(15, 41, 66, 0.35);
+      cursor: pointer;
+    }
+
+    /* Clean details accordion chevron */
+    details > summary { list-style: none; }
+    details > summary::-webkit-details-marker { display: none; }
+    details[open] .summary-chevron { transform: rotate(90deg); }
+
+    /* Publication-grade print styling (A4 clinic reference sheet) */
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; color: #0f172a !important; font-size: 10px !important; }
+      main { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
+      section { break-inside: avoid; page-break-inside: avoid; margin-bottom: 14px !important; }
+      details { display: block !important; }
+      .border { border-color: #cbd5e1 !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-[#0b1120] dark:text-slate-100 font-sans antialiased">
+
+  <!-- EULAR OXFORD LoE/GoR & 2023-2025 REVISION KEY MODAL -->
+  <div id="evidence-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/50 p-4" role="dialog" aria-modal="true" aria-labelledby="ev-title">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-md border border-slate-300 dark:border-slate-700 shadow-lg overflow-hidden">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/70">
+        <h3 id="ev-title" class="text-sm font-semibold text-slate-900 dark:text-white">EULAR Oxford LoE/GoR &amp; 2023–2025 Revision Key</h3>
+        <button type="button" onclick="closeEvidenceModal()" class="p-1 rounded text-slate-500 hover:text-slate-900 dark:hover:text-white" aria-label="Close">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-4 divide-y divide-slate-100 dark:divide-slate-800 text-xs">
+        <div class="pb-3 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[11px] font-semibold bg-emerald-50 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800 rounded shrink-0">1a–1b / A</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>Meta-Analyses or RCTs:</strong> High-certainty evidence (e.g., HCQ for all SLE, belimumab/anifrolumab in mod–sev SLE, upfront combo therapy in LN with belimumab, CNI, or obinutuzumab).</p>
+        </div>
+        <div class="py-3 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[11px] font-semibold bg-sky-50 dark:bg-sky-950 text-sky-800 dark:text-sky-300 border border-sky-300 dark:border-sky-800 rounded shrink-0">2a–2b / B</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>Observational Cohorts or Lower-Level RCTs:</strong> Moderate certainty (e.g., HCQ 5 mg/kg real BW target, GC maintenance ≤5 mg/day, kidney biopsy at UPCR ≥500 mg/g, ≥3 yr LN maintenance).</p>
+        </div>
+        <div class="py-3 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-600 rounded shrink-0">3–5 / C–D</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>Case Series / Expert Consensus:</strong> Pragmatic standards (e.g., IV MP pulses 125–1000 mg ×1–3d, rapid LN steroid taper, SGLT2i/RAASi nephroprotection, rituximab in refractory SLE).</p>
+        </div>
+        <div class="pt-3 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[11px] font-semibold bg-amber-50 dark:bg-amber-950 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-800 rounded shrink-0">23–25 Δ</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>Key EULAR 2023 SLE &amp; 2025 Kidney Shifts:</strong> Maintenance GC cut from ≤7.5 to <strong>≤5 mg/day</strong> (withdraw if possible); <strong>early biologics</strong> (belimumab/anifrolumab) without requiring prior csDMARD failure; HCQ target <strong>5 mg/kg real BW</strong>; <strong>2025 LN Update</strong>: upfront triple combo preferred (MMF/Euro-Lupus CYC + <strong>belimumab</strong>, MMF + <strong>voclosporin/tacrolimus</strong>, or MMF + <strong>obinutuzumab</strong>), unified Class III/IV &amp; V strategy, 3/6/12-month UPCR targets, and <strong>SGLT2i</strong> kidney protection.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ULTRA-CLEAN STICKY HEADER (DYNAMED EDITORIAL BAR) -->
+  <header class="no-print sticky top-0 z-40 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-[1440px] mx-auto px-4 h-12 flex items-center justify-between gap-4">
+      <!-- Left: Mobile Drawer Button + Clinical Title -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <button type="button" onclick="toggleMobileNav()" class="lg:hidden p-1.5 -ml-1.5 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Contents">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="inline-block w-2 h-5 bg-ink-900 dark:bg-sky-400 rounded-xs shrink-0"></span>
+          <span class="font-semibold text-sm text-ink-900 dark:text-white tracking-tight truncate">EULAR Clinical Reference</span>
+          <span class="hidden sm:inline text-slate-300 dark:text-slate-700">|</span>
+          <span class="hidden sm:inline text-xs text-slate-500 dark:text-slate-400 truncate">SLE &amp; Lupus Nephritis (2023 / 2025)</span>
+        </div>
+      </div>
+
+      <!-- Center: Minimal Jump Search -->
+      <div class="flex-1 max-w-sm hidden md:block relative">
+        <div class="relative">
+          <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <input id="quick-search" type="text" placeholder="Jump to HCQ, GC ≤5 mg, DORIS, belimumab, anifrolumab, obinutuzumab, LN... (/)" class="w-full pl-8 pr-8 py-1 text-xs rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-ink-700 focus:bg-white dark:focus:bg-slate-900 transition" />
+        </div>
+        <div id="search-results" class="hidden absolute left-0 right-0 mt-1 bg-white dark:bg-slate-900 rounded border border-slate-300 dark:border-slate-700 shadow-lg max-h-72 overflow-y-auto z-50"></div>
+      </div>
+
+      <!-- Right: Concise Utility Actions -->
+      <div class="flex items-center gap-1 shrink-0">
+        <button type="button" onclick="toggleMobileSearch()" class="md:hidden p-1.5 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="Search" aria-label="Toggle search">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </button>
+        <button type="button" onclick="openEvidenceModal()" class="px-2 py-1 sm:px-2.5 text-[11px] sm:text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded transition"><span class="hidden sm:inline">EULAR </span>Key</button>
+        <button type="button" onclick="window.print()" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded transition" title="Print A4 Sheet">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+          Print
+        </button>
+        <button type="button" onclick="toggleTheme()" class="p-1.5 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="Toggle theme" aria-label="Toggle dark mode">
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          <svg class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Mobile Jump Search Bar -->
+    <div id="mobile-search-bar" class="hidden md:hidden px-3 py-2 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 relative">
+      <div class="relative">
+        <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        <input id="quick-search-mobile" type="text" placeholder="Jump to HCQ, GC ≤5 mg, DORIS, belimumab, LN..." class="w-full pl-8 pr-8 py-1.5 text-xs rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-ink-700" />
+        <button type="button" onclick="toggleMobileSearch()" class="p-1 absolute right-1.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 dark:hover:text-white" aria-label="Close search">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="search-results-mobile" class="hidden absolute left-3 right-3 mt-1 bg-white dark:bg-slate-900 rounded border border-slate-300 dark:border-slate-700 shadow-lg max-h-64 overflow-y-auto z-50"></div>
+    </div>
+  </header>
+
+  <!-- Mobile Backdrop -->
+  <div id="mobile-backdrop" onclick="toggleMobileNav()" class="no-print fixed inset-0 bg-slate-950/40 z-40 hidden lg:hidden"></div>
+
+  <!-- MAIN EDITORIAL LAYOUT -->
+  <div class="max-w-[1440px] mx-auto flex items-start">
+
+    <!-- LEFT STICKY CONTENTS RAIL (DYNAMED STYLE) -->
+    <aside id="sidebar-nav" class="no-print fixed lg:sticky top-0 lg:top-12 left-0 z-50 lg:z-30 h-screen lg:h-[calc(100vh-3rem)] w-60 shrink-0 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 transform -translate-x-full lg:translate-x-0 transition-transform duration-150 flex flex-col">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-slate-800 lg:hidden">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Contents</span>
+        <button type="button" onclick="closeMobileNav()" class="p-1 text-slate-500 hover:text-slate-900 dark:hover:text-white">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <nav class="flex-1 overflow-y-auto py-4 px-2 space-y-0.5 text-[12.5px]" aria-label="Contents">
+        <div class="px-3 pb-2 text-[10px] font-semibold uppercase tracking-widest text-slate-400">On This Page</div>
+        <a href="#overview" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Core Rules &amp; 2023–25 Shifts</a>
+        <a href="#targets-severity" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">DORIS, LLDAS &amp; GC/LN Targets</a>
+        <a href="#calculators" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">HCQ/Target &amp; Regimen Tools</a>
+        <a href="#algorithm" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Stepwise SLE &amp; LN Algorithm</a>
+        <a href="#pharmacology" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">DMARDs, Biologics &amp; LN Drugs</a>
+        <a href="#lupus-nephritis" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">2025 Kidney Involvement (LN)</a>
+        <a href="#organ-specific" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Skin, NPSLE, ITP &amp; APS</a>
+        <a href="#prevention-comorb" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Vaccines, CV, Bone &amp; Pregnancy</a>
+        <a href="#referrals" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Urgent Triage &amp; MDT Referrals</a>
+
+        <!-- Compact Suite Index -->
+        <div class="mt-6 pt-4 mx-3 border-t border-slate-200 dark:border-slate-800">
+          <div class="text-[10px] font-semibold uppercase tracking-widest text-slate-400 mb-2">EULAR SLE Suite</div>
+          <div class="grid grid-cols-2 gap-y-1 text-[10.5px] font-mono text-slate-500 dark:text-slate-400">
+            <span>2023 SLE</span><span>Recs 1–13</span>
+            <span>2025 LN</span><span>Recs 1–13</span>
+            <span>2023 NonRx</span><span>Lifestyle</span>
+            <span>2022 CV</span><span>APS / VTE</span>
+          </div>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- MAIN CLINICAL DOCUMENT COLUMN -->
+    <main class="flex-1 min-w-0 max-w-5xl px-3 sm:px-7 lg:px-10 py-4 sm:py-6 space-y-5 sm:space-y-8">
+
+      <!-- =================================================================== -->
+      <!-- SECTION 1: TOPIC HEADER + CORE PARAMETERS STRIP                     -->
+      <!-- =================================================================== -->
+      <section id="overview" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <!-- Editorial Header -->
+        <div class="px-4 sm:px-5 py-3.5 sm:py-4 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <div class="text-[10.5px] sm:text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">European Alliance of Associations for Rheumatology (EULAR) · 2023 SLE &amp; 2025 Kidney Updates</div>
+            <h1 class="text-lg sm:text-2xl font-bold text-ink-900 dark:text-white tracking-tight mt-0.5 leading-snug">Systemic Lupus Erythematosus (SLE) &amp; Lupus Nephritis — Clinical Reference Guide</h1>
+          </div>
+          <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400 shrink-0">Adults · Treat-to-Target + Organ Strategy</span>
+        </div>
+
+        <!-- Mobile-First Core Numbers Grid (Zero horizontal scroll) -->
+        <div class="md:hidden print:hidden grid grid-cols-2 text-xs num border-b border-slate-200 dark:border-slate-800 bg-slate-200/70 dark:bg-slate-800 gap-px">
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">HCQ Target</div>
+            <div class="font-mono font-bold text-sm text-ink-900 dark:text-sky-300 mt-0.5">5 mg/kg/d</div>
+            <div class="text-[10px] text-emerald-700 dark:text-emerald-400">Real BW; max 400 mg</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">GC Maint ('23 Δ)</div>
+            <div class="font-mono font-bold text-sm text-red-700 dark:text-red-400 mt-0.5">≤5 mg/day</div>
+            <div class="text-[10px] text-slate-500">Pred eq → withdraw</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">T2T Goal</div>
+            <div class="font-mono font-semibold text-xs text-emerald-800 dark:text-emerald-300 mt-1">DORIS / LLDAS</div>
+            <div class="text-[10px] text-slate-500">Remission preferred</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Early Biologics</div>
+            <div class="font-mono font-semibold text-xs text-slate-800 dark:text-slate-200 mt-1">BEL / ANIF</div>
+            <div class="text-[10px] text-slate-500">No prior IS required</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">LN Biopsy Gate</div>
+            <div class="font-mono font-semibold text-xs text-amber-800 dark:text-amber-300 mt-1">UPCR ≥500 mg/g</div>
+            <div class="text-[10px] text-slate-500">or haematuria/↓GFR</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">LN 12m Target ('25 Δ)</div>
+            <div class="font-mono font-semibold text-xs text-slate-800 dark:text-slate-200 mt-1">UPCR &lt;700 mg/g</div>
+            <div class="text-[10px] text-slate-500">↓25% 3m · ↓50% 6m</div>
+          </div>
+        </div>
+
+        <!-- Desktop Core Parameters Table -->
+        <div class="hidden md:block print:block overflow-x-auto border-b border-slate-200 dark:border-slate-800">
+          <table class="w-full text-xs text-left border-collapse num">
+            <thead class="bg-slate-50 dark:bg-slate-800/70 text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-700">
+              <tr>
+                <th class="py-2 px-4 font-semibold">EULAR Core</th>
+                <th class="py-2 px-3 font-semibold">HCQ Target</th>
+                <th class="py-2 px-3 font-semibold">GC Maint ('23 Δ)</th>
+                <th class="py-2 px-3 font-semibold">T2T Goal</th>
+                <th class="py-2 px-3 font-semibold">Early Biologics</th>
+                <th class="py-2 px-3 font-semibold">LN Biopsy Gate</th>
+                <th class="py-2 px-4 font-semibold">LN 12m Target ('25 Δ)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-x divide-slate-100 dark:divide-slate-800 font-mono">
+              <tr class="bg-white dark:bg-slate-900">
+                <td class="py-2.5 px-4 font-sans font-semibold text-slate-600 dark:text-slate-300">Standard Rule</td>
+                <td class="py-2.5 px-3 font-bold text-ink-900 dark:text-sky-300">5 mg/kg/d</td>
+                <td class="py-2.5 px-3 font-bold text-red-700 dark:text-red-400">≤5 mg/day</td>
+                <td class="py-2.5 px-3 font-bold text-emerald-700 dark:text-emerald-400">DORIS / LLDAS</td>
+                <td class="py-2.5 px-3 text-slate-800 dark:text-slate-200">BEL / ANIF</td>
+                <td class="py-2.5 px-3 font-bold text-amber-800 dark:text-amber-300">UPCR ≥500 mg/g</td>
+                <td class="py-2.5 px-4 text-slate-800 dark:text-slate-200">UPCR &lt;700 mg/g</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Bottom-Line Clinical Summary -->
+        <div class="px-4 sm:px-5 py-3.5 grid sm:grid-cols-2 gap-x-8 gap-y-2 text-[12.5px] text-slate-700 dark:text-slate-300">
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-amber-700 dark:text-amber-400 mt-0.5 shrink-0">[23 Δ]</span>
+            <span><strong>GC ≤5 mg/day &amp; Bridge Mindset:</strong> Reduce maintenance glucocorticoids to <strong>≤5 mg/day</strong> prednisone-equivalent (down from 7.5 mg) and withdraw when possible; use <strong>IV MP pulses (125–1000 mg ×1–3d)</strong> in mod–sev flares to enable lower oral starting doses.</span>
+          </div>
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-emerald-700 dark:text-emerald-400 mt-0.5 shrink-0">[1b/A]</span>
+            <span><strong>Universal HCQ Backbone:</strong> Prescribe <strong>hydroxychloroquine</strong> for ALL SLE patients (target <strong>5 mg/kg real BW/day</strong>, individualized to flare vs retinal risk) — never withdraw during remission or pregnancy unless toxic.</span>
+          </div>
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-sky-700 dark:text-sky-400 mt-0.5 shrink-0">[1a/A]</span>
+            <span><strong>Early Biologics Without Mandatory csDMARD Failure:</strong> Add immunomodulators (MTX/AZA/MMF) and/or <strong>belimumab</strong> or <strong>anifrolumab</strong> early when HCQ/low-dose GC fails to control disease or allow GC tapering (no hierarchy between BEL &amp; ANIF).</span>
+          </div>
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-red-700 dark:text-red-400 mt-0.5 shrink-0">[25 LN]</span>
+            <span><strong>Upfront Triple Therapy in Lupus Nephritis:</strong> EULAR 2025 favors upfront combination therapy for active LN (Class III/IV ± V or V): <strong>MMF/Euro-Lupus CYC + belimumab</strong>, <strong>MMF + voclosporin/tacrolimus</strong>, or <strong>MMF + obinutuzumab</strong>, plus <strong>RAASi &amp; SGLT2i</strong> kidney protection.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 2: FIG 1 — TREAT-TO-TARGET, GC ZONES & LN MILESTONES        -->
+      <!-- =================================================================== -->
+      <section id="targets-severity" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 1</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Treat-to-Target (DORIS / LLDAS), GC Dose Zones &amp; LN Milestones <span class="font-normal text-slate-500 text-xs">(EULAR 2023 / 2025)</span></h2>
+          </div>
+          <span class="text-[10.5px] sm:text-[11px] font-mono text-slate-500">Minimize Damage · Steroid-Sparing Focus</span>
+        </div>
+
+        <div class="p-4 sm:p-5 space-y-5">
+          <!-- Visual Spectrum Bars -->
+          <div class="space-y-4 text-xs num">
+            <!-- Bar 1: Daily Prednisone-Equivalent Dose Zones -->
+            <div class="flex flex-col sm:grid sm:grid-cols-12 gap-1 sm:gap-3 sm:items-center">
+              <div class="sm:col-span-3 flex items-baseline justify-between sm:block gap-2">
+                <div>
+                  <div class="font-semibold text-slate-900 dark:text-white leading-tight">Prednisone-Eq Zones</div>
+                  <div class="text-[10px] sm:text-[10.5px] text-slate-500 font-mono">Daily oral mg/day</div>
+                </div>
+                <span class="sm:hidden font-mono text-[9.5px] font-bold px-1.5 py-0.5 rounded-xs bg-sky-100 dark:bg-sky-950/70 text-sky-800 dark:text-sky-300 border border-sky-200 dark:border-sky-900 shrink-0">Cap ≤5 mg</span>
+              </div>
+              <div class="sm:col-span-9">
+                <div class="relative h-7 flex rounded-xs overflow-hidden border border-slate-300 dark:border-slate-700 font-mono text-[9px] sm:text-[9.5px] font-bold">
+                  <div class="h-full bg-emerald-600/90 text-white flex items-center justify-center px-1 text-center" style="width: 18%">0: Off GC</div>
+                  <div class="h-full bg-sky-600/90 border-l border-white/60 text-white flex items-center justify-center px-1 text-center" style="width: 24%">≤5: Maint ('23 Δ)</div>
+                  <div class="h-full bg-hatch-amber border-l-2 border-amber-600 text-amber-950 dark:text-amber-200 flex items-center justify-center px-1 text-center" style="width: 20%">5.1–7.5: Bridge</div>
+                  <div class="h-full bg-orange-600/90 border-l border-white/60 text-white flex items-center justify-center px-1 text-center" style="width: 20%">7.6–30: Short</div>
+                  <div class="h-full bg-red-700/90 border-l border-white/60 text-white flex items-center justify-center px-1 text-center" style="width: 18%">&gt;30: IV Pulse</div>
+                </div>
+                <div class="relative h-4 mt-0.5 text-[9.5px] sm:text-[10px] font-mono text-slate-500">
+                  <span class="absolute left-0">Goal: 0</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-sky-700 dark:text-sky-400" style="left: 42%">5 mg/d</span>
+                  <span class="absolute -translate-x-1/2" style="left: 62%">7.5</span>
+                  <span class="absolute -translate-x-1/2" style="left: 82%">30 mg</span>
+                  <span class="absolute right-0">Prefer IV MP</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bar 2: 2025 LN Proteinuria Milestones -->
+            <div class="flex flex-col sm:grid sm:grid-cols-12 gap-1 sm:gap-3 sm:items-center">
+              <div class="sm:col-span-3">
+                <div class="font-semibold text-slate-900 dark:text-white leading-tight">2025 LN Milestones</div>
+                <div class="text-[10px] sm:text-[10.5px] text-slate-500 font-mono">Post-initiation UPCR</div>
+              </div>
+              <div class="sm:col-span-9">
+                <div class="relative h-7 flex rounded-xs overflow-hidden border border-slate-300 dark:border-slate-700 font-mono text-[9.5px] sm:text-[10px] font-bold">
+                  <div class="h-full bg-sky-600/90 text-white flex items-center justify-center px-1 text-center" style="width: 30%">3 mo: ≥25% ↓ UPCR &amp; Stable GFR</div>
+                  <div class="h-full bg-hatch-amber border-l-2 border-amber-600 text-amber-950 dark:text-amber-200 flex items-center justify-center px-1 text-center" style="width: 35%">6 mo: ≥50% ↓ UPCR (Partial)</div>
+                  <div class="h-full bg-emerald-600/90 border-l-2 border-white text-white flex items-center justify-center px-1 text-center" style="width: 35%">12 mo: UPCR &lt;700 mg/g (Complete)</div>
+                </div>
+                <div class="relative h-4 mt-0.5 text-[9.5px] sm:text-[10px] font-mono text-slate-500">
+                  <span class="absolute left-0">Start</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-sky-700 dark:text-sky-400" style="left: 30%">3 mo</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-amber-700 dark:text-amber-400" style="left: 65%">6 mo</span>
+                  <span class="absolute right-0 font-bold text-emerald-700 dark:text-emerald-400">12 mo (&lt;0.5–0.7 g/g)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2-Column Assessment Grid -->
+          <div class="grid md:grid-cols-2 gap-4 pt-3 border-t border-slate-200 dark:border-slate-800 text-[11px] num">
+            <!-- Box A: DORIS vs LLDAS -->
+            <div class="border border-slate-200 dark:border-slate-700 rounded-xs overflow-hidden flex flex-col">
+              <div class="px-3 py-1.5 bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-700 font-semibold text-[10.5px] uppercase tracking-wider text-slate-600 dark:text-slate-300 flex justify-between">
+                <span>Treat-to-Target: DORIS vs LLDAS</span>
+                <span class="font-mono text-emerald-700 dark:text-emerald-400">Aim Remission</span>
+              </div>
+              <div class="p-2.5 space-y-2 flex-1 flex flex-col justify-between">
+                <div class="p-2.5 rounded-xs bg-emerald-50/60 dark:bg-emerald-950/25 border border-emerald-300 dark:border-emerald-800">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-mono font-bold text-xs text-emerald-800 dark:text-emerald-300">DORIS Remission (Primary Target)</span>
+                    <span class="font-mono text-[10px] font-bold text-emerald-700 dark:text-emerald-400">Pred ≤5 mg/d</span>
+                  </div>
+                  <div class="text-[10.5px] text-slate-700 dark:text-slate-300 mt-1">Clinical SLEDAI-2K = <strong>0</strong>, PGA <strong>&lt;0.5</strong> (0–3), Prednisone <strong>≤5 mg/day</strong> (stable antimalarials, IS &amp; biologics allowed; serology not required to normalize).</div>
+                </div>
+                <div class="p-2.5 rounded-xs bg-sky-50/60 dark:bg-sky-950/25 border border-sky-300 dark:border-sky-800">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-mono font-bold text-xs text-sky-800 dark:text-sky-300">LLDAS (Alternative Target)</span>
+                    <span class="font-mono text-[10px] font-bold text-sky-700 dark:text-sky-400">Pred ≤7.5 mg/d</span>
+                  </div>
+                  <div class="text-[10.5px] text-slate-700 dark:text-slate-300 mt-1">SLEDAI-2K <strong>≤4</strong> (no major organ activity/new features), PGA <strong>≤1.0</strong>, Prednisone ≤7.5 mg/day (EULAR 2023 still urges tapering to <strong>≤5 mg/day</strong>).</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Box B: HCQ Individualization & Monitoring -->
+            <div class="border border-slate-200 dark:border-slate-700 rounded-xs overflow-hidden">
+              <div class="px-3 py-1.5 bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-700 font-semibold text-[10.5px] uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                HCQ Individualization, Retinal Screening &amp; Monitoring
+              </div>
+              <ul class="p-3 space-y-1.5 text-slate-700 dark:text-slate-300 leading-snug">
+                <li>• <strong>Real Body Weight Target:</strong> <strong>5 mg/kg/day</strong> (briefly &gt;5 mg/kg up to 400 mg/d acceptable in severe active SLE, then reduce to minimize retinal risk).</li>
+                <li>• <strong>Retinal Screening (SD-OCT + VF):</strong> Baseline within 1 yr, then <strong>annually after 5 yrs</strong> (earlier if CKD/eGFR &lt;60, dose &gt;5 mg/kg, tamoxifen, or maculopathy).</li>
+                <li>• <strong>Whole-Blood HCQ Levels:</strong> Useful to verify adherence and guide individualized dose adjustments.</li>
+                <li>• <strong>Routine Monitoring:</strong> Check urinalysis/UPCR, anti-dsDNA, C3/C4, CBC, and eGFR every <strong>3–6 mo</strong> (more frequently if active, young, male, or high serologic activity).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 3: INTERACTIVE CLINICAL TOOLS — TOOL 1A & TOOL 1B           -->
+      <!-- =================================================================== -->
+      <section id="calculators" class="scroll-mt-16 grid lg:grid-cols-2 gap-5">
+        <!-- Tool 1A: HCQ Weight Doser & DORIS / LLDAS Target Checker -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Tool 1A</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white truncate">HCQ Weight Doser &amp; DORIS / LLDAS Checker <span class="text-xs font-normal text-slate-500">(Recs 1–2)</span></h2>
+            </div>
+            <button type="button" onclick="resetHcqCalc()" class="no-print px-2 py-0.5 text-[10.5px] font-mono text-slate-600 dark:text-slate-300 border border-slate-300 dark:border-slate-700 rounded-xs hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0 transition">Reset</button>
+          </div>
+
+          <div class="p-4 space-y-3 text-xs flex-1 flex flex-col justify-between num">
+            <div class="space-y-2.5">
+              <!-- 1. Real Body Weight Slider -->
+              <div class="p-2.5 rounded-xs border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/40 space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <div class="font-semibold text-slate-900 dark:text-white leading-tight">1. Real Body Weight (kg)</div>
+                    <div id="hcq-weight-sub" class="text-[10px] font-mono text-slate-500 dark:text-slate-400">Target 5 mg/kg/d (max 400 mg/d)</div>
+                  </div>
+                  <div class="flex items-center gap-1 shrink-0">
+                    <button type="button" onclick="adjustWeight(-2)" aria-label="Decrease weight" class="w-6 h-6 rounded-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-800 dark:text-white font-mono font-bold hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center">&minus;</button>
+                    <span id="hcq-wt-val" class="w-10 text-center font-mono font-bold text-sm text-ink-900 dark:text-white">64 kg</span>
+                    <button type="button" onclick="adjustWeight(2)" aria-label="Increase weight" class="w-6 h-6 rounded-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-800 dark:text-white font-mono font-bold hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center">+</button>
+                  </div>
+                </div>
+                <input id="hcq-wt-slider" type="range" min="35" max="120" value="64" oninput="setHcqWeight(this.value)" class="clinical-range w-full bg-slate-200 dark:bg-slate-700" />
+              </div>
+
+              <!-- 2. Clinical SLEDAI-2K -->
+              <div>
+                <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">2. Clinical SLEDAI-2K</div>
+                <div id="hcq-sledai-btns" class="grid grid-cols-3 gap-1.5"></div>
+              </div>
+
+              <!-- 3. PGA (0-3 Scale) -->
+              <div>
+                <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">3. Physician Global Assessment (PGA 0–3)</div>
+                <div id="hcq-pga-btns" class="grid grid-cols-3 gap-1.5"></div>
+              </div>
+
+              <!-- 4. Prednisone & CKD/Retinal Risk -->
+              <div class="grid sm:grid-cols-12 gap-2 items-end">
+                <div class="sm:col-span-8">
+                  <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">4. Prednisone (mg/d)</div>
+                  <div id="hcq-pred-btns" class="grid grid-cols-4 gap-1"></div>
+                </div>
+                <div class="sm:col-span-4">
+                  <button id="hcq-ckd-btn" type="button" onclick="toggleHcqCkd()" class="w-full px-2 py-1.5 rounded-xs border text-[10.5px] font-semibold transition text-center"></button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live HCQ & DORIS/LLDAS Output Box -->
+            <div id="hcq-output" class="p-3 rounded-xs border transition-colors"></div>
+          </div>
+        </div>
+
+        <!-- Tool 1B: EULAR 2023/2025 Organ Regimen & LN Selector -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-red-700 text-white rounded-xs shrink-0">Tool 1B</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white truncate">EULAR 2023/2025 Organ Regimen &amp; LN Selector <span class="text-xs font-normal text-slate-500">(Recs 3–9)</span></h2>
+            </div>
+            <button type="button" onclick="resetRegimenTool()" class="no-print px-2 py-0.5 text-[10.5px] font-mono text-slate-600 dark:text-slate-300 border border-slate-300 dark:border-slate-700 rounded-xs hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0 transition">Reset</button>
+          </div>
+
+          <div class="p-4 space-y-3 text-xs flex-1 flex flex-col justify-between num">
+            <div class="space-y-2.5">
+              <!-- 1. Clinical Scenario (5 clickable buttons) -->
+              <div>
+                <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">1. Clinical Scenario</div>
+                <div id="reg-scenario-btns" class="grid grid-cols-2 sm:grid-cols-3 gap-1.5"></div>
+              </div>
+
+              <!-- 2. 4 Modifier Toggles -->
+              <div>
+                <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">2. Clinical Modifiers</div>
+                <div id="reg-mod-btns" class="grid sm:grid-cols-2 gap-1.5"></div>
+              </div>
+            </div>
+
+            <!-- Live Regimen Output Box -->
+            <div id="reg-output" class="p-3 rounded-xs border transition-colors"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 4: FIG 2 — STEPWISE SLE & LUPUS NEPHRITIS ALGORITHM         -->
+      <!-- =================================================================== -->
+      <section id="algorithm" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 2</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Stepwise SLE &amp; Lupus Nephritis Management Algorithm <span class="font-normal text-slate-500 text-xs">(EULAR 2023 / 2025)</span></h2>
+          </div>
+          <!-- Touch-friendly Highlight Tabs -->
+          <div class="no-print flex flex-wrap items-center gap-1 text-[11px]">
+            <span class="text-slate-400 mr-1 hidden sm:inline">Highlight:</span>
+            <button type="button" onclick="highlightPath('all')" data-path="all" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-ink-900 bg-ink-900 text-white font-medium">All</button>
+            <button type="button" onclick="highlightPath('mild')" data-path="mild" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Mild SLE</button>
+            <button type="button" onclick="highlightPath('mod')" data-path="mod" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Moderate SLE</button>
+            <button type="button" onclick="highlightPath('sev')" data-path="sev" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Severe / Organ</button>
+            <button type="button" onclick="highlightPath('ln')" data-path="ln" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Lupus Nephritis ('25)</button>
+          </div>
+        </div>
+
+        <div class="p-4 sm:p-5">
+          <div class="flex flex-col items-center gap-0">
+            <!-- Step 1: Root Backbone -->
+            <div class="w-full md:max-w-2xl bg-ink-900 text-white rounded-xs px-4 sm:px-5 py-2.5 text-center">
+              <div class="text-[10px] font-mono uppercase tracking-wider text-sky-200">Universal SLE Backbone (All Patients)</div>
+              <div class="text-xs font-semibold mt-0.5 leading-snug">HCQ 5 mg/kg/d · SPF ≥50 · Vaccinations &amp; CV/Bone Care · Minimize GC ≤5 mg/d → Withdraw</div>
+            </div>
+
+            <!-- Side Callout Connector -->
+            <div class="w-full md:max-w-2xl flex flex-col md:flex-row items-center justify-center relative py-2 gap-1.5">
+              <div class="w-px h-4 md:h-5 bg-slate-400 dark:bg-slate-600"></div>
+              <div class="w-full md:w-auto md:absolute md:right-0 md:top-1/2 md:-translate-y-1/2 bg-amber-50 dark:bg-amber-950/60 border border-amber-300 dark:border-amber-800 px-2.5 py-1.5 md:py-1 rounded-xs text-[10.5px] text-center md:text-left text-amber-950 dark:text-amber-200">
+                <strong>Pregnancy / Planning?</strong> → Safe: HCQ, AZA, Tacrolimus, Pred ≤5–7.5, LDA (Avoid MMF, MTX, CYC, Voclo)
+              </div>
+              <div class="md:hidden text-[10px] font-mono uppercase tracking-wider text-slate-400 pt-1">Severity &amp; Organ Pathways ↓</div>
+            </div>
+
+            <!-- Horizontal Distribution Bracket (Desktop only) -->
+            <div class="hidden md:block print:block w-[88%] h-3 border-t border-l border-r border-slate-400 dark:border-slate-600"></div>
+
+            <!-- 4 Parallel Branch Nodes -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 print:grid-cols-4 gap-2.5 md:gap-3 w-full">
+              <!-- Branch 1: Mild SLE -->
+              <div id="branch-mild" class="algo-branch border border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-emerald-800 dark:text-emerald-300 pb-1.5 mb-2 border-b border-emerald-200 dark:border-emerald-900">Mild SLE (Skin / Joints)</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">HCQ ± Short Low-Dose GC</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• Topical GC/CNI for skin; NSAIDs for mild arthritis</li>
+                    <li>• Low-dose oral GC bridge if needed → taper off</li>
+                    <li>• Escalate if unable to taper GC ≤5 mg/d</li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-emerald-200/70 dark:border-emerald-900/60 text-[10px] font-mono text-emerald-800 dark:text-emerald-300">Target DORIS Remission</div>
+              </div>
+
+              <!-- Branch 2: Moderate SLE -->
+              <div id="branch-mod" class="algo-branch border border-sky-300 dark:border-sky-800 bg-sky-50/40 dark:bg-sky-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-sky-800 dark:text-sky-300 pb-1.5 mb-2 border-b border-sky-200 dark:border-sky-900">Moderate SLE / GC-Dep</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">csDMARD and/or Biologic</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• <strong>csDMARD:</strong> MTX, AZA, or MMF</li>
+                    <li>• <strong>Early Biologic:</strong> <strong>Belimumab</strong> or <strong>Anifrolumab</strong> [1a/A] (no prior IS failure required)</li>
+                    <li>• IV MP pulse (125–500 mg) to speed GC taper</li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-sky-200/70 dark:border-sky-900/60 text-[10px] font-mono text-sky-800 dark:text-sky-300">No hierarchy: BEL vs ANIF</div>
+              </div>
+
+              <!-- Branch 3: Severe / Organ-Threatening -->
+              <div id="branch-sev" class="algo-branch border border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-amber-800 dark:text-amber-300 pb-1.5 mb-2 border-b border-amber-200 dark:border-amber-900">Severe / Organ-Threatening</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">IV MP Pulse + CYC / MMF / RTX</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• <strong>IV MP:</strong> 250–1000 mg/d ×1–3d</li>
+                    <li>• <strong>Induction:</strong> IV CYC (Euro-Lupus or NIH) or MMF</li>
+                    <li>• <strong>Refractory / ITP / NPSLE:</strong> Consider <strong>Rituximab</strong> (± IVIG in ITP)</li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-amber-200/70 dark:border-amber-900/60 text-[10px] font-mono text-amber-800 dark:text-amber-300">Switch to MMF/AZA maintenance</div>
+              </div>
+
+              <!-- Branch 4: Active Lupus Nephritis (2025) -->
+              <div id="branch-ln" class="algo-branch border border-red-300 dark:border-red-800 bg-red-50/40 dark:bg-red-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-red-800 dark:text-red-300 pb-1.5 mb-2 border-b border-red-200 dark:border-red-900">Lupus Nephritis (2025 Δ)</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">Upfront Triple Combo Preferred</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• IV MP pulse + rapid oral GC taper (≤5 mg by 4–6m)</li>
+                    <li>• <strong>MMF/CYC + Belimumab</strong>, <strong>MMF + Voclo/Tac</strong>, or <strong>MMF + Obinutuzumab</strong></li>
+                    <li>• Add <strong>RAASi + SGLT2i</strong>; treat ≥3 yrs</li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-red-200/70 dark:border-red-900/60 text-[10px] font-mono text-red-700 dark:text-red-400">12m Goal: UPCR &lt;700 mg/g</div>
+              </div>
+            </div>
+
+            <!-- Converging Bracket -->
+            <div class="hidden md:block print:block w-[88%] h-3 border-b border-l border-r border-slate-400 dark:border-slate-600"></div>
+            <div class="w-px h-4 md:h-3 bg-slate-400 dark:bg-slate-600"></div>
+
+            <!-- De-Escalation & Pitfalls Summary Strips -->
+            <div class="w-full md:max-w-3xl space-y-2">
+              <div class="border border-emerald-200 dark:border-emerald-900 bg-emerald-50/50 dark:bg-emerald-950/25 rounded-xs px-4 py-2 text-[11px] text-slate-700 dark:text-slate-300">
+                <span class="font-mono text-[10px] font-bold uppercase text-emerald-800 dark:text-emerald-300 mr-1.5">De-Escalation &amp; Withdrawal Sequence (Rec 11)</span>
+                Taper &amp; stop <strong>Glucocorticoids first</strong> → after ≥3–5 yrs sustained remission (≥3 yrs in LN), consider gradual tapering of immunosuppressants/biologics → <strong>Maintain HCQ indefinitely</strong>.
+              </div>
+              <div class="border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 rounded-xs px-4 py-2.5 text-[11.5px]">
+                <span class="font-mono text-[10px] font-bold uppercase text-red-700 dark:text-red-400 mr-1.5">Critical Pitfalls</span>
+                Never use belimumab or anifrolumab as standalone rescue in severe acute CNS lupus; avoid DOACs in triple-positive or arterial APS; avoid live vaccines on immunosuppressants/biologics.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 5: FIG 3 — SLE IMMUNOMODULATORS, BIOLOGICS & LN DRUGS       -->
+      <!-- =================================================================== -->
+      <section id="pharmacology" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 3</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">SLE Immunomodulators, Biologics &amp; LN Drug Matrix <span class="font-normal text-slate-500 text-xs">(EULAR 2023 / 2025)</span></h2>
+          </div>
+          <div class="flex items-center gap-2.5 text-[10.5px] text-slate-600 dark:text-slate-300">
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 bg-emerald-600 rounded-xs"></span>1st-Line / Core</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 bg-sky-600 rounded-xs"></span>Biologic</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 bg-amber-500 rounded-xs"></span>LN / Severe</span>
+          </div>
+        </div>
+
+        <!-- Mobile-First Stacked Drug Cards -->
+        <div id="drug-mobile" class="md:hidden print:hidden divide-y divide-slate-200 dark:divide-slate-800"></div>
+
+        <!-- Desktop Editorial Pharmacology Table -->
+        <div class="hidden md:block print:block overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse num min-w-[760px]">
+            <thead class="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-700 text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <tr>
+                <th class="py-2.5 px-4 font-semibold w-52">Agent / Standard Dose</th>
+                <th class="py-2.5 px-3 font-semibold w-32">EULAR Role</th>
+                <th class="py-2.5 px-3 font-semibold w-36">Target Phenotype</th>
+                <th class="py-2.5 px-3 font-semibold">Clinical Pearls &amp; Safety Monitoring</th>
+              </tr>
+            </thead>
+            <tbody id="drug-body" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+          </table>
+        </div>
+
+        <!-- Footer Bar: Belimumab vs Anifrolumab & Pregnancy Washout -->
+        <div class="px-4 sm:px-5 py-3 bg-slate-50/80 dark:bg-slate-800/40 border-t border-slate-200 dark:border-slate-800 grid sm:grid-cols-2 gap-3 text-[11px] num">
+          <div class="p-2.5 rounded-xs bg-white dark:bg-slate-900 border border-sky-200 dark:border-sky-900">
+            <div class="font-mono text-[10px] font-bold uppercase text-sky-800 dark:text-sky-300">Belimumab vs Anifrolumab Selection (2023)</div>
+            <p class="text-slate-700 dark:text-slate-300 mt-0.5 leading-snug">No formal hierarchy. Favor <strong>Belimumab</strong> if concurrent LN, high anti-dsDNA/low C3–C4, or SC self-injection preferred. Favor <strong>Anifrolumab</strong> for refractory mucocutaneous/joint disease (administer RZV vaccine to mitigate herpes zoster).</p>
+          </div>
+          <div class="p-2.5 rounded-xs bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-900">
+            <div class="font-mono text-[10px] font-bold uppercase text-emerald-800 dark:text-emerald-300">Pregnancy Washout Quick Reference</div>
+            <p class="text-slate-700 dark:text-slate-300 mt-0.5 leading-snug">Stop <strong>MMF ≥6 wks</strong>, <strong>MTX ≥1–3 mo</strong>, <strong>CYC ≥3 mo</strong> pre-conception; avoid <strong>voclosporin</strong> (alcohol excipient/teratogen). Switch to <strong>AZA</strong> or <strong>Tacrolimus</strong> + continue <strong>HCQ</strong> &amp; start low-dose aspirin by 12–16 wks.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 6: FIG 4A & 4B — EULAR 2025 SLE WITH KIDNEY INVOLVEMENT     -->
+      <!-- =================================================================== -->
+      <section id="lupus-nephritis" class="scroll-mt-16 grid lg:grid-cols-2 gap-5">
+        <!-- Fig 4A: Biopsy, Tapering, Milestones & Kidney Protection -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 4A</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white">2025 LN Biopsy, Taper &amp; Protection <span class="text-xs font-normal text-slate-500">(2025 Δ)</span></h2>
+            </div>
+            <span class="font-mono text-[10.5px] font-bold text-red-700 dark:text-red-400">Kidney Strategy</span>
+          </div>
+          <div class="p-4 space-y-2.5 text-xs flex-1 flex flex-col justify-between">
+            <div class="space-y-2">
+              <div class="p-2.5 rounded-xs border border-red-200 dark:border-red-900 bg-red-50/40 dark:bg-red-950/25 flex items-start gap-2.5">
+                <span class="font-mono text-[10px] font-bold text-red-700 dark:text-red-400 mt-0.5 shrink-0">01</span>
+                <div><strong class="text-slate-900 dark:text-white">Timely Kidney Biopsy [2b/B]:</strong> Perform if persistent proteinuria <strong>≥0.5 g/24h (UPCR ≥500 mg/g)</strong>, glomerular hematuria, or unexplained ↓GFR. High vigilance in young (&lt;30y), men, persistent low C3/C4 + ↑dsDNA.</div>
+              </div>
+              <div class="p-2.5 rounded-xs border border-slate-200 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/40 flex items-start gap-2.5">
+                <span class="font-mono text-[10px] font-bold text-ink-800 dark:text-sky-300 mt-0.5 shrink-0">02</span>
+                <div><strong class="text-slate-900 dark:text-white">Rapid Steroid Taper [2b/C]:</strong> IV MP pulses (500–2500 mg cumulative over 1–3d) → oral prednisone 0.3–0.7 mg/kg/d (25 mg/d with voclosporin) → <strong>≤5 mg/day by 4–6 months</strong> → slow withdrawal after sustained complete response.</div>
+              </div>
+              <div class="p-2.5 rounded-xs border border-sky-200 dark:border-sky-900 bg-sky-50/40 dark:bg-sky-950/25 flex items-start gap-2.5">
+                <span class="font-mono text-[10px] font-bold text-sky-800 dark:text-sky-300 mt-0.5 shrink-0">03</span>
+                <div><strong class="text-slate-900 dark:text-white">Milestones &amp; ≥3-Year Maintenance [2b/B]:</strong> 3m: stable GFR + ≥25%↓ UPCR; 6m: ≥50%↓ UPCR; 12m: <strong>UPCR &lt;700 mg/g</strong>. Continue therapy <strong>≥3 years</strong> (switch CYC → MMF or AZA). Repeat biopsy if refractory or relapsing.</div>
+              </div>
+              <div class="p-2.5 rounded-xs border border-slate-200 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/40 flex items-start gap-2.5">
+                <span class="font-mono text-[10px] font-bold text-ink-800 dark:text-sky-300 mt-0.5 shrink-0">04</span>
+                <div><strong class="text-slate-900 dark:text-white">Non-Immune Kidney Protection [5/D]:</strong> <strong>RAAS blockade</strong> (ACEi/ARB) + <strong>SGLT2 inhibitor</strong> (add 6–12m after stabilization) + BP control (&lt;120/80) + statin + Na &lt;2 g/d + bone protection.</div>
+              </div>
+            </div>
+            <div class="px-3 py-2 rounded-xs bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900 text-[10.5px] text-amber-900 dark:text-amber-200">
+              <strong>Unified 2025 Paradigm:</strong> EULAR 2025 removes rigid separation between Class III/IV and pure Class V membranous LN for combination selection; manage jointly via <strong>Rheumatology–Nephrology MDT</strong>.
+            </div>
+          </div>
+        </div>
+
+        <!-- Fig 4B: 2025 LN Combination Regimen Selection Matrix -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 4B</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white">2025 LN Combination Regimen Matrix <span class="text-xs font-normal text-slate-500">(Upfront Triple)</span></h2>
+            </div>
+            <span class="font-mono text-[10.5px] font-bold text-ink-800 dark:text-sky-300">Class III / IV / V</span>
+          </div>
+          <div class="p-3 sm:p-4 flex-1 flex flex-col justify-between space-y-2.5">
+            <table class="w-full table-fixed text-[10px] sm:text-[10.5px] border-collapse text-left num">
+              <thead>
+                <tr class="bg-slate-50 dark:bg-slate-800/70 font-mono font-bold text-slate-700 dark:text-slate-200">
+                  <th class="w-[100px] sm:w-[118px] border border-slate-300 dark:border-slate-700 py-1.5 px-1.5">Regimen</th>
+                  <th class="border border-slate-300 dark:border-slate-700 py-1.5 px-1.5">Best Clinical Fit</th>
+                  <th class="border border-slate-300 dark:border-slate-700 py-1.5 px-1.5">Key Monitoring / Cautions</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-emerald-50/40 dark:bg-emerald-950/25 px-1.5 py-2 align-top">
+                    <div class="font-bold text-slate-900 dark:text-white">MMF/CYC + Belimumab</div>
+                    <div class="font-mono text-[9.5px] text-emerald-800 dark:text-emerald-300">[1b/A] BLISS-LN</div>
+                  </td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-700 dark:text-slate-300">Extra-renal flares, high relapse risk, preserved or reduced eGFR (pairs with Euro-Lupus CYC if adherence concerns)</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-600 dark:text-slate-300">Monitor infections &amp; psychiatric mood; IV or SC (400 mg ×4w then 200 mg/wk).</td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-sky-50/50 dark:bg-sky-950/30 px-1.5 py-2 align-top">
+                    <div class="font-bold text-slate-900 dark:text-white">MMF + Voclo / Tac</div>
+                    <div class="font-mono text-[9.5px] text-sky-800 dark:text-sky-300">[1b/A] AURORA</div>
+                  </td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-700 dark:text-slate-300">Heavy/nephrotic proteinuria (<strong>UPCR ≥3 g/g</strong>), Class V component, rapid proteinuria reduction</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-600 dark:text-slate-300">Avoid voclosporin if baseline <strong>eGFR ≤45</strong>; monitor BP, eGFR, K⁺; Tacrolimus is pregnancy-safe.</td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-amber-50/50 dark:bg-amber-950/30 px-1.5 py-2 align-top">
+                    <div class="font-bold text-slate-900 dark:text-white">MMF + Obinutuzumab</div>
+                    <div class="font-mono text-[9.5px] text-amber-800 dark:text-amber-300">[1b/A · 25 Δ]</div>
+                  </td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-700 dark:text-slate-300">Active proliferative LN (REGENCY trial: higher complete renal response &amp; B-cell depletion)</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-600 dark:text-slate-300">Screen Hep B/C, IgG, infection prophylaxis, update vaccines pre-infusion.</td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 px-1.5 py-2 align-top">
+                    <div class="font-bold text-slate-900 dark:text-white">MMF / CYC Alone or NIH CYC</div>
+                    <div class="font-mono text-[9.5px] text-slate-500">[1a/A] RPGN</div>
+                  </td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-700 dark:text-slate-300">Monotherapy only if lower risk/access limits; <strong>High-dose NIH IV CYC</strong> (0.5–0.75 g/m² ×6m) for <strong>RPGN / severe crescents</strong></td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-600 dark:text-slate-300">Mesna/hydration, fertility counseling (GnRH agonist), monitor nadir WBC &amp; PJP prophylaxis.</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="text-[10px] text-slate-500"><strong>All LN Patients:</strong> Continue HCQ 5 mg/kg/d (adjust if eGFR &lt;30), check anti-dsDNA/C3/C4/UPCR regularly, and repeat biopsy if non-responsive at 6–12m.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 7: FIG 5 — EXTRA-RENAL ORGAN-SPECIFIC PATHWAYS              -->
+      <!-- =================================================================== -->
+      <section id="organ-specific" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-red-700 text-white rounded-xs shrink-0">Fig 5</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Extra-Renal Organ-Specific Pathways — Skin, NPSLE, Hematologic &amp; APS <span class="font-normal text-slate-500 text-xs">(Recs 5–7, 12)</span></h2>
+          </div>
+          <span class="font-mono text-[10.5px] font-bold text-amber-800 dark:text-amber-300">Always Exclude Infection &amp; Thrombotic Mimics</span>
+        </div>
+
+        <div class="p-4 sm:p-5 space-y-4">
+          <!-- 3-Tier Colored Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs num">
+            <!-- Cutaneous SLE -->
+            <div class="border border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/25 rounded-xs p-3 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between border-b border-emerald-200 dark:border-emerald-900 pb-1.5 mb-2">
+                  <span class="font-mono text-[10px] font-bold uppercase text-emerald-800 dark:text-emerald-300">Cutaneous SLE (Rec 5)</span>
+                  <span class="font-mono text-[10px] font-bold text-slate-700 dark:text-slate-200">SPF ≥50 + HCQ</span>
+                </div>
+                <ul class="text-[11px] text-slate-800 dark:text-slate-200 space-y-1 leading-snug">
+                  <li>• <strong>1st-Line:</strong> Topical GC / topical CNI + <strong>HCQ</strong> [1a/A] ± short systemic GC.</li>
+                  <li>• <strong>2nd-Line:</strong> <strong>MTX</strong> [1b/B], MMF, <strong>Anifrolumab</strong> [1a/A], or <strong>Belimumab</strong> [1a/B].</li>
+                  <li>• <strong>Refractory:</strong> Quinacrine, dapsone, or lenalidomide/thalidomide (strict contraception).</li>
+                </ul>
+              </div>
+              <div class="mt-2.5 pt-2 border-t border-emerald-200/70 dark:border-emerald-900/60 text-[10px] font-mono text-emerald-800 dark:text-emerald-300">Smoking blunts HCQ skin response</div>
+            </div>
+
+            <!-- Neuropsychiatric SLE -->
+            <div class="border border-sky-300 dark:border-sky-800 bg-sky-50/40 dark:bg-sky-950/25 rounded-xs p-3 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between border-b border-sky-200 dark:border-sky-900 pb-1.5 mb-2">
+                  <span class="font-mono text-[10px] font-bold uppercase text-sky-800 dark:text-sky-300">Neuropsychiatric SLE (Rec 6)</span>
+                  <span class="font-mono text-[10px] font-bold text-sky-800 dark:text-sky-300">Inflam vs Clot</span>
+                </div>
+                <ul class="text-[11px] text-slate-800 dark:text-slate-200 space-y-1 leading-snug">
+                  <li>• Exclude CNS infection, metabolic, and drug mimics first (MRI + LP as needed).</li>
+                  <li>• <strong>Inflammatory</strong> (seizures, psychosis, myelitis, optic neuritis): <strong>IV MP pulses + IS</strong> (IV CYC / AZA / MMF / RTX) [1b/A].</li>
+                  <li>• <strong>Thrombotic / aPL</strong> (stroke, TIA): antiplatelet / anticoagulants [2b/C].</li>
+                </ul>
+              </div>
+              <div class="mt-2.5 pt-2 border-t border-sky-200/70 dark:border-sky-900/60 text-[10px] font-mono text-sky-800 dark:text-sky-300">Avoid BEL/ANIF in severe acute CNS</div>
+            </div>
+
+            <!-- Severe Hematologic -->
+            <div class="border border-red-300 dark:border-red-800 bg-red-50/50 dark:bg-red-950/35 rounded-xs p-3 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between border-b border-red-200 dark:border-red-900 pb-1.5 mb-2">
+                  <span class="font-mono text-[10px] font-bold uppercase text-red-800 dark:text-red-300">Severe Hematologic (Rec 7)</span>
+                  <span class="font-mono text-[10px] font-bold text-red-700 dark:text-red-400">ITP &lt;30k / AIHA</span>
+                </div>
+                <ul class="text-[11px] text-slate-800 dark:text-slate-200 space-y-1 leading-snug">
+                  <li>• <strong>Acute Rescue:</strong> High-dose GC (incl. <strong>IV MP pulses</strong>) ± <strong>IVIG</strong> for rapid platelet/Hb rise.</li>
+                  <li>• <strong>Immunosuppression:</strong> <strong>Rituximab</strong> [2b/B] and/or IV CYC for refractory/severe cases.</li>
+                  <li>• <strong>Maintenance:</strong> RTX, AZA, MMF, or cyclosporine (avoid splenectomy if possible).</li>
+                </ul>
+              </div>
+              <div class="mt-2.5 pt-2 border-t border-red-200/70 dark:border-red-900/60 text-[10px] font-mono text-red-800 dark:text-red-300">Exclude TTP/TMA &amp; drug-induced cytopenia</div>
+            </div>
+          </div>
+
+          <!-- APS & CAPS Bundle -->
+          <div class="border border-ink-700/30 dark:border-sky-800 bg-ink-50/70 dark:bg-slate-800/60 rounded-xs p-3.5 text-xs">
+            <div class="font-mono text-[10px] font-bold uppercase text-ink-900 dark:text-sky-300 mb-1.5">Antiphospholipid Syndrome (APS) &amp; Catastrophic APS (Rec 12)</div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-[11px] text-slate-700 dark:text-slate-300">
+              <div><strong>1. High-Risk aPL (No Clot):</strong> Primary prevention with <strong>low-dose aspirin</strong> (75–100 mg/d) + control CV risk factors.</div>
+              <div><strong>2. Thrombotic APS:</strong> Long-term <strong>VKA (INR 2–3)</strong>; <strong>avoid DOACs</strong> in triple-positive or arterial APS (higher recurrence).</div>
+              <div><strong>3. Obstetric APS:</strong> Combine <strong>low-dose aspirin + prophylactic/therapeutic LMWH</strong> throughout pregnancy &amp; 6 wks postpartum.</div>
+              <div><strong>4. Catastrophic APS (CAPS):</strong> Emergency triple therapy: <strong>Anticoagulation + High-dose GC + PLEX/IVIG</strong> (± eculizumab if TMA).</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 8: TABLE 1 — NON-PHARM CARE, VACCINES, CV & BONE            -->
+      <!-- =================================================================== -->
+      <section id="prevention-comorb" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Tbl 1</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Non-Pharmacological Care, Vaccines, CV &amp; Bone Protection <span class="font-normal text-slate-500 text-xs">(EULAR 2022–2023)</span></h2>
+          </div>
+        </div>
+
+        <!-- Mobile-First List -->
+        <div class="md:hidden print:hidden divide-y divide-slate-100 dark:divide-slate-800 text-xs">
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Photoprotection &amp; Smoking Cessation</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-ink-900 text-white shrink-0">All SLE</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Broad-spectrum SPF ≥50 (UVA/UVB) daily; smoking worsens cutaneous SLE, CV risk, and blunts HCQ efficacy.</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Vaccinations (Inactivated Only on IS)</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-emerald-100 dark:bg-emerald-950 text-emerald-900 dark:text-emerald-200 border border-emerald-200 dark:border-emerald-800 shrink-0">RZV / PCV20–21</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Annual Flu, PCV20/21, <strong>Recombinant Zoster (RZV)</strong> esp. before anifrolumab/biologics, COVID-19, HPV. Avoid live vaccines on IS/biologics.</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Cardiovascular &amp; Thrombotic Risk</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-sky-100 dark:bg-sky-950 text-sky-900 dark:text-sky-200 border border-sky-200 dark:border-sky-800 shrink-0">BP &lt;130/80 (&lt;120 LN)</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">BP &lt;130/80 (&lt;120/80 in LN), lipid/statin management, screen aPL at baseline, low-dose aspirin in high-risk aPL.</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Bone Health &amp; Ophthalmic Screening</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-amber-100 dark:bg-amber-950 text-amber-900 dark:text-amber-200 border border-amber-200 dark:border-amber-800 shrink-0">DEXA · OCT/VF</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Ca/Vit D, DEXA if GC ≥3m, bisphosphonate if high fracture risk; baseline &amp; yr-5 SD-OCT/VF on HCQ.</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Exercise, Fatigue &amp; Family Planning</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 shrink-0">≥6m Quiescent</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Supervised aerobic/resistance exercise, psychological/fatigue care, preconception counseling (aim ≥6m quiescent SLE + switch off teratogens).</p>
+          </div>
+        </div>
+
+        <!-- Desktop Matrix Table -->
+        <div class="hidden md:block print:block overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse min-w-[600px]">
+            <thead class="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-700 text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <tr>
+                <th class="py-2 px-4 font-semibold w-52">Domain</th>
+                <th class="py-2 px-3 font-semibold text-center w-20">All SLE</th>
+                <th class="py-2 px-3 font-semibold text-center w-24">On IS / Bio</th>
+                <th class="py-2 px-3 font-semibold text-center w-24">LN / High-Risk</th>
+                <th class="py-2 px-4 font-semibold">Actionable EULAR Standard</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800 text-[11.5px]">
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Photoprotection &amp; Smoking</td>
+                <td class="py-2 px-3 text-center font-bold text-ink-900 dark:text-sky-300">●</td>
+                <td class="py-2 px-3 text-center font-bold text-ink-900 dark:text-sky-300">●</td>
+                <td class="py-2 px-3 text-center font-bold text-ink-900 dark:text-sky-300">●</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">SPF ≥50 UVA/UVB daily; smoking worsens cutaneous SLE, CV risk, and blunts HCQ efficacy.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Vaccinations</td>
+                <td class="py-2 px-3 text-center font-bold text-ink-900 dark:text-sky-300">●</td>
+                <td class="py-2 px-3 text-center font-mono text-[10px] font-bold text-emerald-700 dark:text-emerald-400">No Live</td>
+                <td class="py-2 px-3 text-center font-bold text-ink-900 dark:text-sky-300">●</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Inactivated Flu, PCV20/21, <strong>Recombinant Zoster (RZV)</strong> esp. before anifrolumab/biologics, COVID-19, HPV; avoid live vaccines on IS/biologics.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">CV &amp; Thrombotic Risk (2022)</td>
+                <td class="py-2 px-3 text-center font-bold text-ink-900 dark:text-sky-300">●</td>
+                <td class="py-2 px-3 text-center font-bold text-ink-900 dark:text-sky-300">●</td>
+                <td class="py-2 px-3 text-center font-mono text-[10px] font-bold text-red-700 dark:text-red-400">&lt;120/80</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">BP target &lt;130/80 (&lt;120/80 in LN), lipid/statin management, screen aPL, low-dose aspirin in high-risk aPL.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Bone Health &amp; Ophthalmic</td>
+                <td class="py-2 px-3 text-center font-bold text-ink-900 dark:text-sky-300">OCT/VF</td>
+                <td class="py-2 px-3 text-center font-bold text-ink-900 dark:text-sky-300">DEXA</td>
+                <td class="py-2 px-3 text-center font-bold text-ink-900 dark:text-sky-300">●</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Ca/Vit D, DEXA if GC ≥3m, bisphosphonate if high fracture risk; baseline &amp; yr-5 OCT/VF on HCQ.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Exercise, Fatigue &amp; Pregnancy</td>
+                <td class="py-2 px-3 text-center font-bold text-ink-900 dark:text-sky-300">●</td>
+                <td class="py-2 px-3 text-center font-bold text-ink-900 dark:text-sky-300">●</td>
+                <td class="py-2 px-3 text-center font-mono text-[10px] font-bold text-ink-900 dark:text-sky-300">≥6m Quiet</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Supervised aerobic/resistance exercise, psychological/fatigue care, preconception counseling (aim ≥6m quiescent SLE + switch off teratogens).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Collapsible Practical Pearls -->
+        <div class="divide-y divide-slate-200 dark:divide-slate-800 border-t border-slate-200 dark:border-slate-800 text-xs">
+          <details class="group px-4 sm:px-5 py-2.5">
+            <summary class="flex items-center justify-between cursor-pointer font-semibold text-slate-800 dark:text-slate-200">
+              <span>Pregnancy, Preconception &amp; Lactation Safety in SLE (EULAR Checklist)</span>
+              <svg class="summary-chevron w-3.5 h-3.5 text-slate-400 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <p class="pt-2 pb-1 text-slate-600 dark:text-slate-300 leading-relaxed">
+              Aim for <strong>≥6 months of quiescent SLE/LN</strong> prior to conception. <strong>Safe in pregnancy &amp; lactation:</strong> HCQ (continue throughout — reduces flares &amp; congenital heart block), AZA, Tacrolimus, Prednisone ≤5–7.5 mg/d, and low-dose aspirin (start 12–16 wks for preeclampsia prophylaxis). <strong>Screen anti-Ro/SSA &amp; anti-La/SSB</strong> (serial fetal echo 16–26 wks if positive) and <strong>aPL</strong>. <strong>Contraindicated:</strong> MMF, MTX, CYC, voclosporin, ACEi/ARB, SGLT2i.
+            </p>
+          </details>
+          <details class="group px-4 sm:px-5 py-2.5">
+            <summary class="flex items-center justify-between cursor-pointer font-semibold text-slate-800 dark:text-slate-200">
+              <span>Infection Prophylaxis (PJP, HBV/TB) &amp; Biomarker / HCQ Level Monitoring</span>
+              <svg class="summary-chevron w-3.5 h-3.5 text-slate-400 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <p class="pt-2 pb-1 text-slate-600 dark:text-slate-300 leading-relaxed">
+              <strong>Screen HBV, HCV &amp; latent TB</strong> before biologics (especially anti-CD20 obinutuzumab/rituximab) or high-dose IS. Consider <strong>PJP prophylaxis</strong> (TMP-SMX) during high-dose GC + CYC/MMF or lymphopenia (&lt;0.5 ×10⁹/L). <strong>Biomarkers:</strong> Rising anti-dsDNA and falling C3/C4 signal heightened flare risk (especially LN) — intensify clinical/urine monitoring, but do <em>not</em> escalate IS based on serology alone without clinical activity.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 9: TABLE 2 — URGENT ESCALATION, BIOPSY & MDT REFERRALS      -->
+      <!-- =================================================================== -->
+      <section id="referrals" class="scroll-mt-16 pb-10">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+          <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-red-700 text-white rounded-xs shrink-0">Tbl 2</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Urgent Escalation, Biopsy &amp; MDT Referral Triage Matrix <span class="font-normal text-slate-500 text-xs">(EULAR 2023 / 2025)</span></h2>
+            </div>
+          </div>
+
+          <div class="divide-y divide-slate-200 dark:divide-slate-800 text-xs">
+            <div class="flex flex-col md:flex-row">
+              <div class="md:w-44 shrink-0 px-4 py-2.5 md:py-3 bg-red-50 dark:bg-red-950/50 border-b md:border-b-0 md:border-r border-red-200 dark:border-red-900 flex md:block items-baseline justify-between gap-2">
+                <div class="font-mono text-[10px] font-bold uppercase text-red-700 dark:text-red-400">Priority 1</div>
+                <div class="font-bold text-red-950 dark:text-red-200 md:mt-0.5">Urgent / Inpatient</div>
+              </div>
+              <div class="flex-1 px-4 py-3 text-slate-700 dark:text-slate-200">
+                <ul class="grid sm:grid-cols-2 gap-x-6 gap-y-1.5">
+                  <li>• <strong>RPGN / Severe LN:</strong> Rapidly rising creatinine, nephrotic syndrome, or severe hypertension</li>
+                  <li>• <strong>Acute NPSLE:</strong> Seizures, psychosis, acute confusional state, transverse myelitis, or optic neuritis</li>
+                  <li>• <strong>Organ-Threatening Crisis:</strong> Diffuse alveolar hemorrhage, cardiac tamponade, severe ITP (&lt;30k/bleeding), or TTP/TMA</li>
+                  <li>• <strong>Catastrophic APS (CAPS) / Sepsis:</strong> Multi-organ thrombosis or febrile neutropenia / severe infection on IS</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row">
+              <div class="md:w-44 shrink-0 px-4 py-2.5 md:py-3 bg-amber-50 dark:bg-amber-950/40 border-b md:border-b-0 md:border-r border-amber-200 dark:border-amber-900 flex md:block items-baseline justify-between gap-2">
+                <div class="font-mono text-[10px] font-bold uppercase text-amber-700 dark:text-amber-400">Priority 2</div>
+                <div class="font-bold text-amber-950 dark:text-amber-200 md:mt-0.5">Rheum / Nephro Rapid</div>
+              </div>
+              <div class="flex-1 px-4 py-3 text-slate-700 dark:text-slate-200">
+                <ul class="grid sm:grid-cols-2 gap-x-6 gap-y-1.5">
+                  <li>• <strong>New Proteinuria / Active Sediment:</strong> UPCR ≥500 mg/g or glomerular hematuria → timely kidney biopsy</li>
+                  <li>• <strong>GC-Dependent / Relapsing SLE:</strong> Unable to taper prednisone ≤5 mg/d → add csDMARD and/or BEL/ANIF</li>
+                  <li>• <strong>Refractory LN:</strong> Failure to hit 3/6/12m UPCR milestones → verify adherence, repeat biopsy, switch combo</li>
+                  <li>• <strong>High-Risk Pregnancy:</strong> Preconception or newly pregnant SLE/LN/APS patient → Joint Rheum–MFM clinic</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row">
+              <div class="md:w-44 shrink-0 px-4 py-2.5 md:py-3 bg-slate-50 dark:bg-slate-800/60 border-b md:border-b-0 md:border-r border-slate-200 dark:border-slate-700 flex md:block items-baseline justify-between gap-2">
+                <div class="font-mono text-[10px] font-bold uppercase text-slate-500">Routine / MDT</div>
+                <div class="font-bold text-slate-900 dark:text-white md:mt-0.5">Integrated Lupus Care</div>
+              </div>
+              <div class="flex-1 px-4 py-3 text-slate-700 dark:text-slate-200">
+                Coordinate rheumatology, nephrology, ophthalmology (SD-OCT/VF), dermatology, maternal-fetal medicine, cardiology (CV risk), and clinical pharmacy (adherence, vaccines, drug-interaction checks).
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="mt-5 text-[10.5px] text-slate-500 dark:text-slate-400 flex flex-col sm:flex-row justify-between gap-1 px-1">
+          <span>Sources: <em>Fanouriakis et al., EULAR recommendations for the management of SLE: 2023 update (Ann Rheum Dis 2024;83:15–29)</em> &amp; <em>EULAR recommendations for SLE with kidney involvement: 2025 update (Ann Rheum Dis 2026;85(1):75–90)</em>.</span>
+          <span>For licensed clinicians — apply independent judgment &amp; local formulary.</span>
+        </footer>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CLIPBOARD FALLBACK (IFRAME-SAFE)
+    // =========================================================================
+    function copyTextFallback(text, btnId) {
+      const btn = document.getElementById(btnId);
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        if (btn) {
+          const orig = btn.textContent;
+          btn.textContent = 'Copied';
+          setTimeout(() => { btn.textContent = orig; }, 1500);
+        }
+      } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    // =========================================================================
+    // TOOL 1A: HCQ WEIGHT DOSER & DORIS / LLDAS TARGET CHECKER
+    // =========================================================================
+    const hcqState = {
+      weight: 64,       // 35..120 kg
+      sledai: '0',      // '0' | '1_4' | 'gt4'
+      pga: 'lt05',      // 'lt05' | '05_10' | 'gt10'
+      pred: 'le5',      // '0' | 'le5' | '5_75' | 'gt75'
+      ckdRisk: false
+    };
+    let lastHcqSummary = '';
+
+    function setHcqWeight(val) {
+      hcqState.weight = Math.max(35, Math.min(120, parseInt(val, 10) || 64));
+      renderHcqTargetCalc();
+    }
+    function adjustWeight(delta) { setHcqWeight(hcqState.weight + delta); }
+    function setHcqSledai(val) { hcqState.sledai = val; renderHcqTargetCalc(); }
+    function setHcqPga(val) { hcqState.pga = val; renderHcqTargetCalc(); }
+    function setHcqPred(val) { hcqState.pred = val; renderHcqTargetCalc(); }
+    function toggleHcqCkd() { hcqState.ckdRisk = !hcqState.ckdRisk; renderHcqTargetCalc(); }
+    function resetHcqCalc() {
+      hcqState.weight = 64; hcqState.sledai = '0'; hcqState.pga = 'lt05'; hcqState.pred = 'le5'; hcqState.ckdRisk = false;
+      renderHcqTargetCalc();
+    }
+
+    function computeHcqSchedule(weight, ckdRisk) {
+      // Base target 5 mg/kg real BW capped at 400 mg/d; reduce to ~3.5-4 mg/kg if CKD/high retinal risk
+      const factor = ckdRisk ? 3.5 : 5.0;
+      const rawDaily = Math.min(400, Math.round(weight * factor));
+      const maxWeekly = rawDaily * 7;
+      // Number of 200 mg tablets per week staying at or below maxWeekly (min 4 tabs/wk, max 14 tabs/wk)
+      const tabsPerWeek = Math.max(4, Math.min(14, Math.floor(maxWeekly / 200)));
+      const avgDaily = Math.round((tabsPerWeek * 200) / 7);
+
+      let schedule = '';
+      if (tabsPerWeek === 14) {
+        schedule = '400 mg OD (2 tabs daily)';
+      } else if (tabsPerWeek > 7) {
+        const d400 = tabsPerWeek - 7;
+        const d200 = 7 - d400;
+        schedule = `400 mg × ${d400}d + 200 mg × ${d200}d / wk`;
+      } else if (tabsPerWeek === 7) {
+        schedule = '200 mg OD (1 tab daily)';
+      } else {
+        schedule = `200 mg × ${tabsPerWeek}d / wk`;
+      }
+      return { rawDaily, avgDaily, schedule };
+    }
+
+    function renderHcqTargetCalc() {
+      const wtVal = document.getElementById('hcq-wt-val');
+      const wtSlider = document.getElementById('hcq-wt-slider');
+      const sledaiBox = document.getElementById('hcq-sledai-btns');
+      const pgaBox = document.getElementById('hcq-pga-btns');
+      const predBox = document.getElementById('hcq-pred-btns');
+      const ckdBtn = document.getElementById('hcq-ckd-btn');
+      const outBox = document.getElementById('hcq-output');
+      if (!sledaiBox || !pgaBox || !predBox || !outBox) return;
+
+      if (wtVal) wtVal.textContent = `${hcqState.weight} kg`;
+      if (wtSlider) wtSlider.value = hcqState.weight;
+
+      const sledaiOpts = [
+        { id: '0', label: '0', sub: 'Inactive' },
+        { id: '1_4', label: '1–4', sub: 'No Major' },
+        { id: 'gt4', label: '>4 / Organ', sub: 'Active' }
+      ];
+      sledaiBox.innerHTML = sledaiOpts.map(o => {
+        const act = hcqState.sledai === o.id;
+        return `
+          <button type="button" onclick="setHcqSledai('${o.id}')" class="px-2 py-1.5 rounded-xs border text-center transition ${act ? 'bg-ink-900 text-white border-ink-900 dark:bg-sky-700 dark:border-sky-700' : 'bg-slate-50/70 dark:bg-slate-800/50 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">
+            <div class="font-mono font-bold text-[10.5px] leading-tight">${o.label}</div>
+            <div class="text-[9px] ${act ? 'text-sky-200' : 'text-slate-500 dark:text-slate-400'} mt-0.5">${o.sub}</div>
+          </button>`;
+      }).join('');
+
+      const pgaOpts = [
+        { id: 'lt05', label: '<0.5' },
+        { id: '05_10', label: '0.5–1.0' },
+        { id: 'gt10', label: '>1.0' }
+      ];
+      pgaBox.innerHTML = pgaOpts.map(p => {
+        const act = hcqState.pga === p.id;
+        return `<button type="button" onclick="setHcqPga('${p.id}')" class="py-1.5 px-1 rounded-xs border font-mono text-[10.5px] font-bold transition ${act ? 'bg-ink-900 text-white border-ink-900 dark:bg-sky-700 dark:border-sky-700' : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">${p.label}</button>`;
+      }).join('');
+
+      const predOpts = [
+        { id: '0', label: '0' },
+        { id: 'le5', label: '≤5' },
+        { id: '5_75', label: '5.1–7.5' },
+        { id: 'gt75', label: '>7.5' }
+      ];
+      predBox.innerHTML = predOpts.map(p => {
+        const act = hcqState.pred === p.id;
+        return `<button type="button" onclick="setHcqPred('${p.id}')" class="py-1.5 px-1 rounded-xs border font-mono text-[10px] font-bold transition ${act ? 'bg-ink-900 text-white border-ink-900 dark:bg-sky-700 dark:border-sky-700' : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">${p.label}</button>`;
+      }).join('');
+
+      if (ckdBtn) {
+        ckdBtn.className = `w-full px-2 py-1.5 rounded-xs border text-[10px] font-semibold transition text-center ${hcqState.ckdRisk ? 'bg-amber-600 text-white border-amber-600' : 'bg-slate-50/70 dark:bg-slate-800/50 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}`;
+        ckdBtn.textContent = hcqState.ckdRisk ? '✓ CKD/Retina' : '+CKD/Retina';
+      }
+
+      // Evaluate DORIS / LLDAS
+      const isDoris = hcqState.sledai === '0' && hcqState.pga === 'lt05' && (hcqState.pred === '0' || hcqState.pred === 'le5');
+      const isLldas = !isDoris && hcqState.sledai !== 'gt4' && hcqState.pga !== 'gt10' && hcqState.pred !== 'gt75';
+
+      let statusLabel = 'Active / Uncontrolled';
+      let badgeCls = 'bg-red-700 text-white';
+      let boxCls = 'bg-red-50/70 dark:bg-red-950/35 border-red-300 dark:border-red-800';
+      let advice = 'Disease not at target: escalate csDMARD (MTX/AZA/MMF) and/or add early biologic (belimumab/anifrolumab); use IV MP pulse if flaring to minimize oral GC.';
+
+      if (isDoris) {
+        statusLabel = 'DORIS Remission';
+        badgeCls = 'bg-emerald-700 text-white';
+        boxCls = 'bg-emerald-50/60 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800';
+        advice = hcqState.pred === '0'
+          ? 'Optimal GC-free DORIS Remission. Maintain HCQ indefinitely; after ≥3–5 yrs sustained remission consider gradual IS/biologic taper.'
+          : 'DORIS Remission achieved on ≤5 mg/d GC. Attempt gradual GC withdrawal while maintaining HCQ and stable IS/biologic.';
+      } else if (isLldas) {
+        statusLabel = 'LLDAS (Aim Remission)';
+        badgeCls = 'bg-sky-700 text-white';
+        boxCls = 'bg-sky-50/70 dark:bg-sky-950/30 border-sky-300 dark:border-sky-800';
+        advice = hcqState.pred === '5_75'
+          ? 'Meets LLDAS, but EULAR 2023 urges tapering GC to ≤5 mg/day. Optimize steroid-sparing IS or biologic to reach DORIS Remission.'
+          : 'Acceptable LLDAS alternative target; continue optimizing therapy to achieve DORIS Remission (SLEDAI 0, PGA <0.5).';
+      }
+
+      const hcq = computeHcqSchedule(hcqState.weight, hcqState.ckdRisk);
+      const retinaNote = hcqState.ckdRisk
+        ? 'CKD/Retinal Risk: Reduced HCQ target (~3.5 mg/kg) + annual SD-OCT/VF screening early.'
+        : 'Retinal Screen: Baseline SD-OCT/VF within 1 yr, then annually after 5 yrs.';
+
+      lastHcqSummary = `EULAR T2T & HCQ Doser (${hcqState.weight} kg${hcqState.ckdRisk ? ', CKD/Retinal Risk' : ''}): Status = ${statusLabel}. HCQ Target ≤${hcq.rawDaily} mg/d → Practical: ${hcq.schedule} (~${hcq.avgDaily} mg/d avg). ${advice}`;
+
+      outBox.className = `p-3 rounded-xs border space-y-1.5 transition-colors ${boxCls}`;
+      outBox.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="px-1.5 py-0.5 rounded-xs font-mono text-[10px] font-bold uppercase ${badgeCls}">${statusLabel}</span>
+          <button id="hcq-copy-btn" type="button" onclick="copyTextFallback(lastHcqSummary, 'hcq-copy-btn')"
+            class="no-print px-2 py-0.5 rounded-xs bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono text-[10px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            Copy Note
+          </button>
+        </div>
+        <div class="font-mono text-[11px] font-bold text-ink-900 dark:text-sky-300 leading-snug">
+          HCQ ≤${hcq.rawDaily} mg/d → ${hcq.schedule} <span class="font-normal text-slate-500 dark:text-slate-400">(~${hcq.avgDaily} mg/d)</span>
+        </div>
+        <p class="text-[10.5px] text-slate-700 dark:text-slate-200 leading-snug">${advice}</p>
+        <div class="pt-1 border-t border-slate-200/70 dark:border-slate-700/70 text-[10px] font-mono text-slate-600 dark:text-slate-300 leading-snug">${retinaNote}</div>
+      `;
+    }
+
+    // =========================================================================
+    // TOOL 1B: EULAR 2023/2025 ORGAN REGIMEN & LN SELECTOR
+    // =========================================================================
+    const regState = {
+      scenario: 'ln',    // 'mild' | 'mod' | 'sev' | 'ln' | 'itp'
+      highRiskLn: false,
+      pregnancy: false,
+      refractory: false,
+      poorAdh: false
+    };
+    let lastRegSummary = '';
+
+    function setRegScenario(val) { regState.scenario = val; renderRegimenTool(); }
+    function toggleRegMod(key) { regState[key] = !regState[key]; renderRegimenTool(); }
+    function resetRegimenTool() {
+      regState.scenario = 'ln'; regState.highRiskLn = false; regState.pregnancy = false; regState.refractory = false; regState.poorAdh = false;
+      renderRegimenTool();
+    }
+
+    function renderRegimenTool() {
+      const scenBox = document.getElementById('reg-scenario-btns');
+      const modBox = document.getElementById('reg-mod-btns');
+      const outBox = document.getElementById('reg-output');
+      if (!scenBox || !modBox || !outBox) return;
+
+      const scenarios = [
+        { id: 'mild', label: 'Mild SLE', sub: 'Skin / Joints' },
+        { id: 'mod', label: 'Mod SLE', sub: 'Persist / Serositis' },
+        { id: 'sev', label: 'Severe / NPSLE', sub: 'Organ-Threat' },
+        { id: 'ln', label: 'Active LN', sub: 'Class III/IV/V' },
+        { id: 'itp', label: 'Severe ITP', sub: 'Plt <30k' }
+      ];
+      scenBox.innerHTML = scenarios.map(s => {
+        const act = regState.scenario === s.id;
+        return `
+          <button type="button" onclick="setRegScenario('${s.id}')" class="px-2 py-1.5 rounded-xs border text-center transition ${act ? 'bg-ink-900 text-white border-ink-900 dark:bg-sky-700 dark:border-sky-700' : 'bg-slate-50/70 dark:bg-slate-800/50 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">
+            <div class="font-semibold text-[10.5px] leading-tight">${s.label}</div>
+            <div class="font-mono text-[9px] ${act ? 'text-sky-200' : 'text-slate-500 dark:text-slate-400'} mt-0.5">${s.sub}</div>
+          </button>`;
+      }).join('');
+
+      const mods = [
+        { id: 'highRiskLn', label: 'High-Risk LN / RPGN', sub: '↓eGFR, crescents, UPCR ≥3 g/g' },
+        { id: 'pregnancy', label: 'Pregnancy / Planning', sub: 'Teratogen safety filter' },
+        { id: 'refractory', label: 'Refractory / Failing IS', sub: 'Prior csDMARD failure' },
+        { id: 'poorAdh', label: 'Poor Adherence / IV', sub: 'Prefer IV / supervised Rx' }
+      ];
+      modBox.innerHTML = mods.map(m => {
+        const act = regState[m.id];
+        return `
+          <button type="button" onclick="toggleRegMod('${m.id}')" class="text-left px-2.5 py-2 rounded-xs border transition flex items-start gap-2 ${act ? 'bg-amber-50 dark:bg-amber-950/50 border-amber-400 dark:border-amber-700' : 'bg-slate-50/70 dark:bg-slate-800/40 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">
+            <span class="mt-0.5 w-3.5 h-3.5 rounded-xs border flex items-center justify-center shrink-0 font-mono text-[9px] font-bold ${act ? 'bg-amber-600 border-amber-600 text-white' : 'border-slate-400 dark:border-slate-600 text-transparent'}">&#10003;</span>
+            <span class="min-w-0">
+              <span class="block text-[10.5px] font-semibold text-slate-900 dark:text-white leading-tight">${m.label}</span>
+              <span class="block text-[9.5px] text-slate-500 dark:text-slate-400 leading-tight mt-0.5">${m.sub}</span>
+            </span>
+          </button>`;
+      }).join('');
+
+      // Compute EULAR 2023/2025 Regimen
+      let badge = '';
+      let badgeCls = 'bg-emerald-700 text-white';
+      let boxCls = 'bg-emerald-50/60 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800';
+      let rx = '';
+      let detail = '';
+      let alerts = [];
+
+      if (regState.scenario === 'mild') {
+        badge = 'Mild SLE (Rec 1–3)';
+        rx = 'HCQ 5 mg/kg/d + Topical GC/CNI ± Short Low-Dose Oral GC Bridge';
+        detail = regState.refractory
+          ? 'If refractory or GC >5 mg/d: escalate to MTX/AZA or early biologic (belimumab/anifrolumab).'
+          : 'Taper oral GC off completely once controlled; add SPF ≥50 and smoking cessation.';
+      } else if (regState.scenario === 'mod') {
+        badge = 'Moderate SLE (Rec 3–4)';
+        badgeCls = 'bg-sky-700 text-white';
+        boxCls = 'bg-sky-50/70 dark:bg-sky-950/30 border-sky-300 dark:border-sky-800';
+        rx = regState.pregnancy
+          ? 'HCQ + Azathioprine (2–3 mg/kg/d) + Low-Dose Prednisone (≤5–7.5 mg/d)'
+          : 'HCQ + csDMARD (MTX / AZA / MMF) and/or Early Biologic (Belimumab or Anifrolumab)';
+        detail = regState.poorAdh
+          ? 'Prefer IV Belimumab (10 mg/kg q4w) or IV Anifrolumab (300 mg q4w) to ensure adherence.'
+          : 'Use IV MP pulse (125–500 mg ×1–3d) if flaring to enable rapid oral GC taper to ≤5 mg/d.';
+      } else if (regState.scenario === 'sev') {
+        badge = 'Severe / NPSLE (Rec 6)';
+        badgeCls = 'bg-red-700 text-white';
+        boxCls = 'bg-red-50/75 dark:bg-red-950/40 border-red-400 dark:border-red-700';
+        rx = regState.pregnancy
+          ? 'IV MP Pulses (250–1000 mg ×1–3d) + Azathioprine / Tacrolimus (or IVIG/RTX if life-threatening)'
+          : `IV MP Pulses (250–1000 mg ×1–3d) + ${regState.refractory ? 'Rituximab (1000 mg D1/15) or IV CYC' : 'IV CYC (Euro-Lupus/NIH) or MMF'}`;
+        detail = 'Exclude CNS infection/thrombosis first. Do NOT use belimumab/anifrolumab as standalone rescue in severe acute CNS lupus.';
+      } else if (regState.scenario === 'ln') {
+        badge = '2025 Active LN (Triple)';
+        badgeCls = 'bg-red-700 text-white';
+        boxCls = 'bg-red-50/75 dark:bg-red-950/40 border-red-400 dark:border-red-700';
+        if (regState.pregnancy) {
+          rx = 'IV MP Pulses + Azathioprine + Tacrolimus (trough 4–6 ng/mL) + HCQ + Low-Dose Aspirin';
+          detail = 'Joint Rheum–MFM–Nephro MDT. Avoid MMF, CYC, voclosporin, ACEi/ARB, and SGLT2i during pregnancy.';
+        } else if (regState.highRiskLn) {
+          rx = 'IV MP Pulses + High-Dose NIH IV CYC (0.5–0.75 g/m² ×6m) or MMF + CNI/Belimumab/Obinutuzumab';
+          detail = 'RPGN / crescents / nephrotic UPCR ≥3 g/g: aggressive induction + rapid GC taper (≤5 mg by 4–6m) + RAASi & SGLT2i.';
+        } else if (regState.poorAdh) {
+          rx = 'IV MP Pulses + Euro-Lupus IV CYC (500 mg q2w ×6) + IV Belimumab (or MMF + Obinutuzumab)';
+          detail = 'Supervised IV induction overcomes oral adherence barriers; switch CYC → MMF/AZA maintenance for ≥3 yrs.';
+        } else {
+          rx = 'IV MP Pulses + Upfront Triple: MMF + Belimumab, MMF + Voclosporin/Tac, or MMF + Obinutuzumab';
+          detail = 'Rapid oral GC taper to ≤5 mg/d by 4–6m. Check 3m (↓25%), 6m (↓50%), 12m (UPCR <700 mg/g). Add RAASi + SGLT2i.';
+        }
+      } else {
+        badge = 'Severe ITP <30k (Rec 7)';
+        badgeCls = 'bg-red-700 text-white';
+        boxCls = 'bg-red-50/75 dark:bg-red-950/40 border-red-400 dark:border-red-700';
+        rx = 'High-Dose GC (IV MP Pulses) ± IVIG + Rituximab (1000 mg D1/15)';
+        detail = regState.pregnancy
+          ? 'Pregnancy-safe acute rescue: High-dose GC + IVIG; maintenance AZA or cyclosporine/tacrolimus.'
+          : 'Maintenance: Rituximab, AZA, MMF, or cyclosporine. Exclude TTP/TMA and drug-induced thrombocytopenia.';
+      }
+
+      if (regState.pregnancy) alerts.push('TERATOGEN FILTER ON: Avoid MMF, MTX, CYC, Voclosporin, ACEi/ARB, SGLT2i. Continue HCQ + start LDA.');
+      if (regState.refractory && regState.scenario === 'ln') alerts.push('Refractory LN: Verify adherence/HCQ levels, repeat kidney biopsy, switch combination or add Rituximab/Obinutuzumab.');
+
+      lastRegSummary = `EULAR 2023/2025 Regimen (${badge}): ${rx}. ${detail}${alerts.length ? ' Alerts: ' + alerts.join(' ') : ''}`;
+
+      outBox.className = `p-3 rounded-xs border space-y-1.5 transition-colors ${boxCls}`;
+      outBox.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="px-1.5 py-0.5 rounded-xs font-mono text-[10px] font-bold uppercase ${badgeCls}">${badge}</span>
+          <button id="reg-copy-btn" type="button" onclick="copyTextFallback(lastRegSummary, 'reg-copy-btn')"
+            class="no-print px-2 py-0.5 rounded-xs bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono text-[10px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            Copy Note
+          </button>
+        </div>
+        <div class="font-semibold text-[11.5px] text-slate-900 dark:text-white leading-snug">${rx}</div>
+        <p class="text-[10.5px] text-slate-700 dark:text-slate-200 leading-snug">${detail}</p>
+        ${alerts.length ? `<div class="pt-1 border-t border-slate-200/70 dark:border-slate-700/70 text-[10px] font-mono text-red-700 dark:text-red-300 leading-snug">${alerts.join(' · ')}</div>` : ''}
+      `;
+    }
+
+    // =========================================================================
+    // DATA-DRIVEN SLE IMMUNOMODULATORS, BIOLOGICS & LN DRUG MATRIX
+    // =========================================================================
+    const drugData = [
+      {
+        name: 'Hydroxychloroquine (HCQ)',
+        examples: '5 mg/kg real BW/d (max 400 mg/d)',
+        tag: '1st-Line / Core',
+        role: 'All SLE [1b/A]',
+        target: 'Universal Backbone',
+        note: 'Cuts flares, damage, thrombosis & mortality. Baseline SD-OCT/VF within 1 yr, then annually after 5 yrs (earlier if CKD/dose >5 mg/kg). Safe in pregnancy.'
+      },
+      {
+        name: 'Glucocorticoids (IV MP / Pred)',
+        examples: 'IV MP 125–1000 mg ×1–3d; PO → ≤5 mg/d',
+        tag: '1st-Line / Core',
+        role: 'Bridge Therapy [2b/B]',
+        target: 'Acute Flares / Induction',
+        note: 'Use 0.3–0.5 mg/kg/d post-pulse (avoid routine 1 mg/kg). Taper maintenance to ≤5 mg/d ('23 Δ) and withdraw whenever possible.'
+      },
+      {
+        name: 'Methotrexate (MTX)',
+        examples: '15–25 mg/wk PO/SC + Folic Acid',
+        tag: '1st-Line / Core',
+        role: '1st-Line csDMARD [1b/B]',
+        target: 'Skin & Joint SLE',
+        note: 'Strong steroid-sparing agent for arthritis & cutaneous SLE. Monitor CBC/LFTs; teratogenic (stop ≥1–3 mo pre-conception).'
+      },
+      {
+        name: 'Azathioprine (AZA)',
+        examples: '2–3 mg/kg/d PO',
+        tag: '1st-Line / Core',
+        role: 'csDMARD / Maint [2b/B]',
+        target: 'Mod SLE · Pregnancy-Safe',
+        note: 'Check TPMT/NUDT15 before starting; monitor CBC/LFTs. Preferred pregnancy-safe immunosuppressant for SLE & LN maintenance.'
+      },
+      {
+        name: 'Mycophenolate (MMF / MPA)',
+        examples: '2–3 g/d MMF (1440–2160 mg/d MPA)',
+        tag: 'LN / Severe',
+        role: 'Core LN & Organ [1a/A]',
+        target: 'LN · Severe Extra-Renal',
+        note: 'Backbone of 2025 LN combination regimens. Monitor GI tolerance & CBC; teratogenic (stop ≥6 wks pre-conception).'
+      },
+      {
+        name: 'Belimumab (Anti-BLyS)',
+        examples: '10 mg/kg IV q4w or 200 mg SC/wk',
+        tag: 'Biologic',
+        role: 'Early SLE & LN [1a/A]',
+        target: 'Mod–Sev SLE · Active LN',
+        note: 'No prior csDMARD failure required ('23 Δ). LN SC loading: 400 mg/wk ×4w. Monitor infections & psychiatric mood.'
+      },
+      {
+        name: 'Anifrolumab (Anti-IFNAR1)',
+        examples: '300 mg IV q4w',
+        tag: 'Biologic',
+        role: 'Early Mod–Sev SLE [1a/A]',
+        target: 'Skin / Joint / Steroid-Spare',
+        note: 'Strong mucocutaneous & joint efficacy with rapid GC sparing. Elevated herpes zoster risk — administer RZV vaccine.'
+      },
+      {
+        name: 'Obinutuzumab (Anti-CD20 II)',
+        examples: '1000 mg IV D1, Wk 2, 24, 26 (±52)',
+        tag: 'Biologic',
+        role: '2025 LN Combo [1b/A]',
+        target: 'Active Proliferative LN',
+        note: 'Added in EULAR 2025 LN update (REGENCY trial) with MMF. Screen Hep B/C, check IgG, update vaccines pre-infusion.'
+      },
+      {
+        name: 'Voclosporin / Tacrolimus (CNI)',
+        examples: 'Voclo 23.7 mg BD | Tac (4–6 ng/mL)',
+        tag: 'LN / Severe',
+        role: '2025 LN Combo [1b/A]',
+        target: 'Nephrotic LN / Class V',
+        note: 'Rapid proteinuria drop with MMF. Avoid voclosporin if baseline eGFR ≤45 or in pregnancy; Tacrolimus is pregnancy-safe.'
+      },
+      {
+        name: 'Cyclophosphamide & Rituximab',
+        examples: 'Euro-Lupus 500mg q2w×6 | RTX 1g D1/15',
+        tag: 'LN / Severe',
+        role: 'Severe / Refractory [1a/A]',
+        target: 'RPGN · NPSLE · Severe ITP',
+        note: 'NIH IV CYC (0.5–0.75 g/m² ×6m) for RPGN; Rituximab for refractory SLE/LN/ITP. Check nadir WBC, fertility, PJP & HBV.'
+      }
+    ];
+
+    function renderDrugMatrix() {
+      const tbody = document.getElementById('drug-body');
+      const mobile = document.getElementById('drug-mobile');
+      if (!tbody || !mobile) return;
+
+      const tagCls = tag => {
+        if (tag.includes('1st-Line')) return 'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-200 dark:border-emerald-900 text-emerald-700 dark:text-emerald-300';
+        if (tag.includes('Biologic')) return 'bg-sky-50 dark:bg-sky-950/60 border-sky-200 dark:border-sky-900 text-sky-800 dark:text-sky-300';
+        return 'bg-amber-50 dark:bg-amber-950/60 border-amber-200 dark:border-amber-900 text-amber-800 dark:text-amber-300';
+      };
+
+      tbody.innerHTML = drugData.map(item => `
+        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+          <td class="py-2.5 px-4 align-top">
+            <div class="font-semibold text-slate-900 dark:text-white leading-tight">${item.name}</div>
+            <div class="text-[10px] font-mono text-slate-500 dark:text-slate-400 mt-0.5">${item.examples}</div>
+            <span class="inline-block mt-1 px-1.5 py-0.5 rounded-xs border font-mono text-[9.5px] font-semibold ${tagCls(item.tag)}">${item.tag}</span>
+          </td>
+          <td class="py-2.5 px-3 font-semibold text-slate-800 dark:text-slate-200 align-top">${item.role}</td>
+          <td class="py-2.5 px-3 font-mono text-[10.5px] text-ink-800 dark:text-sky-300 align-top">${item.target}</td>
+          <td class="py-2.5 px-3 text-[11px] text-slate-600 dark:text-slate-300 leading-snug align-top">${item.note}</td>
+        </tr>
+      `).join('');
+
+      mobile.innerHTML = drugData.map(item => `
+        <div class="px-4 py-3 space-y-1.5 text-xs num">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="font-semibold text-slate-900 dark:text-white leading-tight">${item.name}</div>
+              <div class="text-[10px] font-mono text-slate-500 dark:text-slate-400">${item.examples}</div>
+            </div>
+            <span class="px-1.5 py-0.5 rounded-xs border font-mono text-[9.5px] font-semibold shrink-0 ${tagCls(item.tag)}">${item.tag}</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5 font-mono text-[10px]">
+            <span class="px-1.5 py-0.5 rounded-xs bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200"><strong>Role:</strong> ${item.role}</span>
+            <span class="px-1.5 py-0.5 rounded-xs bg-sky-50 dark:bg-sky-950/50 text-sky-800 dark:text-sky-300"><strong>Target:</strong> ${item.target}</span>
+          </div>
+          <p class="text-[10.5px] text-slate-600 dark:text-slate-300 leading-snug">${item.note}</p>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // PATHWAY HIGHLIGHTING, QUICK SEARCH, MODAL, THEME, MOBILE NAV & SCROLLSPY
+    // =========================================================================
+    const searchIndex = [
+      { title: 'Core EULAR 2023/2025 Rules & Shifts', tag: 'Overview', anchor: '#overview', kw: 'hcq 5 mg kg gc 5 mg prednisone doris lldas belimumab anifrolumab obinutuzumab ln upcr 500 700 sglt2i' },
+      { title: 'Fig 1: DORIS, LLDAS, GC Zones & LN Milestones', tag: 'Targets', anchor: '#targets-severity', kw: 'doris remission lldas sledai pga prednisone zones 3 6 12 months upcr retinal oct vf screening' },
+      { title: 'Tool 1A & 1B: HCQ Doser & Organ Regimen Selector', tag: 'Tools', anchor: '#calculators', kw: 'calculator tool 1a 1b hcq weight tablet schedule doris lldas regimen ln pregnancy rpgn itp' },
+      { title: 'Fig 2: Stepwise SLE & Lupus Nephritis Algorithm', tag: 'Algorithm', anchor: '#algorithm', kw: 'mild moderate severe lupus nephritis pregnancy safe aza tacrolimus de-escalation withdrawal pitfalls' },
+      { title: 'Fig 3: Immunomodulators, Biologics & LN Drug Matrix', tag: 'Drugs', anchor: '#pharmacology', kw: 'hydroxychloroquine glucocorticoids methotrexate azathioprine mycophenolate mmf belimumab anifrolumab obinutuzumab voclosporin tacrolimus cyclophosphamide rituximab' },
+      { title: 'Fig 4A & 4B: 2025 SLE with Kidney Involvement (LN)', tag: '2025 LN', anchor: '#lupus-nephritis', kw: 'lupus nephritis biopsy upcr 500 rapid taper 3 years sglt2i raasi bliss-ln aurora regency euro-lupus nih cyc' },
+      { title: 'Fig 5: Cutaneous SLE, NPSLE, Hematologic & APS', tag: 'Organ', anchor: '#organ-specific', kw: 'cutaneous skin quinacrine dapsone npsle seizures psychosis myelitis itp aiha ivig aps caps vka doac lmwh' },
+      { title: 'Table 1: Vaccines, CV, Bone & Pregnancy Care', tag: 'Prevent', anchor: '#prevention-comorb', kw: 'spf 50 smoking vaccine rzv zoster pcv20 bp 130 120 dexa bisphosphonate pregnancy anti-ro pjp hbv' },
+      { title: 'Table 2: Urgent Escalation, Biopsy & MDT Referrals', tag: 'Triage', anchor: '#referrals', kw: 'referral rpgn inpatient caps dah tamponade mfm nephrology rheumatology biopsy' }
+    ];
+
+    function highlightPath(path) {
+      document.querySelectorAll('.path-tab').forEach(btn => {
+        const active = btn.dataset.path === path;
+        btn.classList.toggle('bg-ink-900', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('border-ink-900', active);
+        btn.classList.toggle('font-medium', active);
+        btn.classList.toggle('border-slate-300', !active);
+        btn.classList.toggle('dark:border-slate-700', !active);
+        btn.classList.toggle('text-slate-600', !active);
+        btn.classList.toggle('dark:text-slate-300', !active);
+        btn.classList.toggle('hover:bg-slate-100', !active);
+        btn.classList.toggle('dark:hover:bg-slate-800', !active);
+      });
+
+      document.querySelectorAll('.algo-branch').forEach(card => {
+        const match = path === 'all' || card.id === `branch-${path}`;
+        card.classList.toggle('opacity-25', !match);
+        card.classList.toggle('ring-2', path !== 'all' && match);
+        card.classList.toggle('ring-ink-900', path !== 'all' && match);
+        card.classList.toggle('dark:ring-sky-400', path !== 'all' && match);
+      });
+    }
+
+    function bindSearchInput(inputId, boxId, isMobile) {
+      const input = document.getElementById(inputId);
+      const box = document.getElementById(boxId);
+      if (!input || !box) return;
+
+      input.addEventListener('input', () => {
+        const q = input.value.trim().toLowerCase();
+        if (!q) { box.classList.add('hidden'); return; }
+        const matches = searchIndex.filter(i =>
+          i.title.toLowerCase().includes(q) || i.tag.toLowerCase().includes(q) || i.kw.includes(q)
+        );
+        box.innerHTML = matches.length
+          ? matches.map(m => `
+              <a href="${m.anchor}" onclick="clearAllSearches()" class="flex items-center justify-between px-3 py-2.5 sm:py-2 text-xs hover:bg-slate-50 dark:hover:bg-slate-800 border-b border-slate-100 dark:border-slate-800 last:border-0">
+                <span class="font-medium text-slate-800 dark:text-slate-100">${m.title}</span>
+                <span class="font-mono text-[10px] text-slate-500 ml-2 shrink-0">${m.tag}</span>
+              </a>`).join('')
+          : `<div class="p-3 text-xs text-slate-500">No matches for "${q}"</div>`;
+        box.classList.remove('hidden');
+      });
+
+      document.addEventListener('click', e => {
+        if (!input.contains(e.target) && !box.contains(e.target) && !(isMobile && e.target.closest('[aria-label="Toggle search"]'))) {
+          box.classList.add('hidden');
+        }
+      });
+    }
+
+    function clearAllSearches() {
+      ['search-results', 'search-results-mobile'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
+      });
+      ['quick-search', 'quick-search-mobile'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      const mobileBar = document.getElementById('mobile-search-bar');
+      if (mobileBar) mobileBar.classList.add('hidden');
+    }
+
+    function toggleMobileSearch() {
+      const bar = document.getElementById('mobile-search-bar');
+      const input = document.getElementById('quick-search-mobile');
+      if (!bar) return;
+      if (bar.classList.contains('hidden')) {
+        bar.classList.remove('hidden');
+        if (input) setTimeout(() => input.focus(), 50);
+      } else {
+        bar.classList.add('hidden');
+        const res = document.getElementById('search-results-mobile');
+        if (res) res.classList.add('hidden');
+      }
+    }
+
+    function initQuickSearch() {
+      bindSearchInput('quick-search', 'search-results', false);
+      bindSearchInput('quick-search-mobile', 'search-results-mobile', true);
+
+      document.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement.tagName !== 'INPUT') {
+          e.preventDefault();
+          if (window.innerWidth < 768) {
+            toggleMobileSearch();
+          } else {
+            const el = document.getElementById('quick-search');
+            if (el) el.focus();
+          }
+        }
+        if (e.key === 'Escape') {
+          clearAllSearches();
+          closeEvidenceModal();
+        }
+      });
+    }
+
+    function openEvidenceModal() {
+      const m = document.getElementById('evidence-modal');
+      if (!m) return;
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeEvidenceModal() {
+      const m = document.getElementById('evidence-modal');
+      if (!m) return;
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('eular-sle-theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light'); } catch (e) {}
+    }
+    function initTheme() {
+      try {
+        const s = localStorage.getItem('eular-sle-theme');
+        if (s === 'dark') document.documentElement.classList.add('dark');
+      } catch (e) {}
+    }
+
+    function toggleMobileNav() {
+      const n = document.getElementById('sidebar-nav');
+      const b = document.getElementById('mobile-backdrop');
+      if (!n || !b) return;
+      if (n.classList.contains('-translate-x-full')) {
+        n.classList.remove('-translate-x-full'); b.classList.remove('hidden');
+      } else { closeMobileNav(); }
+    }
+    function closeMobileNav() {
+      const n = document.getElementById('sidebar-nav');
+      const b = document.getElementById('mobile-backdrop');
+      if (n) n.classList.add('-translate-x-full');
+      if (b) b.classList.add('hidden');
+    }
+
+    function initScrollSpy() {
+      const sections = document.querySelectorAll('main section[id]');
+      const links = document.querySelectorAll('.toc-link');
+      if (!sections.length || !('IntersectionObserver' in window)) return;
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            const id = e.target.getAttribute('id');
+            links.forEach(l => {
+              const active = l.getAttribute('href') === `#${id}`;
+              l.classList.toggle('border-ink-900', active);
+              l.classList.toggle('dark:border-sky-400', active);
+              l.classList.toggle('text-ink-900', active);
+              l.classList.toggle('dark:text-white', active);
+              l.classList.toggle('font-semibold', active);
+              l.classList.toggle('border-transparent', !active);
+            });
+          }
+        });
+      }, { rootMargin: '-15% 0px -70% 0px' });
+      sections.forEach(s => obs.observe(s));
+    }
+
+    function initApp() {
+      try { initTheme(); } catch (e) {}
+      try { renderHcqTargetCalc(); } catch (e) {}
+      try { renderRegimenTool(); } catch (e) {}
+      try { renderDrugMatrix(); } catch (e) {}
+      try { initQuickSearch(); } catch (e) {}
+      try { initScrollSpy(); } catch (e) {}
+    }
+
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>

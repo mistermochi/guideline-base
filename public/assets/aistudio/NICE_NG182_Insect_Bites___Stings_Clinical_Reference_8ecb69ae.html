@@ -1,0 +1,1774 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Insect Bites &amp; Stings (NICE NG182) — Assessment, Prescribing &amp; Red Flags Clinical Reference</title>
+  <!-- Crisp editorial clinical typography: Inter + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            ink: {
+              900: '#0f2942',
+              800: '#163a5c',
+              700: '#1e4e79',
+              50:  '#f0f4f8',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Tabular numerals for clinical precision */
+    body { font-feature-settings: "cv02", "cv03", "cv04", "cv11"; }
+    .num { font-variant-numeric: tabular-nums; }
+
+    /* Minimal hairline scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.45); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.7); }
+
+    /* Subtle hatch pattern for caution / transitional clinical chart bands */
+    .bg-hatch-amber {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(217, 119, 6, 0.16),
+        rgba(217, 119, 6, 0.16) 4px,
+        rgba(245, 158, 11, 0.05) 4px,
+        rgba(245, 158, 11, 0.05) 8px
+      );
+    }
+    .dark .bg-hatch-amber {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(245, 158, 11, 0.24),
+        rgba(245, 158, 11, 0.24) 4px,
+        rgba(245, 158, 11, 0.08) 4px,
+        rgba(245, 158, 11, 0.08) 8px
+      );
+    }
+
+    /* Crisp clinical range slider for interactive tools */
+    input[type="range"].clinical-range {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 5px;
+      border-radius: 2px;
+      outline: none;
+    }
+    input[type="range"].clinical-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 2px;
+      background: #0f2942;
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 1px 2px rgba(15, 41, 66, 0.35);
+      cursor: pointer;
+    }
+    .dark input[type="range"].clinical-range::-webkit-slider-thumb {
+      background: #38bdf8;
+      border-color: #0f172a;
+    }
+    input[type="range"].clinical-range::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 2px;
+      background: #0f2942;
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 1px 2px rgba(15, 41, 66, 0.35);
+      cursor: pointer;
+    }
+
+    /* Clean details accordion chevron */
+    details > summary { list-style: none; }
+    details > summary::-webkit-details-marker { display: none; }
+    details[open] .summary-chevron { transform: rotate(90deg); }
+
+    /* Publication-grade print styling (A4 clinic reference sheet) */
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; color: #0f172a !important; font-size: 10px !important; }
+      main { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
+      section { break-inside: avoid; page-break-inside: avoid; margin-bottom: 14px !important; }
+      details { display: block !important; }
+      .border { border-color: #cbd5e1 !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-[#0b1120] dark:text-slate-100 font-sans antialiased">
+
+  <!-- NICE NG182 GUIDELINE SUITE & CROSS-REFERENCE KEY MODAL -->
+  <div id="evidence-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/50 p-4" role="dialog" aria-modal="true" aria-labelledby="ev-title">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-md border border-slate-300 dark:border-slate-700 shadow-lg overflow-hidden">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/70">
+        <h3 id="ev-title" class="text-sm font-semibold text-slate-900 dark:text-white">NICE NG182 Scope &amp; Cross-Referenced Guidelines Key</h3>
+        <button type="button" onclick="closeEvidenceModal()" class="p-1 rounded text-slate-500 hover:text-slate-900 dark:hover:text-white" aria-label="Close">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-4 divide-y divide-slate-100 dark:divide-slate-800 text-xs">
+        <div class="pb-3 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[11px] font-semibold bg-emerald-50 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800 rounded shrink-0">NG182 Core</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>Insect, Spider &amp; Tick Bites/Stings (Age ≥72h):</strong> Covers UK and overseas travel bites. Rapid-onset skin reactions are inflammatory/allergic, not infection; redness and itch commonly last <strong>up to 10 days</strong>. Do <strong>NOT</strong> offer antibiotics without signs of infection.</p>
+        </div>
+        <div class="py-3 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[11px] font-semibold bg-sky-50 dark:bg-sky-950 text-sky-800 dark:text-sky-300 border border-sky-300 dark:border-sky-800 rounded shrink-0">NG141 Link</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>Infected Bites (Cellulitis &amp; Erysipelas):</strong> Rec 1.1.7 directs infected bites to NG141 — <strong>Flucloxacillin 500 mg QDS × 5–7d</strong> 1st-line (5d under NHS Pharmacy First); <strong>Co-amoxiclav 500/125 TDS × 7d</strong> if near eyes/nose; Clarithromycin, Doxycycline, or Erythromycin (pregnancy) in penicillin allergy.</p>
+        </div>
+        <div class="py-3 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[11px] font-semibold bg-amber-50 dark:bg-amber-950 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-800 rounded shrink-0">NG95 Lyme</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>Tick Bites &amp; Erythema Migrans:</strong> Always inspect for an expanding painless target/bullseye rash (typically 1–4 weeks post-tick bite). Diagnose and treat clinically <strong>without lab testing</strong> (Doxycycline 100 mg BD or Amoxicillin 1 g TDS × <strong>21 days</strong>).</p>
+        </div>
+        <div class="pt-3 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[11px] font-semibold bg-red-50 dark:bg-red-950 text-red-800 dark:text-red-300 border border-red-300 dark:border-red-800 rounded shrink-0">CG134 / Sepsis</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>Emergency Red Flags (Rec 1.1.8–1.1.11):</strong> Immediate hospital referral for systemic allergic reaction (<strong>anaphylaxis</strong>), <strong>severe pain out of proportion</strong> (toxin-producing bacteria / necrotising fasciitis), suspected sepsis (NICE 2025 age-specific criteria), airway/mouth/eye stings, or post-travel fever.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ULTRA-CLEAN STICKY HEADER (DYNAMED EDITORIAL BAR) -->
+  <header class="no-print sticky top-0 z-40 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-[1440px] mx-auto px-4 h-12 flex items-center justify-between gap-4">
+      <!-- Left: Mobile Drawer Button + Clinical Title -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <button type="button" onclick="toggleMobileNav()" class="lg:hidden p-1.5 -ml-1.5 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Contents">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="inline-block w-2 h-5 bg-ink-900 dark:bg-sky-400 rounded-xs shrink-0"></span>
+          <span class="font-semibold text-sm text-ink-900 dark:text-white tracking-tight truncate">NICE Clinical Reference</span>
+          <span class="hidden sm:inline text-slate-300 dark:text-slate-700">|</span>
+          <span class="hidden sm:inline text-xs text-slate-500 dark:text-slate-400 truncate">NG182: Insect Bites &amp; Stings</span>
+        </div>
+      </div>
+
+      <!-- Center: Minimal Jump Search -->
+      <div class="flex-1 max-w-sm hidden md:block relative">
+        <div class="relative">
+          <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <input id="quick-search" type="text" placeholder="Jump to Fluclox, Co-amox, Tick, Lyme, 10d, Anaphylaxis... (/)" class="w-full pl-8 pr-8 py-1 text-xs rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-ink-700 focus:bg-white dark:focus:bg-slate-900 transition" />
+        </div>
+        <div id="search-results" class="hidden absolute left-0 right-0 mt-1 bg-white dark:bg-slate-900 rounded border border-slate-300 dark:border-slate-700 shadow-lg max-h-72 overflow-y-auto z-50"></div>
+      </div>
+
+      <!-- Right: Concise Utility Actions -->
+      <div class="flex items-center gap-1 shrink-0">
+        <button type="button" onclick="toggleMobileSearch()" class="md:hidden p-1.5 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="Search" aria-label="Toggle search">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </button>
+        <button type="button" onclick="openEvidenceModal()" class="px-2 py-1 sm:px-2.5 text-[11px] sm:text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded transition"><span class="hidden sm:inline">NG182 </span>Key</button>
+        <button type="button" onclick="window.print()" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded transition" title="Print A4 Sheet">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+          Print
+        </button>
+        <button type="button" onclick="toggleTheme()" class="p-1.5 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="Toggle theme" aria-label="Toggle dark mode">
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          <svg class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Mobile Jump Search Bar -->
+    <div id="mobile-search-bar" class="hidden md:hidden px-3 py-2 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 relative">
+      <div class="relative">
+        <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        <input id="quick-search-mobile" type="text" placeholder="Jump to Fluclox, Co-amox, Tick, Lyme, Anaphylaxis..." class="w-full pl-8 pr-8 py-1.5 text-xs rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-ink-700" />
+        <button type="button" onclick="toggleMobileSearch()" class="p-1 absolute right-1.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 dark:hover:text-white" aria-label="Close search">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="search-results-mobile" class="hidden absolute left-3 right-3 mt-1 bg-white dark:bg-slate-900 rounded border border-slate-300 dark:border-slate-700 shadow-lg max-h-64 overflow-y-auto z-50"></div>
+    </div>
+  </header>
+
+  <!-- Mobile Backdrop -->
+  <div id="mobile-backdrop" onclick="toggleMobileNav()" class="no-print fixed inset-0 bg-slate-950/40 z-40 hidden lg:hidden"></div>
+
+  <!-- MAIN EDITORIAL LAYOUT -->
+  <div class="max-w-[1440px] mx-auto flex items-start">
+
+    <!-- LEFT STICKY CONTENTS RAIL (DYNAMED STYLE) -->
+    <aside id="sidebar-nav" class="no-print fixed lg:sticky top-0 lg:top-12 left-0 z-50 lg:z-30 h-screen lg:h-[calc(100vh-3rem)] w-60 shrink-0 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 transform -translate-x-full lg:translate-x-0 transition-transform duration-150 flex flex-col">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-slate-800 lg:hidden">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Contents</span>
+        <button type="button" onclick="closeMobileNav()" class="p-1 text-slate-500 hover:text-slate-900 dark:hover:text-white">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <nav class="flex-1 overflow-y-auto py-4 px-2 space-y-0.5 text-[12.5px]" aria-label="Contents">
+        <div class="px-3 pb-2 text-[10px] font-semibold uppercase tracking-widest text-slate-400">On This Page</div>
+        <a href="#overview" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Core Rules &amp; Linked Suite</a>
+        <a href="#diagnosis" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Reaction vs Infection &amp; Lyme</a>
+        <a href="#calculators" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Adult &amp; Paediatric Tools</a>
+        <a href="#algorithm" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Prescribing Flowchart</a>
+        <a href="#pharmacology" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Antimicrobials &amp; Lyme Rx</a>
+        <a href="#paeds-special" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Travel, Allergy &amp; Paeds</a>
+        <a href="#redflags" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Anaphylaxis &amp; Necrotising</a>
+        <a href="#selfcare" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Self-Care &amp; Pharmacy First</a>
+        <a href="#referrals" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Hospital &amp; Specialist Triage</a>
+
+        <!-- Compact Reference Index -->
+        <div class="mt-6 pt-4 mx-3 border-t border-slate-200 dark:border-slate-800">
+          <div class="text-[10px] font-semibold uppercase tracking-widest text-slate-400 mb-2">NG182 Key Gates</div>
+          <div class="grid grid-cols-2 gap-y-1 text-[10.5px] font-mono text-slate-500 dark:text-slate-400">
+            <span>&lt;48h Inflam</span><span>Itch ≤10d</span>
+            <span>Fluclox 5–7d</span><span>Eye/Nose 7d</span>
+            <span>Lyme EM 21d</span><span>Antihist &gt;1y</span>
+            <span>NG141 Link</span><span>CG134 Anaph</span>
+          </div>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- MAIN CLINICAL DOCUMENT COLUMN -->
+    <main class="flex-1 min-w-0 max-w-5xl px-3 sm:px-7 lg:px-10 py-4 sm:py-6 space-y-5 sm:space-y-8">
+
+      <!-- =================================================================== -->
+      <!-- SECTION 1: TOPIC HEADER + CORE PARAMETERS STRIP                     -->
+      <!-- =================================================================== -->
+      <section id="overview" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <!-- Editorial Header -->
+        <div class="px-4 sm:px-5 py-3.5 sm:py-4 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <div class="text-[10.5px] sm:text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">National Institute for Health and Care Excellence (NICE) · NG182 · Linked: NG141 · NG95 · CG134 · Pharmacy First</div>
+            <h1 class="text-lg sm:text-2xl font-bold text-ink-900 dark:text-white tracking-tight mt-0.5 leading-snug">Insect Bites &amp; Stings: Antimicrobial Prescribing — Clinical Reference Guide</h1>
+          </div>
+          <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400 shrink-0">Age ≥72h · UK &amp; Travel Bites</span>
+        </div>
+
+        <!-- Mobile-First Core Numbers Grid (Zero horizontal scroll) -->
+        <div class="md:hidden print:hidden grid grid-cols-2 text-xs num border-b border-slate-200 dark:border-slate-800 bg-slate-200/70 dark:bg-slate-800 gap-px">
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Rapid Onset (&lt;48h)</div>
+            <div class="font-mono font-bold text-sm text-emerald-700 dark:text-emerald-400 mt-0.5">Allergic / Inflam</div>
+            <div class="text-[10px] text-slate-500">NOT infection — No Abx</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Normal Duration</div>
+            <div class="font-mono font-bold text-sm text-ink-900 dark:text-sky-300 mt-0.5">Up to 10 Days</div>
+            <div class="text-[10px] text-slate-500">Redness &amp; itching normal</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">1st-Line Infected</div>
+            <div class="font-mono font-semibold text-xs text-slate-800 dark:text-slate-200 mt-1">Fluclox 500mg QDS</div>
+            <div class="text-[10px] text-slate-500">5–7d (NG141 / PF 5d)</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Near Eyes / Nose</div>
+            <div class="font-mono font-semibold text-xs text-amber-800 dark:text-amber-300 mt-1">Co-amox 500/125</div>
+            <div class="text-[10px] text-slate-500">TDS × 7d + specialist</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Tick / Bullseye</div>
+            <div class="font-mono font-semibold text-xs text-sky-800 dark:text-sky-300 mt-1">NG95 Lyme (21d)</div>
+            <div class="text-[10px] text-slate-500">Doxy 100 BD / Amox 1g</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Pain Out of Prop.</div>
+            <div class="font-mono font-semibold text-xs text-red-700 dark:text-red-400 mt-1">Toxin / Necrotising</div>
+            <div class="text-[10px] text-slate-500">Immediate ED referral</div>
+          </div>
+        </div>
+
+        <!-- Desktop Core Parameters Table -->
+        <div class="hidden md:block print:block overflow-x-auto border-b border-slate-200 dark:border-slate-800">
+          <table class="w-full text-xs text-left border-collapse num">
+            <thead class="bg-slate-50 dark:bg-slate-800/70 text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-700">
+              <tr>
+                <th class="py-2 px-4 font-semibold">NG182 Core</th>
+                <th class="py-2 px-3 font-semibold">Rapid Onset (&lt;48h)</th>
+                <th class="py-2 px-3 font-semibold">Normal Duration</th>
+                <th class="py-2 px-3 font-semibold">1st-Line Infected</th>
+                <th class="py-2 px-3 font-semibold">Near Eyes / Nose</th>
+                <th class="py-2 px-3 font-semibold">Tick / Bullseye</th>
+                <th class="py-2 px-4 font-semibold">Pain Out of Prop.</th>
+              </tr>
+            </thead>
+            <tbody class="divide-x divide-slate-100 dark:divide-slate-800 font-mono">
+              <tr class="bg-white dark:bg-slate-900">
+                <td class="py-2.5 px-4 font-sans font-semibold text-slate-600 dark:text-slate-300">Standard Rule</td>
+                <td class="py-2.5 px-3 font-bold text-emerald-700 dark:text-emerald-400">Inflam / Allergic</td>
+                <td class="py-2.5 px-3 font-bold text-ink-900 dark:text-sky-300">Up to 10 Days</td>
+                <td class="py-2.5 px-3 text-slate-800 dark:text-slate-200">Fluclox 500mg QDS</td>
+                <td class="py-2.5 px-3 font-bold text-amber-800 dark:text-amber-300">Co-amox 500/125 7d</td>
+                <td class="py-2.5 px-3 font-bold text-sky-800 dark:text-sky-300">NG95 Lyme (21d)</td>
+                <td class="py-2.5 px-4 font-bold text-red-700 dark:text-red-400">Immediate ED Ref</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Bottom-Line Clinical Summary -->
+        <div class="px-4 sm:px-5 py-3.5 grid sm:grid-cols-2 gap-x-8 gap-y-2 text-[12.5px] text-slate-700 dark:text-slate-300">
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-emerald-700 dark:text-emerald-400 mt-0.5 shrink-0">[NG182]</span>
+            <span><strong>Do NOT Offer Antibiotics Without Infection:</strong> A rapid-onset skin reaction is inflammatory or allergic — redness &amp; itching commonly last <strong>up to 10 days</strong>. Avoid scratching to prevent secondary bacterial entry.</span>
+          </div>
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-sky-700 dark:text-sky-400 mt-0.5 shrink-0">[NG141]</span>
+            <span><strong>Infected Bites Follow Cellulitis Dosing:</strong> <strong>Flucloxacillin 500 mg QDS × 5–7d</strong> 1st-line (5d under NHS Pharmacy First if ≥48h); <strong>Co-amoxiclav 500/125 TDS × 7d</strong> if near eyes/nose; Clarithromycin, Doxycycline, or Erythromycin (preg) if pen-allergic.</span>
+          </div>
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-amber-700 dark:text-amber-400 mt-0.5 shrink-0">[NG95]</span>
+            <span><strong>Screen Every Bite for Tick / Erythema Migrans:</strong> An expanding target/bullseye rash (typically 1–4 wks post-tick bite, painless/non-itchy) is clinical Lyme disease — treat for <strong>21 days</strong> without awaiting serology.</span>
+          </div>
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-red-700 dark:text-red-400 mt-0.5 shrink-0">[RED FLAG]</span>
+            <span><strong>Immediate Hospital / Specialist Escalation:</strong> Systemic allergic reaction (anaphylaxis), <strong>severe pain out of proportion</strong> (toxin-producing / necrotising infection), sepsis, mouth/throat/eye stings, or post-travel fever.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 2: FIG 1 — TIMELINE, REACTION VS INFECTION & LYME MATRIX    -->
+      <!-- =================================================================== -->
+      <section id="diagnosis" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 1</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Reaction Timeline, Secondary Infection &amp; Lyme Differentiation <span class="font-normal text-slate-500 text-xs">(NG182 / NG95)</span></h2>
+          </div>
+          <span class="text-[10.5px] sm:text-[11px] font-mono text-slate-500">Applies to Insects, Spiders &amp; Ticks (≥72h)</span>
+        </div>
+
+        <div class="p-4 sm:p-5 space-y-5">
+          <!-- Visual Spectrum Bars -->
+          <div class="space-y-4 text-xs num">
+            <!-- Bar 1: Bite/Sting Reaction vs Infection Window -->
+            <div class="flex flex-col sm:grid sm:grid-cols-12 gap-1 sm:gap-3 sm:items-center">
+              <div class="sm:col-span-3 flex items-baseline justify-between sm:block gap-2">
+                <div>
+                  <div class="font-semibold text-slate-900 dark:text-white leading-tight">Bite Reaction Timeline</div>
+                  <div class="text-[10px] sm:text-[10.5px] text-slate-500 font-mono">Time since bite / sting</div>
+                </div>
+                <span class="sm:hidden font-mono text-[9.5px] font-bold px-1.5 py-0.5 rounded-xs bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-900 shrink-0">&lt;48h Inflam</span>
+              </div>
+              <div class="sm:col-span-9">
+                <div class="relative h-7 flex rounded-xs overflow-hidden border border-slate-300 dark:border-slate-700 font-mono text-[9.5px] sm:text-[10px] font-bold">
+                  <div class="h-full bg-emerald-600/90 text-white flex items-center justify-center px-1 text-center" style="width: 30%">0–48h: Rapid Inflam / Allergic</div>
+                  <div class="h-full bg-hatch-amber border-l-2 border-amber-600 text-amber-950 dark:text-amber-200 flex items-center justify-center px-1 text-center" style="width: 44%">48h–10d: Normal Itch OR 2° Infection</div>
+                  <div class="h-full bg-sky-700/90 border-l-2 border-white text-white flex items-center justify-center px-1 text-center" style="width: 26%">&gt;10d: Reassess / EM</div>
+                </div>
+                <div class="relative h-4 mt-0.5 text-[9.5px] sm:text-[10px] font-mono text-slate-500">
+                  <span class="absolute left-0">0h</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-emerald-700 dark:text-emerald-400" style="left: 30%">48h (PF Gate)</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-amber-700 dark:text-amber-400" style="left: 74%">10 days</span>
+                  <span class="absolute right-0">3+ wks (Lyme/Travel)</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bar 2: Tick Bite Local Reaction vs Erythema Migrans (NG95) -->
+            <div class="flex flex-col sm:grid sm:grid-cols-12 gap-1 sm:gap-3 sm:items-center">
+              <div class="sm:col-span-3">
+                <div class="font-semibold text-slate-900 dark:text-white leading-tight">Tick Bite vs Lyme EM</div>
+                <div class="text-[10px] sm:text-[10.5px] text-slate-500 font-mono">NICE NG95 Window</div>
+              </div>
+              <div class="sm:col-span-9">
+                <div class="relative h-7 flex rounded-xs overflow-hidden border border-slate-300 dark:border-slate-700 font-mono text-[9.5px] sm:text-[10px] font-bold">
+                  <div class="h-full bg-emerald-600/90 text-white flex items-center justify-center px-1 text-center" style="width: 26%">&lt;48h: Local Bite Rash (Hot/Itchy)</div>
+                  <div class="h-full bg-red-700/90 border-l-2 border-white text-white flex items-center justify-center px-1 text-center" style="width: 48%">Day 3 – 4 Wks: Typical Erythema Migrans → 21d Rx</div>
+                  <div class="h-full bg-hatch-amber border-l-2 border-amber-600 text-amber-950 dark:text-amber-200 flex items-center justify-center px-1 text-center" style="width: 26%">Up to 3 Mo: Late EM</div>
+                </div>
+                <div class="relative h-4 mt-0.5 text-[9.5px] sm:text-[10px] font-mono text-slate-500">
+                  <span class="absolute left-0">Tick bite</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-emerald-700 dark:text-emerald-400" style="left: 26%">48h</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-red-700 dark:text-red-400" style="left: 74%">4 weeks</span>
+                  <span class="absolute right-0">3 months</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2-Column Assessment Grid: 3-Way Differentiation + Clinical Pearls -->
+          <div class="grid md:grid-cols-2 gap-4 pt-3 border-t border-slate-200 dark:border-slate-800 text-[11px] num">
+            <!-- Box A: 3-Way Differential Matrix -->
+            <div class="border border-slate-200 dark:border-slate-700 rounded-xs overflow-hidden flex flex-col">
+              <div class="px-3 py-1.5 bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-700 font-semibold text-[10.5px] uppercase tracking-wider text-slate-600 dark:text-slate-300 flex justify-between">
+                <span>Differentiating Bite Skin Reactions (NG182)</span>
+                <span class="font-mono text-emerald-700 dark:text-emerald-400">Clinical Clues</span>
+              </div>
+              <div class="p-2.5 space-y-2 flex-1 flex flex-col justify-between">
+                <div class="p-2 rounded-xs bg-emerald-50/60 dark:bg-emerald-950/25 border border-emerald-300 dark:border-emerald-800">
+                  <div class="font-mono font-bold text-[11px] text-emerald-800 dark:text-emerald-300">1. Local Inflammatory / Allergic (Commonest)</div>
+                  <div class="text-[10.5px] text-slate-700 dark:text-slate-300 mt-0.5"><strong>Rapid onset (&lt;24–48h)</strong>, itchy red wheal/lump (can be large local swelling &gt;10 cm), minimal pain, afebrile. Peaks 48–72h; fades over <strong>up to 10 days</strong>.</div>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <div class="p-2 rounded-xs bg-amber-50/70 dark:bg-amber-950/35 border border-amber-300 dark:border-amber-800">
+                    <div class="font-mono font-bold text-[11px] text-amber-900 dark:text-amber-300">2. Secondary Infection</div>
+                    <div class="text-[10px] text-slate-700 dark:text-slate-300 mt-0.5">Usually <strong>≥48h</strong> (often post-scratching): worsening spreading erythema, heat, tenderness/pain, pus/oozing, lymphangitis, or fever.</div>
+                  </div>
+                  <div class="p-2 rounded-xs bg-sky-50/60 dark:bg-sky-950/25 border border-sky-300 dark:border-sky-800">
+                    <div class="font-mono font-bold text-[11px] text-sky-800 dark:text-sky-300">3. Erythema Migrans</div>
+                    <div class="text-[10px] text-slate-700 dark:text-slate-300 mt-0.5">Expanding ring/target rash (often central clearing), <strong>not usually itchy, hot or painful</strong>; appears 3d–3m (usually 1–4w) post-tick bite.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Box B: Diagnostic Pearls & Pitfalls -->
+            <div class="border border-slate-200 dark:border-slate-700 rounded-xs overflow-hidden">
+              <div class="px-3 py-1.5 bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-700 font-semibold text-[10.5px] uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                Key Diagnostic Pearls &amp; Stewardship Pitfalls
+              </div>
+              <ul class="p-3 space-y-1.5 text-slate-700 dark:text-slate-300 leading-snug">
+                <li>• <strong>Why Scratching Matters:</strong> Biting insects rarely inoculate deep pathogens directly; most secondary infections (<em>S. aureus</em>, <em>S. pyogenes</em>) enter via excoriated skin from scratching.</li>
+                <li>• <strong>Assessing Brown &amp; Black Skin:</strong> Erythema and erythema migrans may appear purple, grey, hyperpigmented, or subtle — always palpate for <strong>warmth, induration, oedema, and spreading tenderness</strong> and mark the border with a pen.</li>
+                <li>• <strong>Severe Pain Out of Proportion (Rec 1.1.8):</strong> Never dismiss extreme pain, rapid progression, bullae, or skin dusky mottling — suspect <strong>toxin-producing bacteria / necrotising fasciitis</strong>.</li>
+                <li>• <strong>No Routine Skin Swabs:</strong> Do not swab uncomplicated or simple infected bites; reserve wound/pus swabs for treatment failure, MRSA risk, or severe/necrotic lesions.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 3: INTERACTIVE CLINICAL TOOLS — TOOL 1A & TOOL 1B           -->
+      <!-- =================================================================== -->
+      <section id="calculators" class="scroll-mt-16 grid lg:grid-cols-2 gap-5">
+        <!-- Tool 1A: Adult Bite Assessment, Infected Rx & Lyme Selector -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Tool 1A</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white truncate">Adult Bite, Infection &amp; Lyme Selector <span class="text-xs font-normal text-slate-500">(NG182/141/95)</span></h2>
+            </div>
+            <button type="button" onclick="resetAdultCalc()" class="no-print px-2 py-0.5 text-[10.5px] font-mono text-slate-600 dark:text-slate-300 border border-slate-300 dark:border-slate-700 rounded-xs hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0 transition">Reset</button>
+          </div>
+
+          <div class="p-4 space-y-3 text-xs flex-1 flex flex-col justify-between num">
+            <div class="space-y-2.5">
+              <!-- 1. Presentation Pattern -->
+              <div>
+                <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">1. Clinical Presentation</div>
+                <div id="adult-pattern-btns" class="grid grid-cols-3 gap-1.5"></div>
+              </div>
+
+              <!-- 2. Time Since Bite Slider -->
+              <div class="p-2.5 rounded-xs border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/40 space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <div class="font-semibold text-slate-900 dark:text-white leading-tight">2. Time Since Bite / Sting</div>
+                    <div id="adult-time-hint" class="text-[10px] font-mono text-amber-700 dark:text-amber-400">≥48h: Secondary infection possible if worsening</div>
+                  </div>
+                  <div class="flex items-center gap-1 shrink-0">
+                    <button type="button" onclick="adjustTime(-1)" aria-label="Decrease days" class="w-6 h-6 rounded-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-800 dark:text-white font-mono font-bold hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center">&minus;</button>
+                    <span id="adult-time-val" class="w-11 text-center font-mono font-bold text-sm text-ink-900 dark:text-white">3d</span>
+                    <button type="button" onclick="adjustTime(1)" aria-label="Increase days" class="w-6 h-6 rounded-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-800 dark:text-white font-mono font-bold hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center">+</button>
+                  </div>
+                </div>
+                <input id="adult-time-slider" type="range" min="0" max="28" value="3" oninput="setAdultTime(this.value)" class="clinical-range w-full bg-slate-200 dark:bg-slate-700" />
+              </div>
+
+              <!-- 3. Clinical & Safety Modifiers -->
+              <div>
+                <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">3. Site, Allergy &amp; Escalation Modifiers</div>
+                <div id="adult-mod-btns" class="grid grid-cols-2 gap-1.5"></div>
+              </div>
+            </div>
+
+            <!-- Live Adult Output Box -->
+            <div id="adult-output" class="p-3 rounded-xs border transition-colors"></div>
+          </div>
+        </div>
+
+        <!-- Tool 1B: Paediatric (<18y) Infected Bite Dosing & Triage -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-red-700 text-white rounded-xs shrink-0">Tool 1B</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white truncate">Paediatric (&lt;18y) Infected Bite Dosing <span class="text-xs font-normal text-slate-500">(NG182/141)</span></h2>
+            </div>
+            <button type="button" onclick="resetPaedCalc()" class="no-print px-2 py-0.5 text-[10.5px] font-mono text-slate-600 dark:text-slate-300 border border-slate-300 dark:border-slate-700 rounded-xs hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0 transition">Reset</button>
+          </div>
+
+          <div class="p-4 space-y-3 text-xs flex-1 flex flex-col justify-between num">
+            <div class="space-y-2.5">
+              <!-- 1. Age Band -->
+              <div>
+                <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">1. Child Age Band (&lt;1m: Specialist Advice)</div>
+                <div id="paed-age-btns" class="grid grid-cols-4 gap-1"></div>
+              </div>
+
+              <!-- 2. Weight Slider -->
+              <div class="p-2.5 rounded-xs border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/40 space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <div class="font-semibold text-slate-900 dark:text-white leading-tight">2. Child Weight (kg)</div>
+                    <div class="text-[10px] font-mono text-slate-500 dark:text-slate-400">Computes Clarithromycin, Co-amox &amp; Metronidazole</div>
+                  </div>
+                  <div class="flex items-center gap-1 shrink-0">
+                    <button type="button" onclick="adjustPaedWt(-1)" aria-label="Decrease weight" class="w-6 h-6 rounded-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-800 dark:text-white font-mono font-bold hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center">&minus;</button>
+                    <span id="paed-wt-val" class="w-11 text-center font-mono font-bold text-sm text-ink-900 dark:text-white">16 kg</span>
+                    <button type="button" onclick="adjustPaedWt(1)" aria-label="Increase weight" class="w-6 h-6 rounded-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-800 dark:text-white font-mono font-bold hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center">+</button>
+                  </div>
+                </div>
+                <input id="paed-wt-slider" type="range" min="4" max="60" value="16" oninput="setPaedWt(this.value)" class="clinical-range w-full bg-slate-200 dark:bg-slate-700" />
+              </div>
+
+              <!-- 3. Paediatric Criteria Rows -->
+              <div id="paed-criteria" class="divide-y divide-slate-100 dark:divide-slate-800 border border-slate-200 dark:border-slate-700 rounded-xs overflow-hidden"></div>
+            </div>
+
+            <!-- Live Paediatric Output -->
+            <div id="paed-output" class="p-3 rounded-xs border transition-colors"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 4: FIG 2 — NICE NG182 ASSESSMENT & PRESCRIBING FLOWCHART    -->
+      <!-- =================================================================== -->
+      <section id="algorithm" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 2</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">NICE NG182 Insect Bite &amp; Sting Management Flowchart <span class="font-normal text-slate-500 text-xs">(NG182 / NG141 / NG95)</span></h2>
+          </div>
+          <!-- Touch-friendly Highlight Tabs -->
+          <div class="no-print flex flex-wrap items-center gap-1 text-[11px]">
+            <span class="text-slate-400 mr-1 hidden sm:inline">Highlight:</span>
+            <button type="button" onclick="highlightPath('all')" data-path="all" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-ink-900 bg-ink-900 text-white font-medium">All</button>
+            <button type="button" onclick="highlightPath('local')" data-path="local" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Local Reaction</button>
+            <button type="button" onclick="highlightPath('infected')" data-path="infected" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Infected (NG141)</button>
+            <button type="button" onclick="highlightPath('lyme')" data-path="lyme" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Lyme / Tick</button>
+            <button type="button" onclick="highlightPath('special')" data-path="special" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">High-Risk / Travel</button>
+          </div>
+        </div>
+
+        <div class="p-4 sm:p-5">
+          <div class="flex flex-col items-center gap-0">
+            <!-- Step 1: Root Assessment -->
+            <div class="w-full md:max-w-2xl bg-ink-900 text-white rounded-xs px-4 sm:px-5 py-2.5 text-center">
+              <div class="text-[10px] font-mono uppercase tracking-wider text-sky-200">Initial Assessment (NG182 Rec 1.1.1–1.1.3)</div>
+              <div class="text-xs font-semibold mt-0.5 leading-snug">Assess Type &amp; Severity · Distinguish Rapid Allergic Reaction vs Infection · Check Tick / Bullseye Rash · Ask Travel &amp; Allergy History</div>
+            </div>
+
+            <!-- Side Callout Connector -->
+            <div class="w-full md:max-w-2xl flex flex-col md:flex-row items-center justify-center relative py-2 gap-1.5">
+              <div class="w-px h-4 md:h-5 bg-slate-400 dark:bg-slate-600"></div>
+              <div class="w-full md:w-auto md:absolute md:right-0 md:top-1/2 md:-translate-y-1/2 bg-red-50 dark:bg-red-950/60 border border-red-300 dark:border-red-800 px-2.5 py-1.5 md:py-1 rounded-xs text-[10.5px] text-center md:text-left text-red-900 dark:text-red-200">
+                <strong>Anaphylaxis, Sepsis, or Severe Pain Out of Proportion?</strong> → Immediate Hospital Referral (Rec 1.1.10)
+              </div>
+              <div class="md:hidden text-[10px] font-mono uppercase tracking-wider text-slate-400 pt-1">NG182 Management Pathways ↓</div>
+            </div>
+
+            <!-- Horizontal Distribution Bracket (Desktop only) -->
+            <div class="hidden md:block print:block w-[88%] h-3 border-t border-l border-r border-slate-400 dark:border-slate-600"></div>
+
+            <!-- 4 Parallel Branch Nodes -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 print:grid-cols-4 gap-2.5 md:gap-3 w-full">
+              <!-- Branch 1: Local Inflammatory / Allergic -->
+              <div id="branch-local" class="algo-branch border border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-emerald-800 dark:text-emerald-300 pb-1.5 mb-2 border-b border-emerald-200 dark:border-emerald-900">Local Reaction (Rec 1.1.5–6)</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">Do NOT Offer Antibiotic</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• Redness &amp; itch last <strong>up to 10 days</strong></li>
+                    <li>• <strong>Avoid scratching</strong> (prevents infection)</li>
+                    <li>• Consider oral antihistamine (age &gt;1y)</li>
+                    <li>• Pharmacist self-care &amp; cold compress</li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-emerald-200/70 dark:border-emerald-900/60 text-[10px] font-mono text-emerald-800 dark:text-emerald-300">Return if worsening or unwell</div>
+              </div>
+
+              <!-- Branch 2: Secondary Infection (NG141) -->
+              <div id="branch-infected" class="algo-branch border border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-amber-800 dark:text-amber-300 pb-1.5 mb-2 border-b border-amber-200 dark:border-amber-900">Infected Bite (Rec 1.1.7 / NG141)</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">Flucloxacillin 5–7 Days</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• <strong>1st-Line:</strong> Flucloxacillin 500mg QDS (5–7d)</li>
+                    <li>• <strong>Pen Allergy:</strong> Clarithromycin 500mg BD, Doxycycline, or Erythromycin (preg)</li>
+                    <li>• <strong>Near Eyes/Nose:</strong> Co-amox 500/125 TDS (7d)</li>
+                    <li>• Mark erythema edge with pen</li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-amber-200/70 dark:border-amber-900/60 text-[10px] font-mono text-amber-800 dark:text-amber-300">IV Abx if severely unwell / unable PO</div>
+              </div>
+
+              <!-- Branch 3: Tick Bite & Lyme Disease (NG95) -->
+              <div id="branch-lyme" class="algo-branch border border-sky-300 dark:border-sky-800 bg-sky-50/40 dark:bg-sky-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-sky-800 dark:text-sky-300 pb-1.5 mb-2 border-b border-sky-200 dark:border-sky-900">Tick / Erythema Migrans (NG95)</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">Doxycycline / Amox 21d</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• Tick present without EM: remove safely with fine tweezers — <strong>no prophylaxis</strong></li>
+                    <li>• <strong>EM present:</strong> Treat clinically (no test)</li>
+                    <li>• <strong>1st:</strong> Doxycycline 100mg BD × <strong>21d</strong></li>
+                    <li>• <strong>Alt/Preg/&lt;9y:</strong> Amoxicillin × <strong>21d</strong></li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-sky-200/70 dark:border-sky-900/60 text-[10px] font-mono text-sky-800 dark:text-sky-300">Warn re Jarisch–Herxheimer</div>
+              </div>
+
+              <!-- Branch 4: High-Risk / Special Referral (Rec 1.1.11) -->
+              <div id="branch-special" class="algo-branch border border-red-300 dark:border-red-800 bg-red-50/40 dark:bg-red-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-red-800 dark:text-red-300 pb-1.5 mb-2 border-b border-red-200 dark:border-red-900">Specialist / Escalation (1.1.11)</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">Refer / Seek Specialist</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• <strong>Mouth, throat, or around eyes</strong></li>
+                    <li>• Prior systemic allergy to same insect</li>
+                    <li>• Severely immunocompromised + infection</li>
+                    <li>• Exotic insect or <strong>post-travel fever</strong></li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-red-200/70 dark:border-red-900/60 text-[10px] font-mono text-red-700 dark:text-red-400">Discuss Tropical Med / Allergy / ENT</div>
+              </div>
+            </div>
+
+            <!-- Converging Bracket -->
+            <div class="hidden md:block print:block w-[88%] h-3 border-b border-l border-r border-slate-400 dark:border-slate-600"></div>
+            <div class="w-px h-4 md:h-3 bg-slate-400 dark:bg-slate-600"></div>
+
+            <!-- Reassessment & Pharmacy First Stewardship Strips -->
+            <div class="w-full md:max-w-3xl space-y-2">
+              <div class="border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 rounded-xs px-4 py-2.5 text-[11.5px]">
+                <span class="font-mono text-[10px] font-bold uppercase text-red-700 dark:text-red-400 mr-1.5">Reassessment Rule (NG182 Rec 1.1.8–1.1.9)</span>
+                Reassess promptly if signs of infection develop, symptoms worsen rapidly/significantly, the person becomes systemically unwell, or has <strong>severe pain out of proportion to the wound</strong> (toxin-producing bacteria); always reconsider alternative diagnoses such as <strong>Lyme disease</strong>.
+              </div>
+              <div class="border border-emerald-200 dark:border-emerald-900 bg-emerald-50/50 dark:bg-emerald-950/25 rounded-xs px-4 py-2 text-[11px] text-slate-700 dark:text-slate-300">
+                <span class="font-mono text-[10px] font-bold uppercase text-emerald-800 dark:text-emerald-300 mr-1.5">NHS Pharmacy First Gate (Age ≥1y)</span>
+                Eligible for <strong>5-day</strong> oral Flucloxacillin (or Clarithromycin / Erythromycin in pregnancy) PGD supply ONLY when clear signs of infection are present or worsening <strong>≥48 hours after the initial bite/sting</strong> with no red flags or exclusions.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 5: FIG 3 — ANTIMICROBIAL, ANTIHISTAMINE & LYME MATRIX       -->
+      <!-- =================================================================== -->
+      <section id="pharmacology" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 3</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">NICE NG182 / NG141 / NG95 Antimicrobial &amp; Symptom Matrix <span class="font-normal text-slate-500 text-xs">(Adult Doses)</span></h2>
+          </div>
+          <div class="flex items-center gap-2.5 text-[10.5px] text-slate-600 dark:text-slate-300">
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 bg-emerald-600 rounded-xs"></span>1st-Line</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 bg-amber-500 rounded-xs"></span>Eye/Nose / Alt</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 bg-sky-600 rounded-xs"></span>Lyme (NG95)</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 bg-red-600 rounded-xs"></span>IV / Severe</span>
+          </div>
+        </div>
+
+        <!-- Mobile-First Stacked Drug Cards -->
+        <div id="drug-mobile" class="md:hidden print:hidden divide-y divide-slate-200 dark:divide-slate-800"></div>
+
+        <!-- Desktop Editorial Pharmacology Table -->
+        <div class="hidden md:block print:block overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse num min-w-[760px]">
+            <thead class="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-700 text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <tr>
+                <th class="py-2.5 px-4 font-semibold w-52">Agent / Adult Standard Dose</th>
+                <th class="py-2.5 px-3 font-semibold w-36">NICE Role</th>
+                <th class="py-2.5 px-3 font-semibold w-36">Age / Preg Gate</th>
+                <th class="py-2.5 px-3 font-semibold">Clinical Pearls &amp; Safety Monitoring</th>
+              </tr>
+            </thead>
+            <tbody id="drug-body" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+          </table>
+        </div>
+
+        <!-- Stewardship & Course Duration Footer Bar -->
+        <div class="px-4 sm:px-5 py-3 bg-slate-50/80 dark:bg-slate-800/40 border-t border-slate-200 dark:border-slate-800 grid sm:grid-cols-2 gap-3 text-[11px] num">
+          <div class="p-2.5 rounded-xs bg-white dark:bg-slate-900 border border-sky-200 dark:border-sky-900">
+            <div class="font-mono text-[10px] font-bold uppercase text-sky-800 dark:text-sky-300">Course Duration &amp; Slow Resolution Caveat</div>
+            <p class="text-slate-700 dark:text-slate-300 mt-0.5 leading-snug">NG141 recommends <strong>5–7 days</strong> for cellulitis/infected bites (7 days near eyes/nose; 5 days in NHS Pharmacy First). Skin redness takes time to fade — do <em>not</em> automatically extend antibiotics beyond 7 days unless clinically failing.</p>
+          </div>
+          <div class="p-2.5 rounded-xs bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-900">
+            <div class="font-mono text-[10px] font-bold uppercase text-emerald-800 dark:text-emerald-300">Pregnancy &amp; Penicillin Allergy Gates</div>
+            <p class="text-slate-700 dark:text-slate-300 mt-0.5 leading-snug"><strong>Infected Bite in Pregnancy:</strong> Flucloxacillin 1st-line; <strong>Erythromycin 500 mg QDS</strong> if penicillin-allergic (avoid Doxycycline &amp; Clarithromycin). <strong>Lyme EM in Pregnancy:</strong> <strong>Amoxicillin 1 g TDS × 21d</strong> (notify obstetrics).</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 6: FIG 4A & 4B — TRAVEL, ALLERGY & PAEDIATRIC DOSING TABLE  -->
+      <!-- =================================================================== -->
+      <section id="paeds-special" class="scroll-mt-16 grid lg:grid-cols-2 gap-5">
+        <!-- Fig 4A: High-Risk Contexts (Allergy, Travel, Ticks, High-Risk Sites) -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 4A</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white">Special Contexts: Travel, Allergy &amp; Ticks <span class="text-xs font-normal text-slate-500">(Rec 1.1.11)</span></h2>
+            </div>
+            <span class="font-mono text-[10.5px] font-bold text-ink-800 dark:text-sky-300">High-Risk Cohorts</span>
+          </div>
+          <div class="p-4 space-y-2.5 text-xs flex-1 flex flex-col justify-between">
+            <div class="space-y-2">
+              <div class="p-2.5 rounded-xs border border-red-200 dark:border-red-900 bg-red-50/40 dark:bg-red-950/25 flex items-start gap-2.5">
+                <span class="font-mono text-[10px] font-bold text-red-700 dark:text-red-400 mt-0.5 shrink-0">01</span>
+                <div><strong class="text-slate-900 dark:text-white">Previous Systemic Sting Allergy (CG134):</strong> Refer to specialist <strong>allergy clinic</strong> (consider bee/wasp venom immunotherapy) and ensure patient carries <strong>2 adrenaline auto-injectors</strong> with written emergency plan.</div>
+              </div>
+              <div class="p-2.5 rounded-xs border border-amber-200 dark:border-amber-900 bg-amber-50/40 dark:bg-amber-950/25 flex items-start gap-2.5">
+                <span class="font-mono text-[10px] font-bold text-amber-800 dark:text-amber-300 mt-0.5 shrink-0">02</span>
+                <div><strong class="text-slate-900 dark:text-white">Overseas Travel &amp; Exotic Insects:</strong> Fever or persisting lesions after bites abroad → seek <strong>Infectious Diseases / Tropical Medicine</strong> advice (exclude malaria, dengue, rickettsia/eschar, leishmaniasis, chikungunya, or necrotic spider venom).</div>
+              </div>
+              <div class="p-2.5 rounded-xs border border-sky-200 dark:border-sky-900 bg-sky-50/40 dark:bg-sky-950/25 flex items-start gap-2.5">
+                <span class="font-mono text-[10px] font-bold text-sky-800 dark:text-sky-300 mt-0.5 shrink-0">03</span>
+                <div><strong class="text-slate-900 dark:text-white">Tick Bites &amp; Lyme Disease (NG95):</strong> Remove attached ticks promptly with fine-tipped tweezers (steady upward pull close to skin). Routine antibiotic prophylaxis is <strong>not</strong> UK practice — advise monitoring for <strong>3 months</strong> for erythema migrans or flu-like illness.</div>
+              </div>
+              <div class="p-2.5 rounded-xs border border-slate-200 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/40 flex items-start gap-2.5">
+                <span class="font-mono text-[10px] font-bold text-ink-800 dark:text-sky-300 mt-0.5 shrink-0">04</span>
+                <div><strong class="text-slate-900 dark:text-white">High-Risk Sites &amp; Immunocompromised:</strong> Bites/stings in the <strong>mouth, throat, or around the eyes</strong> risk rapid airway compromise or periorbital cellulitis; severely immunocompromised patients with infection require urgent specialist advice.</div>
+              </div>
+            </div>
+            <div class="px-3 py-2 rounded-xs bg-slate-100 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-[10.5px] text-slate-700 dark:text-slate-300">
+              <strong>Note on Human / Animal Bites:</strong> NG182 covers arthropods (insects, spiders, ticks) only — for dog, cat, or human bites, follow <strong>NICE NG184</strong> (Co-amoxiclav 1st-line + tetanus/BBV/rabies risk assessment).
+            </div>
+          </div>
+        </div>
+
+        <!-- Fig 4B: Paediatric (<18y) Infected Bite Dosing Schedule (NG141) -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 4B</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white">Paediatric (&lt;18y) Oral Dosing Schedule <span class="text-xs font-normal text-slate-500">(NG141)</span></h2>
+            </div>
+            <span class="font-mono text-[10.5px] font-bold text-ink-800 dark:text-sky-300">5–7 Days Oral</span>
+          </div>
+          <div class="p-3 sm:p-4 flex-1 flex flex-col justify-between space-y-2.5 overflow-x-auto">
+            <table class="w-full text-[10px] sm:text-[10.5px] border-collapse text-left num min-w-[360px]">
+              <thead>
+                <tr class="bg-slate-50 dark:bg-slate-800/70 font-mono font-bold text-slate-700 dark:text-slate-200">
+                  <th class="border border-slate-300 dark:border-slate-700 py-1.5 px-1.5 w-16">Age</th>
+                  <th class="border border-slate-300 dark:border-slate-700 py-1.5 px-1.5">Flucloxacillin (1st)</th>
+                  <th class="border border-slate-300 dark:border-slate-700 py-1.5 px-1.5">Co-amox (Eye/Nose · 7d)</th>
+                  <th class="border border-slate-300 dark:border-slate-700 py-1.5 px-1.5">Pen Allergy (Clarith)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-red-50/50 dark:bg-red-950/30 px-1.5 py-1.5 font-bold text-red-800 dark:text-red-300 align-top">&lt;1 mo</td>
+                  <td colspan="3" class="border border-slate-300 dark:border-slate-700 px-1.5 py-1.5 align-top text-red-800 dark:text-red-300 font-semibold">Specialist paediatric advice required (NG182 covers ≥72h; NG141 &lt;1m = specialist)</td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/50 px-1.5 py-2 font-bold text-slate-900 dark:text-white align-top">1m–1y</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top"><strong>62.5–125 mg</strong> QDS</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top">1–11m: <strong>0.25 mL/kg</strong>; 1y: <strong>5 mL</strong> of 125/31 TDS</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top">&lt;8kg <strong>7.5 mg/kg</strong>; 8–11kg <strong>62.5 mg</strong> BD</td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/50 px-1.5 py-2 font-bold text-slate-900 dark:text-white align-top">2–9y</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top"><strong>125–250 mg</strong> QDS</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top">2–5y: <strong>5 mL</strong> 125/31; 6–9y: <strong>5 mL</strong> 250/62 TDS</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top">12–19kg <strong>125mg</strong>; 20–29kg <strong>187.5mg</strong>; 30–40kg <strong>250mg</strong> BD</td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-sky-50/50 dark:bg-sky-950/30 px-1.5 py-2 font-bold text-slate-900 dark:text-white align-top">10–17y</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top"><strong>250–500 mg</strong> QDS</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top">10–11y: <strong>5 mL</strong> 250/62; 12–17y: <strong>250/125–500/125</strong> TDS</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top">10–11y wt-band; 12–17y <strong>250–500 mg BD</strong></td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="text-[10px] text-slate-500 leading-snug">
+              <strong>Notes:</strong> If near eyes/nose + Pen allergy, add <strong>Metronidazole</strong> (7.5 mg/kg TDS, max 400 mg; 12–17y 400 mg TDS) × 7d if anaerobes suspected. Oral antihistamines only for age <strong>&gt;1 year</strong>. Pregnancy (8–17y Pen allergy): <strong>Erythromycin</strong> 250–500 mg QDS.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 7: FIG 5 — ANAPHYLAXIS, NECROTISING & SEVERE TRIAGE         -->
+      <!-- =================================================================== -->
+      <section id="redflags" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-red-700 text-white rounded-xs shrink-0">Fig 5</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Anaphylaxis, Necrotising Infection &amp; Escalation Pathway <span class="font-normal text-slate-500 text-xs">(Rec 1.1.8–1.1.10)</span></h2>
+          </div>
+          <span class="font-mono text-[10.5px] font-bold text-red-700 dark:text-red-400">Airway · Toxin · Sepsis · Margin Tracking</span>
+        </div>
+
+        <div class="p-4 sm:p-5 space-y-4">
+          <!-- 3-Tier Emergency Severity Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs num">
+            <!-- Tier 1: Spreading Cellulitis / Lymphangitis -->
+            <div class="border border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/25 rounded-xs p-3 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between border-b border-amber-200 dark:border-amber-900 pb-1.5 mb-2">
+                  <span class="font-mono text-[10px] font-bold uppercase text-amber-800 dark:text-amber-300">Spreading Cellulitis</span>
+                  <span class="font-mono text-[10px] font-bold text-amber-800 dark:text-amber-300">NG141 / Same-Day</span>
+                </div>
+                <p class="text-[11px] text-slate-600 dark:text-slate-300 mb-2">Expanding erythema/induration ≥48h, warmth, pus, lymphangitic streaking, or mild fever.</p>
+                <ul class="text-[11px] text-slate-800 dark:text-slate-200 space-y-1 leading-snug">
+                  <li>• <strong>Draw Margin:</strong> Outline border with skin marker + timestamp to track spread.</li>
+                  <li>• <strong>Oral Rx:</strong> Flucloxacillin 500 mg QDS (or Co-amox near eye/nose) × 5–7d.</li>
+                  <li>• Escalate to IV / SDEC if lymphangitis or rapid spread despite oral Rx.</li>
+                </ul>
+              </div>
+              <div class="mt-2.5 pt-2 border-t border-amber-200/70 dark:border-amber-900/60 text-[10px] font-mono text-amber-800 dark:text-amber-300">Review within 48h if spreading</div>
+            </div>
+
+            <!-- Tier 2: Anaphylaxis (CG134) -->
+            <div class="border border-red-300 dark:border-red-800 bg-red-50/50 dark:bg-red-950/35 rounded-xs p-3 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between border-b border-red-200 dark:border-red-900 pb-1.5 mb-2">
+                  <span class="font-mono text-[10px] font-bold uppercase text-red-800 dark:text-red-300">Anaphylaxis (CG134)</span>
+                  <span class="font-mono text-[10px] font-bold text-red-700 dark:text-red-400">999 / IM Adrenaline</span>
+                </div>
+                <p class="text-[11px] text-red-950 dark:text-red-200 mb-2">Rapid systemic allergic reaction (bees/wasps/hornets): stridor, tongue/throat swelling, wheeze, syncope, hypotension.</p>
+                <ul class="text-[11px] text-slate-800 dark:text-slate-200 space-y-1 leading-snug">
+                  <li>• <strong>IM Adrenaline (anterolateral thigh):</strong> Adult/≥12y <strong>500 mcg</strong>; 6–12y <strong>300 mcg</strong>; &lt;6y <strong>150 mcg</strong>; repeat q5min.</li>
+                  <li>• Lie flat (legs raised) or sit up if dyspnoeic; high-flow O₂ + IV fluids; call 999.</li>
+                  <li>• Hospital observation for biphasic reaction + <strong>allergy clinic referral</strong>.</li>
+                </ul>
+              </div>
+              <div class="mt-2.5 pt-2 border-t border-red-200/70 dark:border-red-900/60 text-[10px] font-mono text-red-800 dark:text-red-300">Discharge with 2 adrenaline auto-injectors</div>
+            </div>
+
+            <!-- Tier 3: Necrotising / Toxin-Producing / Sepsis -->
+            <div class="border border-red-400 dark:border-red-700 bg-red-50/70 dark:bg-red-950/50 rounded-xs p-3 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between border-b border-red-300 dark:border-red-800 pb-1.5 mb-2">
+                  <span class="font-mono text-[10px] font-bold uppercase text-red-800 dark:text-red-300">Toxin / Necrotising / Sepsis</span>
+                  <span class="font-mono text-[10px] font-bold text-red-700 dark:text-red-400">Emergency Surgery</span>
+                </div>
+                <p class="text-[11px] text-red-950 dark:text-red-200 mb-2"><strong>Severe pain out of proportion to wound (Rec 1.1.8)</strong>, rapidly spreading erythema, bullae, skin necrosis, crepitus, or sepsis.</p>
+                <ul class="text-[11px] text-slate-800 dark:text-slate-200 space-y-1 leading-snug">
+                  <li>• Suspect Group A <em>Streptococcus</em> / PVL <em>S. aureus</em> necrotising soft-tissue infection.</li>
+                  <li>• <strong>Action:</strong> Immediate 999 / ED + Sepsis 6 + IV broad-spectrum Abx + <strong>Clindamycin</strong> (anti-toxin).</li>
+                  <li>• Early surgical review for debridement — do not wait for imaging.</li>
+                </ul>
+              </div>
+              <div class="mt-2.5 pt-2 border-t border-red-300/70 dark:border-red-800/60 text-[10px] font-mono text-red-800 dark:text-red-300">Life- &amp; limb-threatening emergency</div>
+            </div>
+          </div>
+
+          <!-- NICE NG182 Reassessment & Safety-Netting Bundle -->
+          <div class="border border-ink-700/30 dark:border-sky-800 bg-ink-50/70 dark:bg-slate-800/60 rounded-xs p-3.5 text-xs">
+            <div class="font-mono text-[10px] font-bold uppercase text-ink-900 dark:text-sky-300 mb-1.5">NICE NG182 Patient Advice &amp; Safety-Netting Bundle (Rec 1.1.4 &amp; 1.1.8)</div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-[11px] text-slate-700 dark:text-slate-300">
+              <div><strong>1. Normal 10-Day Course:</strong> Reassure that local skin redness and itching are common and can persist for <strong>up to 10 days</strong> without infection.</div>
+              <div><strong>2. Prevent Scratching:</strong> Advise keeping nails short, applying a cold compress, and covering the bite if needed — scratching introduces skin bacteria.</div>
+              <div><strong>3. Clear Return Triggers:</strong> Seek prompt medical help if redness/swelling/pain worsen rapidly or significantly at any time, pus develops, or fever/rigors occur.</div>
+              <div><strong>4. Delayed Lyme Watch:</strong> If bitten in woodland/grassland or by a tick, advise monitoring for a painless expanding ring rash or flu-like symptoms for <strong>up to 3 months</strong>.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 8: TABLE 1 — SELF-CARE, FIRST AID & PHARMACY FIRST          -->
+      <!-- =================================================================== -->
+      <section id="selfcare" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Tbl 1</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">First Aid, Self-Care &amp; Community Pharmacy Advice <span class="font-normal text-slate-500 text-xs">(NG182 / CKS)</span></h2>
+          </div>
+        </div>
+
+        <!-- Mobile-First List -->
+        <div class="md:hidden print:hidden divide-y divide-slate-100 dark:divide-slate-800 text-xs">
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">First Aid &amp; Sting Removal</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-emerald-100 dark:bg-emerald-950 text-emerald-900 dark:text-emerald-200 border border-emerald-200 dark:border-emerald-800 shrink-0">Immediate</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Scrape out bee sting sideways (avoid squeezing venom sac); wash with soap &amp; water; apply cold compress ≥10 min; elevate limb.</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Oral Antihistamines (Age &gt;1y)</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-sky-100 dark:bg-sky-950 text-sky-900 dark:text-sky-200 border border-sky-200 dark:border-sky-800 shrink-0">NG182 Rec 1.1.6</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">May help relieve itching (evidence uncertain); non-sedating (cetirizine/loratadine) by day, sedating (chlorphenamine) may help sleep at night.</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Analgesia &amp; Topical Relief</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 shrink-0">Pharmacist OTC</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Paracetamol/ibuprofen for pain; pharmacist may advise OTC hydrocortisone 1% cream (≥10y, non-facial, unbroken skin) or crotamiton/emollients.</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Safe Tick Removal (NG95)</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-amber-100 dark:bg-amber-950 text-amber-900 dark:text-amber-200 border border-amber-200 dark:border-amber-800 shrink-0">Fine Tweezers</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Grasp tick close to skin with fine-tipped tweezers or tick remover; pull steadily upward. Never burn or apply petroleum jelly/alcohol.</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Avoid / Not Recommended</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-red-100 dark:bg-red-950 text-red-900 dark:text-red-200 border border-red-200 dark:border-red-800 shrink-0">Avoid</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">No antibiotics for uninfected bites; avoid topical antihistamines (sensitisation risk) and traditional home remedies (vinegar/bicarbonate).</p>
+          </div>
+        </div>
+
+        <!-- Desktop Matrix Table -->
+        <div class="hidden md:block print:block overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse min-w-[600px]">
+            <thead class="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-700 text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <tr>
+                <th class="py-2 px-4 font-semibold w-52">Intervention / Measure</th>
+                <th class="py-2 px-3 font-semibold text-center w-24">Local React</th>
+                <th class="py-2 px-3 font-semibold text-center w-24">Infected</th>
+                <th class="py-2 px-3 font-semibold text-center w-24">Age Gate</th>
+                <th class="py-2 px-4 font-semibold">Actionable NICE NG182 / CKS Standard</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800 text-[11.5px]">
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">First Aid &amp; Cold Compress</td>
+                <td class="py-2 px-3 text-center font-bold text-emerald-700 dark:text-emerald-400">●</td>
+                <td class="py-2 px-3 text-center font-bold text-emerald-700 dark:text-emerald-400">●</td>
+                <td class="py-2 px-3 text-center font-mono text-[10px]">All ages</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Scrape bee sting sideways; wash with soap &amp; water; apply cold flannel/ice pack ≥10 min; elevate affected limb; avoid scratching.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Oral Antihistamines</td>
+                <td class="py-2 px-3 text-center font-bold text-sky-700 dark:text-sky-400">Option</td>
+                <td class="py-2 px-3 text-center text-slate-400 text-[10px]">If itchy</td>
+                <td class="py-2 px-3 text-center font-mono text-[10px] font-bold text-ink-800 dark:text-sky-300">&gt;1 year</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">NG182 Rec 1.1.6: May relieve itch (limited evidence); non-sedating by day (cetirizine/loratadine), sedating at night if sleep disrupted.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Analgesia &amp; OTC Topicals</td>
+                <td class="py-2 px-3 text-center font-bold text-ink-900 dark:text-sky-300">●</td>
+                <td class="py-2 px-3 text-center font-bold text-ink-900 dark:text-sky-300">Analgesia</td>
+                <td class="py-2 px-3 text-center font-mono text-[10px]">Per BNF/OTC</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Paracetamol/ibuprofen for pain; pharmacist OTC hydrocortisone 1% (≥10y, intact non-facial skin, NOT if infected) or crotamiton.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Safe Tick Removal</td>
+                <td class="py-2 px-3 text-center font-mono text-[10px] font-bold text-amber-700 dark:text-amber-400">Tick Only</td>
+                <td class="py-2 px-3 text-center text-slate-300">—</td>
+                <td class="py-2 px-3 text-center font-mono text-[10px]">All ages</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Fine-tipped tweezers / tick tool close to skin with steady upward traction; disinfect skin after. Never burn or apply petroleum jelly.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Uninfected Abx / Topical Antihist</td>
+                <td class="py-2 px-3 text-center text-red-600 dark:text-red-400 font-bold">✕</td>
+                <td class="py-2 px-3 text-center text-red-600 dark:text-red-400 font-bold">✕</td>
+                <td class="py-2 px-3 text-center font-mono text-[10px] text-red-600 dark:text-red-400">Avoid</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Do NOT offer antibiotics without infection signs; avoid topical antihistamines (allergic contact dermatitis) and unproven home remedies.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Collapsible Practical Pearls -->
+        <div class="divide-y divide-slate-200 dark:divide-slate-800 border-t border-slate-200 dark:border-slate-800 text-xs">
+          <details class="group px-4 sm:px-5 py-2.5">
+            <summary class="flex items-center justify-between cursor-pointer font-semibold text-slate-800 dark:text-slate-200">
+              <span>NHS Pharmacy First Infected Insect Bite Pathway (≥1 Year &amp; ≥48-Hour Rule)</span>
+              <svg class="summary-chevron w-3.5 h-3.5 text-slate-400 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <p class="pt-2 pb-1 text-slate-600 dark:text-slate-300 leading-relaxed">
+              Under the NHS England Pharmacy First clinical pathway, community pharmacists can assess individuals aged <strong>≥1 year</strong> and supply <strong>5 days</strong> of oral <strong>Flucloxacillin</strong> (or Clarithromycin / Erythromycin in pregnancy) via PGD ONLY when clear evidence of infection is present or worsening <strong>at least 48 hours</strong> after the initial bite/sting (e.g., ≥3 signs: spreading redness, warmth, swelling, tenderness/pain, itch worsening, or pus). Key onward-referral exclusions include: <strong>pregnancy under 16y</strong>, bites in the mouth/throat/around eyes, suspected Lyme disease, human/animal bites, exotic/travel vector concerns, systemic illness, severe pain out of proportion, or immunocompromise.
+            </p>
+          </details>
+          <details class="group px-4 sm:px-5 py-2.5">
+            <summary class="flex items-center justify-between cursor-pointer font-semibold text-slate-800 dark:text-slate-200">
+              <span>Large Local Reactions (LLR) vs True Cellulitis — Avoiding Over-Prescribing</span>
+              <svg class="summary-chevron w-3.5 h-3.5 text-slate-400 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <p class="pt-2 pb-1 text-slate-600 dark:text-slate-300 leading-relaxed">
+              Wasp, bee, and horsefly (<em>cleg</em>) bites frequently trigger dramatic <strong>large local reactions</strong> (&gt;10 cm erythematous, oedematous plaques) within hours that peak at <strong>48–72 hours</strong> and resolve over 5–10 days. Because they mimic cellulitis, LLRs are a major driver of unnecessary flucloxacillin prescribing. Key clues favouring LLR over bacterial infection are <strong>rapid onset (&lt;24–48h)</strong>, predominant <strong>itching rather than throbbing pain</strong>, intact skin without purulence, and absence of fever or lymphangitis. When uncertain, outline the border with a pen and review in 24 hours rather than reflexively prescribing antibiotics.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 9: TABLE 2 — HOSPITAL, ALLERGY & SPECIALIST TRIAGE          -->
+      <!-- =================================================================== -->
+      <section id="referrals" class="scroll-mt-16 pb-10">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+          <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-red-700 text-white rounded-xs shrink-0">Tbl 2</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Emergency Hospital, Specialist &amp; Allergy Referral Triage <span class="font-normal text-slate-500 text-xs">(Rec 1.1.10–1.1.11)</span></h2>
+            </div>
+          </div>
+
+          <div class="divide-y divide-slate-200 dark:divide-slate-800 text-xs">
+            <div class="flex flex-col md:flex-row">
+              <div class="md:w-44 shrink-0 px-4 py-2.5 md:py-3 bg-red-50 dark:bg-red-950/50 border-b md:border-b-0 md:border-r border-red-200 dark:border-red-900 flex md:block items-baseline justify-between gap-2">
+                <div class="font-mono text-[10px] font-bold uppercase text-red-700 dark:text-red-400">Priority 1</div>
+                <div class="font-bold text-red-950 dark:text-red-200 md:mt-0.5">Immediate ED / Hospital</div>
+              </div>
+              <div class="flex-1 px-4 py-3 text-slate-700 dark:text-slate-200">
+                <ul class="grid sm:grid-cols-2 gap-x-6 gap-y-1.5">
+                  <li>• <strong>Systemic Allergic Reaction (CG134):</strong> Anaphylaxis, stridor, bronchospasm, hypotension, or rapid facial/tongue/throat angioedema</li>
+                  <li>• <strong>Necrotising / Toxin-Producing Infection:</strong> <strong>Severe pain out of proportion</strong>, rapid necrosis/bullae, crepitus, or haemodynamic instability</li>
+                  <li>• <strong>Sepsis or Rapidly Spreading Cellulitis:</strong> High-risk NICE sepsis criteria, lymphangitis, or inability to tolerate oral therapy</li>
+                  <li>• <strong>Airway / Orbital Threat:</strong> Stings inside the <strong>mouth or throat</strong>, or periorbital/orbital cellulitis signs around the eye</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row">
+              <div class="md:w-44 shrink-0 px-4 py-2.5 md:py-3 bg-amber-50 dark:bg-amber-950/40 border-b md:border-b-0 md:border-r border-amber-200 dark:border-amber-900 flex md:block items-baseline justify-between gap-2">
+                <div class="font-mono text-[10px] font-bold uppercase text-amber-700 dark:text-amber-400">Priority 2</div>
+                <div class="font-bold text-amber-950 dark:text-amber-200 md:mt-0.5">Urgent Specialist / Allergy</div>
+              </div>
+              <div class="flex-1 px-4 py-3 text-slate-700 dark:text-slate-200">
+                <ul class="grid sm:grid-cols-2 gap-x-6 gap-y-1.5">
+                  <li>• <strong>Severely Immunocompromised + Infection:</strong> Low threshold for IV therapy / microbiology or hospital review</li>
+                  <li>• <strong>Overseas Travel &amp; Exotic Insects:</strong> Fever, eschar, or persistent non-healing ulcer after travel abroad → Tropical Medicine / ID</li>
+                  <li>• <strong>Previous Systemic Sting Allergy:</strong> Refer to <strong>Specialist Allergy Service</strong> (venom desensitisation + AAI training)</li>
+                  <li>• <strong>Complicated Lyme / Neonates &lt;1m:</strong> Neurological/cardiac Lyme (NG95) or infected bites in infants &lt;1 month → Paeds/ID specialist</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row">
+              <div class="md:w-44 shrink-0 px-4 py-2.5 md:py-3 bg-slate-50 dark:bg-slate-800/60 border-b md:border-b-0 md:border-r border-slate-200 dark:border-slate-700 flex md:block items-baseline justify-between gap-2">
+                <div class="font-mono text-[10px] font-bold uppercase text-slate-500">Routine / MDT</div>
+                <div class="font-bold text-slate-900 dark:text-white md:mt-0.5">Pharmacy First &amp; Primary Care</div>
+              </div>
+              <div class="flex-1 px-4 py-3 text-slate-700 dark:text-slate-200">
+                Community pharmacists for first-aid self-care and NHS Pharmacy First 5-day oral antibiotic supply (age ≥1y, ≥48h post-bite); GP reassessment if symptoms fail to settle after 10 days, worsen on oral therapy, or show delayed erythema migrans.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="mt-5 text-[10.5px] text-slate-500 dark:text-slate-400 flex flex-col sm:flex-row justify-between gap-1 px-1">
+          <span>Source: <em>NICE Guideline NG182 — Insect bites and stings: antimicrobial prescribing</em> (linked with NG141, NG95 &amp; CG134), nice.org.uk.</span>
+          <span>For licensed clinicians — apply independent judgment &amp; local BNF/formulary.</span>
+        </footer>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CLIPBOARD FALLBACK (IFRAME-SAFE)
+    // =========================================================================
+    function copyTextFallback(text, btnId) {
+      const btn = document.getElementById(btnId);
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        if (btn) {
+          const orig = btn.textContent;
+          btn.textContent = 'Copied';
+          setTimeout(() => { btn.textContent = orig; }, 1500);
+        }
+      } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    // =========================================================================
+    // TOOL 1A: ADULT BITE, INFECTION & LYME SELECTOR (NG182 / NG141 / NG95)
+    // =========================================================================
+    const adultState = {
+      pattern: 'infected',  // 'local' | 'infected' | 'lyme'
+      days: 3,              // 0 (<24h), 1 (24-48h), 2..28 days
+      nearEyeNose: false,
+      penAllergy: false,
+      pregnant: false,
+      immunoTravel: false,
+      redFlag: false
+    };
+    let lastAdultSummary = '';
+
+    function setAdultPattern(val) {
+      adultState.pattern = val;
+      if (val === 'local' && adultState.days > 2) adultState.days = 1;
+      if (val === 'infected' && adultState.days < 2) adultState.days = 3;
+      if (val === 'lyme' && adultState.days < 7) adultState.days = 14;
+      renderAdultCalc();
+    }
+    function setAdultTime(val) {
+      adultState.days = Math.max(0, Math.min(28, parseInt(val, 10) || 0));
+      renderAdultCalc();
+    }
+    function adjustTime(delta) { setAdultTime(adultState.days + delta); }
+    function toggleAdultMod(key) {
+      adultState[key] = !adultState[key];
+      renderAdultCalc();
+    }
+    function resetAdultCalc() {
+      adultState.pattern = 'infected'; adultState.days = 3;
+      adultState.nearEyeNose = false; adultState.penAllergy = false;
+      adultState.pregnant = false; adultState.immunoTravel = false;
+      adultState.redFlag = false;
+      renderAdultCalc();
+    }
+
+    function renderAdultCalc() {
+      const patBox = document.getElementById('adult-pattern-btns');
+      const timeVal = document.getElementById('adult-time-val');
+      const timeSlider = document.getElementById('adult-time-slider');
+      const timeHint = document.getElementById('adult-time-hint');
+      const modBox = document.getElementById('adult-mod-btns');
+      const outBox = document.getElementById('adult-output');
+      if (!patBox || !modBox || !outBox) return;
+
+      const patOpts = [
+        { id: 'local', label: 'Local Reaction', sub: 'Itch / Wheal' },
+        { id: 'infected', label: 'Infected Bite', sub: 'NG141' },
+        { id: 'lyme', label: 'Tick / Bullseye', sub: 'NG95 EM' }
+      ];
+      patBox.innerHTML = patOpts.map(o => {
+        const act = adultState.pattern === o.id;
+        return `
+          <button type="button" onclick="setAdultPattern('${o.id}')" class="px-2 py-1.5 rounded-xs border text-center transition ${act ? 'bg-ink-900 text-white border-ink-900 dark:bg-sky-700 dark:border-sky-700' : 'bg-slate-50/70 dark:bg-slate-800/50 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">
+            <div class="font-semibold text-[10.5px] leading-tight">${o.label}</div>
+            <div class="font-mono text-[9px] ${act ? 'text-sky-200' : 'text-slate-500 dark:text-slate-400'} mt-0.5">${o.sub}</div>
+          </button>`;
+      }).join('');
+
+      const d = adultState.days;
+      if (timeVal) timeVal.textContent = d === 0 ? '<24h' : `${d}d`;
+      if (timeSlider) timeSlider.value = d;
+      if (timeHint) {
+        if (d < 2) {
+          timeHint.textContent = '<48h: Rapid-onset reaction — usually inflammatory/allergic';
+          timeHint.className = 'text-[10px] font-mono text-emerald-700 dark:text-emerald-400';
+        } else if (d <= 10) {
+          timeHint.textContent = '48h–10d: Normal itch window OR secondary infection if worsening';
+          timeHint.className = 'text-[10px] font-mono font-bold text-amber-700 dark:text-amber-400';
+        } else {
+          timeHint.textContent = '>10d: Persisting lesion — reassess for Lyme EM / travel / other dx';
+          timeHint.className = 'text-[10px] font-mono font-bold text-sky-700 dark:text-sky-400';
+        }
+      }
+
+      const modOpts = [
+        { id: 'nearEyeNose', label: 'Near Eyes / Nose / Mouth', red: false },
+        { id: 'penAllergy', label: 'Penicillin Allergy', red: false },
+        { id: 'pregnant', label: 'Pregnant', red: false },
+        { id: 'immunoTravel', label: 'Immunocomp / Travel Fever', red: true },
+        { id: 'redFlag', label: 'Anaphylaxis / Severe Pain / Sepsis Red Flag', red: true, full: true }
+      ];
+      modBox.innerHTML = modOpts.map(m => {
+        const act = adultState[m.id];
+        const activeCls = m.red ? 'bg-red-700 text-white border-red-700' : 'bg-amber-600 text-white border-amber-600';
+        return `<button type="button" onclick="toggleAdultMod('${m.id}')" class="${m.full ? 'col-span-2' : ''} px-2 py-1.5 rounded-xs border text-[10.5px] font-semibold transition text-center ${act ? activeCls : 'bg-slate-50/70 dark:bg-slate-800/50 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">${act ? '✓ ' : ''}${m.label}</button>`;
+      }).join('');
+
+      const pen = adultState.penAllergy;
+      const preg = adultState.pregnant;
+      const eyeNose = adultState.nearEyeNose;
+      let badge = '';
+      let badgeCls = '';
+      let boxCls = '';
+      let headline = '';
+      let detail = '';
+      let alerts = [];
+
+      if (adultState.redFlag) {
+        badge = 'IMMEDIATE HOSPITAL / 999';
+        badgeCls = 'bg-red-700 text-white';
+        boxCls = 'bg-red-50/80 dark:bg-red-950/45 border-red-400 dark:border-red-700';
+        headline = 'Emergency ED Referral (NG182 Rec 1.1.10)';
+        detail = 'Anaphylaxis → IM Adrenaline 500 mcg + 999. Severe pain out of proportion / sepsis → suspect necrotising or toxin-producing infection (IV Abx + Clindamycin + urgent surgical review).';
+        alerts.push('Do not delay transfer for oral therapy or swabs.');
+      } else if (adultState.immunoTravel) {
+        badge = 'SPECIALIST / URGENT ADVICE';
+        badgeCls = 'bg-red-700 text-white';
+        boxCls = 'bg-red-50/75 dark:bg-red-950/40 border-red-400 dark:border-red-700';
+        headline = 'Refer / Seek Infectious Diseases or Hospital Advice (Rec 1.1.11)';
+        detail = 'Severely immunocompromised patients with infected bites or fever/persisting lesions after overseas travel require urgent specialist assessment (exclude malaria, rickettsia, leishmaniasis, or deep sepsis).';
+        alerts.push('Do not rely solely on routine community oral antibiotics without specialist input.');
+      } else if (adultState.pattern === 'lyme') {
+        badge = 'NG95 LYME ERYTHEMA MIGRANS';
+        badgeCls = 'bg-sky-700 text-white';
+        boxCls = 'bg-sky-50/70 dark:bg-sky-950/30 border-sky-300 dark:border-sky-800';
+        if (preg) {
+          headline = pen
+            ? 'Azithromycin 500 mg OD × 17d (Discuss Specialist / Obstetrics)'
+            : 'Amoxicillin 1 g PO TDS × 21 days (1st-line in Pregnancy)';
+          alerts.push('Avoid Doxycycline in pregnancy; inform obstetric team & advise on Jarisch–Herxheimer reaction.');
+        } else {
+          headline = 'Doxycycline 100 mg PO BD (or 200 mg OD) × 21 days';
+          detail = pen
+            ? 'Alternative if Doxycycline contraindicated: Azithromycin 500 mg OD × 17d (avoid if cardiac Lyme / QTc risk).'
+            : 'Alternative: Amoxicillin 1 g PO TDS × 21 days. Diagnose & treat EM clinically WITHOUT awaiting serology.';
+        }
+        if (d < 2) alerts.push('Rash <48h post-tick bite that is hot/itchy is usually a local tick reaction, NOT erythema migrans.');
+      } else if (adultState.pattern === 'local') {
+        badge = eyeNose ? 'ASSESS AIRWAY / EYE SITE' : 'NO ANTIBIOTIC (REC 1.1.5)';
+        badgeCls = eyeNose ? 'bg-amber-600 text-white' : 'bg-emerald-700 text-white';
+        boxCls = eyeNose ? 'bg-amber-50/75 dark:bg-amber-950/35 border-amber-300 dark:border-amber-800' : 'bg-emerald-50/60 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800';
+        headline = eyeNose
+          ? 'Mouth / Throat / Peri-Orbital Sting — Consider Urgent Referral (Rec 1.1.11)'
+          : 'Do NOT Offer Antibiotic — Self-Care & Oral Antihistamine Option';
+        detail = 'Cold compress, avoid scratching, oral antihistamine (cetirizine/loratadine or sedating at night). Redness & itching commonly last up to 10 days.';
+        if (d > 10) alerts.push('Persisting >10 days: reassess for missed infection, retained mouthparts, or Lyme erythema migrans.');
+      } else {
+        // Infected bite (NG141)
+        if (eyeNose) {
+          badge = 'NG141 NEAR EYES / NOSE (7d)';
+          badgeCls = 'bg-amber-600 text-white';
+          boxCls = 'bg-amber-50/75 dark:bg-amber-950/35 border-amber-300 dark:border-amber-800';
+          headline = pen
+            ? (preg ? 'Seek Specialist Advice (Pregnant + Pen Allergy near Eye/Nose)' : 'Clarithromycin 500 mg BD + Metronidazole 400 mg TDS × 7d')
+            : 'Co-amoxiclav 500/125 mg PO TDS × 7 days';
+          detail = 'Consider seeking specialist advice (ENT/Ophthalmology) for infections near eyes or nose; examine eye movements, vision & pupils.';
+        } else {
+          badge = 'NG141 INFECTED BITE (5–7d)';
+          badgeCls = 'bg-amber-600 text-white';
+          boxCls = 'bg-amber-50/75 dark:bg-amber-950/35 border-amber-300 dark:border-amber-800';
+          if (pen) {
+            headline = preg
+              ? 'Erythromycin 500 mg PO QDS × 5–7 days (Pregnancy 1st-choice Pen Allergy)'
+              : 'Clarithromycin 500 mg PO BD × 5–7d OR Doxycycline 200 mg d1 then 100 mg OD × 5–7d';
+            detail = preg
+              ? 'Avoid Doxycycline and Clarithromycin in pregnancy; mark erythema edge and review within 48h if spreading.'
+              : 'Mark erythema edge with skin pen; escalate to IV if unable to take oral or severely unwell.';
+          } else {
+            headline = 'Flucloxacillin 500 mg PO QDS × 5–7 days (1 g QDS if severe)';
+            detail = '5 days under NHS Pharmacy First PGD (if ≥48h post-bite & no exclusions); mark erythema margin with pen & safety-net.';
+          }
+        }
+        if (d < 2) alerts.push('<48h since bite: verify true bacterial infection vs rapid-onset large local inflammatory reaction before prescribing.');
+      }
+
+      lastAdultSummary = `NICE NG182 Adult Selector (${adultState.pattern}, ${d === 0 ? '<24h' : d + 'd'}${pen ? ', Pen Allergy' : ''}${preg ? ', Pregnant' : ''}): [${badge}] ${headline}. ${detail}${alerts.length ? ' Notes: ' + alerts.join(' ') : ''}`;
+
+      outBox.className = `p-3 rounded-xs border space-y-1.5 transition-colors ${boxCls}`;
+      outBox.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="px-1.5 py-0.5 rounded-xs font-mono text-[10px] font-bold uppercase ${badgeCls}">${badge}</span>
+          <button id="adult-copy-btn" type="button" onclick="copyTextFallback(lastAdultSummary, 'adult-copy-btn')"
+            class="no-print px-2 py-0.5 rounded-xs bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono text-[10px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            Copy Note
+          </button>
+        </div>
+        <div class="font-semibold text-[11.5px] text-slate-900 dark:text-white leading-snug">${headline}</div>
+        <p class="text-[10.5px] text-slate-700 dark:text-slate-200 leading-snug">${detail}</p>
+        ${alerts.length ? `<div class="pt-1 border-t border-slate-200/70 dark:border-slate-700/70 text-[10px] font-mono text-red-700 dark:text-red-300 leading-snug">${alerts.join(' · ')}</div>` : ''}
+      `;
+    }
+
+    // =========================================================================
+    // TOOL 1B: PAEDIATRIC (<18Y) INFECTED BITE DOSING & TRIAGE (NG182 / NG141)
+    // =========================================================================
+    const paedState = {
+      age: '2to5y',    // '1to23m' | '2to5y' | '6to9y' | '10to17y'
+      wt: 16,          // kg
+      penAllergy: false,
+      nearEyeNose: false,
+      lymeEM: false,
+      redFlag: false
+    };
+    let lastPaedSummary = '';
+
+    const paedCriteriaList = [
+      { id: 'penAllergy', label: 'Penicillin Allergy / Intolerance', sub: 'Weight-banded Clarithromycin (Erythromycin if preg)' },
+      { id: 'nearEyeNose', label: 'Infection Near Eyes / Nose / Mouth', sub: 'Co-amoxiclav 7d (or Clarith + Metronidazole)' },
+      { id: 'lymeEM', label: 'Tick Bite w/ Erythema Migrans', sub: 'NG95: 21-day Amoxicillin (<9y) or Doxycycline (≥9y)' },
+      { id: 'redFlag', label: 'Anaphylaxis / Severe Pain / Sepsis', sub: 'Systemic allergy, orbital signs, or toxin infection' }
+    ];
+
+    function setPaedAge(val) {
+      paedState.age = val;
+      if (val === '1to23m') paedState.wt = 9;
+      if (val === '2to5y') paedState.wt = 16;
+      if (val === '6to9y') paedState.wt = 25;
+      if (val === '10to17y') paedState.wt = 42;
+      renderPaedCalc();
+    }
+    function setPaedWt(val) {
+      paedState.wt = Math.max(4, Math.min(60, parseInt(val, 10) || 4));
+      renderPaedCalc();
+    }
+    function adjustPaedWt(delta) { setPaedWt(paedState.wt + delta); }
+    function togglePaedItem(id, val) { paedState[id] = val; renderPaedCalc(); }
+    function resetPaedCalc() {
+      paedState.age = '2to5y'; paedState.wt = 16;
+      paedState.penAllergy = false; paedState.nearEyeNose = false;
+      paedState.lymeEM = false; paedState.redFlag = false;
+      renderPaedCalc();
+    }
+
+    function renderPaedCalc() {
+      const ageBox = document.getElementById('paed-age-btns');
+      const wtVal = document.getElementById('paed-wt-val');
+      const wtSlider = document.getElementById('paed-wt-slider');
+      const listBox = document.getElementById('paed-criteria');
+      const outBox = document.getElementById('paed-output');
+      if (!ageBox || !listBox || !outBox) return;
+
+      const ages = [
+        { id: '1to23m', label: '1–23 mo' },
+        { id: '2to5y', label: '2–5 yr' },
+        { id: '6to9y', label: '6–9 yr' },
+        { id: '10to17y', label: '10–17 yr' }
+      ];
+      ageBox.innerHTML = ages.map(a => {
+        const act = paedState.age === a.id;
+        return `<button type="button" onclick="setPaedAge('${a.id}')" class="py-1.5 px-1 rounded-xs border font-mono text-[10px] font-bold transition ${act ? 'bg-ink-900 text-white border-ink-900 dark:bg-sky-700 dark:border-sky-700' : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">${a.label}</button>`;
+      }).join('');
+
+      if (wtVal) wtVal.textContent = `${paedState.wt} kg`;
+      if (wtSlider) wtSlider.value = paedState.wt;
+
+      listBox.innerHTML = paedCriteriaList.map((item, i) => {
+        const isYes = paedState[item.id];
+        return `
+          <div class="px-3 py-1.5 flex items-center justify-between gap-2 bg-white dark:bg-slate-900">
+            <div class="min-w-0">
+              <div class="font-semibold text-[11px] text-slate-900 dark:text-white leading-snug">
+                <span class="font-mono text-ink-700 dark:text-sky-400 mr-1">${i + 1}.</span>${item.label}
+              </div>
+              <div class="text-[9.5px] text-slate-500 dark:text-slate-400 leading-tight">${item.sub}</div>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" onclick="togglePaedItem('${item.id}', false)"
+                class="px-2 py-1 rounded-xs font-mono text-[10px] font-semibold border transition ${!isYes ? 'bg-emerald-700 text-white border-emerald-700' : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700'}">
+                No
+              </button>
+              <button type="button" onclick="togglePaedItem('${item.id}', true)"
+                class="px-2 py-1 rounded-xs font-mono text-[10px] font-semibold border transition ${isYes ? 'bg-red-700 text-white border-red-700' : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700'}">
+                Yes
+              </button>
+            </div>
+          </div>`;
+      }).join('');
+
+      const age = paedState.age;
+      const wt = paedState.wt;
+
+      // NG141 Flucloxacillin oral
+      const flucloxDose = age === '1to23m' ? '62.5–125 mg QDS × 5–7d'
+        : (age === '2to5y' || age === '6to9y') ? '125–250 mg QDS × 5–7d'
+        : '250–500 mg QDS × 5–7d';
+
+      // NG141 Co-amoxiclav oral (near eyes/nose)
+      const coamoxDose = age === '1to23m'
+        ? `${(wt * 0.25).toFixed(1)} mL of 125/31 susp TDS × 7d (0.25 mL/kg; 1y+: 5 mL)`
+        : age === '2to5y'
+        ? `5 mL (or ${(wt * 0.25).toFixed(1)} mL at 0.25 mL/kg) of 125/31 susp TDS × 7d`
+        : age === '6to9y'
+        ? `5 mL (or ${(wt * 0.15).toFixed(1)} mL at 0.15 mL/kg) of 250/62 susp TDS × 7d`
+        : '10–11y: 5 mL 250/62 TDS | 12–17y: 250/125–500/125 mg TDS × 7d';
+
+      // NG141 Clarithromycin oral
+      let clarithDose = '';
+      if (age === '10to17y' && wt > 40) {
+        clarithDose = '250–500 mg BD × 5–7d (12–17y)';
+      } else if (wt < 8) {
+        clarithDose = `${Math.round(wt * 7.5)} mg BD × 5–7d (7.5 mg/kg BD)`;
+      } else if (wt <= 11) {
+        clarithDose = '62.5 mg BD × 5–7d';
+      } else if (wt <= 19) {
+        clarithDose = '125 mg BD × 5–7d';
+      } else if (wt <= 29) {
+        clarithDose = '187.5 mg BD × 5–7d';
+      } else {
+        clarithDose = '250 mg BD × 5–7d';
+      }
+
+      // NG141 Metronidazole oral (if pen allergy near eyes/nose)
+      const metroMg = Math.min(400, Math.round(wt * 7.5));
+      const metroDose = age === '10to17y' && wt >= 45
+        ? '400 mg TDS × 7d'
+        : `${metroMg} mg TDS × 7d (7.5 mg/kg, max 400 mg)`;
+
+      let badge = '';
+      let badgeCls = '';
+      let boxCls = '';
+      let primary = '';
+      let subline = '';
+
+      if (paedState.redFlag) {
+        badge = 'URGENT HOSPITAL / 999';
+        badgeCls = 'bg-red-700 text-white';
+        boxCls = 'bg-red-50/80 dark:bg-red-950/45 border-red-400 dark:border-red-700';
+        const adrDose = (age === '1to23m' || age === '2to5y') ? '150 mcg (<6y)' : age === '6to9y' ? '300 mcg (6–12y)' : '300–500 mcg (≥12y: 500 mcg)';
+        primary = 'Immediate Same-Day Paediatric Emergency Referral (Rec 1.1.10)';
+        subline = `If anaphylaxis: IM Adrenaline ${adrDose} + 999. If severe pain / sepsis / orbital spread: urgent ED for IV Abx & surgical/ENT review.`;
+      } else if (paedState.lymeEM) {
+        badge = 'NG95 PAEDIATRIC LYME EM (21d)';
+        badgeCls = 'bg-sky-700 text-white';
+        boxCls = 'bg-sky-50/70 dark:bg-sky-950/30 border-sky-300 dark:border-sky-800';
+        const amoxMg = Math.min(1000, Math.round(wt * 30));
+        if (age === '10to17y' && !paedState.penAllergy) {
+          primary = wt >= 45
+            ? 'Doxycycline 100 mg BD (or 200 mg OD) × 21d (≥45 kg / ≥12y)'
+            : `Doxycycline ${Math.round(wt * 5)} mg Day 1 (in 2 doses), then ${Math.round(wt * 2.5)} mg/d × 21d (OR Amoxicillin ${amoxMg} mg TDS × 21d)`;
+        } else if (paedState.penAllergy) {
+          primary = `Azithromycin ${Math.min(500, Math.round(wt * 10))} mg OD × 17d (10 mg/kg, max 500 mg) — check NG95`;
+        } else {
+          primary = `Amoxicillin ${amoxMg} mg TDS × 21 days (30 mg/kg TDS, max 1 g/dose)`;
+        }
+        subline = 'Diagnose & treat erythema migrans clinically without serology; refer child to paediatric specialist if focal neurological/cardiac signs.';
+      } else if (paedState.nearEyeNose) {
+        badge = 'NG141 EYE / NOSE SITE (7d)';
+        badgeCls = 'bg-amber-600 text-white';
+        boxCls = 'bg-amber-50/75 dark:bg-amber-950/35 border-amber-300 dark:border-amber-800';
+        primary = paedState.penAllergy
+          ? `Clarithromycin ${clarithDose} + Metronidazole ${metroDose} (if anaerobes)`
+          : `Co-amoxiclav: ${coamoxDose}`;
+        subline = 'Consider urgent paediatric / ENT / ophthalmology advice; check globe movements & vision if periorbital swelling.';
+      } else {
+        badge = '1ST-LINE INFECTED BITE (NG141)';
+        badgeCls = 'bg-emerald-700 text-white';
+        boxCls = 'bg-emerald-50/60 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800';
+        primary = paedState.penAllergy
+          ? `Pen Allergy — Clarithromycin: ${clarithDose}`
+          : `1st-Line — Flucloxacillin: ${flucloxDose}`;
+        subline = age === '1to23m'
+          ? 'Do NOT give antibiotics if uninfected. Oral antihistamines only for age >1 year. Flucloxacillin solution tastes bitter — discuss formulation.'
+          : 'Do NOT give antibiotics if uninfected (rapid redness/itch <48h). Oral antihistamine (>1y) + cold compress; Pharmacy First PGD is 5d (≥1y, ≥48h).';
+      }
+
+      lastPaedSummary = `NICE NG182/141 Paediatric Dosing (${age}, ${wt} kg): [${badge}] ${primary}. ${subline}`;
+
+      outBox.className = `p-3 rounded-xs border space-y-1.5 transition-colors ${boxCls}`;
+      outBox.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="px-1.5 py-0.5 rounded-xs font-mono text-[10px] font-bold uppercase ${badgeCls}">${badge}</span>
+          <button id="paed-copy-btn" type="button" onclick="copyTextFallback(lastPaedSummary, 'paed-copy-btn')"
+            class="no-print px-2 py-0.5 rounded-xs bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono text-[10px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            Copy Note
+          </button>
+        </div>
+        <div class="font-semibold text-[11.5px] text-slate-900 dark:text-white leading-snug">${primary}</div>
+        <p class="text-[10.5px] text-slate-700 dark:text-slate-200 leading-snug">${subline}</p>
+      `;
+    }
+
+    // =========================================================================
+    // DATA-DRIVEN NICE NG182 / NG141 / NG95 DRUG MATRIX
+    // =========================================================================
+    const drugData = [
+      {
+        name: 'Flucloxacillin',
+        examples: '500 mg–1 g PO QDS × 5–7 days',
+        tag: '1st-Line',
+        role: '1st-Line Infected Bite (NG141)',
+        target: '≥1 mo · Safe in Pregnancy',
+        note: 'Narrow-spectrum anti-staphylococcal & streptococcal cover. 5d under NHS Pharmacy First PGD (≥48h); 1 g QDS off-label for severe cellulitis. Watch rare cholestatic jaundice.'
+      },
+      {
+        name: 'Co-amoxiclav',
+        examples: '500/125 mg PO TDS × 7 days',
+        tag: 'Eye/Nose / Alt',
+        role: '1st-Line Near Eyes or Nose',
+        target: '≥1 mo · Not Pen Allergy',
+        note: 'Preferred for facial/periorbital/nasal infected bites for broader β-lactamase & anaerobic cover. Consider specialist ENT/ophthalmology advice.'
+      },
+      {
+        name: 'Clarithromycin (± Metronidazole)',
+        examples: '500 mg BD × 5–7d (+ Metro 400mg TDS × 7d if eye/nose)',
+        tag: 'Eye/Nose / Alt',
+        role: 'Pen Allergy 1st-Line (NG141)',
+        target: '≥1 mo · Avoid in Pregnancy',
+        note: 'Add Metronidazole 400 mg TDS × 7d if infection is near eyes or nose and anaerobes suspected. Check CYP3A4 & QTc interactions (statins, DOACs, warfarin).'
+      },
+      {
+        name: 'Doxycycline (Infected Bite)',
+        examples: '200 mg Day 1, then 100 mg OD × 5–7d total',
+        tag: 'Eye/Nose / Alt',
+        role: 'Pen Allergy Alt (NG141)',
+        target: '≥12y ONLY · AVOID Pregnancy',
+        note: 'Convenient once-daily penicillin-allergy alternative for adults/≥12y. Take upright with plenty of water; counsel on photosensitivity.'
+      },
+      {
+        name: 'Erythromycin',
+        examples: '500 mg PO QDS × 5–7 days',
+        tag: 'Eye/Nose / Alt',
+        role: 'Pregnancy + Pen Allergy',
+        target: 'Pregnancy Preferred Macrolide',
+        note: 'Preferred macrolide in pregnancy for penicillin-allergic infected bites (avoid clarithromycin & doxycycline). GI upset common.'
+      },
+      {
+        name: 'IV Flucloxacillin / Co-amox / Clindamycin',
+        examples: 'Fluclox 1–2 g IV QDS | Co-amox 1.2 g IV TDS',
+        tag: 'IV / Severe',
+        role: 'Severe / Unable PO / Necrotising',
+        target: 'Hospital / SDEC Parenteral',
+        note: 'First-line IV therapy if severely unwell, lymphangitis, or failing oral Rx. Add IV Clindamycin for anti-toxin effect if necrotising fasciitis suspected.'
+      },
+      {
+        name: 'Doxycycline (Lyme EM — NG95)',
+        examples: '100 mg BD OR 200 mg OD × 21 days',
+        tag: 'Lyme (NG95)',
+        role: '1st-Line Erythema Migrans',
+        target: 'Adults & ≥9y · Avoid Preg',
+        note: 'Diagnose & treat bullseye rash clinically without serology. Counsel on photosensitivity and Jarisch–Herxheimer reaction (do not stop treatment).'
+      },
+      {
+        name: 'Amoxicillin (Lyme EM — NG95)',
+        examples: '1 g PO TDS × 21 days (Paeds: 30 mg/kg TDS)',
+        tag: 'Lyme (NG95)',
+        role: 'Lyme EM: Preg / <9y / Alt',
+        target: 'All Ages · Safe in Pregnancy',
+        note: 'First-line oral therapy for erythema migrans in pregnancy and children under 9 years (or when doxycycline is contraindicated).'
+      },
+      {
+        name: 'Oral Antihistamines',
+        examples: 'Cetirizine 10 mg OD / Loratadine 10 mg OD / Chlorphenamine',
+        tag: '1st-Line',
+        role: 'Itch Relief (NG182 Rec 1.1.6)',
+        target: 'Age >1 Year ONLY',
+        note: 'May help relieve itching despite limited trial evidence; sedating antihistamines (chlorphenamine) can aid sleep at night (warn re drowsiness).'
+      }
+    ];
+
+    function renderDrugMatrix() {
+      const tbody = document.getElementById('drug-body');
+      const mobile = document.getElementById('drug-mobile');
+      if (!tbody || !mobile) return;
+
+      const tagCls = tag => {
+        if (tag === '1st-Line') return 'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-200 dark:border-emerald-900 text-emerald-700 dark:text-emerald-300';
+        if (tag === 'IV / Severe') return 'bg-red-50 dark:bg-red-950/60 border-red-200 dark:border-red-900 text-red-700 dark:text-red-300';
+        if (tag === 'Lyme (NG95)') return 'bg-sky-50 dark:bg-sky-950/60 border-sky-200 dark:border-sky-900 text-sky-800 dark:text-sky-300';
+        return 'bg-amber-50 dark:bg-amber-950/60 border-amber-200 dark:border-amber-900 text-amber-800 dark:text-amber-300';
+      };
+
+      tbody.innerHTML = drugData.map(item => `
+        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+          <td class="py-2.5 px-4 align-top">
+            <div class="font-semibold text-slate-900 dark:text-white leading-tight">${item.name}</div>
+            <div class="text-[10px] font-mono text-slate-500 dark:text-slate-400 mt-0.5">${item.examples}</div>
+            <span class="inline-block mt-1 px-1.5 py-0.5 rounded-xs border font-mono text-[9.5px] font-semibold ${tagCls(item.tag)}">${item.tag}</span>
+          </td>
+          <td class="py-2.5 px-3 font-semibold text-slate-800 dark:text-slate-200 align-top">${item.role}</td>
+          <td class="py-2.5 px-3 font-mono text-[10.5px] text-ink-800 dark:text-sky-300 align-top">${item.target}</td>
+          <td class="py-2.5 px-3 text-[11px] text-slate-600 dark:text-slate-300 leading-snug align-top">${item.note}</td>
+        </tr>
+      `).join('');
+
+      mobile.innerHTML = drugData.map(item => `
+        <div class="px-4 py-3 space-y-1.5 text-xs num">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="font-semibold text-slate-900 dark:text-white leading-tight">${item.name}</div>
+              <div class="text-[10px] font-mono text-slate-500 dark:text-slate-400">${item.examples}</div>
+            </div>
+            <span class="px-1.5 py-0.5 rounded-xs border font-mono text-[9.5px] font-semibold shrink-0 ${tagCls(item.tag)}">${item.tag}</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5 font-mono text-[10px]">
+            <span class="px-1.5 py-0.5 rounded-xs bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200"><strong>Role:</strong> ${item.role}</span>
+            <span class="px-1.5 py-0.5 rounded-xs bg-sky-50 dark:bg-sky-950/50 text-sky-800 dark:text-sky-300"><strong>Gate:</strong> ${item.target}</span>
+          </div>
+          <p class="text-[10.5px] text-slate-600 dark:text-slate-300 leading-snug">${item.note}</p>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // PATHWAY HIGHLIGHTING, QUICK SEARCH, MODAL, THEME, MOBILE NAV & SCROLLSPY
+    // =========================================================================
+    const searchIndex = [
+      { title: 'Core NG182 Rules & Linked NICE Suite', tag: 'Overview', anchor: '#overview', kw: 'ng182 insect bites stings spider tick 10 days rapid onset allergic inflammatory flucloxacillin co-amoxiclav lyme ng141 ng95' },
+      { title: 'Fig 1: Reaction Timeline, Infection & Lyme EM', tag: 'Diagnosis', anchor: '#diagnosis', kw: '48 hours 10 days erythema migrans bullseye tick bite scratching brown black skin swabs pain out of proportion' },
+      { title: 'Tool 1A & 1B: Adult & Paediatric Bite Tools', tag: 'Tools', anchor: '#calculators', kw: 'calculator tool 1a 1b adult paediatric weight dosing flucloxacillin clarithromycin co-amoxiclav metronidazole lyme pregnancy' },
+      { title: 'Fig 2: NG182 Management & Prescribing Flowchart', tag: 'Pathway', anchor: '#algorithm', kw: 'flowchart local reaction infected bite ng141 lyme ng95 reassessment pharmacy first 48h' },
+      { title: 'Fig 3: Antimicrobial, Antihistamine & Lyme Matrix', tag: 'Dosing', anchor: '#pharmacology', kw: 'flucloxacillin co-amoxiclav clarithromycin metronidazole doxycycline erythromycin amoxicillin cetirizine loratadine chlorphenamine clindamycin' },
+      { title: 'Fig 4A & 4B: Travel, Allergy & Paediatric Dosing', tag: 'Paeds/Risk', anchor: '#paeds-special', kw: 'travel malaria dengue rickettsia spider venom allergy clinic adrenaline auto-injector tick removal ng184 paediatric children suspension' },
+      { title: 'Fig 5: Anaphylaxis, Necrotising & Sepsis Triage', tag: 'Red Flags', anchor: '#redflags', kw: 'anaphylaxis cg134 adrenaline 500 mcg necrotising fasciitis toxin clindamycin sepsis cellulitis lymphangitis margin pen' },
+      { title: 'Table 1: First Aid, Self-Care & Pharmacy First', tag: 'Self-Care', anchor: '#selfcare', kw: 'bee sting scrape cold compress hydrocortisone crotamiton antihistamine tick tweezers large local reaction llr pharmacy first' },
+      { title: 'Table 2: Hospital, Specialist & Allergy Referrals', tag: 'Triage', anchor: '#referrals', kw: 'referral admission ed hospital mouth throat eye immunocompromised tropical medicine allergy clinic neonate' }
+    ];
+
+    function highlightPath(path) {
+      document.querySelectorAll('.path-tab').forEach(btn => {
+        const active = btn.dataset.path === path;
+        btn.classList.toggle('bg-ink-900', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('border-ink-900', active);
+        btn.classList.toggle('font-medium', active);
+        btn.classList.toggle('border-slate-300', !active);
+        btn.classList.toggle('dark:border-slate-700', !active);
+        btn.classList.toggle('text-slate-600', !active);
+        btn.classList.toggle('dark:text-slate-300', !active);
+        btn.classList.toggle('hover:bg-slate-100', !active);
+        btn.classList.toggle('dark:hover:bg-slate-800', !active);
+      });
+
+      document.querySelectorAll('.algo-branch').forEach(card => {
+        const match = path === 'all' || card.id === `branch-${path}`;
+        card.classList.toggle('opacity-25', !match);
+        card.classList.toggle('ring-2', path !== 'all' && match);
+        card.classList.toggle('ring-ink-900', path !== 'all' && match);
+        card.classList.toggle('dark:ring-sky-400', path !== 'all' && match);
+      });
+    }
+
+    function bindSearchInput(inputId, boxId, isMobile) {
+      const input = document.getElementById(inputId);
+      const box = document.getElementById(boxId);
+      if (!input || !box) return;
+
+      input.addEventListener('input', () => {
+        const q = input.value.trim().toLowerCase();
+        if (!q) { box.classList.add('hidden'); return; }
+        const matches = searchIndex.filter(i =>
+          i.title.toLowerCase().includes(q) || i.tag.toLowerCase().includes(q) || i.kw.includes(q)
+        );
+        box.innerHTML = matches.length
+          ? matches.map(m => `
+              <a href="${m.anchor}" onclick="clearAllSearches()" class="flex items-center justify-between px-3 py-2.5 sm:py-2 text-xs hover:bg-slate-50 dark:hover:bg-slate-800 border-b border-slate-100 dark:border-slate-800 last:border-0">
+                <span class="font-medium text-slate-800 dark:text-slate-100">${m.title}</span>
+                <span class="font-mono text-[10px] text-slate-500 ml-2 shrink-0">${m.tag}</span>
+              </a>`).join('')
+          : `<div class="p-3 text-xs text-slate-500">No matches for "${q}"</div>`;
+        box.classList.remove('hidden');
+      });
+
+      document.addEventListener('click', e => {
+        if (!input.contains(e.target) && !box.contains(e.target) && !(isMobile && e.target.closest('[aria-label="Toggle search"]'))) {
+          box.classList.add('hidden');
+        }
+      });
+    }
+
+    function clearAllSearches() {
+      ['search-results', 'search-results-mobile'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
+      });
+      ['quick-search', 'quick-search-mobile'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      const mobileBar = document.getElementById('mobile-search-bar');
+      if (mobileBar) mobileBar.classList.add('hidden');
+    }
+
+    function toggleMobileSearch() {
+      const bar = document.getElementById('mobile-search-bar');
+      const input = document.getElementById('quick-search-mobile');
+      if (!bar) return;
+      if (bar.classList.contains('hidden')) {
+        bar.classList.remove('hidden');
+        if (input) setTimeout(() => input.focus(), 50);
+      } else {
+        bar.classList.add('hidden');
+        const res = document.getElementById('search-results-mobile');
+        if (res) res.classList.add('hidden');
+      }
+    }
+
+    function initQuickSearch() {
+      bindSearchInput('quick-search', 'search-results', false);
+      bindSearchInput('quick-search-mobile', 'search-results-mobile', true);
+
+      document.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement.tagName !== 'INPUT') {
+          e.preventDefault();
+          if (window.innerWidth < 768) {
+            toggleMobileSearch();
+          } else {
+            const el = document.getElementById('quick-search');
+            if (el) el.focus();
+          }
+        }
+        if (e.key === 'Escape') {
+          clearAllSearches();
+          closeEvidenceModal();
+        }
+      });
+    }
+
+    function openEvidenceModal() {
+      const m = document.getElementById('evidence-modal');
+      if (!m) return;
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeEvidenceModal() {
+      const m = document.getElementById('evidence-modal');
+      if (!m) return;
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('nice-ng182-theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light'); } catch (e) {}
+    }
+    function initTheme() {
+      try {
+        const s = localStorage.getItem('nice-ng182-theme');
+        if (s === 'dark') document.documentElement.classList.add('dark');
+      } catch (e) {}
+    }
+
+    function toggleMobileNav() {
+      const n = document.getElementById('sidebar-nav');
+      const b = document.getElementById('mobile-backdrop');
+      if (!n || !b) return;
+      if (n.classList.contains('-translate-x-full')) {
+        n.classList.remove('-translate-x-full'); b.classList.remove('hidden');
+      } else { closeMobileNav(); }
+    }
+    function closeMobileNav() {
+      const n = document.getElementById('sidebar-nav');
+      const b = document.getElementById('mobile-backdrop');
+      if (n) n.classList.add('-translate-x-full');
+      if (b) b.classList.add('hidden');
+    }
+
+    function initScrollSpy() {
+      const sections = document.querySelectorAll('main section[id]');
+      const links = document.querySelectorAll('.toc-link');
+      if (!sections.length || !('IntersectionObserver' in window)) return;
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            const id = e.target.getAttribute('id');
+            links.forEach(l => {
+              const active = l.getAttribute('href') === `#${id}`;
+              l.classList.toggle('border-ink-900', active);
+              l.classList.toggle('dark:border-sky-400', active);
+              l.classList.toggle('text-ink-900', active);
+              l.classList.toggle('dark:text-white', active);
+              l.classList.toggle('font-semibold', active);
+              l.classList.toggle('border-transparent', !active);
+            });
+          }
+        });
+      }, { rootMargin: '-15% 0px -70% 0px' });
+      sections.forEach(s => obs.observe(s));
+    }
+
+    function initApp() {
+      try { initTheme(); } catch (e) {}
+      try { renderAdultCalc(); } catch (e) {}
+      try { renderPaedCalc(); } catch (e) {}
+      try { renderDrugMatrix(); } catch (e) {}
+      try { initQuickSearch(); } catch (e) {}
+      try { initScrollSpy(); } catch (e) {}
+    }
+
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>

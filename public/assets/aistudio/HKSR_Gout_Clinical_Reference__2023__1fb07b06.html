@@ -1,0 +1,1720 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Management of Gout — Hong Kong Society of Rheumatology (HKSR) Consensus Reference</title>
+  <!-- Crisp editorial clinical typography: Inter + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            ink: {
+              900: '#0f2942',
+              800: '#163a5c',
+              700: '#1e4e79',
+              50:  '#f0f4f8',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Tabular numerals for clinical precision */
+    body { font-feature-settings: "cv02", "cv03", "cv04", "cv11"; }
+    .num { font-variant-numeric: tabular-nums; }
+
+    /* Minimal hairline scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.45); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.7); }
+
+    /* Subtle hatch pattern for caution / transitional clinical chart bands */
+    .bg-hatch-amber {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(217, 119, 6, 0.16),
+        rgba(217, 119, 6, 0.16) 4px,
+        rgba(245, 158, 11, 0.05) 4px,
+        rgba(245, 158, 11, 0.05) 8px
+      );
+    }
+    .dark .bg-hatch-amber {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(245, 158, 11, 0.24),
+        rgba(245, 158, 11, 0.24) 4px,
+        rgba(245, 158, 11, 0.08) 4px,
+        rgba(245, 158, 11, 0.08) 8px
+      );
+    }
+
+    /* Crisp clinical range slider for interactive tools */
+    input[type="range"].clinical-range {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 5px;
+      border-radius: 2px;
+      outline: none;
+    }
+    input[type="range"].clinical-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 2px;
+      background: #0f2942;
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 1px 2px rgba(15, 41, 66, 0.35);
+      cursor: pointer;
+    }
+    .dark input[type="range"].clinical-range::-webkit-slider-thumb {
+      background: #38bdf8;
+      border-color: #0f172a;
+    }
+    input[type="range"].clinical-range::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 2px;
+      background: #0f2942;
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 1px 2px rgba(15, 41, 66, 0.35);
+      cursor: pointer;
+    }
+
+    /* Clean details accordion chevron */
+    details > summary { list-style: none; }
+    details > summary::-webkit-details-marker { display: none; }
+    details[open] .summary-chevron { transform: rotate(90deg); }
+
+    /* Publication-grade print styling (A4 clinic reference sheet) */
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; color: #0f172a !important; font-size: 10px !important; }
+      main { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
+      section { break-inside: avoid; page-break-inside: avoid; margin-bottom: 14px !important; }
+      details { display: block !important; }
+      .border { border-color: #cbd5e1 !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-[#0b1120] dark:text-slate-100 font-sans antialiased">
+
+  <!-- HKSR DELPHI & OXFORD CEBM EVIDENCE GRADING KEY MODAL -->
+  <div id="evidence-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/50 p-4" role="dialog" aria-modal="true" aria-labelledby="ev-title">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-md border border-slate-300 dark:border-slate-700 shadow-lg overflow-hidden">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/70">
+        <h3 id="ev-title" class="text-sm font-semibold text-slate-900 dark:text-white">HKSR 2023 Gout Consensus — Oxford CEBM &amp; Delphi Key</h3>
+        <button type="button" onclick="closeEvidenceModal()" class="p-1 rounded text-slate-500 hover:text-slate-900 dark:hover:text-white" aria-label="Close">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-4 divide-y divide-slate-100 dark:divide-slate-800 text-xs">
+        <div class="pb-3 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[11px] font-semibold bg-emerald-50 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800 rounded shrink-0">Level 1A / 1B</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>Systematic Review of RCTs (1A) or Individual RCT (1B):</strong> Highest evidence tier — covers XOI 1st-line ULT (1A · 100%), febuxostat/uricosuric escalation (1A · 93%), early flare Rx ≤12h (1B · 95%), and mandatory ULT indications (1B · 100%).</p>
+        </div>
+        <div class="py-3 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[11px] font-semibold bg-sky-50 dark:bg-sky-950 text-sky-800 dark:text-sky-300 border border-sky-300 dark:border-sky-800 rounded shrink-0">Level 2B / 3</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>Cohort / Low-Quality RCT (2B) or Case-Control (3):</strong> Supports colchicine 3–6m prophylaxis (2B · 90%), HLA-B*5801 avoidance/screening (2B · 92–97%), SUA targets &lt;0.36 / &lt;0.30 mmol/L (3 · 95%), and diet/weight reduction (2B · 88%).</p>
+        </div>
+        <div class="py-3 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[11px] font-semibold bg-amber-50 dark:bg-amber-950 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-800 rounded shrink-0">Level 5 / Delphi</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>Expert Opinion &amp; ≥80% Agreement Threshold:</strong> 60 HK specialists voted (83% rheumatologists, 9% renal, 5% GPs, 3% internists). All 4 overarching principles &amp; 20 of 24 major statements achieved ≥80% consensus.</p>
+        </div>
+        <div class="pt-3 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-600 rounded shrink-0">Non-Consensus</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>4 Statements &lt;80% (Excluded from Final Consensus):</strong> IL-1 inhibitors for prophylaxis, allopurinol desensitization (72%), CCB/losartan antihypertensive preference (77%), and routine SUA adjustment with low-dose aspirin (67%).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ULTRA-CLEAN STICKY HEADER (DYNAMED EDITORIAL BAR) -->
+  <header class="no-print sticky top-0 z-40 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-[1440px] mx-auto px-4 h-12 flex items-center justify-between gap-4">
+      <!-- Left: Mobile Drawer Button + Clinical Title -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <button type="button" onclick="toggleMobileNav()" class="lg:hidden p-1.5 -ml-1.5 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Contents">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="inline-block w-2 h-5 bg-ink-900 dark:bg-sky-400 rounded-xs shrink-0"></span>
+          <span class="font-semibold text-sm text-ink-900 dark:text-white tracking-tight truncate">HKSR Clinical Reference</span>
+          <span class="hidden sm:inline text-slate-300 dark:text-slate-700">|</span>
+          <span class="hidden sm:inline text-xs text-slate-500 dark:text-slate-400 truncate">Gout Consensus (Clin Rheumatol 2023)</span>
+        </div>
+      </div>
+
+      <!-- Center: Minimal Jump Search -->
+      <div class="flex-1 max-w-sm hidden md:block relative">
+        <div class="relative">
+          <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <input id="quick-search" type="text" placeholder="Jump to Colchicine, HLA-B*5801, 0.36, Allopurinol, Febuxostat, IL-1... (/)" class="w-full pl-8 pr-8 py-1 text-xs rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-ink-700 focus:bg-white dark:focus:bg-slate-900 transition" />
+        </div>
+        <div id="search-results" class="hidden absolute left-0 right-0 mt-1 bg-white dark:bg-slate-900 rounded border border-slate-300 dark:border-slate-700 shadow-lg max-h-72 overflow-y-auto z-50"></div>
+      </div>
+
+      <!-- Right: Concise Utility Actions -->
+      <div class="flex items-center gap-1 shrink-0">
+        <button type="button" onclick="toggleMobileSearch()" class="md:hidden p-1.5 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="Search" aria-label="Toggle search">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </button>
+        <button type="button" onclick="openEvidenceModal()" class="px-2 py-1 sm:px-2.5 text-[11px] sm:text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded transition"><span class="hidden sm:inline">CEBM </span>Key</button>
+        <button type="button" onclick="window.print()" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded transition" title="Print A4 Sheet">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+          Print
+        </button>
+        <button type="button" onclick="toggleTheme()" class="p-1.5 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="Toggle theme" aria-label="Toggle dark mode">
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          <svg class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Mobile Jump Search Bar -->
+    <div id="mobile-search-bar" class="hidden md:hidden px-3 py-2 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 relative">
+      <div class="relative">
+        <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        <input id="quick-search-mobile" type="text" placeholder="Jump to Colchicine, HLA-B*5801, 0.36, Allopurinol, Febuxostat..." class="w-full pl-8 pr-8 py-1.5 text-xs rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-ink-700" />
+        <button type="button" onclick="toggleMobileSearch()" class="p-1 absolute right-1.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 dark:hover:text-white" aria-label="Close search">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="search-results-mobile" class="hidden absolute left-3 right-3 mt-1 bg-white dark:bg-slate-900 rounded border border-slate-300 dark:border-slate-700 shadow-lg max-h-64 overflow-y-auto z-50"></div>
+    </div>
+  </header>
+
+  <!-- Mobile Backdrop -->
+  <div id="mobile-backdrop" onclick="toggleMobileNav()" class="no-print fixed inset-0 bg-slate-950/40 z-40 hidden lg:hidden"></div>
+
+  <!-- MAIN EDITORIAL LAYOUT -->
+  <div class="max-w-[1440px] mx-auto flex items-start">
+
+    <!-- LEFT STICKY CONTENTS RAIL (DYNAMED STYLE) -->
+    <aside id="sidebar-nav" class="no-print fixed lg:sticky top-0 lg:top-12 left-0 z-50 lg:z-30 h-screen lg:h-[calc(100vh-3rem)] w-60 shrink-0 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 transform -translate-x-full lg:translate-x-0 transition-transform duration-150 flex flex-col">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-slate-800 lg:hidden">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Contents</span>
+        <button type="button" onclick="closeMobileNav()" class="p-1 text-slate-500 hover:text-slate-900 dark:hover:text-white">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <nav class="flex-1 overflow-y-auto py-4 px-2 space-y-0.5 text-[12.5px]" aria-label="Contents">
+        <div class="px-3 pb-2 text-[10px] font-semibold uppercase tracking-widest text-slate-400">On This Page</div>
+        <a href="#overview" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Core Rules &amp; HK Burden</a>
+        <a href="#targets-screening" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">SUA Targets, CKD &amp; HLA-B*5801</a>
+        <a href="#calculators" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Flare &amp; ULT Decision Tools</a>
+        <a href="#algorithm" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Treat-to-Target Flowchart</a>
+        <a href="#pharmacology" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Pharmacotherapy &amp; Dosing</a>
+        <a href="#ult-indications" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">ULT Indications &amp; Co-Meds</a>
+        <a href="#acute-flare" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Acute Flares &amp; Titration</a>
+        <a href="#lifestyle" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Lifestyle &amp; Controversies</a>
+        <a href="#referrals" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Escalation &amp; Referral Triage</a>
+
+        <!-- Compact Domain Index -->
+        <div class="mt-6 pt-4 mx-3 border-t border-slate-200 dark:border-slate-800">
+          <div class="text-[10px] font-semibold uppercase tracking-widest text-slate-400 mb-2">HKSR 20 Statements</div>
+          <div class="grid grid-cols-2 gap-y-1 text-[10.5px] font-mono text-slate-500 dark:text-slate-400">
+            <span>OP 1–4 Care</span><span>S1–5 Acute</span>
+            <span>S6–7 Proph</span><span>S8–12 ULT</span>
+            <span>S13–14 SUA</span><span>S15–16 HLA</span>
+            <span>S17–18 XOI</span><span>S19–20 Diet</span>
+          </div>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- MAIN CLINICAL DOCUMENT COLUMN -->
+    <main class="flex-1 min-w-0 max-w-5xl px-3 sm:px-7 lg:px-10 py-4 sm:py-6 space-y-5 sm:space-y-8">
+
+      <!-- =================================================================== -->
+      <!-- SECTION 1: TOPIC HEADER + CORE PARAMETERS STRIP                     -->
+      <!-- =================================================================== -->
+      <section id="overview" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <!-- Editorial Header -->
+        <div class="px-4 sm:px-5 py-3.5 sm:py-4 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <div class="text-[10.5px] sm:text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">Hong Kong Society of Rheumatology (HKSR) · Yip et al., Clin Rheumatol 2023;42:2013–2027</div>
+            <h1 class="text-lg sm:text-2xl font-bold text-ink-900 dark:text-white tracking-tight mt-0.5 leading-snug">Consensus Recommendations for the Management of Gout — Clinical Reference Guide</h1>
+          </div>
+          <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400 shrink-0">4 Principles · 20 Statements · ≥80% Delphi</span>
+        </div>
+
+        <!-- Mobile-First Core Numbers Grid (Zero horizontal scroll) -->
+        <div class="md:hidden print:hidden grid grid-cols-2 text-xs num border-b border-slate-200 dark:border-slate-800 bg-slate-200/70 dark:bg-slate-800 gap-px">
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Acute Flare Rx</div>
+            <div class="font-mono font-bold text-sm text-ink-900 dark:text-sky-300 mt-0.5">Within ≤12 hours</div>
+            <div class="text-[10px] text-emerald-700 dark:text-emerald-400">Self-init · 1B (95%)</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">SUA Target</div>
+            <div class="font-mono font-bold text-sm text-emerald-700 dark:text-emerald-400 mt-0.5">&lt;0.36 mmol/L</div>
+            <div class="text-[10px] text-slate-500">&lt;0.30 if tophi · 3 (95%)</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">ULT Prophylaxis</div>
+            <div class="font-mono font-semibold text-xs text-slate-800 dark:text-slate-200 mt-1">Colch 0.5mg OD/BD</div>
+            <div class="text-[10px] text-slate-500">3–6 months · 2B (90%)</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">HLA-B*5801 Gate</div>
+            <div class="font-mono font-semibold text-xs text-red-700 dark:text-red-400 mt-1">Avoid Allo if Pos</div>
+            <div class="text-[10px] text-slate-500">Screen Han ≥60y / CKD≥3</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">1st-Line ULT</div>
+            <div class="font-mono font-semibold text-xs text-amber-800 dark:text-amber-300 mt-1">XOI (Allo / Febux)</div>
+            <div class="text-[10px] text-slate-500">1A (100% agreement)</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">HK Care Gap</div>
+            <div class="font-mono font-semibold text-xs text-slate-800 dark:text-slate-200 mt-1">2.92% · 25.6% ULT</div>
+            <div class="text-[10px] text-slate-500">Only 35.8% at target</div>
+          </div>
+        </div>
+
+        <!-- Desktop Core Parameters Table -->
+        <div class="hidden md:block print:block overflow-x-auto border-b border-slate-200 dark:border-slate-800">
+          <table class="w-full text-xs text-left border-collapse num">
+            <thead class="bg-slate-50 dark:bg-slate-800/70 text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-700">
+              <tr>
+                <th class="py-2 px-4 font-semibold">HKSR Core</th>
+                <th class="py-2 px-3 font-semibold">Acute Flare Rx</th>
+                <th class="py-2 px-3 font-semibold">SUA Target</th>
+                <th class="py-2 px-3 font-semibold">ULT Prophylaxis</th>
+                <th class="py-2 px-3 font-semibold">HLA-B*5801 Gate</th>
+                <th class="py-2 px-3 font-semibold">1st-Line ULT</th>
+                <th class="py-2 px-4 font-semibold">HK Care Gap</th>
+              </tr>
+            </thead>
+            <tbody class="divide-x divide-slate-100 dark:divide-slate-800 font-mono">
+              <tr class="bg-white dark:bg-slate-900">
+                <td class="py-2.5 px-4 font-sans font-semibold text-slate-600 dark:text-slate-300">2023 Consensus</td>
+                <td class="py-2.5 px-3 font-bold text-ink-900 dark:text-sky-300">≤12h Self-Init (1B)</td>
+                <td class="py-2.5 px-3 font-bold text-emerald-700 dark:text-emerald-400">&lt;0.36 (&lt;0.30 Tophi)</td>
+                <td class="py-2.5 px-3 text-slate-800 dark:text-slate-200">Colch 0.5 OD/BD 3–6m</td>
+                <td class="py-2.5 px-3 font-bold text-red-700 dark:text-red-400">Avoid Allo if (+)</td>
+                <td class="py-2.5 px-3 font-bold text-amber-800 dark:text-amber-300">XOI: Allo / Febux (1A)</td>
+                <td class="py-2.5 px-4 text-slate-800 dark:text-slate-200">25.6% ULT · 35.8% Tgt</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Bottom-Line Clinical Summary -->
+        <div class="px-4 sm:px-5 py-3.5 grid sm:grid-cols-2 gap-x-8 gap-y-2 text-[12.5px] text-slate-700 dark:text-slate-300">
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-emerald-700 dark:text-emerald-400 mt-0.5 shrink-0">[1A · 100%]</span>
+            <span><strong>Treat-to-Target XOI Strategy:</strong> A xanthine oxidase inhibitor (<strong>allopurinol or febuxostat</strong>) is preferred for all gout patients needing ULT; titrate to <strong>SUA &lt;0.36 mmol/L (6 mg/dL)</strong> or <strong>&lt;0.30 mmol/L (5 mg/dL)</strong> in tophaceous gout.</span>
+          </div>
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-red-700 dark:text-red-400 mt-0.5 shrink-0">[2B · 92–97%]</span>
+            <span><strong>HLA-B*5801 &amp; SCAR Prevention:</strong> <strong>Avoid allopurinol</strong> if HLA-B*5801 positive (97%). Consider screening Han Chinese / Asian / African American patients and those with SCAR risk factors (<strong>age ≥60y</strong> or <strong>CKD stage ≥3</strong>).</span>
+          </div>
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-sky-700 dark:text-sky-400 mt-0.5 shrink-0">[1B · 95%]</span>
+            <span><strong>Early Flare Control (≤12h):</strong> Educate patients to self-medicate at first warning symptoms using <strong>colchicine, NSAIDs, or glucocorticoids</strong> (PO/IA/IM) tailored to comorbidities, plus <strong>topical ice</strong> adjuvant (1B · 80%).</span>
+          </div>
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-amber-700 dark:text-amber-400 mt-0.5 shrink-0">[HK Burden]</span>
+            <span><strong>Closing the Local Treatment Gap:</strong> HK gout prevalence nearly doubled (<strong>1.56% → 2.92%</strong>, 2006–2016), yet only <strong>25.55%</strong> receive ULT and <strong>35.8%</strong> reach target. Primary care &amp; internists share core management with rheumatology.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 2: FIG 1 — SUA TARGETS, CKD SAFETY & HLA-B*5801 MATRIX      -->
+      <!-- =================================================================== -->
+      <section id="targets-screening" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 1</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Serum Urate Targets, Renal Safety Gates &amp; HLA-B*5801 Matrix <span class="font-normal text-slate-500 text-xs">(S12–S18)</span></h2>
+          </div>
+          <span class="text-[10.5px] sm:text-[11px] font-mono text-slate-500">1 mg/dL ≈ 0.0595 mmol/L · Treat-to-Target</span>
+        </div>
+
+        <div class="p-4 sm:p-5 space-y-5">
+          <!-- Visual Clinical Spectrum Bars -->
+          <div class="space-y-4 text-xs num">
+            <!-- Bar 1: Serum Uric Acid (SUA) Target Spectrum -->
+            <div class="flex flex-col sm:grid sm:grid-cols-12 gap-1 sm:gap-3 sm:items-center">
+              <div class="sm:col-span-3 flex items-baseline justify-between sm:block gap-2">
+                <div>
+                  <div class="font-semibold text-slate-900 dark:text-white leading-tight">Serum Urate (SUA) Targets</div>
+                  <div class="text-[10px] sm:text-[10.5px] text-slate-500 font-mono">mmol/L (mg/dL)</div>
+                </div>
+                <span class="sm:hidden font-mono text-[9.5px] font-bold px-1.5 py-0.5 rounded-xs bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-900 shrink-0">&lt;0.36 Goal</span>
+              </div>
+              <div class="sm:col-span-9">
+                <div class="relative h-7 flex rounded-xs overflow-hidden border border-slate-300 dark:border-slate-700 font-mono text-[9.5px] sm:text-[10px] font-bold">
+                  <div class="h-full bg-emerald-700/95 text-white flex items-center justify-center px-1 text-center" style="width: 28%">&lt;0.30: Tophi Goal</div>
+                  <div class="h-full bg-emerald-500/85 border-l-2 border-white text-white flex items-center justify-center px-1 text-center" style="width: 24%">0.30–0.36: Std / Post-Tophi</div>
+                  <div class="h-full bg-hatch-amber border-l-2 border-amber-600 text-amber-950 dark:text-amber-200 flex items-center justify-center px-1 text-center" style="width: 26%">0.36–0.54: Above Target</div>
+                  <div class="h-full bg-red-700/90 border-l-2 border-white text-white flex items-center justify-center px-1 text-center" style="width: 22%">&gt;0.54: ULT 1st Flare</div>
+                </div>
+                <div class="relative h-4 mt-0.5 text-[9.5px] sm:text-[10px] font-mono text-slate-500">
+                  <span class="absolute left-0">0.20</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-emerald-700 dark:text-emerald-400" style="left: 28%">0.30 (5)</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-emerald-700 dark:text-emerald-400" style="left: 52%">0.36 (6)</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-red-700 dark:text-red-400" style="left: 78%">0.54 (9 mg/dL)</span>
+                  <span class="absolute right-0">Supersaturated</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bar 2: Renal Function (eGFR) Prescribing Safety Gates -->
+            <div class="flex flex-col sm:grid sm:grid-cols-12 gap-1 sm:gap-3 sm:items-center">
+              <div class="sm:col-span-3">
+                <div class="font-semibold text-slate-900 dark:text-white leading-tight">eGFR Prescribing Gates</div>
+                <div class="text-[10px] sm:text-[10.5px] text-slate-500 font-mono">mL/min/1.73m²</div>
+              </div>
+              <div class="sm:col-span-9">
+                <div class="relative h-7 flex rounded-xs overflow-hidden border border-slate-300 dark:border-slate-700 font-mono text-[9.5px] sm:text-[10px] font-bold">
+                  <div class="h-full bg-red-700/90 text-white flex items-center justify-center px-1 text-center" style="width: 30%">&lt;30: No Colch / NSAID / Uricosuric</div>
+                  <div class="h-full bg-hatch-amber border-l-2 border-amber-600 text-amber-950 dark:text-amber-200 flex items-center justify-center px-1 text-center" style="width: 32%">30–59 (CKD 3): Screen HLA · ↓Colch · No NSAID</div>
+                  <div class="h-full bg-emerald-600/90 border-l-2 border-white text-white flex items-center justify-center px-1 text-center" style="width: 38%">≥60: Standard Acute &amp; ULT Options</div>
+                </div>
+                <div class="relative h-4 mt-0.5 text-[9.5px] sm:text-[10px] font-mono text-slate-500">
+                  <span class="absolute left-0">0</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-red-700 dark:text-red-400" style="left: 30%">30 (CKD 4)</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-amber-700 dark:text-amber-400" style="left: 62%">60 (CKD 3)</span>
+                  <span class="absolute right-0">Adjust Allo start by CrCl</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2-Column Assessment Grid: HLA-B*5801 Matrix + 4 Overarching Principles -->
+          <div class="grid md:grid-cols-2 gap-4 pt-3 border-t border-slate-200 dark:border-slate-800 text-[11px] num">
+            <!-- Box A: HLA-B*5801 & Allopurinol SCAR Matrix (S15–S16) -->
+            <div class="border border-slate-200 dark:border-slate-700 rounded-xs overflow-hidden flex flex-col">
+              <div class="px-3 py-1.5 bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-700 font-semibold text-[10.5px] uppercase tracking-wider text-slate-600 dark:text-slate-300 flex justify-between">
+                <span>HLA-B*5801 &amp; SCAR Prevention (S15–S16)</span>
+                <span class="font-mono text-red-700 dark:text-red-400">2B · 92–97%</span>
+              </div>
+              <div class="p-2.5 space-y-2 flex-1 flex flex-col justify-between">
+                <div class="p-2.5 rounded-xs bg-red-50/70 dark:bg-red-950/35 border border-red-300 dark:border-red-800">
+                  <div class="font-mono font-bold text-xs text-red-800 dark:text-red-300">HLA-B*5801 POSITIVE → AVOID ALLOPURINOL (97%)</div>
+                  <div class="text-[10.5px] text-slate-700 dark:text-slate-300 mt-1">High odds ratio for fatal SJS / TEN / DRESS in Han Chinese. Prescribe <strong>febuxostat</strong> or alternative ULT instead.</div>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <div class="p-2.5 rounded-xs bg-amber-50/60 dark:bg-amber-950/25 border border-amber-300 dark:border-amber-800">
+                    <div class="font-mono font-bold text-xs text-amber-800 dark:text-amber-300">Who to Screen (92%)</div>
+                    <div class="text-[10.5px] text-slate-700 dark:text-slate-300 mt-1">Han Chinese, Korean, Thai, African American &amp; SCAR risks: <strong>age ≥60y</strong> or <strong>CKD stage ≥3</strong>.</div>
+                  </div>
+                  <div class="p-2.5 rounded-xs bg-slate-50 dark:bg-slate-800/60 border border-slate-300 dark:border-slate-700">
+                    <div class="font-mono font-bold text-xs text-slate-800 dark:text-slate-200">Desensitization (72%)</div>
+                    <div class="text-[10.5px] text-slate-700 dark:text-slate-300 mt-1"><em>Non-consensus:</em> only consider if mild prior rash, no other ULT &amp; <strong>HLA-B*5801 negative</strong>.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Box B: 4 Overarching Principles (95–100% Agreement) -->
+            <div class="border border-slate-200 dark:border-slate-700 rounded-xs overflow-hidden">
+              <div class="px-3 py-1.5 bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-700 font-semibold text-[10.5px] uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                4 HKSR Overarching Principles (95–100% Agreement)
+              </div>
+              <ul class="p-3 space-y-1.5 text-slate-700 dark:text-slate-300 leading-snug">
+                <li>• <strong>OP1 Patient Education (97%):</strong> Educate every patient on gout pathophysiology, flare &amp; ULT options, comorbidities, and the curable nature of crystal deposition.</li>
+                <li>• <strong>OP2 Lifestyle Modification (100%):</strong> Counsel every patient on diet, alcohol, sugary drinks, weight reduction (BMI &gt;25), and exercise alongside pharmacotherapy.</li>
+                <li>• <strong>OP3 Shared Specialist / GP Care (95%):</strong> GPs &amp; non-rheumatologists manage routine gout; refer to rheumatologists if refractory or failing SUA target despite appropriate ULT.</li>
+                <li>• <strong>OP4 Systematic Comorbidity Screening (97%):</strong> Actively screen every patient for HTN, diabetes, dyslipidaemia, obesity, CKD, urolithiasis, and cardiovascular risk.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 3: INTERACTIVE CLINICAL TOOLS — TOOL 1A & TOOL 1B           -->
+      <!-- =================================================================== -->
+      <section id="calculators" class="scroll-mt-16 grid lg:grid-cols-2 gap-5">
+        <!-- Tool 1A: Acute Gout Flare & Prophylaxis Prescribing Selector -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Tool 1A</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white truncate">Acute Flare &amp; Prophylaxis Selector <span class="text-xs font-normal text-slate-500">(S1–S7)</span></h2>
+            </div>
+            <button type="button" onclick="resetFlareCalc()" class="no-print px-2 py-0.5 text-[10.5px] font-mono text-slate-600 dark:text-slate-300 border border-slate-300 dark:border-slate-700 rounded-xs hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0 transition">Reset</button>
+          </div>
+
+          <div class="p-4 space-y-3 text-xs flex-1 flex flex-col justify-between num">
+            <div class="space-y-2.5">
+              <!-- 1. Clinical Mode -->
+              <div>
+                <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">1. Clinical Indication</div>
+                <div id="flare-mode-btns" class="grid grid-cols-2 gap-1.5"></div>
+              </div>
+
+              <!-- 2. Joint Burden (for Acute Flare) -->
+              <div>
+                <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">2. Flare Joint Involvement</div>
+                <div id="flare-joint-btns" class="grid grid-cols-3 gap-1.5"></div>
+              </div>
+
+              <!-- 3. eGFR Slider -->
+              <div class="p-2.5 rounded-xs border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/40 space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <div class="font-semibold text-slate-900 dark:text-white leading-tight">3. eGFR (mL/min/1.73m²)</div>
+                    <div id="flare-egfr-hint" class="text-[10px] font-mono text-slate-500 dark:text-slate-400">≥60: Standard acute options</div>
+                  </div>
+                  <div class="flex items-center gap-1 shrink-0">
+                    <button type="button" onclick="adjustFlareEgfr(-5)" aria-label="Decrease eGFR" class="w-6 h-6 rounded-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-800 dark:text-white font-mono font-bold hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center">&minus;</button>
+                    <span id="flare-egfr-val" class="w-9 text-center font-mono font-bold text-sm text-ink-900 dark:text-white">75</span>
+                    <button type="button" onclick="adjustFlareEgfr(5)" aria-label="Increase eGFR" class="w-6 h-6 rounded-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-800 dark:text-white font-mono font-bold hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center">+</button>
+                  </div>
+                </div>
+                <input id="flare-egfr-slider" type="range" min="15" max="100" value="75" oninput="setFlareEgfr(this.value)" class="clinical-range w-full bg-slate-200 dark:bg-slate-700" />
+              </div>
+
+              <!-- 4. Comorbidities & Drug Interactions -->
+              <div>
+                <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">4. Comorbidities &amp; Interactions</div>
+                <div id="flare-mod-btns" class="grid grid-cols-2 gap-1.5"></div>
+              </div>
+            </div>
+
+            <!-- Live Acute Flare / Prophylaxis Output Box -->
+            <div id="flare-output" class="p-3 rounded-xs border transition-colors"></div>
+          </div>
+        </div>
+
+        <!-- Tool 1B: ULT Initiation, SUA Target & HLA-B*5801 Decision Tool -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-red-700 text-white rounded-xs shrink-0">Tool 1B</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white truncate">ULT Eligibility, Target &amp; HLA-B*5801 Tool <span class="text-xs font-normal text-slate-500">(S8–S18)</span></h2>
+            </div>
+            <button type="button" onclick="resetUltCalc()" class="no-print px-2 py-0.5 text-[10.5px] font-mono text-slate-600 dark:text-slate-300 border border-slate-300 dark:border-slate-700 rounded-xs hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0 transition">Reset</button>
+          </div>
+
+          <div class="p-4 space-y-3 text-xs flex-1 flex flex-col justify-between num">
+            <div class="space-y-2.5">
+              <!-- SUA Slider (mmol/L + mg/dL conversion) -->
+              <div class="p-2.5 rounded-xs border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/40 space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <div class="font-semibold text-slate-900 dark:text-white leading-tight">Baseline / Current Serum Urate (SUA)</div>
+                    <div id="ult-sua-hint" class="text-[10px] font-mono text-slate-500 dark:text-slate-400">0.48 mmol/L (8.1 mg/dL)</div>
+                  </div>
+                  <span id="ult-sua-val" class="font-mono font-bold text-sm text-ink-900 dark:text-sky-300 shrink-0">0.48 mmol/L</span>
+                </div>
+                <input id="ult-sua-slider" type="range" min="25" max="70" step="1" value="48" oninput="setUltSua(this.value)" class="clinical-range w-full bg-slate-200 dark:bg-slate-700" />
+              </div>
+
+              <!-- 5 Yes/No Toggle Criteria -->
+              <div id="ult-criteria" class="divide-y divide-slate-100 dark:divide-slate-800 border border-slate-200 dark:border-slate-700 rounded-xs overflow-hidden"></div>
+            </div>
+
+            <!-- Live ULT Decision Output Box -->
+            <div id="ult-output" class="p-3 rounded-xs border transition-colors"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 4: FIG 2 — HKSR GOUT TREAT-TO-TARGET FLOWCHART              -->
+      <!-- =================================================================== -->
+      <section id="algorithm" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 2</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">HKSR Gout Acute &amp; Treat-to-Target Management Flowchart <span class="font-normal text-slate-500 text-xs">(S1–S18)</span></h2>
+          </div>
+          <!-- Touch-friendly Highlight Tabs -->
+          <div class="no-print flex flex-wrap items-center gap-1 text-[11px]">
+            <span class="text-slate-400 mr-1 hidden sm:inline">Highlight:</span>
+            <button type="button" onclick="highlightPath('all')" data-path="all" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-ink-900 bg-ink-900 text-white font-medium">All</button>
+            <button type="button" onclick="highlightPath('acute')" data-path="acute" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Acute Flare</button>
+            <button type="button" onclick="highlightPath('proph')" data-path="proph" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Prophylaxis</button>
+            <button type="button" onclick="highlightPath('ult')" data-path="ult" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">XOI Target</button>
+            <button type="button" onclick="highlightPath('refract')" data-path="refract" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Refractory / Combo</button>
+          </div>
+        </div>
+
+        <div class="p-4 sm:p-5">
+          <div class="flex flex-col items-center gap-0">
+            <!-- Step 1: Root Overarching Cycle -->
+            <div class="w-full md:max-w-2xl bg-ink-900 text-white rounded-xs px-4 sm:px-5 py-2.5 text-center">
+              <div class="text-[10px] font-mono uppercase tracking-wider text-sky-200">Overarching Care Cycle (All Patients with Gout · 95–100%)</div>
+              <div class="text-xs font-semibold mt-0.5 leading-snug">Educate on Gout &amp; ULT · Advise Diet/Weight (BMI ≤25) · Screen CV, Renal &amp; Metabolic Comorbidities · Discuss ULT</div>
+            </div>
+
+            <!-- Side Callout Connector -->
+            <div class="w-full md:max-w-2xl flex flex-col md:flex-row items-center justify-center relative py-2 gap-1.5">
+              <div class="w-px h-4 md:h-5 bg-slate-400 dark:bg-slate-600"></div>
+              <div class="w-full md:w-auto md:absolute md:right-0 md:top-1/2 md:-translate-y-1/2 bg-red-50 dark:bg-red-950/60 border border-red-300 dark:border-red-800 px-2.5 py-1.5 md:py-1 rounded-xs text-[10.5px] text-center md:text-left text-red-900 dark:text-red-200">
+                <strong>Suspected Septic Arthritis / Active Infection?</strong> → Aspirate Joint First; Avoid IA Steroid &amp; IL-1 Inhibitors
+              </div>
+              <div class="md:hidden text-[10px] font-mono uppercase tracking-wider text-slate-400 pt-1">Phase-Specific Management Pathways ↓</div>
+            </div>
+
+            <!-- Horizontal Distribution Bracket (Desktop only) -->
+            <div class="hidden md:block print:block w-[88%] h-3 border-t border-l border-r border-slate-400 dark:border-slate-600"></div>
+
+            <!-- 4 Parallel Branch Nodes -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 print:grid-cols-4 gap-2.5 md:gap-3 w-full">
+              <!-- Branch 1: Acute Flare -->
+              <div id="branch-acute" class="algo-branch border border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-emerald-800 dark:text-emerald-300 pb-1.5 mb-2 border-b border-emerald-200 dark:border-emerald-900">Acute Flare (S1–S4 · 1B)</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">Treat ≤12h + Topical Ice</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• <strong>Colchicine:</strong> 1 mg + 0.5 mg 1h later, then 0.5 mg BD–TDS</li>
+                    <li>• <strong>NSAIDs:</strong> High-dose shortest course (3–5d; avoid CKD)</li>
+                    <li>• <strong>Steroid:</strong> Pred 30 mg/d (0.5 mg/kg) × 5d or IA/IM</li>
+                    <li>• Self-medicate at first warning Sx</li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-emerald-200/70 dark:border-emerald-900/60 text-[10px] font-mono text-emerald-800 dark:text-emerald-300">Avoid Colch if eGFR &lt;30 / CYP3A4i</div>
+              </div>
+
+              <!-- Branch 2: Flare Prophylaxis -->
+              <div id="branch-proph" class="algo-branch border border-sky-300 dark:border-sky-800 bg-sky-50/40 dark:bg-sky-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-sky-800 dark:text-sky-300 pb-1.5 mb-2 border-b border-sky-200 dark:border-sky-900">Prophylaxis (S6–S7 · 2B)</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">Colchicine 3–6 Months</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• Cover <strong>ULT initiation &amp; up-titration</strong></li>
+                    <li>• <strong>1st-Line:</strong> Colchicine 0.5 mg OD or BD × 3–6m (90%)</li>
+                    <li>• <strong>Alt:</strong> Low-dose NSAID if intolerant &amp; no GI/renal CI (84%)</li>
+                    <li>• Prevents mobilisation flares</li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-sky-200/70 dark:border-sky-900/60 text-[10px] font-mono text-sky-800 dark:text-sky-300">Watch statin + colchicine myopathy</div>
+              </div>
+
+              <!-- Branch 3: First-Line XOI Treat-to-Target -->
+              <div id="branch-ult" class="algo-branch border border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-amber-800 dark:text-amber-300 pb-1.5 mb-2 border-b border-amber-200 dark:border-amber-900">XOI Treat-to-Target (S13–S17)</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">Allopurinol / Febuxostat</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• <strong>XOI Preferred</strong> for all ULT patients (1A · 100%)</li>
+                    <li>• Screen <strong>HLA-B*5801</strong> in Han / ≥60y / CKD ≥3</li>
+                    <li>• Adjust Allopurinol start &amp; max by CrCl</li>
+                    <li>• Goal: <strong>&lt;0.36</strong> (&lt;0.30 if tophi)</li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-amber-200/70 dark:border-amber-900/60 text-[10px] font-mono text-amber-800 dark:text-amber-300">Allopurinol 1st in major CVD</div>
+              </div>
+
+              <!-- Branch 4: Target Not Met / Refractory -->
+              <div id="branch-refract" class="algo-branch border border-red-300 dark:border-red-800 bg-red-50/40 dark:bg-red-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-red-800 dark:text-red-300 pb-1.5 mb-2 border-b border-red-200 dark:border-red-900">Escalation (S5, S18 · 1A/1B)</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">Switch / Combo / IL-1i</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• <strong>SUA not met on Allo:</strong> Switch to <strong>Febuxostat</strong> (1A · 93%)</li>
+                    <li>• <strong>Or Combine:</strong> XOI + Uricosuric (Probenecid/Benzbromarone) if <strong>eGFR ≥30</strong></li>
+                    <li>• <strong>Refractory Flare:</strong> IL-1 inhibitor (no active infection · 82%)</li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-red-200/70 dark:border-red-900/60 text-[10px] font-mono text-red-700 dark:text-red-400">Refer Rheumatology (OP3 · 95%)</div>
+              </div>
+            </div>
+
+            <!-- Converging Bracket -->
+            <div class="hidden md:block print:block w-[88%] h-3 border-b border-l border-r border-slate-400 dark:border-slate-600"></div>
+            <div class="w-px h-4 md:h-3 bg-slate-400 dark:bg-slate-600"></div>
+
+            <!-- Cardiovascular & SCAR Stewardship Strips -->
+            <div class="w-full md:max-w-3xl space-y-2">
+              <div class="border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 rounded-xs px-4 py-2.5 text-[11.5px]">
+                <span class="font-mono text-[10px] font-bold uppercase text-red-700 dark:text-red-400 mr-1.5">Allopurinol vs Febuxostat in Cardiovascular Disease (CARES / FAST)</span>
+                <strong>Allopurinol should be considered first-line especially in patients with pre-existing major cardiovascular disease</strong> (following CARES CV mortality signal), while noting the later <strong>FAST trial</strong> showed non-inferiority of febuxostat vs allopurinol for MACE. Febuxostat is preferred if HLA-B*5801 positive or allopurinol-intolerant.
+              </div>
+              <div class="border border-emerald-200 dark:border-emerald-900 bg-emerald-50/50 dark:bg-emerald-950/25 rounded-xs px-4 py-2 text-[11px] text-slate-700 dark:text-slate-300">
+                <span class="font-mono text-[10px] font-bold uppercase text-emerald-800 dark:text-emerald-300 mr-1.5">Post-Tophi Resolution Maintenance (S14 · Level 3 · 87%)</span>
+                Once clinical tophi have completely resolved under intensive lowering (<strong>&lt;0.30 mmol/L</strong>), serum urate may be maintained long-term between <strong>0.30 mmol/L (5 mg/dL)</strong> and <strong>0.36 mmol/L (6 mg/dL)</strong> without stopping ULT.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 5: FIG 3 — GOUT PHARMACOTHERAPY & DOSING MATRIX             -->
+      <!-- =================================================================== -->
+      <section id="pharmacology" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 3</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">HKSR Gout Pharmacotherapy &amp; Dosing Matrix <span class="font-normal text-slate-500 text-xs">(Acute · Prophylaxis · ULT)</span></h2>
+          </div>
+          <div class="flex items-center gap-2.5 text-[10.5px] text-slate-600 dark:text-slate-300">
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 bg-emerald-600 rounded-xs"></span>1st-Line</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 bg-sky-600 rounded-xs"></span>ULT / 2nd-Line</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 bg-amber-500 rounded-xs"></span>Adjuvant / Caution</span>
+          </div>
+        </div>
+
+        <!-- Mobile-First Stacked Drug Cards -->
+        <div id="drug-mobile" class="md:hidden print:hidden divide-y divide-slate-200 dark:divide-slate-800"></div>
+
+        <!-- Desktop Editorial Pharmacology Table -->
+        <div class="hidden md:block print:block overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse num min-w-[760px]">
+            <thead class="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-700 text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <tr>
+                <th class="py-2.5 px-4 font-semibold w-52">Agent / HKSR Regimen</th>
+                <th class="py-2.5 px-3 font-semibold w-32">HKSR Role &amp; LoE</th>
+                <th class="py-2.5 px-3 font-semibold w-36">Renal / Safety Gate</th>
+                <th class="py-2.5 px-3 font-semibold">Clinical Pearls &amp; Monitoring</th>
+              </tr>
+            </thead>
+            <tbody id="drug-body" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+          </table>
+        </div>
+
+        <!-- Renal Titration & Drug Interaction Footer Bar -->
+        <div class="px-4 sm:px-5 py-3 bg-slate-50/80 dark:bg-slate-800/40 border-t border-slate-200 dark:border-slate-800 grid sm:grid-cols-2 gap-3 text-[11px] num">
+          <div class="p-2.5 rounded-xs bg-white dark:bg-slate-900 border border-sky-200 dark:border-sky-900">
+            <div class="font-mono text-[10px] font-bold uppercase text-sky-800 dark:text-sky-300">Allopurinol Start-Low, Go-Slow Renal Rule</div>
+            <p class="text-slate-700 dark:text-slate-300 mt-0.5 leading-snug">Adjust starting and maximum allopurinol dose according to <strong>creatinine clearance</strong> in CKD (e.g., start ≤100 mg/d, or ≤50 mg/d in CKD ≥4) and titrate gradually with close rash/LFT monitoring to reach SUA target.</p>
+          </div>
+          <div class="p-2.5 rounded-xs bg-white dark:bg-slate-900 border border-red-200 dark:border-red-900">
+            <div class="font-mono text-[10px] font-bold uppercase text-red-800 dark:text-red-300">Critical Drug–Drug Interactions</div>
+            <p class="text-slate-700 dark:text-slate-300 mt-0.5 leading-snug"><strong>Colchicine:</strong> Avoid with strong P-gp / CYP3A4 inhibitors (clarithromycin, ciclosporin); watch <strong>statin myopathy/rhabdomyolysis</strong>. <strong>Allopurinol / Febuxostat:</strong> Avoid or drastically reduce <strong>azathioprine / 6-MP</strong> (severe myelosuppression).</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 6: FIG 4A & 4B — ULT INDICATIONS & CO-MEDICATION MATRIX     -->
+      <!-- =================================================================== -->
+      <section id="ult-indications" class="scroll-mt-16 grid lg:grid-cols-2 gap-5">
+        <!-- Fig 4A: Stratified ULT Indications (Statements 8–12) -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 4A</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white">Stratified ULT Indications <span class="text-xs font-normal text-slate-500">(S8–S12)</span></h2>
+            </div>
+            <span class="font-mono text-[10.5px] font-bold text-ink-800 dark:text-sky-300">When to Start</span>
+          </div>
+          <div class="p-4 space-y-2.5 text-xs flex-1 flex flex-col justify-between num">
+            <div class="space-y-2">
+              <div class="p-2.5 rounded-xs border border-red-200 dark:border-red-900 bg-red-50/40 dark:bg-red-950/25 flex items-start gap-2.5">
+                <span class="font-mono text-[10px] font-bold text-red-700 dark:text-red-400 mt-0.5 shrink-0">S10</span>
+                <div><strong class="text-slate-900 dark:text-white">Strongly Recommended (1B · 100%):</strong> ALL gout patients with <strong>tophi</strong>, <strong>radiographic gouty damage</strong>, OR <strong>recurrent flares (≥2/year)</strong>.</div>
+              </div>
+              <div class="p-2.5 rounded-xs border border-amber-200 dark:border-amber-900 bg-amber-50/40 dark:bg-amber-950/25 flex items-start gap-2.5">
+                <span class="font-mono text-[10px] font-bold text-amber-800 dark:text-amber-300 mt-0.5 shrink-0">S11</span>
+                <div><strong class="text-slate-900 dark:text-white">Can Be Considered (1B · 97%):</strong> After 1st attack with <strong>urolithiasis</strong> or <strong>renal impairment (CKD)</strong>, OR &gt;1 flare with infrequent annual attacks.</div>
+              </div>
+              <div class="p-2.5 rounded-xs border border-sky-200 dark:border-sky-900 bg-sky-50/40 dark:bg-sky-950/25 flex items-start gap-2.5">
+                <span class="font-mono text-[10px] font-bold text-sky-800 dark:text-sky-300 mt-0.5 shrink-0">S12</span>
+                <div><strong class="text-slate-900 dark:text-white">May Be Considered (1B · 92%):</strong> After 1st attack with <strong>very high SUA (&gt;0.54 mmol/L [9 mg/dL])</strong> OR <strong>young-onset gout (age &lt;40 years)</strong>.</div>
+              </div>
+              <div class="p-2.5 rounded-xs border border-slate-200 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/40 flex items-start gap-2.5">
+                <span class="font-mono text-[10px] font-bold text-ink-800 dark:text-sky-300 mt-0.5 shrink-0">S8–9</span>
+                <div><strong class="text-slate-900 dark:text-white">Discuss With All · Defer Routine 1st Flare (5 · 87%):</strong> Discuss ULT with <em>every</em> diagnosed patient (S8), but do <strong>not</strong> routinely start on an uncomplicated 1st flare without comorbidities (S9).</div>
+              </div>
+            </div>
+            <div class="px-3 py-2 rounded-xs bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900 text-[10.5px] text-emerald-900 dark:text-emerald-200">
+              <strong>Asymptomatic Hyperuricaemia:</strong> Do <strong>not</strong> routinely initiate ULT solely for asymptomatic hyperuricaemia; prioritise lifestyle &amp; CV/metabolic risk management.
+            </div>
+          </div>
+        </div>
+
+        <!-- Fig 4B: Co-Administration of Non-Gout Medications & Comorbidities -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 4B</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white">Non-Gout Medications &amp; Comorbidity Notes <span class="text-xs font-normal text-slate-500">(OP4 / Delphi)</span></h2>
+            </div>
+            <span class="font-mono text-[10.5px] font-bold text-ink-800 dark:text-sky-300">CV &amp; Renal Care</span>
+          </div>
+          <div class="p-3 sm:p-4 flex-1 flex flex-col justify-between space-y-2.5">
+            <table class="w-full table-fixed text-[10px] sm:text-[10.5px] border-collapse text-left num">
+              <thead>
+                <tr class="bg-slate-50 dark:bg-slate-800/70 font-mono font-bold text-slate-700 dark:text-slate-200">
+                  <th class="w-[88px] sm:w-[104px] border border-slate-300 dark:border-slate-700 py-1.5 px-1.5">Drug / Domain</th>
+                  <th class="border border-slate-300 dark:border-slate-700 py-1.5 px-1.5">Urate / Gout Effect</th>
+                  <th class="border border-slate-300 dark:border-slate-700 py-1.5 px-1.5">HKSR Practical Approach</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-emerald-50/40 dark:bg-emerald-950/25 px-1.5 py-2 align-top">
+                    <div class="font-bold text-slate-900 dark:text-white">HTN Drugs</div>
+                    <div class="font-mono text-[9.5px] text-amber-800 dark:text-amber-300">77% Delphi*</div>
+                  </td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-700 dark:text-slate-300"><strong>Losartan</strong> (uricosuric) &amp; <strong>CCBs</strong> lower/neutralise SUA; thiazide/loop diuretics, BB, ACEi &amp; other ARBs raise SUA.</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-600 dark:text-slate-300">Consider switching diuretics to CCB/losartan if feasible without compromising HF/BP control.</td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-sky-50/40 dark:bg-sky-950/25 px-1.5 py-2 align-top">
+                    <div class="font-bold text-slate-900 dark:text-white">Low-Dose Aspirin</div>
+                    <div class="font-mono text-[9.5px] text-amber-800 dark:text-amber-300">67% Delphi*</div>
+                  </td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-700 dark:text-slate-300">Low-dose aspirin (&lt;300 mg/d) &amp; ticagrelor mildly inhibit renal urate excretion.</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-600 dark:text-slate-300"><strong>Never stop</strong> CV-indicated aspirin; monitor SUA and adjust ULT dose to maintain target.</td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-amber-50/40 dark:bg-amber-950/25 px-1.5 py-2 align-top">
+                    <div class="font-bold text-slate-900 dark:text-white">Lipids / Statins</div>
+                    <div class="font-mono text-[9.5px] text-slate-500">CV Risk</div>
+                  </td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-700 dark:text-slate-300">Fenofibrate has mild uricosuric effect; statins reduce CV risk but interact with colchicine.</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top text-slate-600 dark:text-slate-300">Monitor CK / muscle symptoms when combining <strong>statins + colchicine</strong> (esp. in CKD).</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="text-[10px] text-slate-500 leading-snug">
+              *Statements on CCB/losartan preference (77%) and aspirin SUA monitoring (67%) fell just short of the 80% HKSR consensus threshold because clinicians prioritised CV/cardioprotective indications first while adjusting ULT accordingly.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 7: FIG 5 — ACUTE FLARE SEVERITY & ULT TITRATION BUNDLE      -->
+      <!-- =================================================================== -->
+      <section id="acute-flare" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-red-700 text-white rounded-xs shrink-0">Fig 5</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Acute Gout Flare Escalation &amp; ULT Titration Pathway <span class="font-normal text-slate-500 text-xs">(S1–S7, S13–S18)</span></h2>
+          </div>
+          <span class="font-mono text-[10.5px] font-bold text-amber-800 dark:text-amber-300">Treat Early (≤12h) · Prompt Control May Curb CV Spike</span>
+        </div>
+
+        <div class="p-4 sm:p-5 space-y-4">
+          <!-- 3-Tier Acute Flare Severity Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs num">
+            <!-- Tier 1: Mild–Moderate / Self-Initiated -->
+            <div class="border border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/25 rounded-xs p-3 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between border-b border-emerald-200 dark:border-emerald-900 pb-1.5 mb-2">
+                  <span class="font-mono text-[10px] font-bold uppercase text-emerald-800 dark:text-emerald-300">Early Flare (≤12h)</span>
+                  <span class="font-mono text-[10px] font-bold text-slate-700 dark:text-slate-200">Self-Initiated</span>
+                </div>
+                <p class="text-[11px] text-slate-600 dark:text-slate-300 mb-2">Mono/oligoarticular flare with normal renal function; prompt therapy reduces pain &amp; post-flare CV risk.</p>
+                <ul class="text-[11px] text-slate-800 dark:text-slate-200 space-y-1 leading-snug">
+                  <li>• <strong>Colchicine:</strong> 1 mg stat + 0.5 mg 1h later, then 0.5 mg BD–TDS until resolved.</li>
+                  <li>• <strong>NSAID / COX-2i:</strong> High-dose shortest duration (typically 3–5 days).</li>
+                  <li>• <strong>Topical Ice (1B · 80%):</strong> Adjuvant analgesia alongside oral meds.</li>
+                </ul>
+              </div>
+              <div class="mt-2.5 pt-2 border-t border-emerald-200/70 dark:border-emerald-900/60 text-[10px] font-mono text-emerald-800 dark:text-emerald-300">Do NOT stop established ULT during flare</div>
+            </div>
+
+            <!-- Tier 2: Severe / Polyarticular / CKD -->
+            <div class="border border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/25 rounded-xs p-3 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between border-b border-amber-200 dark:border-amber-900 pb-1.5 mb-2">
+                  <span class="font-mono text-[10px] font-bold uppercase text-amber-800 dark:text-amber-300">Severe / Polyarticular / CKD</span>
+                  <span class="font-mono text-[10px] font-bold text-amber-800 dark:text-amber-300">Steroid 1st-Line</span>
+                </div>
+                <p class="text-[11px] text-slate-600 dark:text-slate-300 mb-2">Multi-joint attack, large weight-bearing joint, or eGFR &lt;30 (colchicine &amp; NSAIDs contraindicated).</p>
+                <ul class="text-[11px] text-slate-800 dark:text-slate-200 space-y-1 leading-snug">
+                  <li>• <strong>Oral Glucocorticoid:</strong> Prednisolone <strong>30 mg/d</strong> or <strong>0.5 mg/kg × 5 days</strong> (or taper over 7–14d).</li>
+                  <li>• <strong>1–2 Large Joints:</strong> Aspirate (rule out sepsis) + <strong>intra-articular steroid</strong>.</li>
+                  <li>• <strong>Rapid Effect / NPO:</strong> Single-dose <strong>IM glucocorticoid</strong>.</li>
+                </ul>
+              </div>
+              <div class="mt-2.5 pt-2 border-t border-amber-200/70 dark:border-amber-900/60 text-[10px] font-mono text-amber-800 dark:text-amber-300">Monitor glucose &amp; BP on systemic steroids</div>
+            </div>
+
+            <!-- Tier 3: Refractory / Contraindicated Flare -->
+            <div class="border border-red-300 dark:border-red-800 bg-red-50/50 dark:bg-red-950/35 rounded-xs p-3 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between border-b border-red-200 dark:border-red-900 pb-1.5 mb-2">
+                  <span class="font-mono text-[10px] font-bold uppercase text-red-800 dark:text-red-300">Refractory / All Standard CI</span>
+                  <span class="font-mono text-[10px] font-bold text-red-700 dark:text-red-400">S5 · 1B (82%)</span>
+                </div>
+                <p class="text-[11px] text-red-950 dark:text-red-200 mb-2">Inadequate response or contraindication to colchicine, NSAIDs, and glucocorticoids.</p>
+                <ul class="text-[11px] text-slate-800 dark:text-slate-200 space-y-1 leading-snug">
+                  <li>• <strong>IL-1 Inhibitors:</strong> Anakinra or canakinumab (specialist-guided).</li>
+                  <li>• <strong>Absolute Rule:</strong> <strong>Contraindicated in active infection</strong> — exclude septic arthritis first!</li>
+                  <li>• <strong>Not 1st-Line Prophylaxis:</strong> Cost &amp; infection risk preclude routine prophylactic use.</li>
+                </ul>
+              </div>
+              <div class="mt-2.5 pt-2 border-t border-red-200/70 dark:border-red-900/60 text-[10px] font-mono text-red-800 dark:text-red-300">Refer Rheumatology for biologic flare Rx</div>
+            </div>
+          </div>
+
+          <!-- HKSR Treat-to-Target ULT Initiation & Titration Bundle -->
+          <div class="border border-ink-700/30 dark:border-sky-800 bg-ink-50/70 dark:bg-slate-800/60 rounded-xs p-3.5 text-xs">
+            <div class="font-mono text-[10px] font-bold uppercase text-ink-900 dark:text-sky-300 mb-1.5">HKSR Treat-to-Target ULT Initiation &amp; Monitoring Bundle</div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-[11px] text-slate-700 dark:text-slate-300">
+              <div><strong>1. Screen Before Allopurinol:</strong> Test <strong>HLA-B*5801</strong> in at-risk Asian / Han Chinese patients (esp. ≥60y or CKD ≥3); avoid allopurinol if positive.</div>
+              <div><strong>2. Start Low &amp; Titrate:</strong> Adjust allopurinol starting &amp; max dose to CrCl; check SUA every 2–4 weeks during titration until target achieved.</div>
+              <div><strong>3. Cover With 3–6m Prophylaxis:</strong> Co-prescribe colchicine <strong>0.5 mg OD–BD × 3–6 months</strong> (or low-dose NSAID if intolerant) to prevent initiation flares.</div>
+              <div><strong>4. Maintain Lifelong Target:</strong> Keep SUA <strong>&lt;0.36 mmol/L</strong> (or <strong>&lt;0.30</strong> until clinical tophi resolve); switch to febuxostat or add uricosuric if target unmet.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 8: TABLE 1 — LIFESTYLE MODIFICATION & CONTROVERSIES         -->
+      <!-- =================================================================== -->
+      <section id="lifestyle" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Tbl 1</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Lifestyle Modification, Diet &amp; Weight Targets <span class="font-normal text-slate-500 text-xs">(OP2, S19–S20)</span></h2>
+          </div>
+        </div>
+
+        <!-- Mobile-First List -->
+        <div class="md:hidden print:hidden divide-y divide-slate-100 dark:divide-slate-800 text-xs">
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Alcohol Avoidance / Limitation</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-red-100 dark:bg-red-950 text-red-900 dark:text-red-200 border border-red-200 dark:border-red-800 shrink-0">S19 · 2B (88%)</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Avoid alcohol (especially beer and spirits); ethanol accelerates ATP breakdown and impairs renal urate excretion.</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Fructose &amp; Sugar-Sweetened Beverages</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-red-100 dark:bg-red-950 text-red-900 dark:text-red-200 border border-red-200 dark:border-red-800 shrink-0">S19 · 2B (88%)</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Avoid high-fructose corn syrup drinks, sodas, and sweetened juices; fructose directly stimulates hepatic urate synthesis.</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Red Meat, Organ Meats &amp; Seafood</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-amber-100 dark:bg-amber-950 text-amber-900 dark:text-amber-200 border border-amber-200 dark:border-amber-800 shrink-0">S19 · 2B (88%)</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Reduce purine-rich animal protein (red meat, offal, shellfish/seafood); purine-rich vegetables do not trigger gout flares.</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Weight Reduction (BMI &gt;25 kg/m²)</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-emerald-100 dark:bg-emerald-950 text-emerald-900 dark:text-emerald-200 border border-emerald-200 dark:border-emerald-800 shrink-0">S20 · 2B</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Gradual weight reduction recommended if BMI &gt;25 kg/m²; avoid crash dieting/ketosis which acutely elevates SUA.</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Physical Activity &amp; Hydration</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-sky-100 dark:bg-sky-950 text-sky-900 dark:text-sky-200 border border-sky-200 dark:border-sky-800 shrink-0">OP2 · 100%</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Moderate-to-heavy regular exercise lowers gout incidence and CV risk; maintain generous fluid intake (esp. if urolithiasis).</p>
+          </div>
+        </div>
+
+        <!-- Desktop Matrix Table -->
+        <div class="hidden md:block print:block overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse min-w-[600px]">
+            <thead class="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-700 text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <tr>
+                <th class="py-2 px-4 font-semibold w-52">Lifestyle Domain</th>
+                <th class="py-2 px-3 font-semibold text-center w-24">LoE / Agree</th>
+                <th class="py-2 px-3 font-semibold text-center w-24">Direction</th>
+                <th class="py-2 px-4 font-semibold">Actionable HKSR Clinical Guidance</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800 text-[11.5px]">
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Alcohol (Beer / Spirits)</td>
+                <td class="py-2 px-3 text-center font-mono text-[10px] font-bold text-ink-800 dark:text-sky-300">2B · 88%</td>
+                <td class="py-2 px-3 text-center font-mono text-[10px] font-bold text-red-700 dark:text-red-400">Avoid / Limit</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Avoid alcohol (especially beer &amp; distilled spirits); strong dose-dependent trigger for acute flares and hyperuricaemia.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Fructose / Sugary Drinks</td>
+                <td class="py-2 px-3 text-center font-mono text-[10px] font-bold text-ink-800 dark:text-sky-300">2B · 88%</td>
+                <td class="py-2 px-3 text-center font-mono text-[10px] font-bold text-red-700 dark:text-red-400">Avoid</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Eliminate sugar-sweetened beverages and high-fructose corn syrup drinks; reduces hepatic urate production &amp; metabolic syndrome.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Red Meat &amp; Seafood</td>
+                <td class="py-2 px-3 text-center font-mono text-[10px] font-bold text-ink-800 dark:text-sky-300">2B · 88%</td>
+                <td class="py-2 px-3 text-center font-mono text-[10px] font-bold text-amber-700 dark:text-amber-400">Decrease</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Limit dietary protein from red meat, organ meats, and shellfish/seafood; substitute with low-fat dairy and plant proteins.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Weight Reduction</td>
+                <td class="py-2 px-3 text-center font-mono text-[10px] font-bold text-ink-800 dark:text-sky-300">2B · S20</td>
+                <td class="py-2 px-3 text-center font-mono text-[10px] font-bold text-emerald-700 dark:text-emerald-400">BMI ≤25</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Recommended for all gout patients with <strong>BMI &gt;25 kg/m²</strong>; aim for sustainable weight loss (avoid starvation/ketosis).</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Exercise &amp; Hydration</td>
+                <td class="py-2 px-3 text-center font-mono text-[10px] font-bold text-emerald-700 dark:text-emerald-400">OP2 · 100%</td>
+                <td class="py-2 px-3 text-center font-mono text-[10px] font-bold text-emerald-700 dark:text-emerald-400">Encourage</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Moderate-to-heavy physical activity and overall fitness reduce gout incidence; maintain adequate hydration (esp. urolithiasis / uricosurics).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Collapsible Practical Pearls -->
+        <div class="divide-y divide-slate-200 dark:divide-slate-800 border-t border-slate-200 dark:border-slate-800 text-xs">
+          <details class="group px-4 sm:px-5 py-2.5">
+            <summary class="flex items-center justify-between cursor-pointer font-semibold text-slate-800 dark:text-slate-200">
+              <span>Hong Kong Real-World Care Gap: Why 74% Lack ULT &amp; Treat-to-Target Imperative</span>
+              <svg class="summary-chevron w-3.5 h-3.5 text-slate-400 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <p class="pt-2 pb-1 text-slate-600 dark:text-slate-300 leading-relaxed">
+              Hong Kong population-based data cited by HKSR show gout prevalence rose from <strong>1.56% (2006)</strong> to <strong>2.92% (2016)</strong> (incidence 113.05 → 211.62/100,000 person-years), yet only <strong>25.55%</strong> received ULT and only <strong>35.8%</strong> of treated patients achieved SUA &lt;0.36 mmol/L. Almost all patients received government-subsidised allopurinol, while unsubsidised febuxostat accounted for <strong>&lt;1%</strong>. Key barriers include "flare-only" prescribing, clinical inertia in titrating allopurinol, fear of allopurinol SCAR without HLA-B*5801 guidance, and patient non-adherence during early mobilisation flares.
+            </p>
+          </details>
+          <details class="group px-4 sm:px-5 py-2.5">
+            <summary class="flex items-center justify-between cursor-pointer font-semibold text-slate-800 dark:text-slate-200">
+              <span>Understanding the 4 Statements That Did Not Reach 80% HKSR Consensus</span>
+              <svg class="summary-chevron w-3.5 h-3.5 text-slate-400 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <p class="pt-2 pb-1 text-slate-600 dark:text-slate-300 leading-relaxed">
+              Four of 24 draft statements fell below the 80% Delphi consensus cut-off: (1) <strong>IL-1 inhibitors for prophylaxis</strong> (prohibitive local cost &amp; infection risk), (2) <strong>allopurinol desensitization (72%)</strong> (febuxostat preferred over desensitization when available; reserve only if mild rash, no alternative ULT &amp; HLA-B*5801 negative), (3) <strong>preferring CCB/losartan over other antihypertensives (77%)</strong> (should not override compelling cardiac/renal indications for ACEi/ARB/diuretics), and (4) <strong>routine SUA monitoring/ULT adjustment solely for low-dose aspirin (67%)</strong>.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 9: TABLE 2 — ESCALATION & RHEUMATOLOGY REFERRAL TRIAGE      -->
+      <!-- =================================================================== -->
+      <section id="referrals" class="scroll-mt-16 pb-10">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+          <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-red-700 text-white rounded-xs shrink-0">Tbl 2</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Emergency Escalation, Rheumatology &amp; Shared Care Triage Matrix <span class="font-normal text-slate-500 text-xs">(OP3 · 95%)</span></h2>
+            </div>
+          </div>
+
+          <div class="divide-y divide-slate-200 dark:divide-slate-800 text-xs">
+            <div class="flex flex-col md:flex-row">
+              <div class="md:w-44 shrink-0 px-4 py-2.5 md:py-3 bg-red-50 dark:bg-red-950/50 border-b md:border-b-0 md:border-r border-red-200 dark:border-red-900 flex md:block items-baseline justify-between gap-2">
+                <div class="font-mono text-[10px] font-bold uppercase text-red-700 dark:text-red-400">Priority 1</div>
+                <div class="font-bold text-red-950 dark:text-red-200 md:mt-0.5">Immediate ED / Hospital</div>
+              </div>
+              <div class="flex-1 px-4 py-3 text-slate-700 dark:text-slate-200">
+                <ul class="grid sm:grid-cols-2 gap-x-6 gap-y-1.5">
+                  <li>• <strong>Suspected Septic Arthritis:</strong> Fever, rigors, monoarthritis or overlying cellulitis — urgent arthrocentesis (MSU + Gram/culture)</li>
+                  <li>• <strong>Allopurinol SCAR (SJS / TEN / DRESS):</strong> Stop allopurinol immediately if rash, mucosal lesions, fever, eosinophilia, or transaminitis</li>
+                  <li>• <strong>Severe Colchicine Toxicity:</strong> Refractory diarrhoea/dehydration, cytopenia, rhabdomyolysis, or acute renal failure</li>
+                  <li>• <strong>Infected / Ulcerating Tophus or Obstructive Urolithiasis:</strong> Urgent surgical / urological / inpatient infection management</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row">
+              <div class="md:w-44 shrink-0 px-4 py-2.5 md:py-3 bg-amber-50 dark:bg-amber-950/40 border-b md:border-b-0 md:border-r border-amber-200 dark:border-amber-900 flex md:block items-baseline justify-between gap-2">
+                <div class="font-mono text-[10px] font-bold uppercase text-amber-700 dark:text-amber-400">Priority 2</div>
+                <div class="font-bold text-amber-950 dark:text-amber-200 md:mt-0.5">Rheumatology Specialist</div>
+              </div>
+              <div class="flex-1 px-4 py-3 text-slate-700 dark:text-slate-200">
+                <ul class="grid sm:grid-cols-2 gap-x-6 gap-y-1.5">
+                  <li>• <strong>Failure to Reach SUA Target:</strong> Persistent SUA ≥0.36 (or ≥0.30 tophi) despite appropriate XOI titration (OP3 · 95%)</li>
+                  <li>• <strong>Refractory Flares:</strong> Inadequate response or contraindication to colchicine, NSAIDs &amp; steroids (consider IL-1 inhibitors)</li>
+                  <li>• <strong>Complex Multi-Organ / CKD 4–5 / Transplant:</strong> High drug-interaction risk (ciclosporin, azathioprine) or HLA-B*5801+ intolerance</li>
+                  <li>• <strong>Uncertain Diagnosis or Extensive Tophaceous/Erosive Disease:</strong> Polarised microscopy, DECT/MSUS, or combination ULT planning</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row">
+              <div class="md:w-44 shrink-0 px-4 py-2.5 md:py-3 bg-slate-50 dark:bg-slate-800/60 border-b md:border-b-0 md:border-r border-slate-200 dark:border-slate-700 flex md:block items-baseline justify-between gap-2">
+                <div class="font-mono text-[10px] font-bold uppercase text-slate-500">Routine / Shared</div>
+                <div class="font-bold text-slate-900 dark:text-white md:mt-0.5">Primary Care &amp; Internists</div>
+              </div>
+              <div class="flex-1 px-4 py-3 text-slate-700 dark:text-slate-200">
+                Core responsibility (OP3 · 95%) for uncomplicated acute flare self-management education, routine ULT initiation &amp; dose titration with 3–6m prophylaxis, periodic SUA/renal monitoring, lifestyle coaching, and CV/metabolic comorbidity care.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="mt-5 text-[10.5px] text-slate-500 dark:text-slate-400 flex flex-col sm:flex-row justify-between gap-1 px-1">
+          <span>Source: <em>Yip RML, Cheung TT, So H, et al. The Hong Kong Society of Rheumatology consensus recommendations for the management of gout. Clin Rheumatol 2023;42(8):2013–2027</em> (PMCID: PMC10345000).</span>
+          <span>For licensed clinicians — integrate with local HA/institutional formulary &amp; patient comorbidities.</span>
+        </footer>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CLIPBOARD FALLBACK (IFRAME-SAFE)
+    // =========================================================================
+    function copyTextFallback(text, btnId) {
+      const btn = document.getElementById(btnId);
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        if (btn) {
+          const orig = btn.textContent;
+          btn.textContent = 'Copied';
+          setTimeout(() => { btn.textContent = orig; }, 1500);
+        }
+      } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    // =========================================================================
+    // TOOL 1A: ACUTE GOUT FLARE & PROPHYLAXIS SELECTOR (S1–S7)
+    // =========================================================================
+    const flareState = {
+      mode: 'acute',      // 'acute' | 'proph'
+      joints: 'mono',     // 'large12' | 'mono' | 'poly'
+      egfr: 75,           // 15..100
+      cyp3a4: false,
+      giCv: false,
+      dmHtn: false,
+      infection: false
+    };
+    let lastFlareSummary = '';
+
+    function setFlareMode(val) { flareState.mode = val; renderFlareCalc(); }
+    function setFlareJoints(val) { flareState.joints = val; renderFlareCalc(); }
+    function setFlareEgfr(val) {
+      flareState.egfr = Math.max(15, Math.min(100, parseInt(val, 10) || 15));
+      renderFlareCalc();
+    }
+    function adjustFlareEgfr(delta) { setFlareEgfr(flareState.egfr + delta); }
+    function toggleFlareMod(key) { flareState[key] = !flareState[key]; renderFlareCalc(); }
+    function resetFlareCalc() {
+      flareState.mode = 'acute'; flareState.joints = 'mono'; flareState.egfr = 75;
+      flareState.cyp3a4 = false; flareState.giCv = false; flareState.dmHtn = false; flareState.infection = false;
+      renderFlareCalc();
+    }
+
+    function renderFlareCalc() {
+      const modeBox = document.getElementById('flare-mode-btns');
+      const jointBox = document.getElementById('flare-joint-btns');
+      const egfrVal = document.getElementById('flare-egfr-val');
+      const egfrSlider = document.getElementById('flare-egfr-slider');
+      const egfrHint = document.getElementById('flare-egfr-hint');
+      const modBox = document.getElementById('flare-mod-btns');
+      const outBox = document.getElementById('flare-output');
+      if (!modeBox || !jointBox || !modBox || !outBox) return;
+
+      const modeOpts = [
+        { id: 'acute', label: 'Acute Flare (≤12h)', sub: 'S1–S5' },
+        { id: 'proph', label: 'ULT Prophylaxis (3–6m)', sub: 'S6–S7' }
+      ];
+      modeBox.innerHTML = modeOpts.map(o => {
+        const act = flareState.mode === o.id;
+        return `
+          <button type="button" onclick="setFlareMode('${o.id}')" class="px-2 py-1.5 rounded-xs border text-center transition ${act ? 'bg-ink-900 text-white border-ink-900 dark:bg-sky-700 dark:border-sky-700' : 'bg-slate-50/70 dark:bg-slate-800/50 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">
+            <div class="font-semibold text-[10.5px] leading-tight">${o.label}</div>
+            <div class="font-mono text-[9px] ${act ? 'text-sky-200' : 'text-slate-500 dark:text-slate-400'} mt-0.5">${o.sub}</div>
+          </button>`;
+      }).join('');
+
+      const jointOpts = [
+        { id: 'large12', label: '1–2 Large Jts' },
+        { id: 'mono', label: 'Mono / Oligo' },
+        { id: 'poly', label: 'Poly / Severe' }
+      ];
+      jointBox.innerHTML = jointOpts.map(j => {
+        const act = flareState.joints === j.id;
+        const disabled = flareState.mode === 'proph';
+        return `<button type="button" ${disabled ? 'disabled' : ''} onclick="setFlareJoints('${j.id}')" class="py-1.5 px-1 rounded-xs border text-[10.5px] font-semibold transition ${disabled ? 'opacity-40 cursor-not-allowed bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-400' : (act ? 'bg-ink-900 text-white border-ink-900 dark:bg-sky-700 dark:border-sky-700' : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800')}">${j.label}</button>`;
+      }).join('');
+
+      if (egfrVal) egfrVal.textContent = flareState.egfr;
+      if (egfrSlider) egfrSlider.value = flareState.egfr;
+      if (egfrHint) {
+        if (flareState.egfr < 30) {
+          egfrHint.textContent = '<30: AVOID Colchicine & NSAIDs';
+          egfrHint.className = 'text-[10px] font-mono font-bold text-red-700 dark:text-red-400';
+        } else if (flareState.egfr < 60) {
+          egfrHint.textContent = '30–59 (CKD 3): ↓Colchicine; avoid NSAIDs';
+          egfrHint.className = 'text-[10px] font-mono font-bold text-amber-700 dark:text-amber-400';
+        } else {
+          egfrHint.textContent = '≥60: Standard acute & prophylaxis options';
+          egfrHint.className = 'text-[10px] font-mono text-emerald-700 dark:text-emerald-400';
+        }
+      }
+
+      const modOpts = [
+        { id: 'cyp3a4', label: 'CYP3A4 / P-gp Inhibitor' },
+        { id: 'giCv', label: 'GI Bleed / High CV Risk' },
+        { id: 'dmHtn', label: 'Uncontrolled DM / HTN' },
+        { id: 'infection', label: 'Active Infection / Sepsis?' }
+      ];
+      modBox.innerHTML = modOpts.map(m => {
+        const act = flareState[m.id];
+        return `<button type="button" onclick="toggleFlareMod('${m.id}')" class="px-2 py-1.5 rounded-xs border text-[10.5px] font-semibold transition text-center ${act ? (m.id === 'infection' ? 'bg-red-700 text-white border-red-700' : 'bg-amber-600 text-white border-amber-600') : 'bg-slate-50/70 dark:bg-slate-800/50 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">${act ? '✓ ' : ''}${m.label}</button>`;
+      }).join('');
+
+      // Compute HKSR Regimen
+      const colchOk = flareState.egfr >= 30 && !flareState.cyp3a4;
+      const nsaidOk = flareState.egfr >= 60 && !flareState.giCv;
+      const steroidOk = !flareState.infection;
+
+      let badge = '';
+      let badgeCls = 'bg-emerald-700 text-white';
+      let boxCls = 'bg-emerald-50/60 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800';
+      let primary = '';
+      let secondary = '';
+      let alerts = [];
+
+      if (flareState.mode === 'proph') {
+        badge = 'ULT PROPHYLAXIS (S6–S7 · 2B)';
+        if (colchOk) {
+          const dose = flareState.egfr < 60 ? '0.5 mg OD (renal-adjusted)' : '0.5 mg OD or BD';
+          primary = `Colchicine ${dose} for 3–6 months during ULT initiation / up-titration (2B · 90%)`;
+          secondary = nsaidOk
+            ? 'Alternative if colchicine intolerant: low-dose NSAID + gastroprotection (2B · 84%).'
+            : 'Avoid NSAID prophylaxis due to renal / GI / CV risk.';
+          badgeCls = 'bg-sky-700 text-white';
+          boxCls = 'bg-sky-50/70 dark:bg-sky-950/30 border-sky-300 dark:border-sky-800';
+        } else if (nsaidOk) {
+          primary = 'Low-Dose NSAID for 3–6 months (after weighing GI/CV/renal risk · 2B · 84%)';
+          secondary = 'Colchicine avoided due to eGFR <30 or strong CYP3A4 / P-gp inhibitor.';
+          badgeCls = 'bg-amber-600 text-white';
+          boxCls = 'bg-amber-50/75 dark:bg-amber-950/35 border-amber-300 dark:border-amber-800';
+        } else {
+          primary = 'Avoid Colchicine & NSAIDs — Consider Low-Dose Prednisolone (Specialist Guided) & Ultra-Slow ULT Titration';
+          secondary = 'IL-1 inhibitor prophylaxis did not reach HKSR consensus (cost & infection risk; contraindicated in active infection).';
+          badgeCls = 'bg-red-700 text-white';
+          boxCls = 'bg-red-50/80 dark:bg-red-950/40 border-red-400 dark:border-red-700';
+        }
+        if (flareState.cyp3a4) alerts.push('Avoid colchicine with strong P-gp / CYP3A4 inhibitors (clarithromycin, ciclosporin); watch statin myopathy.');
+      } else {
+        // Acute Flare (S1–S5)
+        if (flareState.infection) {
+          badge = 'EXCLUDE SEPTIC ARTHRITIS FIRST';
+          badgeCls = 'bg-red-700 text-white';
+          boxCls = 'bg-red-50/80 dark:bg-red-950/40 border-red-400 dark:border-red-700';
+          primary = 'Aspirate Joint (MSU Crystals + Gram/Culture) · Avoid IA Steroids & IL-1 Inhibitors';
+          secondary = colchOk
+            ? 'Once infection addressed / crystal gout confirmed: Low-dose Colchicine + Topical Ice adjuvant.'
+            : (nsaidOk ? 'Once sepsis excluded: Short-course NSAID (3–5d) + Topical Ice.' : 'Discuss inpatient Rheumatology / Infectious Diseases before systemic steroids.');
+          alerts.push('IL-1 inhibitors are strictly contraindicated in active infection (S5 · 1B · 82%).');
+        } else if (flareState.joints === 'large12' && steroidOk) {
+          badge = 'IA STEROID / 1ST-LINE FLARE (1B)';
+          badgeCls = 'bg-sky-700 text-white';
+          boxCls = 'bg-sky-50/70 dark:bg-sky-950/30 border-sky-300 dark:border-sky-800';
+          primary = 'Joint Aspiration + Intra-Articular Glucocorticoid Injection + Topical Ice (1B)';
+          secondary = colchOk
+            ? `Or oral Colchicine (1 mg + 0.5 mg 1h later${flareState.egfr < 60 ? '; reduce subsequent dose in CKD 3' : ', then 0.5 mg BD–TDS'})${nsaidOk ? ' / short-course NSAID (3–5d)' : ''}.`
+            : 'Oral Prednisolone 30 mg/d (0.5 mg/kg) × 5d if IA injection unavailable.';
+        } else if (flareState.joints === 'poly' || (!colchOk && !nsaidOk)) {
+          badge = 'SYSTEMIC GLUCOCORTICOID (1B)';
+          badgeCls = flareState.dmHtn ? 'bg-amber-600 text-white' : 'bg-sky-700 text-white';
+          boxCls = flareState.dmHtn
+            ? 'bg-amber-50/75 dark:bg-amber-950/35 border-amber-300 dark:border-amber-800'
+            : 'bg-sky-50/70 dark:bg-sky-950/30 border-sky-300 dark:border-sky-800';
+          primary = 'Oral Prednisolone 30 mg/day (or 0.5 mg/kg) × 5 days (or taper 7–14d) · Single IM dose if rapid effect needed';
+          secondary = 'Add Topical Ice adjuvant (1B · 80%). If refractory or steroids strictly contraindicated → Rheumatology for IL-1 inhibitor (S5).';
+          if (flareState.dmHtn) alerts.push('Uncontrolled DM/HTN: monitor capillary glucose & BP closely during steroid course.');
+        } else {
+          badge = '1ST-LINE EARLY FLARE ≤12h (1B)';
+          const opts = [];
+          if (colchOk) opts.push(`Colchicine 1 mg + 0.5 mg 1h later${flareState.egfr < 60 ? ' (reduce maint in CKD 3)' : ', then 0.5 mg BD–TDS'}`);
+          if (nsaidOk) opts.push('High-dose NSAID / COX-2i × 3–5 days');
+          if (steroidOk && !flareState.dmHtn) opts.push('Oral Prednisolone 30 mg/d × 5d');
+          primary = opts.join(' OR ');
+          secondary = 'Self-initiate within 12h of warning symptoms (95%) + Topical Ice adjuvant (80%). Continue established ULT without interruption.';
+        }
+        if (flareState.egfr < 30) alerts.push('eGFR <30: Colchicine & NSAIDs contraindicated.');
+        if (flareState.cyp3a4) alerts.push('Strong CYP3A4 / P-gp inhibitor: AVOID Colchicine.');
+        if (flareState.giCv) alerts.push('GI bleed / high CV risk: AVOID NSAIDs.');
+      }
+
+      lastFlareSummary = `HKSR Gout ${flareState.mode === 'proph' ? 'Prophylaxis' : 'Acute Flare'} Selector (eGFR ${flareState.egfr}): ${primary}. ${secondary}${alerts.length ? ' Alerts: ' + alerts.join(' ') : ''}`;
+
+      outBox.className = `p-3 rounded-xs border space-y-1.5 transition-colors ${boxCls}`;
+      outBox.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="px-1.5 py-0.5 rounded-xs font-mono text-[10px] font-bold uppercase ${badgeCls}">${badge}</span>
+          <button id="flare-copy-btn" type="button" onclick="copyTextFallback(lastFlareSummary, 'flare-copy-btn')"
+            class="no-print px-2 py-0.5 rounded-xs bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono text-[10px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            Copy Note
+          </button>
+        </div>
+        <div class="font-semibold text-[11.5px] text-slate-900 dark:text-white leading-snug">${primary}</div>
+        <p class="text-[10.5px] text-slate-700 dark:text-slate-200 leading-snug">${secondary}</p>
+        ${alerts.length ? `<div class="pt-1 border-t border-slate-200/70 dark:border-slate-700/70 text-[10px] font-mono text-red-700 dark:text-red-300 leading-snug">${alerts.join(' · ')}</div>` : ''}
+      `;
+    }
+
+    // =========================================================================
+    // TOOL 1B: ULT ELIGIBILITY, SUA TARGET & HLA-B*5801 DECISION TOOL (S8–S18)
+    // =========================================================================
+    const ultItems = [
+      { id: 'strongInd', label: 'Tophi, Radiographic Damage, OR ≥2 Flares/yr', sub: 'Mandatory ULT indication (S10 · 1B · 100%)' },
+      { id: 'tophi', label: 'Clinical Tophi Present (Tophaceous Gout)', sub: 'Lowers SUA target to <0.30 mmol/L (5 mg/dL)' },
+      { id: 'ckdStone', label: 'CKD (eGFR <60) / Urolithiasis / >1 Infreq Flare', sub: 'Consider ULT (S11 · 97%) + screen HLA if CKD ≥3' },
+      { id: 'youngOrElder', label: 'Age <40y Onset OR Age ≥60y (SCAR Risk)', sub: '<40y favours ULT (S12); ≥60y flags HLA screen' },
+      { id: 'hlaPos', label: 'HLA-B*5801 Positive (or Prior Allo SCAR)', sub: 'Avoid allopurinol strictly (S15 · 2B · 97%)' }
+    ];
+
+    const ultState = {
+      suaHundredths: 48, // 0.48 mmol/L
+      strongInd: true,
+      tophi: false,
+      ckdStone: false,
+      youngOrElder: false,
+      hlaPos: false
+    };
+    let lastUltSummary = '';
+
+    function setUltSua(val) {
+      ultState.suaHundredths = Math.max(25, Math.min(70, parseInt(val, 10) || 48));
+      renderUltCalc();
+    }
+    function toggleUltItem(id, val) {
+      ultState[id] = val;
+      if (id === 'tophi' && val) ultState.strongInd = true;
+      renderUltCalc();
+    }
+    function resetUltCalc() {
+      ultState.suaHundredths = 48; ultState.strongInd = true; ultState.tophi = false;
+      ultState.ckdStone = false; ultState.youngOrElder = false; ultState.hlaPos = false;
+      renderUltCalc();
+    }
+
+    function renderUltCalc() {
+      const suaVal = document.getElementById('ult-sua-val');
+      const suaSlider = document.getElementById('ult-sua-slider');
+      const suaHint = document.getElementById('ult-sua-hint');
+      const listBox = document.getElementById('ult-criteria');
+      const outBox = document.getElementById('ult-output');
+      if (!listBox || !outBox) return;
+
+      const suaMmol = ultState.suaHundredths / 100;
+      const suaMg = (suaMmol / 0.05948).toFixed(1);
+      if (suaVal) suaVal.textContent = `${suaMmol.toFixed(2)} mmol/L`;
+      if (suaSlider) suaSlider.value = ultState.suaHundredths;
+      if (suaHint) {
+        if (suaMmol > 0.54) {
+          suaHint.textContent = `${suaMg} mg/dL — Very High (>0.54): ULT even after 1st flare (S12)`;
+          suaHint.className = 'text-[10px] font-mono font-bold text-red-700 dark:text-red-400';
+        } else if (suaMmol >= 0.36) {
+          suaHint.textContent = `${suaMg} mg/dL — Above standard target (<0.36 mmol/L)`;
+          suaHint.className = 'text-[10px] font-mono font-bold text-amber-700 dark:text-amber-400';
+        } else if (suaMmol >= 0.30) {
+          suaHint.textContent = `${suaMg} mg/dL — At standard target (<0.36); above tophi target (<0.30)`;
+          suaHint.className = 'text-[10px] font-mono text-emerald-700 dark:text-emerald-400';
+        } else {
+          suaHint.textContent = `${suaMg} mg/dL — At intensive tophaceous target (<0.30 mmol/L)`;
+          suaHint.className = 'text-[10px] font-mono font-bold text-emerald-700 dark:text-emerald-400';
+        }
+      }
+
+      listBox.innerHTML = ultItems.map((item, i) => {
+        const isYes = ultState[item.id];
+        return `
+          <div class="px-3 py-1.5 flex items-center justify-between gap-2 bg-white dark:bg-slate-900">
+            <div class="min-w-0">
+              <div class="font-semibold text-[11px] text-slate-900 dark:text-white leading-snug">
+                <span class="font-mono text-ink-700 dark:text-sky-400 mr-1">${i + 1}.</span>${item.label}
+              </div>
+              <div class="text-[9.5px] text-slate-500 dark:text-slate-400 leading-tight">${item.sub}</div>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" onclick="toggleUltItem('${item.id}', false)"
+                class="px-2 py-1 rounded-xs font-mono text-[10px] font-semibold border transition ${!isYes ? 'bg-emerald-700 text-white border-emerald-700' : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700'}">
+                No
+              </button>
+              <button type="button" onclick="toggleUltItem('${item.id}', true)"
+                class="px-2 py-1 rounded-xs font-mono text-[10px] font-semibold border transition ${isYes ? 'bg-red-700 text-white border-red-700' : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700'}">
+                Yes
+              </button>
+            </div>
+          </div>`;
+      }).join('');
+
+      // Compute ULT Eligibility, Target & Drug Strategy
+      const highSua = suaMmol > 0.54;
+      let badge = '';
+      let badgeCls = 'bg-emerald-700 text-white';
+      let boxCls = 'bg-emerald-50/60 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800';
+      let headline = '';
+      let targetStr = ultState.tophi ? '<0.30 mmol/L (5 mg/dL) until tophi resolve, then 0.30–0.36' : '<0.36 mmol/L (6 mg/dL)';
+      let agentStr = '';
+      let notes = [];
+
+      if (ultState.strongInd || ultState.tophi) {
+        badge = 'START ULT — RECOMMENDED (1B · 100%)';
+        badgeCls = 'bg-red-700 text-white';
+        boxCls = 'bg-red-50/75 dark:bg-red-950/35 border-red-300 dark:border-red-800';
+        headline = `Initiate Treat-to-Target XOI · Target SUA: ${targetStr}`;
+      } else if (ultState.ckdStone || highSua || ultState.youngOrElder) {
+        badge = 'CONSIDER ULT (1B · 92–97%)';
+        badgeCls = 'bg-amber-600 text-white';
+        boxCls = 'bg-amber-50/75 dark:bg-amber-950/35 border-amber-300 dark:border-amber-800';
+        headline = `Discuss & Consider ULT · Target SUA: ${targetStr}`;
+      } else {
+        badge = 'DEFER ROUTINE 1ST FLARE ULT (5 · 87%)';
+        badgeCls = 'bg-emerald-700 text-white';
+        boxCls = 'bg-emerald-50/60 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800';
+        headline = 'Educate on ULT (S8), treat flares ≤12h, optimise lifestyle & screen CV/metabolic risks.';
+      }
+
+      if (ultState.hlaPos) {
+        agentStr = 'AVOID ALLOPURINOL (HLA-B*5801+ · 97%) → Use Febuxostat (preferred non-purine XOI).';
+      } else {
+        agentStr = '1st-Line XOI (1A · 100%): Allopurinol (preferred if major CVD; adjust start/max by CrCl) OR Febuxostat.';
+        if (ultState.ckdStone || ultState.youngOrElder) {
+          notes.push('Screen HLA-B*5801 before allopurinol (Han Chinese / age ≥60y / CKD stage ≥3 · 2B · 92%).');
+        } else {
+          notes.push('Consider HLA-B*5801 screening in Han Chinese / Asian patients prior to starting allopurinol.');
+        }
+      }
+
+      if (ultState.strongInd || ultState.tophi || ultState.ckdStone || highSua || ultState.youngOrElder) {
+        notes.push('Co-prescribe Colchicine 0.5 mg OD–BD × 3–6m prophylaxis (adjust/avoid in CKD).');
+        if (suaMmol < (ultState.tophi ? 0.30 : 0.36)) {
+          notes.push('Current SUA is ALREADY AT TARGET — maintain current ULT lifelong.');
+        }
+      }
+
+      lastUltSummary = `HKSR ULT Decision (SUA ${suaMmol.toFixed(2)} mmol/L [${suaMg} mg/dL]): ${badge}. ${headline}. ${agentStr}${notes.length ? ' Notes: ' + notes.join(' ') : ''}`;
+
+      outBox.className = `p-3 rounded-xs border space-y-1.5 transition-colors ${boxCls}`;
+      outBox.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="px-1.5 py-0.5 rounded-xs font-mono text-[10px] font-bold uppercase ${badgeCls}">${badge}</span>
+          <button id="ult-copy-btn" type="button" onclick="copyTextFallback(lastUltSummary, 'ult-copy-btn')"
+            class="no-print px-2 py-0.5 rounded-xs bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono text-[10px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            Copy Note
+          </button>
+        </div>
+        <div class="font-semibold text-[11.5px] text-slate-900 dark:text-white leading-snug">${headline}</div>
+        <p class="text-[10.5px] text-slate-700 dark:text-slate-200 leading-snug">${agentStr}</p>
+        ${notes.length ? `<div class="pt-1 border-t border-slate-200/70 dark:border-slate-700/70 text-[10px] font-mono text-ink-800 dark:text-sky-300 leading-snug">${notes.join(' · ')}</div>` : ''}
+      `;
+    }
+
+    // =========================================================================
+    // DATA-DRIVEN HKSR GOUT PHARMACOTHERAPY & DOSING MATRIX
+    // =========================================================================
+    const drugData = [
+      {
+        name: 'Colchicine',
+        examples: 'Flare: 1 mg + 0.5 mg 1h, then 0.5 mg BD–TDS · Proph: 0.5 mg OD–BD × 3–6m',
+        tag: '1st-Line',
+        role: 'Acute (1B) & Proph (2B)',
+        gate: 'Avoid eGFR <30 / CYP3A4i',
+        note: 'Most effective within 12h of flare onset. Reduce dose in CKD 3; avoid with clarithromycin/ciclosporin; watch statin myopathy.'
+      },
+      {
+        name: 'NSAIDs / COX-2 Inhibitors',
+        examples: 'High-dose shortest course (typically 3–5d) · Proph: Low-dose alt',
+        tag: '1st-Line',
+        role: 'Acute (1B) & 2nd Proph (2B)',
+        gate: 'Avoid in CKD / GI / High CV',
+        note: 'No single NSAID/COX-2i proven superior; choose by prior response & GI/CV/renal profile. Analgesia begins before inflammation resolves.'
+      },
+      {
+        name: 'Glucocorticoids (PO / IA / IM)',
+        examples: 'Prednisolone 30 mg/d (0.5 mg/kg) × 5d or taper 7–14d · IA / IM',
+        tag: '1st-Line',
+        role: 'Acute Flare (1B · 88%)',
+        gate: 'Safe in CKD · Rule Out Sepsis',
+        note: 'Preferred in severe/polyarticular flares or CKD. IA injection ideal for 1–2 large joints (aspirate first); single IM dose for rapid onset.'
+      },
+      {
+        name: 'IL-1 Inhibitors (Anakinra / Canakinumab)',
+        examples: 'Specialist refractory flare protocol',
+        tag: 'ULT / 2nd-Line',
+        role: 'Refractory Flare (1B · 82%)',
+        gate: 'CI in Active Infection',
+        note: 'Reserve for inadequate response or contraindication to colchicine, NSAIDs & steroids. Not 1st-line for prophylaxis (cost/infection).'
+      },
+      {
+        name: 'Allopurinol',
+        examples: 'Start low (≤100 mg; ≤50 mg CKD ≥4) · Titrate by CrCl to SUA target',
+        tag: '1st-Line',
+        role: '1st-Line XOI ULT (1A · 100%)',
+        gate: 'Avoid if HLA-B*5801 (+)',
+        note: 'Preferred 1st-line XOI esp. in major CVD; HA-subsidised in HK. Screen HLA-B*5801 in Han Chinese / ≥60y / CKD ≥3 to prevent fatal SCAR.'
+      },
+      {
+        name: 'Febuxostat',
+        examples: '40–80 mg PO OD (titrate to SUA target)',
+        tag: 'ULT / 2nd-Line',
+        role: '1st/2nd-Line XOI (1A · 93–100%)',
+        gate: 'No Renal Adj (eGFR ≥30) · CV Caution',
+        note: 'Non-purine XOI; preferred if HLA-B*5801+, allopurinol SCAR/intolerance, or target unmet on allopurinol. Note CARES signal vs FAST non-inferiority.'
+      },
+      {
+        name: 'Uricosurics (Probenecid / Benzbromarone)',
+        examples: 'Combination with XOI when monotherapy fails target',
+        tag: 'ULT / 2nd-Line',
+        role: 'Combo Escalation (1A · 93%)',
+        gate: 'Avoid eGFR <30 / Urolithiasis',
+        note: 'Add to XOI if target unmet and eGFR ≥30. Encourage hydration; monitor LFTs closely with benzbromarone (rare hepatotoxicity).'
+      },
+      {
+        name: 'Topical Ice Therapy',
+        examples: 'Local cold pack over inflamed joint',
+        tag: 'Adjuvant / Caution',
+        role: 'Flare Adjuvant (1B · 80%)',
+        gate: 'Zero Systemic Toxicity',
+        note: 'RCT evidence shows greater acute gout pain reduction when combined with systemic anti-inflammatory therapy (prednisolone + colchicine).'
+      },
+      {
+        name: 'Losartan / CCBs & Low-Dose Aspirin',
+        examples: 'Comorbidity management alongside ULT',
+        tag: 'Adjuvant / Caution',
+        role: 'Co-Meds (Non-Consensus*)',
+        gate: 'Prioritise CV Protection',
+        note: 'Losartan & CCBs are urate-favourable; avoid non-essential diuretics where feasible. Never stop CV-indicated aspirin; titrate ULT to target.'
+      }
+    ];
+
+    function renderDrugMatrix() {
+      const tbody = document.getElementById('drug-body');
+      const mobile = document.getElementById('drug-mobile');
+      if (!tbody || !mobile) return;
+
+      const tagCls = tag => {
+        if (tag.includes('1st-Line')) return 'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-200 dark:border-emerald-900 text-emerald-700 dark:text-emerald-300';
+        if (tag.includes('ULT')) return 'bg-sky-50 dark:bg-sky-950/60 border-sky-200 dark:border-sky-900 text-sky-800 dark:text-sky-300';
+        return 'bg-amber-50 dark:bg-amber-950/60 border-amber-200 dark:border-amber-900 text-amber-800 dark:text-amber-300';
+      };
+
+      tbody.innerHTML = drugData.map(item => `
+        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+          <td class="py-2.5 px-4 align-top">
+            <div class="font-semibold text-slate-900 dark:text-white leading-tight">${item.name}</div>
+            <div class="text-[10px] font-mono text-slate-500 dark:text-slate-400 mt-0.5">${item.examples}</div>
+            <span class="inline-block mt-1 px-1.5 py-0.5 rounded-xs border font-mono text-[9.5px] font-semibold ${tagCls(item.tag)}">${item.tag}</span>
+          </td>
+          <td class="py-2.5 px-3 font-semibold text-slate-800 dark:text-slate-200 align-top">${item.role}</td>
+          <td class="py-2.5 px-3 font-mono text-[10.5px] text-ink-800 dark:text-sky-300 align-top">${item.gate}</td>
+          <td class="py-2.5 px-3 text-[11px] text-slate-600 dark:text-slate-300 leading-snug align-top">${item.note}</td>
+        </tr>
+      `).join('');
+
+      mobile.innerHTML = drugData.map(item => `
+        <div class="px-4 py-3 space-y-1.5 text-xs num">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="font-semibold text-slate-900 dark:text-white leading-tight">${item.name}</div>
+              <div class="text-[10px] font-mono text-slate-500 dark:text-slate-400">${item.examples}</div>
+            </div>
+            <span class="px-1.5 py-0.5 rounded-xs border font-mono text-[9.5px] font-semibold shrink-0 ${tagCls(item.tag)}">${item.tag}</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5 font-mono text-[10px]">
+            <span class="px-1.5 py-0.5 rounded-xs bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200"><strong>Role:</strong> ${item.role}</span>
+            <span class="px-1.5 py-0.5 rounded-xs bg-sky-50 dark:bg-sky-950/50 text-sky-800 dark:text-sky-300"><strong>Gate:</strong> ${item.gate}</span>
+          </div>
+          <p class="text-[10.5px] text-slate-600 dark:text-slate-300 leading-snug">${item.note}</p>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // PATHWAY HIGHLIGHTING, QUICK SEARCH, MODAL, THEME, MOBILE NAV & SCROLLSPY
+    // =========================================================================
+    const searchIndex = [
+      { title: 'Core HKSR 2023 Rules & Hong Kong Burden', tag: 'Overview', anchor: '#overview', kw: 'hksr 2023 gout consensus yip 2.92 25.55 35.8 0.36 0.30 12h xoi allopurinol febuxostat' },
+      { title: 'Fig 1: SUA Targets, eGFR Gates & HLA-B*5801', tag: 'Targets', anchor: '#targets-screening', kw: 'sua target 0.36 0.30 0.54 6 5 9 egfr 30 60 hla-b5801 scar han chinese 60 ckd desensitization overarching' },
+      { title: 'Tool 1A & 1B: Acute Flare & ULT Decision Tools', tag: 'Tools', anchor: '#calculators', kw: 'calculator tool 1a 1b flare prophylaxis colchicine steroid prednisolone ult target hla-b5801 egfr' },
+      { title: 'Fig 2: HKSR Gout Treat-to-Target Flowchart', tag: 'Algorithm', anchor: '#algorithm', kw: 'flowchart acute flare prophylaxis xoi allopurinol febuxostat uricosuric cares fast tophi il-1 septic' },
+      { title: 'Fig 3: Gout Pharmacotherapy & Dosing Matrix', tag: 'Dosing', anchor: '#pharmacology', kw: 'colchicine nsaid cox-2 prednisolone steroid anakinra canakinumab il-1 allopurinol febuxostat probenecid benzbromarone ice azathioprine statin cyp3a4' },
+      { title: 'Fig 4A & 4B: ULT Indications & Non-Gout Co-Meds', tag: 'ULT & CV', anchor: '#ult-indications', kw: 'ult indication tophi recurrent 2 flares urolithiasis ckd 40 0.54 asymptomatic hyperuricaemia losartan ccb diuretic aspirin fenofibrate' },
+      { title: 'Fig 5: Acute Flare Escalation & Titration Bundle', tag: 'Acute Rx', anchor: '#acute-flare', kw: 'acute flare 12h self-medicate prednisolone 30 mg intra-articular intramuscular il-1 refractory titration bundle' },
+      { title: 'Table 1: Lifestyle, Diet & Non-Consensus Notes', tag: 'Lifestyle', anchor: '#lifestyle', kw: 'alcohol beer fructose sugary drinks meat seafood bmi 25 weight exercise care gap non-consensus 72 77 67' },
+      { title: 'Table 2: Emergency, Rheumatology & GP Triage', tag: 'Referrals', anchor: '#referrals', kw: 'referral emergency septic arthritis scar sjs ten dress colchicine toxicity rheumatology gp shared care' }
+    ];
+
+    function highlightPath(path) {
+      document.querySelectorAll('.path-tab').forEach(btn => {
+        const active = btn.dataset.path === path;
+        btn.classList.toggle('bg-ink-900', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('border-ink-900', active);
+        btn.classList.toggle('font-medium', active);
+        btn.classList.toggle('border-slate-300', !active);
+        btn.classList.toggle('dark:border-slate-700', !active);
+        btn.classList.toggle('text-slate-600', !active);
+        btn.classList.toggle('dark:text-slate-300', !active);
+        btn.classList.toggle('hover:bg-slate-100', !active);
+        btn.classList.toggle('dark:hover:bg-slate-800', !active);
+      });
+
+      document.querySelectorAll('.algo-branch').forEach(card => {
+        const match = path === 'all' || card.id === `branch-${path}`;
+        card.classList.toggle('opacity-25', !match);
+        card.classList.toggle('ring-2', path !== 'all' && match);
+        card.classList.toggle('ring-ink-900', path !== 'all' && match);
+        card.classList.toggle('dark:ring-sky-400', path !== 'all' && match);
+      });
+    }
+
+    function bindSearchInput(inputId, boxId, isMobile) {
+      const input = document.getElementById(inputId);
+      const box = document.getElementById(boxId);
+      if (!input || !box) return;
+
+      input.addEventListener('input', () => {
+        const q = input.value.trim().toLowerCase();
+        if (!q) { box.classList.add('hidden'); return; }
+        const matches = searchIndex.filter(i =>
+          i.title.toLowerCase().includes(q) || i.tag.toLowerCase().includes(q) || i.kw.includes(q)
+        );
+        box.innerHTML = matches.length
+          ? matches.map(m => `
+              <a href="${m.anchor}" onclick="clearAllSearches()" class="flex items-center justify-between px-3 py-2.5 sm:py-2 text-xs hover:bg-slate-50 dark:hover:bg-slate-800 border-b border-slate-100 dark:border-slate-800 last:border-0">
+                <span class="font-medium text-slate-800 dark:text-slate-100">${m.title}</span>
+                <span class="font-mono text-[10px] text-slate-500 ml-2 shrink-0">${m.tag}</span>
+              </a>`).join('')
+          : `<div class="p-3 text-xs text-slate-500">No matches for "${q}"</div>`;
+        box.classList.remove('hidden');
+      });
+
+      document.addEventListener('click', e => {
+        if (!input.contains(e.target) && !box.contains(e.target) && !(isMobile && e.target.closest('[aria-label="Toggle search"]'))) {
+          box.classList.add('hidden');
+        }
+      });
+    }
+
+    function clearAllSearches() {
+      ['search-results', 'search-results-mobile'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
+      });
+      ['quick-search', 'quick-search-mobile'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      const mobileBar = document.getElementById('mobile-search-bar');
+      if (mobileBar) mobileBar.classList.add('hidden');
+    }
+
+    function toggleMobileSearch() {
+      const bar = document.getElementById('mobile-search-bar');
+      const input = document.getElementById('quick-search-mobile');
+      if (!bar) return;
+      if (bar.classList.contains('hidden')) {
+        bar.classList.remove('hidden');
+        if (input) setTimeout(() => input.focus(), 50);
+      } else {
+        bar.classList.add('hidden');
+        const res = document.getElementById('search-results-mobile');
+        if (res) res.classList.add('hidden');
+      }
+    }
+
+    function initQuickSearch() {
+      bindSearchInput('quick-search', 'search-results', false);
+      bindSearchInput('quick-search-mobile', 'search-results-mobile', true);
+
+      document.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement.tagName !== 'INPUT') {
+          e.preventDefault();
+          if (window.innerWidth < 768) {
+            toggleMobileSearch();
+          } else {
+            const el = document.getElementById('quick-search');
+            if (el) el.focus();
+          }
+        }
+        if (e.key === 'Escape') {
+          clearAllSearches();
+          closeEvidenceModal();
+        }
+      });
+    }
+
+    function openEvidenceModal() {
+      const m = document.getElementById('evidence-modal');
+      if (!m) return;
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeEvidenceModal() {
+      const m = document.getElementById('evidence-modal');
+      if (!m) return;
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('hksr-gout-theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light'); } catch (e) {}
+    }
+    function initTheme() {
+      try {
+        const s = localStorage.getItem('hksr-gout-theme');
+        if (s === 'dark') document.documentElement.classList.add('dark');
+      } catch (e) {}
+    }
+
+    function toggleMobileNav() {
+      const n = document.getElementById('sidebar-nav');
+      const b = document.getElementById('mobile-backdrop');
+      if (!n || !b) return;
+      if (n.classList.contains('-translate-x-full')) {
+        n.classList.remove('-translate-x-full'); b.classList.remove('hidden');
+      } else { closeMobileNav(); }
+    }
+    function closeMobileNav() {
+      const n = document.getElementById('sidebar-nav');
+      const b = document.getElementById('mobile-backdrop');
+      if (n) n.classList.add('-translate-x-full');
+      if (b) b.classList.add('hidden');
+    }
+
+    function initScrollSpy() {
+      const sections = document.querySelectorAll('main section[id]');
+      const links = document.querySelectorAll('.toc-link');
+      if (!sections.length || !('IntersectionObserver' in window)) return;
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            const id = e.target.getAttribute('id');
+            links.forEach(l => {
+              const active = l.getAttribute('href') === `#${id}`;
+              l.classList.toggle('border-ink-900', active);
+              l.classList.toggle('dark:border-sky-400', active);
+              l.classList.toggle('text-ink-900', active);
+              l.classList.toggle('dark:text-white', active);
+              l.classList.toggle('font-semibold', active);
+              l.classList.toggle('border-transparent', !active);
+            });
+          }
+        });
+      }, { rootMargin: '-15% 0px -70% 0px' });
+      sections.forEach(s => obs.observe(s));
+    }
+
+    function initApp() {
+      try { initTheme(); } catch (e) {}
+      try { renderFlareCalc(); } catch (e) {}
+      try { renderUltCalc(); } catch (e) {}
+      try { renderDrugMatrix(); } catch (e) {}
+      try { initQuickSearch(); } catch (e) {}
+      try { initScrollSpy(); } catch (e) {}
+    }
+
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>

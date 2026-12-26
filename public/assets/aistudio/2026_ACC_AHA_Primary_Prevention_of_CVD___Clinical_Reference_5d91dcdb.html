@@ -1,0 +1,1704 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 ACC/AHA Primary Prevention of CVD — Clinical Reference Guide</title>
+  <!-- Crisp editorial clinical typography: Inter + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            ink: {
+              900: '#0f2942',
+              800: '#163a5c',
+              700: '#1e4e79',
+              50:  '#f0f4f8',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Tabular numerals for clinical precision */
+    body { font-feature-settings: "cv02", "cv03", "cv04", "cv11"; }
+    .num { font-variant-numeric: tabular-nums; }
+
+    /* Minimal hairline scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.45); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.7); }
+
+    /* Subtle hatch pattern for borderline / transitional clinical chart bands */
+    .bg-hatch-amber {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(217, 119, 6, 0.16),
+        rgba(217, 119, 6, 0.16) 4px,
+        rgba(245, 158, 11, 0.05) 4px,
+        rgba(245, 158, 11, 0.05) 8px
+      );
+    }
+    .dark .bg-hatch-amber {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(245, 158, 11, 0.24),
+        rgba(245, 158, 11, 0.24) 4px,
+        rgba(245, 158, 11, 0.08) 4px,
+        rgba(245, 158, 11, 0.08) 8px
+      );
+    }
+
+    /* Crisp clinical range slider for interactive tools */
+    input[type="range"].clinical-range {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 5px;
+      border-radius: 2px;
+      outline: none;
+    }
+    input[type="range"].clinical-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 2px;
+      background: #0f2942;
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 1px 2px rgba(15, 41, 66, 0.35);
+      cursor: pointer;
+    }
+    .dark input[type="range"].clinical-range::-webkit-slider-thumb {
+      background: #38bdf8;
+      border-color: #0f172a;
+    }
+    input[type="range"].clinical-range::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 2px;
+      background: #0f2942;
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 1px 2px rgba(15, 41, 66, 0.35);
+      cursor: pointer;
+    }
+
+    /* Clean details accordion chevron */
+    details > summary { list-style: none; }
+    details > summary::-webkit-details-marker { display: none; }
+    details[open] .summary-chevron { transform: rotate(90deg); }
+
+    /* Publication-grade print styling (A4 clinic reference sheet) */
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; color: #0f172a !important; font-size: 10px !important; }
+      main { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
+      section { break-inside: avoid; page-break-inside: avoid; margin-bottom: 14px !important; }
+      details { display: block !important; }
+      .border { border-color: #cbd5e1 !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-[#0b1120] dark:text-slate-100 font-sans antialiased">
+
+  <!-- ACC/AHA COR & LOE GRADING + COMPANION GUIDELINE KEY MODAL -->
+  <div id="evidence-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/50 p-4" role="dialog" aria-modal="true" aria-labelledby="ev-title">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-md border border-slate-300 dark:border-slate-700 shadow-lg overflow-hidden">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/70">
+        <h3 id="ev-title" class="text-sm font-semibold text-slate-900 dark:text-white">ACC/AHA COR &amp; LOE Key (Updated Dec 2024) + 2025–2026 Suite</h3>
+        <button type="button" onclick="closeEvidenceModal()" class="p-1 rounded text-slate-500 hover:text-slate-900 dark:hover:text-white" aria-label="Close">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-4 divide-y divide-slate-100 dark:divide-slate-800 text-xs max-h-[80vh] overflow-y-auto">
+        <div class="pb-3 space-y-2">
+          <div class="flex items-start gap-2.5">
+            <span class="px-1.5 py-0.5 font-mono text-[10.5px] font-bold bg-emerald-700 text-white rounded shrink-0">COR 1</span>
+            <p class="text-slate-700 dark:text-slate-300"><strong>Strong (Benefit &gt;&gt;&gt; Risk):</strong> Is recommended / indicated / useful / should be performed.</p>
+          </div>
+          <div class="flex items-start gap-2.5">
+            <span class="px-1.5 py-0.5 font-mono text-[10.5px] font-bold bg-amber-500 text-slate-950 rounded shrink-0">COR 2a</span>
+            <p class="text-slate-700 dark:text-slate-300"><strong>Moderate (Benefit &gt;&gt; Risk):</strong> Is reasonable / can be useful, effective, or beneficial.</p>
+          </div>
+          <div class="flex items-start gap-2.5">
+            <span class="px-1.5 py-0.5 font-mono text-[10.5px] font-bold bg-orange-400 text-slate-950 rounded shrink-0">COR 2b</span>
+            <p class="text-slate-700 dark:text-slate-300"><strong>Weak (Benefit &ge; Risk):</strong> May/might be reasonable or considered; usefulness less well-established.</p>
+          </div>
+          <div class="flex items-start gap-2.5">
+            <span class="px-1.5 py-0.5 font-mono text-[10.5px] font-bold bg-sky-700 text-white rounded shrink-0">COR 3: NB</span>
+            <p class="text-slate-700 dark:text-slate-300"><strong>No Benefit (Benefit = Risk):</strong> Is not recommended (e.g., initiating alcohol for CVH; oral MHT solely for ASCVD).</p>
+          </div>
+          <div class="flex items-start gap-2.5">
+            <span class="px-1.5 py-0.5 font-mono text-[10.5px] font-bold bg-red-700 text-white rounded shrink-0">COR 3: Harm</span>
+            <p class="text-slate-700 dark:text-slate-300"><strong>Strong Harm (Risk &gt; Benefit):</strong> Causes harm / should not be performed (e.g., routine aspirin &gt;70y; deferring Rx for severe RFs/CAC due to low PREVENT).</p>
+          </div>
+        </div>
+        <div class="py-3 text-[11px] text-slate-700 dark:text-slate-300">
+          <strong class="text-slate-900 dark:text-white">Levels of Evidence (LOE):</strong> <strong>A</strong> (&gt;1 high-quality RCT / meta-analysis) · <strong>B-R</strong> (1+ moderate RCT) · <strong>B-NR</strong> (well-designed nonrandomized / registry) · <strong>C-LD</strong> (limited data / mechanistic) · <strong>C-EO</strong> (expert opinion).
+        </div>
+        <div class="pt-3 space-y-1.5 text-[11px] text-slate-700 dark:text-slate-300">
+          <div class="font-mono text-[10px] font-bold uppercase text-ink-800 dark:text-sky-300">Companion 2025–2026 Prevention Guidelines (Fig 1)</div>
+          <p>• <strong>2025 High BP Guideline:</strong> Uses <strong>PREVENT-CVD &ge;7.5%</strong> for Stage 1 HTN Rx.</p>
+          <p>• <strong>2026 Dyslipidemia Guideline:</strong> Uses <strong>PREVENT-ASCVD &ge;5%</strong> (borderline 3–&lt;5%, 30y &ge;10%) for LLT.</p>
+          <p>• <strong>2026 CKM Syndrome Guideline:</strong> Uses <strong>PREVENT-CVD &ge;7.5%</strong> (T2D SGLT2i/GLP-1RA) &amp; <strong>PREVENT-HF &ge;5%</strong> (subclinical HF), plus obesity management.</p>
+          <p class="text-[10.5px] text-slate-500">Retires &amp; replaces 2019 Primary Prevention, 2013 Lifestyle, and 2011 Women's Prevention Guidelines.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ULTRA-CLEAN STICKY HEADER -->
+  <header class="no-print sticky top-0 z-40 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-[1440px] mx-auto px-4 h-12 flex items-center justify-between gap-4">
+      <!-- Left: Mobile Drawer Button + Clinical Title -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <button type="button" onclick="toggleMobileNav()" class="lg:hidden p-1.5 -ml-1.5 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Contents">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="inline-block w-2 h-5 bg-ink-900 dark:bg-sky-400 rounded-xs shrink-0"></span>
+          <span class="font-semibold text-sm text-ink-900 dark:text-white tracking-tight truncate">ACC/AHA Clinical Reference</span>
+          <span class="hidden sm:inline text-slate-300 dark:text-slate-700">|</span>
+          <span class="hidden sm:inline text-xs text-slate-500 dark:text-slate-400 truncate">2026 Primary Prevention of CVD</span>
+        </div>
+      </div>
+
+      <!-- Center: Minimal Jump Search -->
+      <div class="flex-1 max-w-sm hidden md:block relative">
+        <div class="relative">
+          <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <input id="quick-search" type="text" placeholder="Jump to PREVENT, CAC, APO, HIV, Sodium, Aspirin, Frailty... (/)" class="w-full pl-8 pr-8 py-1 text-xs rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-ink-700 focus:bg-white dark:focus:bg-slate-900 transition" />
+        </div>
+        <div id="search-results" class="hidden absolute left-0 right-0 mt-1 bg-white dark:bg-slate-900 rounded border border-slate-300 dark:border-slate-700 shadow-lg max-h-72 overflow-y-auto z-50"></div>
+      </div>
+
+      <!-- Right: Concise Utility Actions -->
+      <div class="flex items-center gap-1 shrink-0">
+        <button type="button" onclick="toggleMobileSearch()" class="md:hidden p-1.5 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="Search" aria-label="Toggle search">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </button>
+        <button type="button" onclick="openEvidenceModal()" class="px-2 py-1 sm:px-2.5 text-[11px] sm:text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded transition"><span class="hidden sm:inline">COR/LOE </span>Key</button>
+        <button type="button" onclick="window.print()" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded transition" title="Print A4 Sheet">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+          Print
+        </button>
+        <button type="button" onclick="toggleTheme()" class="p-1.5 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="Toggle theme" aria-label="Toggle dark mode">
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          <svg class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Mobile Jump Search Bar -->
+    <div id="mobile-search-bar" class="hidden md:hidden px-3 py-2 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 relative">
+      <div class="relative">
+        <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        <input id="quick-search-mobile" type="text" placeholder="Jump to PREVENT, CAC, APO, HIV, Aspirin, Frailty..." class="w-full pl-8 pr-8 py-1.5 text-xs rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-ink-700" />
+        <button type="button" onclick="toggleMobileSearch()" class="p-1 absolute right-1.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 dark:hover:text-white" aria-label="Close search">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="search-results-mobile" class="hidden absolute left-3 right-3 mt-1 bg-white dark:bg-slate-900 rounded border border-slate-300 dark:border-slate-700 shadow-lg max-h-64 overflow-y-auto z-50"></div>
+    </div>
+  </header>
+
+  <!-- Mobile Backdrop -->
+  <div id="mobile-backdrop" onclick="toggleMobileNav()" class="no-print fixed inset-0 bg-slate-950/40 z-40 hidden lg:hidden"></div>
+
+  <!-- MAIN EDITORIAL LAYOUT -->
+  <div class="max-w-[1440px] mx-auto flex items-start">
+
+    <!-- LEFT STICKY CONTENTS RAIL -->
+    <aside id="sidebar-nav" class="no-print fixed lg:sticky top-0 lg:top-12 left-0 z-50 lg:z-30 h-screen lg:h-[calc(100vh-3rem)] w-60 shrink-0 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 transform -translate-x-full lg:translate-x-0 transition-transform duration-150 flex flex-col">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-slate-800 lg:hidden">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Contents</span>
+        <button type="button" onclick="closeMobileNav()" class="p-1 text-slate-500 hover:text-slate-900 dark:hover:text-white">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <nav class="flex-1 overflow-y-auto py-4 px-2 space-y-0.5 text-[12.5px]" aria-label="Contents">
+        <div class="px-3 pb-2 text-[10px] font-semibold uppercase tracking-widest text-slate-400">On This Page</div>
+        <a href="#overview" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Core Rules &amp; 2026 Shifts</a>
+        <a href="#risk-thresholds" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">PREVENT, CAC &amp; CKM Cadence</a>
+        <a href="#calculators" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">CPR/CAC &amp; Aspirin Tools</a>
+        <a href="#algorithm" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">CPR Assessment Flowchart</a>
+        <a href="#risk-enhancers" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Risk Enhancers &amp; At-Risk Groups</a>
+        <a href="#behaviors" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Diet, Exercise, Mind &amp; Sleep</a>
+        <a href="#pharmacotherapy" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Tobacco Rx &amp; Companion Goals</a>
+        <a href="#life-course" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Pediatrics &amp; Older Adults</a>
+        <a href="#action-triage" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Clinical Action &amp; MDT Triage</a>
+
+        <!-- Compact Suite Index -->
+        <div class="mt-6 pt-4 mx-3 border-t border-slate-200 dark:border-slate-800">
+          <div class="text-[10px] font-semibold uppercase tracking-widest text-slate-400 mb-2">2025–2026 ACC/AHA Suite</div>
+          <div class="grid grid-cols-2 gap-y-1 text-[10.5px] font-mono text-slate-500 dark:text-slate-400">
+            <span>2026 Prev</span><span>2025 High BP</span>
+            <span>2026 Lipids</span><span>2026 CKM</span>
+            <span>PREVENT</span><span>Life's Ess 8</span>
+            <span>SDOH 5A</span><span>REPRIEVE</span>
+          </div>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- MAIN CLINICAL DOCUMENT COLUMN -->
+    <main class="flex-1 min-w-0 max-w-5xl px-3 sm:px-7 lg:px-10 py-4 sm:py-6 space-y-5 sm:space-y-8">
+
+      <!-- =================================================================== -->
+      <!-- SECTION 1: TOPIC HEADER + CORE PARAMETERS STRIP                     -->
+      <!-- =================================================================== -->
+      <section id="overview" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <!-- Editorial Header -->
+        <div class="px-4 sm:px-5 py-3.5 sm:py-4 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <div class="text-[10.5px] sm:text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">2026 ACC/AHA/AAFP/AANP/ACCP/ACOG/AMA/ASPC/PCNA · Khera et al. · Circulation 2026</div>
+            <h1 class="text-lg sm:text-2xl font-bold text-ink-900 dark:text-white tracking-tight mt-0.5 leading-snug">Primary Prevention of Cardiovascular Disease — Clinical Reference Guide</h1>
+          </div>
+          <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400 shrink-0">Preconception · Youth · Adults · &gt;75y</span>
+        </div>
+
+        <!-- Mobile-First Core Numbers Grid -->
+        <div class="md:hidden print:hidden grid grid-cols-2 text-xs num border-b border-slate-200 dark:border-slate-800 bg-slate-200/70 dark:bg-slate-800 gap-px">
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">PREVENT-ASCVD</div>
+            <div class="font-mono font-bold text-sm text-ink-900 dark:text-sky-300 mt-0.5">3–&lt;5% / &ge;5% / &ge;10%</div>
+            <div class="text-[10px] text-emerald-700 dark:text-emerald-400">10y (30–79y); 30y (30–59y)</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">PREVENT-CVD / HF</div>
+            <div class="font-mono font-bold text-sm text-emerald-700 dark:text-emerald-400 mt-0.5">CVD &ge;7.5% · HF &ge;5%</div>
+            <div class="text-[10px] text-slate-500">HTN / CKM / Subclin HF</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">CAC Scanning</div>
+            <div class="font-mono font-semibold text-xs text-slate-800 dark:text-slate-200 mt-1">40–75y (3–&lt;10%)</div>
+            <div class="text-[10px] text-slate-500">COR 1A; repeat 3–7y if 0</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Diet &amp; Sodium</div>
+            <div class="font-mono font-semibold text-xs text-amber-800 dark:text-amber-300 mt-1">Na &lt;2300 (&lt;1500)</div>
+            <div class="text-[10px] text-slate-500">COR 1A; SFA &rarr; MUFA/PUFA</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Activity &amp; Sleep</div>
+            <div class="font-mono font-semibold text-xs text-slate-800 dark:text-slate-200 mt-1">150m + 2d Resist</div>
+            <div class="text-[10px] text-slate-500">Youth 60m/d · Sleep 7–9h</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Aspirin (Primary)</div>
+            <div class="font-mono font-semibold text-xs text-red-700 dark:text-red-400 mt-1">Harm &gt;70y (COR 3)</div>
+            <div class="text-[10px] text-slate-500">Select 40–70y (COR 2b)</div>
+          </div>
+        </div>
+
+        <!-- Desktop Core Parameters Table -->
+        <div class="hidden md:block print:block overflow-x-auto border-b border-slate-200 dark:border-slate-800">
+          <table class="w-full text-xs text-left border-collapse num">
+            <thead class="bg-slate-50 dark:bg-slate-800/70 text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-700">
+              <tr>
+                <th class="py-2 px-4 font-semibold">2026 Core</th>
+                <th class="py-2 px-3 font-semibold">PREVENT-ASCVD</th>
+                <th class="py-2 px-3 font-semibold">PREVENT-CVD / HF</th>
+                <th class="py-2 px-3 font-semibold">CAC Scanning</th>
+                <th class="py-2 px-3 font-semibold">Diet &amp; Sodium</th>
+                <th class="py-2 px-3 font-semibold">Exercise / Sleep</th>
+                <th class="py-2 px-4 font-semibold">Primary Aspirin</th>
+              </tr>
+            </thead>
+            <tbody class="divide-x divide-slate-100 dark:divide-slate-800 font-mono">
+              <tr class="bg-white dark:bg-slate-900">
+                <td class="py-2.5 px-4 font-sans font-semibold text-slate-600 dark:text-slate-300">Standard Rule</td>
+                <td class="py-2.5 px-3 font-bold text-ink-900 dark:text-sky-300">3–&lt;5% / &ge;5% / &ge;10%</td>
+                <td class="py-2.5 px-3 font-bold text-emerald-700 dark:text-emerald-400">CVD &ge;7.5% · HF &ge;5%</td>
+                <td class="py-2.5 px-3 text-slate-800 dark:text-slate-200">40–75y (COR 1A)</td>
+                <td class="py-2.5 px-3 font-bold text-amber-800 dark:text-amber-300">Na &lt;2300 (&lt;1500)</td>
+                <td class="py-2.5 px-3 text-slate-800 dark:text-slate-200">150m + 2d / 7–9h</td>
+                <td class="py-2.5 px-4 font-bold text-red-700 dark:text-red-400">COR 3 Harm &gt;70y</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Bottom-Line 2026 Clinical Summary -->
+        <div class="px-4 sm:px-5 py-3.5 grid sm:grid-cols-2 gap-x-8 gap-y-2 text-[12.5px] text-slate-700 dark:text-slate-300">
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-amber-700 dark:text-amber-400 mt-0.5 shrink-0">[26 Δ]</span>
+            <span><strong>PREVENT Replaces PCE (CPR Framework):</strong> Race-free <strong>PREVENT</strong> equations estimate 10y risk (30–79y) &amp; 30y risk (30–59y if 10y &lt;3%), incorporating eGFR, BMI, and optional uACR/HbA1c/ZIP (SDI).</span>
+          </div>
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-emerald-700 dark:text-emerald-400 mt-0.5 shrink-0">[COR 1]</span>
+            <span><strong>Upgraded Lifestyle &amp; Substances:</strong> Resistance exercise &ge;2 d/wk (COR 1, B-R), Na &lt;2300 (ideal &lt;1500) mg/d (COR 1A), routine psychological health screening (COR 1), <strong>no alcohol initiation for CVH (COR 3: NB)</strong>, &amp; ENDS/marijuana/cocaine guidance.</span>
+          </div>
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-sky-700 dark:text-sky-400 mt-0.5 shrink-0">[SEX/HIV]</span>
+            <span><strong>Sex-Specific, APOs, MHT &amp; HIV:</strong> Expanded female enhancers (APOs, PMOS [formerly PCOS], menopause transition), male vasculogenic ED (COR 2a), <strong>oral MHT NOT for ASCVD (COR 3: NB)</strong>, &amp; <strong>statin for HIV 40–75y on ART (COR 1, B-R)</strong>.</span>
+          </div>
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-red-700 dark:text-red-400 mt-0.5 shrink-0">[LIFE]</span>
+            <span><strong>Full Life-Course Scope:</strong> New Pediatric/Adolescent (preconception &rarr; 17y; universal lipids 9–11y) and Older Adult (&gt;75y frailty COR 2b, competing risk/deprescribing COR 2a, CAC COR 2b) sections; HTN/Lipid/CKM Rx moved to companion guidelines.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 2: FIG 1 — PREVENT TIERS, CAC SPECTRUM & SURVEILLANCE       -->
+      <!-- =================================================================== -->
+      <section id="risk-thresholds" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 1</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">PREVENT Risk Thresholds, CAC Spectrum &amp; CKM Surveillance <span class="font-normal text-slate-500 text-xs">(Sec 3.1–3.2 / Tbl 5, 6, 9)</span></h2>
+          </div>
+          <span class="text-[10.5px] sm:text-[11px] font-mono text-slate-500">Calculate &middot; Personalize &middot; Reclassify (CPR)</span>
+        </div>
+
+        <div class="p-4 sm:p-5 space-y-5">
+          <!-- Visual Diagnostic & Threshold Spectrum Bars -->
+          <div class="space-y-4 text-xs num">
+            <!-- Bar 1: 10-Year PREVENT-ASCVD Risk Tiers -->
+            <div class="flex flex-col sm:grid sm:grid-cols-12 gap-1 sm:gap-3 sm:items-center">
+              <div class="sm:col-span-3 flex items-baseline justify-between sm:block gap-2">
+                <div>
+                  <div class="font-semibold text-slate-900 dark:text-white leading-tight">10-Year PREVENT-ASCVD</div>
+                  <div class="text-[10px] sm:text-[10.5px] text-slate-500 font-mono">Ages 30–79y (Lipid Rx)</div>
+                </div>
+                <span class="sm:hidden font-mono text-[9.5px] font-bold px-1.5 py-0.5 rounded-xs bg-sky-100 dark:bg-sky-950/70 text-sky-800 dark:text-sky-300 border border-sky-200 dark:border-sky-900 shrink-0">&ge;5% Initiate LLT</span>
+              </div>
+              <div class="sm:col-span-9">
+                <div class="relative h-7 flex rounded-xs overflow-hidden border border-slate-300 dark:border-slate-700 font-mono text-[9.5px] sm:text-[10px] font-bold">
+                  <div class="h-full bg-emerald-600/90 text-white flex items-center justify-center px-1 text-center" style="width: 24%">&lt;3%: Low (30y)</div>
+                  <div class="h-full bg-hatch-amber border-l-2 border-amber-600 text-amber-950 dark:text-amber-200 flex items-center justify-center px-1 text-center" style="width: 22%">3–&lt;5%: Borderline</div>
+                  <div class="h-full bg-sky-700/90 border-l-2 border-white text-white flex items-center justify-center px-1 text-center" style="width: 29%">5–&lt;10%: Intermediate</div>
+                  <div class="h-full bg-red-700/90 border-l-2 border-white text-white flex items-center justify-center px-1 text-center" style="width: 25%">&ge;10%: High Risk</div>
+                </div>
+                <div class="relative h-4 mt-0.5 text-[9.5px] sm:text-[10px] font-mono text-slate-500">
+                  <span class="absolute left-0">0%</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-amber-700 dark:text-amber-400" style="left: 24%">3%</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-sky-700 dark:text-sky-400" style="left: 46%">5% (LLT)</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-red-700 dark:text-red-400" style="left: 75%">10%</span>
+                  <span class="absolute right-0">30y &ge;10% consider LLT</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bar 2: CAC Agatston Action Thresholds -->
+            <div class="flex flex-col sm:grid sm:grid-cols-12 gap-1 sm:gap-3 sm:items-center">
+              <div class="sm:col-span-3">
+                <div class="font-semibold text-slate-900 dark:text-white leading-tight">CAC Score Action Bands</div>
+                <div class="text-[10px] sm:text-[10.5px] text-slate-500 font-mono">Agatston Units (Sec 3.2.4)</div>
+              </div>
+              <div class="sm:col-span-9">
+                <div class="relative h-7 flex rounded-xs overflow-hidden border border-slate-300 dark:border-slate-700 font-mono text-[9.5px] sm:text-[10px] font-bold">
+                  <div class="h-full bg-emerald-600/90 text-white flex items-center justify-center px-1 text-center" style="width: 24%">0: Defer? (3–7y)</div>
+                  <div class="h-full bg-hatch-amber border-l-2 border-amber-600 text-amber-950 dark:text-amber-200 flex items-center justify-center px-1 text-center" style="width: 26%">1–99: Favors LLT</div>
+                  <div class="h-full bg-amber-600/90 border-l-2 border-white text-white flex items-center justify-center px-1 text-center" style="width: 25%">100–299: High / BP / ASA</div>
+                  <div class="h-full bg-red-700/90 border-l-2 border-white text-white flex items-center justify-center px-1 text-center" style="width: 25%">&ge;300: Very High</div>
+                </div>
+                <div class="relative h-4 mt-0.5 text-[9.5px] sm:text-[10px] font-mono text-slate-500">
+                  <span class="absolute left-0">0 AU</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-amber-700 dark:text-amber-400" style="left: 24%">1</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-amber-800 dark:text-amber-300" style="left: 50%">100 / &ge;75th %ile</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-red-700 dark:text-red-400" style="left: 75%">300 AU</span>
+                  <span class="absolute right-0">Incidental NCCT = COR 1</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2-Column Assessment Grid: Surveillance Cadence + Key Pitfalls -->
+          <div class="grid md:grid-cols-2 gap-4 pt-3 border-t border-slate-200 dark:border-slate-800 text-[11px] num">
+            <!-- Box A: CKM Surveillance & Screening Cadence -->
+            <div class="border border-slate-200 dark:border-slate-700 rounded-xs overflow-hidden flex flex-col">
+              <div class="px-3 py-1.5 bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-700 font-semibold text-[10.5px] uppercase tracking-wider text-slate-600 dark:text-slate-300 flex justify-between">
+                <span>Adult Surveillance by CKM Stage (Table 6)</span>
+                <span class="font-mono text-ink-800 dark:text-sky-300">Lp(a) &times;1 All Adults</span>
+              </div>
+              <div class="p-2.5 space-y-2 flex-1 flex flex-col justify-between">
+                <div class="p-2 rounded-xs bg-sky-50/70 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-900">
+                  <div class="font-mono font-bold text-[10.5px] text-sky-900 dark:text-sky-200">ALL ADULTS (Stages 0–4): BMI, Waist Circ &amp; BP Annually</div>
+                  <div class="text-[10.5px] text-slate-700 dark:text-slate-300 mt-0.5">BMI &ge;25 (&ge;23 Asian); WC &ge;88W/102M cm (&ge;80W/90M Asian). Automated upper-arm BP + home/ABPM preferred.</div>
+                </div>
+                <div class="grid grid-cols-3 gap-1.5 text-[10px]">
+                  <div class="p-2 rounded-xs bg-emerald-50/60 dark:bg-emerald-950/25 border border-emerald-200 dark:border-emerald-900">
+                    <div class="font-mono font-bold text-emerald-800 dark:text-emerald-300">CKM Stage 0</div>
+                    <div class="text-slate-600 dark:text-slate-300 mt-0.5">No RFs: Lipids, HbA1c/FPG, eGFR <strong>q5y</strong>.</div>
+                  </div>
+                  <div class="p-2 rounded-xs bg-amber-50/60 dark:bg-amber-950/25 border border-amber-200 dark:border-amber-900">
+                    <div class="font-mono font-bold text-amber-800 dark:text-amber-300">CKM Stage 1</div>
+                    <div class="text-slate-600 dark:text-slate-300 mt-0.5">Excess adiposity: Lipids, Glycemia, eGFR <strong>q2–3y</strong>.</div>
+                  </div>
+                  <div class="p-2 rounded-xs bg-red-50/60 dark:bg-red-950/25 border border-red-200 dark:border-red-900">
+                    <div class="font-mono font-bold text-red-800 dark:text-red-300">CKM Stg 2–4</div>
+                    <div class="text-slate-600 dark:text-slate-300 mt-0.5">Metabolic/CKD/CVD: Lipids, HbA1c, eGFR + <strong>uACR &ge;annually</strong> (q3–6m if T2D/adv).</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Box B: Key Diagnostic Pearls & Pitfalls -->
+            <div class="border border-slate-200 dark:border-slate-700 rounded-xs overflow-hidden">
+              <div class="px-3 py-1.5 bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-700 font-semibold text-[10.5px] uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                Critical Risk Assessment Pitfalls &amp; Noncoronary Rules
+              </div>
+              <ul class="p-3 space-y-1.5 text-slate-700 dark:text-slate-300 leading-snug">
+                <li>• <strong class="text-red-700 dark:text-red-400">COR 3: Harm Override:</strong> Never let a low PREVENT score delay lifestyle/Rx in patients with <strong>CAC &gt;0</strong>, <strong>LDL &ge;190</strong> (non-HDL &gt;220, ApoB &gt;140), or <strong>&ge;Stage 1 HTN</strong>.</li>
+                <li>• <strong>Incidental CAC on Noncardiac CT (COR 1, B-R):</strong> Always integrate into SDM (qualitative mild/mod/severe). However, <em>absence</em> of CAC on nongated CT does not exclude plaque.</li>
+                <li>• <strong>CAC = 0 Exceptions:</strong> Do not defer statin solely for CAC = 0 in <strong>FH/LDL &ge;190, diabetes, active smoking, or very strong family history</strong>. Do not repeat CAC if already &gt;0 or on statin.</li>
+                <li>• <strong>Noncoronary Imaging (Tbl 10):</strong> <strong>Carotid plaque US</strong> is COR 2b if CAC unavailable; <strong>discourage</strong> routine CIMT, carotid stenosis screening, or average-risk ABI (ABI ok if high PAD risk).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 3: INTERACTIVE CLINICAL TOOLS — TOOL 1A & TOOL 1B           -->
+      <!-- =================================================================== -->
+      <section id="calculators" class="scroll-mt-16 grid lg:grid-cols-2 gap-5">
+        <!-- Tool 1A: CPR ASCVD Risk & CAC Decision Assistant -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Tool 1A</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white truncate">CPR Risk &amp; CAC Decision Assistant <span class="text-xs font-normal text-slate-500">(PREVENT · Fig 4–6)</span></h2>
+            </div>
+            <button type="button" onclick="resetCprCalc()" class="no-print px-2 py-0.5 text-[10.5px] font-mono text-slate-600 dark:text-slate-300 border border-slate-300 dark:border-slate-700 rounded-xs hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0 transition">Reset</button>
+          </div>
+
+          <div class="p-4 space-y-3 text-xs flex-1 flex flex-col justify-between num">
+            <div class="space-y-2.5">
+              <!-- 1. Age Group -->
+              <div>
+                <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">1. Adult Age Cohort</div>
+                <div id="cpr-age-btns" class="grid grid-cols-4 gap-1"></div>
+              </div>
+
+              <!-- 2. 10-Year PREVENT-ASCVD Slider -->
+              <div class="p-2.5 rounded-xs border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/40 space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <div class="font-semibold text-slate-900 dark:text-white leading-tight">2. 10-Yr PREVENT-ASCVD (%)</div>
+                    <div id="cpr-risk-hint" class="text-[10px] font-mono text-amber-700 dark:text-amber-400">3.0–&lt;5.0%: Borderline Risk</div>
+                  </div>
+                  <div class="flex items-center gap-1 shrink-0">
+                    <button type="button" onclick="adjustPrevent(-0.5)" aria-label="Decrease risk" class="w-6 h-6 rounded-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-800 dark:text-white font-mono font-bold hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center">&minus;</button>
+                    <span id="cpr-risk-val" class="w-12 text-center font-mono font-bold text-sm text-ink-900 dark:text-white">4.0%</span>
+                    <button type="button" onclick="adjustPrevent(0.5)" aria-label="Increase risk" class="w-6 h-6 rounded-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-800 dark:text-white font-mono font-bold hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center">+</button>
+                  </div>
+                </div>
+                <input id="cpr-risk-slider" type="range" min="0.5" max="20" step="0.5" value="4.0" oninput="setCprRisk(this.value)" class="clinical-range w-full bg-slate-200 dark:bg-slate-700" />
+              </div>
+
+              <!-- 3. Clinical Modifiers & Overrides -->
+              <div>
+                <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">3. Clinical Overrides, Risk Enhancers &amp; CAC</div>
+                <div id="cpr-mod-btns" class="grid grid-cols-2 gap-1.5"></div>
+              </div>
+            </div>
+
+            <!-- Live CPR Prescribing & CAC Output Box -->
+            <div id="cpr-output" class="p-3 rounded-xs border transition-colors"></div>
+          </div>
+        </div>
+
+        <!-- Tool 1B: Primary Prevention Aspirin Net-Benefit & Bleeding Triage -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-red-700 text-white rounded-xs shrink-0">Tool 1B</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white truncate">Primary Prevention Aspirin Triage <span class="text-xs font-normal text-slate-500">(Sec 7.5 &amp; Fig 10)</span></h2>
+            </div>
+            <button type="button" onclick="resetAsaCalc()" class="no-print px-2 py-0.5 text-[10.5px] font-mono text-slate-600 dark:text-slate-300 border border-slate-300 dark:border-slate-700 rounded-xs hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0 transition">Reset</button>
+          </div>
+
+          <div class="p-4 space-y-3 text-xs flex-1 flex flex-col justify-between num">
+            <div class="space-y-2.5">
+              <!-- Age Tier -->
+              <div>
+                <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Patient Age Cohort (No Prior ASCVD)</div>
+                <div id="asa-age-btns" class="grid grid-cols-4 gap-1"></div>
+              </div>
+
+              <!-- 5 Ischemic vs Bleeding Factor Toggle Rows -->
+              <div id="asa-criteria" class="divide-y divide-slate-100 dark:divide-slate-800 border border-slate-200 dark:border-slate-700 rounded-xs overflow-hidden"></div>
+            </div>
+
+            <!-- Live Aspirin Triage Output -->
+            <div id="asa-output" class="p-3 rounded-xs border transition-colors"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 4: FIG 2 — CPR RISK ASSESSMENT & COMPANION FLOWCHART        -->
+      <!-- =================================================================== -->
+      <section id="algorithm" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 2</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">CPR Risk Assessment &amp; Companion Guidelines Flowchart <span class="font-normal text-slate-500 text-xs">(Fig 1, 4, 5 &amp; 6)</span></h2>
+          </div>
+          <!-- Touch-friendly Highlight Tabs -->
+          <div class="no-print flex flex-wrap items-center gap-1 text-[11px]">
+            <span class="text-slate-400 mr-1 hidden sm:inline">Highlight:</span>
+            <button type="button" onclick="highlightPath('all')" data-path="all" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-ink-900 bg-ink-900 text-white font-medium">All</button>
+            <button type="button" onclick="highlightPath('low')" data-path="low" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">&lt;30y / Low</button>
+            <button type="button" onclick="highlightPath('border')" data-path="border" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Borderline</button>
+            <button type="button" onclick="highlightPath('interm')" data-path="interm" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Intermediate</button>
+            <button type="button" onclick="highlightPath('high')" data-path="high" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">High / Override</button>
+          </div>
+        </div>
+
+        <div class="p-4 sm:p-5">
+          <div class="flex flex-col items-center gap-0">
+            <!-- Step 1: Root Cycle -->
+            <div class="w-full md:max-w-2xl bg-ink-900 text-white rounded-xs px-4 sm:px-5 py-2.5 text-center">
+              <div class="text-[10px] font-mono uppercase tracking-wider text-sky-200">Foundational Life-Course Cycle (All Patients · COR 1)</div>
+              <div class="text-xs font-semibold mt-0.5 leading-snug">Assess Life's Essential 8 &amp; SDOH (5A Model) &middot; Take Sex-Specific &amp; Family History &middot; Conduct Clinician-Patient Risk Discussion</div>
+            </div>
+
+            <!-- Side Callout Connector -->
+            <div class="w-full md:max-w-2xl flex flex-col md:flex-row items-center justify-center relative py-2 gap-1.5">
+              <div class="w-px h-4 md:h-5 bg-slate-400 dark:bg-slate-600"></div>
+              <div class="w-full md:w-auto md:absolute md:right-0 md:top-1/2 md:-translate-y-1/2 bg-red-50 dark:bg-red-950/60 border border-red-300 dark:border-red-800 px-2.5 py-1.5 md:py-1 rounded-xs text-[10.5px] text-center md:text-left text-red-900 dark:text-red-200">
+                <strong>Known CAC &gt;0, LDL &ge;190, or &ge;Stage 1 HTN?</strong> &rarr; Never defer Rx for low PREVENT (<strong>COR 3: Harm</strong>)
+              </div>
+              <div class="md:hidden text-[10px] font-mono uppercase tracking-wider text-slate-400 pt-1">Step 1: Calculate PREVENT-ASCVD (Ages 30–79y) &darr;</div>
+            </div>
+
+            <!-- Horizontal Distribution Bracket (Desktop only) -->
+            <div class="hidden md:block print:block w-[88%] h-3 border-t border-l border-r border-slate-400 dark:border-slate-600"></div>
+
+            <!-- 4 Parallel Branch Nodes -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 print:grid-cols-4 gap-2.5 md:gap-3 w-full">
+              <!-- Branch 1: <30y & Low (<3%) -->
+              <div id="branch-low" class="algo-branch border border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-emerald-800 dark:text-emerald-300 pb-1.5 mb-2 border-b border-emerald-200 dark:border-emerald-900">&lt;30y &amp; Low (&lt;3% 10y)</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">30-Yr Risk &amp; Enhancers</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• <strong>Ages 30–59y:</strong> Estimate <strong>30-y PREVENT-ASCVD</strong> (COR 2a); consider LLT if &ge;10%</li>
+                    <li>• Assess <strong>Risk Enhancers</strong> (COR 2b) for long-term CVH focus</li>
+                    <li>• <strong>Select CAC (COR 2b):</strong> Ages 30–39y w/ &ge;2 RFs or 40–60y w/ preeclampsia</li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-emerald-200/70 dark:border-emerald-900/60 text-[10px] font-mono text-emerald-800 dark:text-emerald-300">Focus: Ideal LE8 &amp; surveillance</div>
+              </div>
+
+              <!-- Branch 2: Borderline (3% to <5%) -->
+              <div id="branch-border" class="algo-branch border border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-amber-800 dark:text-amber-300 pb-1.5 mb-2 border-b border-amber-200 dark:border-amber-900">Borderline (3% to &lt;5%)</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">Personalize &rarr; Reclassify</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• <strong>Step 2 (COR 2a):</strong> Evaluate <strong>Risk Enhancers</strong> (FH, Ancestry, AI/HIV, Lp(a)/ApoB/hsCRP, APOs, ED)</li>
+                    <li>• <strong>Step 3 (COR 1A):</strong> If Rx uncertain (ages 40–75y), obtain <strong>CAC score</strong></li>
+                    <li>• Consider LLT if enhancers present or CAC &gt;0</li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-amber-200/70 dark:border-amber-900/60 text-[10px] font-mono text-amber-800 dark:text-amber-300">CAC=0: May defer; repeat 3–7y (2a)</div>
+              </div>
+
+              <!-- Branch 3: Intermediate (5% to <10%) -->
+              <div id="branch-interm" class="algo-branch border border-sky-300 dark:border-sky-800 bg-sky-50/40 dark:bg-sky-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-sky-800 dark:text-sky-300 pb-1.5 mb-2 border-b border-sky-200 dark:border-sky-900">Intermediate (5% to &lt;10%)</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">Initiate LLT / CAC if Uncertain</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• <strong>Initiate Statin / LLT</strong> per 2026 Dyslipidemia Guideline</li>
+                    <li>• <strong>Step 3 (COR 1A):</strong> Obtain <strong>CAC</strong> (40–75y) if uncertainty persists re initiation or intensity</li>
+                    <li>• Alternative: <strong>Carotid plaque US</strong> (COR 2b) if CAC unavailable</li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-sky-200/70 dark:border-sky-900/60 text-[10px] font-mono text-sky-800 dark:text-sky-300">CAC &ge;100 or &ge;75th %ile &rarr; Intensify</div>
+              </div>
+
+              <!-- Branch 4: High (>=10%) & Clinical Overrides -->
+              <div id="branch-high" class="algo-branch border border-red-300 dark:border-red-800 bg-red-50/40 dark:bg-red-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-red-800 dark:text-red-300 pb-1.5 mb-2 border-b border-red-200 dark:border-red-900">High (&ge;10%) &amp; Overrides</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">Intensive Rx &amp; HIV/DM Rules</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• <strong>High Risk (&ge;10%):</strong> Intensive LLT + multifactorial CKM/BP control</li>
+                    <li>• <strong>HIV 40–75y on ART:</strong> Statin <strong>COR 1 (B-R)</strong> (REPRIEVE)</li>
+                    <li>• <strong>DM / FH (40–75y):</strong> Statin indicated; CAC optional for intensification (COR 2b)</li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-red-200/70 dark:border-red-900/60 text-[10px] font-mono text-red-700 dark:text-red-400">Age &gt;75y: SDM + Frailty / CAC (2b)</div>
+              </div>
+            </div>
+
+            <!-- Converging Bracket -->
+            <div class="hidden md:block print:block w-[88%] h-3 border-b border-l border-r border-slate-400 dark:border-slate-600"></div>
+            <div class="w-px h-4 md:h-3 bg-slate-400 dark:bg-slate-600"></div>
+
+            <!-- Cross-Guideline Companion Strips -->
+            <div class="w-full md:max-w-3xl space-y-2">
+              <div class="border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 rounded-xs px-4 py-2.5 text-[11.5px]">
+                <span class="font-mono text-[10px] font-bold uppercase text-ink-900 dark:text-sky-300 mr-1.5">Companion PREVENT-CVD &amp; PREVENT-HF Triggers (Table 9)</span>
+                <strong>2025 High BP:</strong> Initiate Rx in Stage 1 HTN (130–139/80–89) immediately if <strong>PREVENT-CVD &ge;7.5%</strong> (or after 3–6m lifestyle if &lt;7.5%); goal <strong>&lt;130/80</strong> (encourage &lt;120 systolic). <strong>2026 CKM:</strong> Initiate <strong>SGLT2i or GLP-1RA</strong> in T2D if <strong>PREVENT-CVD &ge;7.5%</strong>; evaluate subclinical HF if <strong>PREVENT-HF &ge;5%</strong>.
+              </div>
+              <div class="border border-emerald-200 dark:border-emerald-900 bg-emerald-50/50 dark:bg-emerald-950/25 rounded-xs px-4 py-2 text-[11px] text-slate-700 dark:text-slate-300">
+                <span class="font-mono text-[10px] font-bold uppercase text-emerald-800 dark:text-emerald-300 mr-1.5">Incidental CAC &amp; Repeat Testing Rule</span>
+                Report &amp; act on <strong>incidental CAC on noncardiac CT (COR 1, B-R)</strong>. For initial <strong>CAC = 0</strong> (ages 40–75y), repeat in <strong>3–5y (intermediate)</strong> or <strong>5–7y (low/borderline)</strong> only if it will alter therapy (COR 2a).
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 5: FIG 3 — RISK ENHANCERS & AT-RISK POPULATIONS MATRIX      -->
+      <!-- =================================================================== -->
+      <section id="risk-enhancers" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 3</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Risk Enhancers, Sex-Specific Markers &amp; Special Populations <span class="font-normal text-slate-500 text-xs">(Sec 3.2.3 &amp; 3.3 / Tbl 8, 12–14)</span></h2>
+          </div>
+          <div class="flex items-center gap-2.5 text-[10.5px] text-slate-600 dark:text-slate-300">
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 bg-emerald-600 rounded-xs"></span>COR 1</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 bg-amber-500 rounded-xs"></span>COR 2a / 2b</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 bg-red-600 rounded-xs"></span>COR 3 / Alert</span>
+          </div>
+        </div>
+
+        <!-- Mobile-First Stacked Cards -->
+        <div id="enhancer-mobile" class="md:hidden print:hidden divide-y divide-slate-200 dark:divide-slate-800"></div>
+
+        <!-- Desktop Editorial Matrix Table -->
+        <div class="hidden md:block print:block overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse num min-w-[760px]">
+            <thead class="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-700 text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <tr>
+                <th class="py-2.5 px-4 font-semibold w-52">Domain / Condition</th>
+                <th class="py-2.5 px-3 font-semibold w-44">Specific Markers / Cutoffs</th>
+                <th class="py-2.5 px-3 font-semibold w-32">COR / Trigger</th>
+                <th class="py-2.5 px-3 font-semibold">Clinical Action &amp; 2026 Nuances</th>
+              </tr>
+            </thead>
+            <tbody id="enhancer-body" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+          </table>
+        </div>
+
+        <!-- Footer Bar: Infectious Etiologies & SGM Considerations -->
+        <div class="px-4 sm:px-5 py-3 bg-slate-50/80 dark:bg-slate-800/40 border-t border-slate-200 dark:border-slate-800 grid sm:grid-cols-2 gap-3 text-[11px] num">
+          <div class="p-2.5 rounded-xs bg-white dark:bg-slate-900 border border-sky-200 dark:border-sky-900">
+            <div class="font-mono text-[10px] font-bold uppercase text-sky-800 dark:text-sky-300">Infectious Triggers &amp; Vaccinations (Table 14)</div>
+            <p class="text-slate-700 dark:text-slate-300 mt-0.5 leading-snug"><strong>Influenza</strong> (4% IHD PAR), <strong>RSV</strong>, <strong>Pneumococcal</strong> (&darr;MI/CV death &gt;65y), <strong>Herpes Zoster</strong> (&darr;MI w/ vaccine), <strong>HPV</strong> (4&times; risk normalized by vaccine in women), and <strong>COVID-19</strong> elevate ASCVD risk; discuss preventive vaccination &amp; oral hygiene.</p>
+          </div>
+          <div class="p-2.5 rounded-xs bg-white dark:bg-slate-900 border border-amber-200 dark:border-amber-900">
+            <div class="font-mono text-[10px] font-bold uppercase text-amber-800 dark:text-amber-300">Sexual &amp; Gender Minority (SGM) Care (Sec 3.3.3 / Tbl 13)</div>
+            <p class="text-slate-700 dark:text-slate-300 mt-0.5 leading-snug">Higher rates of tobacco, alcohol, mental health stress, obesity (lesbian/bisexual women), and care barriers. In transgender adults on <strong>GAHT</strong>, monitor lipids (esp. TG), insulin resistance, and visceral adiposity proactively.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 6: FIG 4A & 4B — HEALTH BEHAVIORS ACROSS THE LIFE COURSE    -->
+      <!-- =================================================================== -->
+      <section id="behaviors" class="scroll-mt-16 grid lg:grid-cols-2 gap-5">
+        <!-- Fig 4A: Dietary Pattern Alignment & Nutrition Targets -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 4A</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white">Heart-Healthy Diets &amp; Alignment <span class="text-xs font-normal text-slate-500">(Sec 4.1 / Fig 9)</span></h2>
+            </div>
+            <span class="font-mono text-[10.5px] font-bold text-emerald-700 dark:text-emerald-400">COR 1A Nutrition</span>
+          </div>
+          <div class="p-4 space-y-3 text-xs flex-1 flex flex-col justify-between num">
+            <!-- Diet Alignment Bars (from Guideline Fig 9) -->
+            <div>
+              <div class="text-[10px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Alignment With AHA Dietary Guidance (0–100 Score)</div>
+              <div id="diet-bars" class="space-y-1.5"></div>
+            </div>
+
+            <!-- Actionable Nutrition Rules -->
+            <div class="space-y-1.5 pt-2 border-t border-slate-200 dark:border-slate-800 text-[11px] text-slate-700 dark:text-slate-300">
+              <div>• <strong>Core Pattern (COR 1A / 1B-R):</strong> Minimally processed vegetables, fruits, legumes, whole grains, nuts, fish/seafood, unsaturated fats, &amp; optional low-fat/fat-free dairy (PREDIMED ~30% &darr;CVD).</div>
+              <div>• <strong>Saturated Fat Swap (COR 1A):</strong> Replace 1% energy SFA with MUFA (<strong>&minus;1.6 mg/dL LDL</strong>) or PUFA (<strong>&minus;2.1 mg/dL LDL</strong>); swap butter/tallow/coconut/palm oil for nontropical plant oils.</div>
+              <div>• <strong>Sodium &amp; Added Sugars (COR 1A / 1B-NR):</strong> Limit Na <strong>&lt;2300 mg/d</strong> (ideal <strong>&lt;1500 mg/d</strong> for BP; consider K+ salt substitutes at home); limit SSBs &amp; added sugars (+8% CVD mortality per 1 SSB/d).</div>
+              <div>• <strong>Clinical FAQs (Tbl 15):</strong> <strong>Unfiltered coffee</strong> (espresso/boiled) raises LDL ~12 mg/dL (filtered does not); prioritize <strong>plant &gt; animal protein</strong>; minimize ultraprocessed foods; dark chocolate has no appreciable CVD benefit at typical intake.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fig 4B: Physical Activity, Substances, Psychological Health & Sleep -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 4B</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white">Activity, Substances, Mind &amp; Sleep <span class="text-xs font-normal text-slate-500">(Sec 4.2–4.5)</span></h2>
+            </div>
+            <span class="font-mono text-[10.5px] font-bold text-ink-800 dark:text-sky-300">Life's Essential 8</span>
+          </div>
+          <div class="p-4 space-y-2.5 text-xs flex-1 flex flex-col justify-between">
+            <div class="space-y-2">
+              <div class="p-2.5 rounded-xs border border-emerald-200 dark:border-emerald-900 bg-emerald-50/40 dark:bg-emerald-950/25 flex items-start gap-2.5">
+                <span class="font-mono text-[10px] font-bold text-emerald-800 dark:text-emerald-300 mt-0.5 shrink-0">ACT</span>
+                <div><strong class="text-slate-900 dark:text-white">Aerobic + Resistance (COR 1):</strong> <strong>&ge;150 min/wk</strong> moderate (3–5.9 METs) or <strong>&ge;75 min/wk</strong> vigorous (&ge;6 METs) + <strong>&ge;2 d/wk resistance training (COR 1, B-R; 30–60 min/wk)</strong>. Counsel routinely (NNT ~12); <em>"some is better than none"</em> (COR 2a).</div>
+              </div>
+              <div class="p-2.5 rounded-xs border border-red-200 dark:border-red-900 bg-red-50/40 dark:bg-red-950/25 flex items-start gap-2.5">
+                <span class="font-mono text-[10px] font-bold text-red-700 dark:text-red-400 mt-0.5 shrink-0">SUB</span>
+                <div><strong class="text-slate-900 dark:text-white">Tobacco, ENDS, Alcohol &amp; Drugs (Sec 4.3):</strong> Screen every visit &amp; pair behavioral + FDA Rx (<strong>COR 1A</strong>). <strong>ENDS abstinence</strong> if not for cessation (COR 2a; counsel youth on gateway risk). <strong>Do NOT initiate alcohol for CVH (COR 3: NB)</strong>; counsel heavy (&ge;3–4/d) &amp; binge (&ge;5) drinking (COR 1). <strong>Cocaine abstinence (COR 1)</strong>; <strong>regular/frequent marijuana abstinence (COR 2a)</strong>.</div>
+              </div>
+              <div class="p-2.5 rounded-xs border border-sky-200 dark:border-sky-900 bg-sky-50/40 dark:bg-sky-950/25 flex items-start gap-2.5">
+                <span class="font-mono text-[10px] font-bold text-sky-800 dark:text-sky-300 mt-0.5 shrink-0">MIND</span>
+                <div><strong class="text-slate-900 dark:text-white">Psychological Health (COR 1, B-NR):</strong> Routinely screen adults <em>and</em> children/adolescents for depression (<strong>PHQ-2/9, CDI</strong>), anxiety (<strong>GAD-7, MASC</strong>), stress (<strong>PSS</strong>), trauma (<strong>PCL-5</strong>), and loneliness (<strong>UCLA</strong>); offer CBT, mindfulness &amp; collaborative care.</div>
+              </div>
+              <div class="p-2.5 rounded-xs border border-slate-200 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/40 flex items-start gap-2.5">
+                <span class="font-mono text-[10px] font-bold text-ink-800 dark:text-sky-300 mt-0.5 shrink-0">SLP</span>
+                <div><strong class="text-slate-900 dark:text-white">Sleep Health &amp; OSA (COR 2a, B-NR):</strong> Target <strong>7–9 h/night</strong> in adults (PSQI &le;5, ESS &le;10, RU-SATED; insomnia &uarr;MI ~40%). Screen <strong>OSA</strong> (STOP-BANG/Berlin) in obesity &amp; CKM syndrome; CPAP improves BP/glycemia/TG.</div>
+              </div>
+            </div>
+            <div class="px-3 py-2 rounded-xs bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900 text-[10.5px] text-amber-900 dark:text-amber-200">
+              <strong>Alcohol &amp; BP Update:</strong> Even 1 drink/day incrementally raises BP and hypertension risk; Mendelian randomization shows no CAD protection.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 7: FIG 5 — TOBACCO CESSATION RX & COMPANION TARGETS         -->
+      <!-- =================================================================== -->
+      <section id="pharmacotherapy" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 5</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Tobacco Cessation Pharmacotherapy &amp; Companion Prevention Goals <span class="font-normal text-slate-500 text-xs">(Tbl 17 &amp; Sec 7.1–7.4)</span></h2>
+          </div>
+          <span class="font-mono text-[10.5px] font-bold text-emerald-700 dark:text-emerald-400">7 FDA First-Line Aids &middot; Treat &ge;3–6 Mo</span>
+        </div>
+
+        <div class="p-4 sm:p-5 space-y-4">
+          <!-- 3-Column Tobacco Cessation Cards (Table 17) -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs num">
+            <!-- Card 1: Combination NRT -->
+            <div class="border border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/25 rounded-xs p-3 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between border-b border-emerald-200 dark:border-emerald-900 pb-1.5 mb-2">
+                  <span class="font-mono text-[10px] font-bold uppercase text-emerald-800 dark:text-emerald-300">Nicotine Patch + Short-Acting NRT</span>
+                  <span class="font-mono text-[10px] font-bold text-slate-700 dark:text-slate-200">OTC / Rx</span>
+                </div>
+                <ul class="text-[11px] text-slate-800 dark:text-slate-200 space-y-1 leading-snug">
+                  <li>• <strong>Patch:</strong> 21 mg (&ge;10 cig/d) or 14 mg (&lt;10 cig/d) daily; remove at bedtime if vivid dreams/insomnia.</li>
+                  <li>• <strong>Lozenge / Gum (2 or 4 mg):</strong> 4 mg if 1st cig &le;30m of waking; park gum; no food/drink 15m prior.</li>
+                  <li>• <strong>Inhaler (10 mg) / Nasal Spray (0.5 mg):</strong> Rx only; fastest delivery w/ spray; add PRN to patch for cravings.</li>
+                </ul>
+              </div>
+              <div class="mt-2.5 pt-2 border-t border-emerald-200/70 dark:border-emerald-900/60 text-[10px] font-mono text-emerald-800 dark:text-emerald-300">Use &ge;3 mo; keep using even after a slip</div>
+            </div>
+
+            <!-- Card 2: Varenicline -->
+            <div class="border border-sky-300 dark:border-sky-800 bg-sky-50/40 dark:bg-sky-950/25 rounded-xs p-3 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between border-b border-sky-200 dark:border-sky-900 pb-1.5 mb-2">
+                  <span class="font-mono text-[10px] font-bold uppercase text-sky-800 dark:text-sky-300">Varenicline (Dual Action)</span>
+                  <span class="font-mono text-[10px] font-bold text-sky-800 dark:text-sky-300">Rx Only</span>
+                </div>
+                <ul class="text-[11px] text-slate-800 dark:text-slate-200 space-y-1 leading-snug">
+                  <li>• <strong>Titration:</strong> Days 1–3: 0.5 mg QD &rarr; Days 4–7: 0.5 mg BD &rarr; Day 8+: <strong>1 mg PO BD</strong> (3–6 mo).</li>
+                  <li>• <strong>Administration:</strong> Start 1–4 wk before flexible quit date; take with food &amp; full glass of water (&darr;nausea).</li>
+                  <li>• <strong>Safety Note:</strong> Prior FDA boxed warning removed; psychiatric AEs no higher than other aids.</li>
+                </ul>
+              </div>
+              <div class="mt-2.5 pt-2 border-t border-sky-200/70 dark:border-sky-900/60 text-[10px] font-mono text-sky-800 dark:text-sky-300">Relieves withdrawal + blocks reward</div>
+            </div>
+
+            <!-- Card 3: Bupropion SR -->
+            <div class="border border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/25 rounded-xs p-3 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between border-b border-amber-200 dark:border-amber-900 pb-1.5 mb-2">
+                  <span class="font-mono text-[10px] font-bold uppercase text-amber-800 dark:text-amber-300">Bupropion SR</span>
+                  <span class="font-mono text-[10px] font-bold text-amber-800 dark:text-amber-300">Rx Only</span>
+                </div>
+                <ul class="text-[11px] text-slate-800 dark:text-slate-200 space-y-1 leading-snug">
+                  <li>• <strong>Dosing:</strong> 150 mg PO QD &times; 3d, then <strong>150 mg PO BD</strong> for 3–6 mo; start 1–2 wk before quit date.</li>
+                  <li>• <strong>Advantage:</strong> Oral pill; may attenuate post-cessation weight gain while taking therapy.</li>
+                  <li>• <strong>Contraindication:</strong> Lowers seizure threshold — <strong>avoid in seizure disorder or binge drinking</strong>.</li>
+                </ul>
+              </div>
+              <div class="mt-2.5 pt-2 border-t border-amber-200/70 dark:border-amber-900/60 text-[10px] font-mono text-amber-800 dark:text-amber-300">Pair all Rx w/ behavioral counseling (COR 1A)</div>
+            </div>
+          </div>
+
+          <!-- Companion Risk-Factor Management Targets Bundle (Sec 7.1–7.4) -->
+          <div class="border border-ink-700/30 dark:border-sky-800 bg-ink-50/70 dark:bg-slate-800/60 rounded-xs p-3.5 text-xs num">
+            <div class="font-mono text-[10px] font-bold uppercase text-ink-900 dark:text-sky-300 mb-1.5">Cross-Guideline Risk Factor Targets (2025 High BP &middot; 2026 CKM &middot; 2026 Dyslipidemia)</div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-[11px] text-slate-700 dark:text-slate-300">
+              <div><strong>1. Obesity (2026 CKM):</strong> Overweight BMI 25–29.9 (23–27.4 Asian); Obesity &ge;30 (&ge;27.5 Asian). Multifaceted diet, exercise, RDN, pharmacotherapy (GLP-1RA), or surgery.</div>
+              <div><strong>2. Hypertension (2025 BP):</strong> Start 2 first-line drugs (pref. SPC) if &ge;140/90; start Rx at &ge;130/80 if DM/CKD/<strong>PREVENT-CVD &ge;7.5%</strong> (or after 3–6m lifestyle). Goal <strong>&lt;130/80</strong> (&lt;120 SBP).</div>
+              <div><strong>3. Diabetes (2026 CKM):</strong> T2D is &ge;CKM Stage 2 (Stage 3 if subclin CVD/adv CKD/PREVENT-CVD &ge;20%). Target <strong>HbA1c &lt;7%</strong>, BP &lt;130/80, statin (40–75y), &amp; <strong>SGLT2i/GLP-1RA if PREVENT-CVD &ge;7.5%</strong>.</div>
+              <div><strong>4. Dyslipidemia (2026 Lipid):</strong> Measure <strong>Lp(a) &ge;1&times;</strong> in all adults. Start LLT if <strong>PREVENT-ASCVD &ge;5%</strong> (consider 3–&lt;5%, 30y &ge;10%, or LDL 160–189); dual % LDL reduction + LDL goal.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 8: TABLE 1 — PEDIATRICS & OLDER ADULTS LIFE-COURSE MATRIX   -->
+      <!-- =================================================================== -->
+      <section id="life-course" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Tbl 1</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Life-Course Prevention: Pediatrics (&lt;18y) &amp; Older Adults (&gt;75y) <span class="font-normal text-slate-500 text-xs">(Sec 5 &amp; Sec 6 · NEW 2026)</span></h2>
+          </div>
+          <span class="font-mono text-[10.5px] font-bold text-ink-800 dark:text-sky-300">Preconception &rarr; Frailty &amp; Deprescribing</span>
+        </div>
+
+        <!-- 2-Panel Responsive Grid: Pediatrics + Older Adults -->
+        <div class="grid lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-slate-200 dark:divide-slate-800 text-xs num">
+          <!-- Panel A: Pediatric & Adolescent Prevention (Sec 5) -->
+          <div class="p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[10.5px] font-bold uppercase text-emerald-800 dark:text-emerald-300">Children &amp; Adolescents (Preconception – 17y)</span>
+              <span class="font-mono text-[10px] text-slate-500">Sec 5.1–5.5</span>
+            </div>
+
+            <!-- Pediatric Screening & Lifestyle Schedule Table -->
+            <table class="w-full text-[10.5px] border-collapse text-left">
+              <thead>
+                <tr class="bg-slate-50 dark:bg-slate-800/70 font-mono text-slate-600 dark:text-slate-300">
+                  <th class="border border-slate-200 dark:border-slate-700 py-1 px-2 w-24">Domain</th>
+                  <th class="border border-slate-200 dark:border-slate-700 py-1 px-2">2026 Age Trigger &amp; Standard</th>
+                </tr>
+              </thead>
+              <tbody class="text-slate-700 dark:text-slate-300">
+                <tr>
+                  <td class="border border-slate-200 dark:border-slate-700 py-1.5 px-2 font-semibold text-slate-900 dark:text-white">BMI / BP / Lipids</td>
+                  <td class="border border-slate-200 dark:border-slate-700 py-1.5 px-2"><strong>BMI %ile &ge;2y</strong> (COR 1) &amp; <strong>BP &ge;3y</strong> (COR 1) annually; <strong>Universal lipids 9–11y</strong> (COR 1) or <strong>age 2y</strong> if FH / premature ASCVD FH.</td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-200 dark:border-slate-700 py-1.5 px-2 font-semibold text-slate-900 dark:text-white">Glycemia / Sleep</td>
+                  <td class="border border-slate-200 dark:border-slate-700 py-1.5 px-2"><strong>HbA1c/FPG &ge;10y</strong> (or puberty) if BMI &ge;85th + &ge;1 DM RF (q3y, COR 2a). <strong>Sleep &ge;1y</strong> annually (1–2y: 11–14h; 3–5y: 10–13h; 6–12y: 9–12h; 13–17y: 8–10h; COR 2a).</td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-200 dark:border-slate-700 py-1.5 px-2 font-semibold text-slate-900 dark:text-white">Diet &amp; Sodium</td>
+                  <td class="border border-slate-200 dark:border-slate-700 py-1.5 px-2">Breastfeed ~6m; healthy diet &amp; replace SFA &ge;1y (COR 1); <strong>avoid SSBs</strong> (COR 1); Na CDRR &ge;6m: 1–3y &lt;1200, 4–8y &lt;1500, 9–13y &lt;1800, 14–18y &lt;2300 mg/d (COR 1).</td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-200 dark:border-slate-700 py-1.5 px-2 font-semibold text-slate-900 dark:text-white">Activity &amp; Smoke</td>
+                  <td class="border border-slate-200 dark:border-slate-700 py-1.5 px-2"><strong>3–5y:</strong> active all day; <strong>6–17y: &ge;60 min/d MVPA</strong> + muscle/bone 3d/wk (COR 1). Smoke-free home preconception; antismoking at <strong>5y</strong>; screen tobacco/ENDS at <strong>&ge;11y</strong> (COR 1).</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <!-- High-Risk Pediatric Conditions (Table 22) -->
+            <div class="p-2.5 rounded-xs bg-red-50/50 dark:bg-red-950/25 border border-red-200 dark:border-red-900 text-[10.5px]">
+              <div class="font-mono font-bold text-red-800 dark:text-red-300 uppercase text-[10px]">High-Risk Pediatric Conditions (Table 22 · COR 2a)</div>
+              <div class="text-slate-700 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                <div><strong>High Risk:</strong> HoFH, ESRD/CKD, T1D/T2D, Kawasaki w/ persistent large aneurysms, transplant vasculopathy, cancer SCT survivor (LDL goal &lt;100; FH &lt;130).</div>
+                <div><strong>Moderate / At Risk:</strong> Severe obesity, HeFH, confirmed HTN, coarctation, &uarr;Lp(a), nephrotic, radiation/cardiotoxic chemo, MASLD, PMOS, JIA/SLE/IBD, HIV, &gt;4 ACEs.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel B: Prevention in Older Adults (>75y) (Sec 6) -->
+          <div class="p-4 space-y-3 flex flex-col justify-between">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-[10.5px] font-bold uppercase text-ink-900 dark:text-sky-300">Older Adults (&gt;75y): Frailty &amp; Deprescribing</span>
+                <span class="font-mono text-[10px] text-slate-500">Sec 6.1–6.4 / Tbl 23</span>
+              </div>
+
+              <div class="space-y-2 text-[11px] text-slate-700 dark:text-slate-300">
+                <div class="p-2.5 rounded-xs border border-slate-200 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/40">
+                  <div class="flex items-center justify-between gap-2">
+                    <strong class="text-slate-900 dark:text-white">Risk Assessment &amp; CAC (&gt;75y)</strong>
+                    <span class="font-mono text-[9.5px] font-bold px-1.5 py-0.5 rounded-xs bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300">COR 2b</span>
+                  </div>
+                  <p class="mt-0.5 leading-snug">PREVENT is validated only to age 79y. When initiation of preventive Rx is uncertain &gt;75y, <strong>CAC scoring</strong> may guide SDM (CAC = 0 or &lt;10 is the strongest negative predictor of near-term events).</p>
+                </div>
+
+                <div class="p-2.5 rounded-xs border border-sky-200 dark:border-sky-900 bg-sky-50/40 dark:bg-sky-950/25">
+                  <div class="flex items-center justify-between gap-2">
+                    <strong class="text-slate-900 dark:text-white">Frailty (Fried &ge;3/5 Domains)</strong>
+                    <span class="font-mono text-[9.5px] font-bold px-1.5 py-0.5 rounded-xs bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300">COR 2b</span>
+                  </div>
+                  <p class="mt-0.5 leading-snug">Unintentional weight loss, weakness, exhaustion, slowness, low activity. Initiation or continuation of pharmacotherapy may still be reasonable (SPRINT/HYVET/SHEP showed BP benefit regardless of frailty).</p>
+                </div>
+
+                <div class="p-2.5 rounded-xs border border-amber-300 dark:border-amber-800 bg-amber-50/50 dark:bg-amber-950/30">
+                  <div class="flex items-center justify-between gap-2">
+                    <strong class="text-slate-900 dark:text-white">Competing Risk &amp; Deprescribing</strong>
+                    <span class="font-mono text-[9.5px] font-bold px-1.5 py-0.5 rounded-xs bg-amber-600 text-white">COR 2a</span>
+                  </div>
+                  <p class="mt-0.5 leading-snug">Reasonable to <strong>withhold / not intensify (COR 2a)</strong> or <strong>deprescribe (COR 2a)</strong> primary prevention meds when multimorbidity (&ge;2 chronic conditions), dementia, functional decline, or limited life expectancy (&lt;1–2.5y statin time-to-benefit) outweigh benefit. Use <strong>AGS Beers Criteria</strong> &amp; avoid routine aspirin &gt;70y (<strong>COR 3: Harm</strong>).</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-2.5 rounded-xs bg-emerald-50/50 dark:bg-emerald-950/25 border border-emerald-200 dark:border-emerald-900 text-[10.5px] text-slate-700 dark:text-slate-300">
+              <strong>Diet &amp; Exercise &gt;60y:</strong> Mediterranean diet (PREDIMED) reduces ASCVD identically in &ge;70y vs &lt;70y; address taste/chewing/social isolation with RDN. Any-intensity activity + strength training lowers ASCVD mortality; tailor to mobility.
+            </div>
+          </div>
+        </div>
+
+        <!-- Collapsible Practical Pearls -->
+        <div class="divide-y divide-slate-200 dark:divide-slate-800 border-t border-slate-200 dark:border-slate-800 text-xs">
+          <details class="group px-4 sm:px-5 py-2.5">
+            <summary class="flex items-center justify-between cursor-pointer font-semibold text-slate-800 dark:text-slate-200">
+              <span>Social Determinants of Health (SDOH · COR 1) &amp; Life's Essential 8 Actionable Interventions (Table 4)</span>
+              <svg class="summary-chevron w-3.5 h-3.5 text-slate-400 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <p class="pt-2 pb-1 text-slate-600 dark:text-slate-300 leading-relaxed">
+              Screen 5 HHS SDOH domains (healthcare access, economic stability, education, neighborhood/built environment, social context) at every encounter using the <strong>5A model (Assess, Advise, Agree, Assist, Arrange)</strong>. Actionable remedies: produce prescriptions / medically tailored meals / RDN &amp; food assistance (Eat Better); safe local/home activity &amp; exercise physiologist (Be Active); phone/text quitlines &amp; stress coping (Quit Tobacco); sleep-environment aids &amp; sleep medicine (Healthy Sleep); medication assistance plans for GLP-1RAs/LLTs, home BP cuffs, and pharmacist-assisted HTN management.
+            </p>
+          </details>
+          <details class="group px-4 sm:px-5 py-2.5">
+            <summary class="flex items-center justify-between cursor-pointer font-semibold text-slate-800 dark:text-slate-200">
+              <span>Shared Decision-Making Scenarios (Table 7) &amp; Emerging Risk Tools (Table 11)</span>
+              <svg class="summary-chevron w-3.5 h-3.5 text-slate-400 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <p class="pt-2 pb-1 text-slate-600 dark:text-slate-300 leading-relaxed">
+              <strong>High-Value SDM Scenarios (COR 1):</strong> Borderline ASCVD risk, aspirin (40–70y), adults &lt;40y with high lifetime risk, older adults (&gt;75y) or frailty/multimorbidity, statin intolerance, strong medication beliefs, and smoking cessation pharmacotherapy. <strong>Emerging Tools (Research Gaps, Tbl 11):</strong> Femoral artery plaque ultrasound (PESA), extracoronary aortic/valvular calcification on CT, <strong>breast arterial calcification (BAC) on mammography</strong> (~1 in 6 women; independently linked to CHD/stroke), polygenic risk scores (PRS), and coronary CTA for noncalcified plaque — promising but currently lack standardized thresholds or RCT-guided outcome data.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 9: TABLE 2 — CLINICAL ACTION & MULTIDISCIPLINARY TRIAGE     -->
+      <!-- =================================================================== -->
+      <section id="action-triage" class="scroll-mt-16 pb-10">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+          <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-red-700 text-white rounded-xs shrink-0">Tbl 2</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Preventive Escalation, Safety Safeguards &amp; Multidisciplinary Referral Matrix</h2>
+            </div>
+          </div>
+
+          <div class="divide-y divide-slate-200 dark:divide-slate-800 text-xs">
+            <div class="flex flex-col md:flex-row">
+              <div class="md:w-44 shrink-0 px-4 py-2.5 md:py-3 bg-red-50 dark:bg-red-950/50 border-b md:border-b-0 md:border-r border-red-200 dark:border-red-900 flex md:block items-baseline justify-between gap-2">
+                <div class="font-mono text-[10px] font-bold uppercase text-red-700 dark:text-red-400">Priority 1</div>
+                <div class="font-bold text-red-950 dark:text-red-200 md:mt-0.5">Mandatory Rx &amp; Harm Guards</div>
+              </div>
+              <div class="flex-1 px-4 py-3 text-slate-700 dark:text-slate-200">
+                <ul class="grid sm:grid-cols-2 gap-x-6 gap-y-1.5">
+                  <li>• <strong>No Delay Despite Low PREVENT (COR 3: Harm):</strong> Treat LDL &ge;190 / FH, &ge;Stage 1 HTN, or known CAC &gt;0 promptly</li>
+                  <li>• <strong>HIV 40–75y on Stable ART (COR 1, B-R):</strong> Initiate statin therapy (pitavastatin/REPRIEVE evidence)</li>
+                  <li>• <strong>Harm Safeguards (COR 3):</strong> Stop/avoid routine primary aspirin &gt;70y; avoid oral MHT solely for ASCVD; do not advise starting alcohol for CVH</li>
+                  <li>• <strong>Homozygous FH / High-Risk Youth:</strong> Immediate pediatric preventive cardiology referral — do not delay lipid Rx</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row">
+              <div class="md:w-44 shrink-0 px-4 py-2.5 md:py-3 bg-amber-50 dark:bg-amber-950/40 border-b md:border-b-0 md:border-r border-amber-200 dark:border-amber-900 flex md:block items-baseline justify-between gap-2">
+                <div class="font-mono text-[10px] font-bold uppercase text-amber-700 dark:text-amber-400">Priority 2</div>
+                <div class="font-bold text-amber-950 dark:text-amber-200 md:mt-0.5">Targeted Testing &amp; Specialty</div>
+              </div>
+              <div class="flex-1 px-4 py-3 text-slate-700 dark:text-slate-200">
+                <ul class="grid sm:grid-cols-2 gap-x-6 gap-y-1.5">
+                  <li>• <strong>CAC / Imaging Clinic:</strong> Borderline/intermediate uncertainty (40–75y, COR 1A), incidental NCCT CAC (COR 1), preeclampsia 40–60y (2b), &gt;75y (2b)</li>
+                  <li>• <strong>Postpartum "4th Trimester" (3–12w):</strong> Structured OB-to-primary care / cardio-obstetrics transition after any APO (preeclampsia, GDM, preterm)</li>
+                  <li>• <strong>Sleep &amp; Behavioral Medicine:</strong> Sleep specialist for suspected OSA in obesity/CKM (COR 2a); CBT / psychology for PHQ/GAD/PTSD/loneliness (COR 1)</li>
+                  <li>• <strong>Preventive Cardiology / Lipid Clinic:</strong> Severe FH, very high Lp(a) (&ge;125 nmol/L), statin intolerance, or CAC &ge;300 intensification</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row">
+              <div class="md:w-44 shrink-0 px-4 py-2.5 md:py-3 bg-slate-50 dark:bg-slate-800/60 border-b md:border-b-0 md:border-r border-slate-200 dark:border-slate-700 flex md:block items-baseline justify-between gap-2">
+                <div class="font-mono text-[10px] font-bold uppercase text-slate-500">Priority 3 / MDT</div>
+                <div class="font-bold text-slate-900 dark:text-white md:mt-0.5">Team-Based Life-Course Care</div>
+              </div>
+              <div class="flex-1 px-4 py-3 text-slate-700 dark:text-slate-200">
+                Coordinate <strong>Registered Dietitian Nutritionists (RDNs)</strong>, <strong>Clinical Pharmacists</strong> (HTN/lipid adherence &amp; deprescribing), <strong>Exercise Physiologists</strong>, <strong>Social Workers / Community Health Workers</strong> (SDOH &amp; navigation), and structured <strong>pediatric-to-adult care transitions</strong>.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="mt-5 text-[10.5px] text-slate-500 dark:text-slate-400 flex flex-col sm:flex-row justify-between gap-1 px-1">
+          <span>Source: <em>Khera A, et al. 2026 ACC/AHA/AAFP/AANP/ACCP/ACOG/AMA/ASPC/PCNA Guideline on the Primary Prevention of CVD</em>, Circulation. 2026;154. doi:10.1161/CIR.0000000000001498.</span>
+          <span>For licensed clinicians — apply shared decision-making &amp; companion 2025–2026 BP/Lipid/CKM guidelines.</span>
+        </footer>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CLIPBOARD FALLBACK (IFRAME-SAFE)
+    // =========================================================================
+    function copyTextFallback(text, btnId) {
+      const btn = document.getElementById(btnId);
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        if (btn) {
+          const orig = btn.textContent;
+          btn.textContent = 'Copied';
+          setTimeout(() => { btn.textContent = orig; }, 1500);
+        }
+      } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    // =========================================================================
+    // TOOL 1A: CPR ASCVD RISK & CAC DECISION ASSISTANT (PREVENT)
+    // =========================================================================
+    const cprState = {
+      age: '40to75',       // 'lt30' | '30to39' | '40to75' | 'gt75'
+      risk10: 4.0,         // 0.5..20.0
+      severeOverride: false, // LDL >=190 / FH / >=Stage 1 HTN
+      diabetes: false,
+      hivArt: false,
+      enhancers: false,
+      cacPos: false,
+      cacZero: false
+    };
+    let lastCprSummary = '';
+
+    function setCprAge(val) { cprState.age = val; renderCprCalc(); }
+    function setCprRisk(val) {
+      cprState.risk10 = Math.max(0.5, Math.min(20.0, parseFloat(val) || 0.5));
+      renderCprCalc();
+    }
+    function adjustPrevent(delta) { setCprRisk((cprState.risk10 + delta).toFixed(1)); }
+    function toggleCprMod(key) {
+      if (key === 'cacPos' && !cprState.cacPos) cprState.cacZero = false;
+      if (key === 'cacZero' && !cprState.cacZero) cprState.cacPos = false;
+      cprState[key] = !cprState[key];
+      renderCprCalc();
+    }
+    function resetCprCalc() {
+      cprState.age = '40to75'; cprState.risk10 = 4.0;
+      cprState.severeOverride = false; cprState.diabetes = false; cprState.hivArt = false;
+      cprState.enhancers = false; cprState.cacPos = false; cprState.cacZero = false;
+      renderCprCalc();
+    }
+
+    function renderCprCalc() {
+      const ageBox = document.getElementById('cpr-age-btns');
+      const riskVal = document.getElementById('cpr-risk-val');
+      const riskSlider = document.getElementById('cpr-risk-slider');
+      const riskHint = document.getElementById('cpr-risk-hint');
+      const modBox = document.getElementById('cpr-mod-btns');
+      const outBox = document.getElementById('cpr-output');
+      if (!ageBox || !modBox || !outBox) return;
+
+      const ages = [
+        { id: 'lt30', label: '18–29y' },
+        { id: '30to39', label: '30–39y' },
+        { id: '40to75', label: '40–75y' },
+        { id: 'gt75', label: '>75y' }
+      ];
+      ageBox.innerHTML = ages.map(a => {
+        const act = cprState.age === a.id;
+        return `<button type="button" onclick="setCprAge('${a.id}')" class="py-1.5 px-1 rounded-xs border font-mono text-[10px] font-bold transition ${act ? 'bg-ink-900 text-white border-ink-900 dark:bg-sky-700 dark:border-sky-700' : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">${a.label}</button>`;
+      }).join('');
+
+      const r = cprState.risk10;
+      if (riskVal) riskVal.textContent = cprState.age === 'lt30' ? 'N/A' : `${r.toFixed(1)}%`;
+      if (riskSlider) {
+        riskSlider.value = r;
+        riskSlider.disabled = (cprState.age === 'lt30');
+        riskSlider.classList.toggle('opacity-40', cprState.age === 'lt30');
+      }
+      if (riskHint) {
+        if (cprState.age === 'lt30') {
+          riskHint.textContent = 'PREVENT begins at age 30y; use RF + enhancers';
+          riskHint.className = 'text-[10px] font-mono text-slate-500';
+        } else if (r < 3) {
+          riskHint.textContent = '<3.0%: Low 10-y Risk (check 30-y if 30–59y)';
+          riskHint.className = 'text-[10px] font-mono text-emerald-700 dark:text-emerald-400';
+        } else if (r < 5) {
+          riskHint.textContent = '3.0–<5.0%: Borderline Risk (Enhancers / CAC)';
+          riskHint.className = 'text-[10px] font-mono font-bold text-amber-700 dark:text-amber-400';
+        } else if (r < 10) {
+          riskHint.textContent = '5.0–<10.0%: Intermediate Risk (LLT Candidate)';
+          riskHint.className = 'text-[10px] font-mono font-bold text-sky-700 dark:text-sky-400';
+        } else {
+          riskHint.textContent = '>=10.0%: High Risk (Intensive Rx)';
+          riskHint.className = 'text-[10px] font-mono font-bold text-red-700 dark:text-red-400';
+        }
+      }
+
+      const modOpts = [
+        { id: 'severeOverride', label: 'LDL ≥190 / FH / HTN' },
+        { id: 'diabetes', label: 'Diabetes (T1D / T2D)' },
+        { id: 'hivArt', label: 'HIV on Stable ART' },
+        { id: 'enhancers', label: '≥1 Risk Enhancer / APO' },
+        { id: 'cacPos', label: 'Known / Incidental CAC >0' },
+        { id: 'cacZero', label: 'Recent CAC = 0' }
+      ];
+      modBox.innerHTML = modOpts.map(m => {
+        const act = cprState[m.id];
+        return `<button type="button" onclick="toggleCprMod('${m.id}')" class="px-2 py-1.5 rounded-xs border text-[10.5px] font-semibold transition text-center ${act ? 'bg-amber-600 text-white border-amber-600' : 'bg-slate-50/70 dark:bg-slate-800/50 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">${act ? '✓ ' : ''}${m.label}</button>`;
+      }).join('');
+
+      let badge = '';
+      let badgeCls = 'bg-emerald-700 text-white';
+      let boxCls = 'bg-emerald-50/60 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800';
+      let headline = '';
+      let detail = '';
+      let alerts = [];
+
+      if (cprState.severeOverride || cprState.cacPos) {
+        badge = 'COR 1 / OVERRIDE';
+        badgeCls = 'bg-red-700 text-white';
+        boxCls = 'bg-red-50/75 dark:bg-red-950/40 border-red-400 dark:border-red-700';
+        headline = 'Initiate / Intensify Preventive Pharmacotherapy + Optimal LE8';
+        detail = cprState.cacPos
+          ? 'Subclinical atherosclerosis (CAC >0 or incidental NCCT CAC, COR 1 B-R) warrants LLT & risk factor optimization. Intensify if CAC ≥100 or ≥75th %ile.'
+          : 'Severe dyslipidemia (LDL ≥190 / FH) or ≥Stage 1 HTN requires direct guideline therapy regardless of PREVENT score.';
+        alerts.push('COR 3: Harm — Do NOT use a low PREVENT score to delay or avoid aggressive lifestyle/pharmacotherapy.');
+        if (cprState.severeOverride && cprState.age === '40to75' && !cprState.cacPos) {
+          alerts.push('CAC may still be considered (COR 2b) to guide adjunctive intensification (e.g., PCSK9i if CAC >100).');
+        }
+      } else if (cprState.hivArt && cprState.age === '40to75') {
+        badge = 'COR 1 (B-R) — HIV';
+        badgeCls = 'bg-sky-700 text-white';
+        boxCls = 'bg-sky-50/70 dark:bg-sky-950/30 border-sky-300 dark:border-sky-800';
+        headline = 'Initiate Statin Therapy (REPRIEVE: -35% MACE)';
+        detail = 'People living with HIV aged 40–75y on stable ART are recommended for statin therapy (e.g., pitavastatin 4 mg) to prevent first ASCVD & plaque progression.';
+      } else if (cprState.diabetes && (cprState.age === '40to75' || cprState.age === 'gt75')) {
+        badge = 'DIABETES / CKM ≥STG 2';
+        badgeCls = 'bg-sky-700 text-white';
+        boxCls = 'bg-sky-50/70 dark:bg-sky-950/30 border-sky-300 dark:border-sky-800';
+        headline = 'Moderate- to High-Intensity Statin + CKM Multifactorial Care';
+        detail = 'Target HbA1c <7%, BP <130/80, and add SGLT2i/GLP-1RA if PREVENT-CVD ≥7.5%. High-intensity statin (LDL <70) if ≥10% risk or multiple RFs.';
+        if (cprState.age === '40to75') alerts.push('CAC optional (COR 2b) to guide intensification; CAC = 0 does NOT justify deferring statin in diabetes.');
+      } else if (cprState.age === 'lt30') {
+        badge = 'YOUNG ADULT (<30y)';
+        badgeCls = 'bg-emerald-700 text-white';
+        headline = 'Optimize Life\'s Essential 8 + Assess Risk Enhancers (COR 2b)';
+        detail = 'PREVENT equations apply starting at age 30y. Assess family history, Lp(a), APOs, and traditional RFs. CAC scanning is NOT recommended <30y.';
+      } else if (cprState.age === 'gt75') {
+        badge = 'OLDER ADULT (>75y)';
+        badgeCls = 'bg-amber-600 text-white';
+        boxCls = 'bg-amber-50/75 dark:bg-amber-950/35 border-amber-300 dark:border-amber-800';
+        headline = 'Shared Decision-Making: Weigh Frailty, Competing Risk & CAC (COR 2b)';
+        detail = cprState.cacZero
+          ? 'CAC = 0 (<10 AU) is a strong negative predictor in >75y and supports conservative management / deferring statin.'
+          : 'PREVENT is validated only to age 79y. Consider CAC (COR 2b) if Rx decision is uncertain; reasonable to withhold/deprescribe if limited life expectancy (COR 2a).';
+      } else if (r >= 10) {
+        badge = 'HIGH RISK (≥10%)';
+        badgeCls = 'bg-red-700 text-white';
+        boxCls = 'bg-red-50/75 dark:bg-red-950/40 border-red-400 dark:border-red-700';
+        headline = 'Initiate Intensive LLT + Aggressive BP & CKM Optimization';
+        detail = 'High 10-y PREVENT-ASCVD risk warrants high-intensity statin & lifestyle optimization; also check PREVENT-CVD (≥7.5%) and PREVENT-HF (≥5%).';
+      } else if (r >= 5) {
+        badge = 'INTERMEDIATE (5–<10%)';
+        badgeCls = 'bg-sky-700 text-white';
+        boxCls = 'bg-sky-50/70 dark:bg-sky-950/30 border-sky-300 dark:border-sky-800';
+        headline = cprState.cacZero
+          ? 'CAC = 0: Reasonable to Defer Statin via SDM (Unless Smoker/Strong FH)'
+          : 'Initiate LLT (2026 Dyslipidemia) — CAC Score (COR 1A) if Uncertain';
+        detail = cprState.cacZero
+          ? 'Repeat CAC in 3–5 years (COR 2a) if results would change preventive therapy.'
+          : (cprState.age === '40to75'
+            ? 'In adults 40–75y, CAC testing (COR 1A) strongly reclassifies risk if Rx decision/intensity remains uncertain; carotid plaque US (COR 2b) if CAC unavailable.'
+            : 'In adults 30–39y, consider CAC (COR 2b) if ≥2 traditional RFs and decision uncertain.');
+      } else if (r >= 3) {
+        badge = 'BORDERLINE (3–<5%)';
+        badgeCls = 'bg-amber-600 text-white';
+        boxCls = 'bg-amber-50/75 dark:bg-amber-950/35 border-amber-300 dark:border-amber-800';
+        headline = cprState.cacZero
+          ? 'CAC = 0: Focus on Lifestyle; Repeat CAC in 5–7y (COR 2a)'
+          : (cprState.enhancers
+            ? 'Risk Enhancers Present (COR 2a): Consider LLT or CAC Testing (COR 1A)'
+            : 'Step 2: Screen Risk Enhancers (COR 2a) ± CAC Testing (40–75y, COR 1A)');
+        detail = 'Evaluate FH, South Asian/Filipino ancestry, AI/HIV, Lp(a)/ApoB/hsCRP, APOs/PMOS, or vasculogenic ED. Consider LLT if enhancers present or CAC >0.';
+      } else {
+        badge = 'LOW 10-YR RISK (<3%)';
+        badgeCls = 'bg-emerald-700 text-white';
+        headline = 'Calculate 30-Yr PREVENT-ASCVD (Ages 30–59y, COR 2a) + Lifestyle';
+        detail = 'Assess Risk Enhancers (COR 2b) for long-term perspective. Consider LLT if 30-y risk ≥10% or LDL 160–189 mg/dL. Select CAC (COR 2b) in 30–39y w/ ≥2 RFs or 40–60y w/ preeclampsia.';
+      }
+
+      if (cprState.hivArt && cprState.age === '30to39') {
+        alerts.push('HIV <40y: Treat as a Risk Enhancer (COR 2a) to guide surveillance, lifestyle, or CAC.');
+      }
+      if (cprState.enhancers && !cprState.severeOverride && !cprState.cacPos) {
+        alerts.push('Risk enhancer flagged: favors closer surveillance, lifestyle intensification, or CAC/LLT discussion.');
+      }
+
+      lastCprSummary = `2026 ACC/AHA CPR Assistant (${cprState.age}, 10y PREVENT-ASCVD ${cprState.age === 'lt30' ? 'N/A' : r.toFixed(1) + '%'}): [${badge}] ${headline}. ${detail}${alerts.length ? ' Notes: ' + alerts.join(' ') : ''}`;
+
+      outBox.className = `p-3 rounded-xs border space-y-1.5 transition-colors ${boxCls}`;
+      outBox.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="px-1.5 py-0.5 rounded-xs font-mono text-[10px] font-bold uppercase ${badgeCls}">${badge}</span>
+          <button id="cpr-copy-btn" type="button" onclick="copyTextFallback(lastCprSummary, 'cpr-copy-btn')"
+            class="no-print px-2 py-0.5 rounded-xs bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono text-[10px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            Copy Note
+          </button>
+        </div>
+        <div class="font-semibold text-[11.5px] text-slate-900 dark:text-white leading-snug">${headline}</div>
+        <p class="text-[10.5px] text-slate-700 dark:text-slate-200 leading-snug">${detail}</p>
+        ${alerts.length ? `<div class="pt-1 border-t border-slate-200/70 dark:border-slate-700/70 text-[10px] font-mono text-red-700 dark:text-red-300 leading-snug">${alerts.join(' · ')}</div>` : ''}
+      `;
+    }
+
+    // =========================================================================
+    // TOOL 1B: PRIMARY PREVENTION ASPIRIN TRIAGE (SEC 7.5 & FIG 10)
+    // =========================================================================
+    const asaItems = [
+      { id: 'cacHigh', kind: 'isch', label: 'CAC >100 AU (esp. >300 AU)', sub: 'Modeling suggests greatest net benefit if bleeding risk low' },
+      { id: 'highRisk', kind: 'isch', label: 'High PREVENT Risk / High PRS / Lp(a) rs3798220-C', sub: 'Elevated ischemic risk markers (note PREVENT also tracks bleed risk)' },
+      { id: 'bleedMeds', kind: 'bleed', label: 'Anticoagulants, NSAIDs, or Systemic Steroids', sub: 'High GI / major bleeding risk' },
+      { id: 'bleedHx', kind: 'bleed', label: 'Prior GI Bleed, Peptic Ulcer, or ICH', sub: 'Strong contraindication to primary prevention aspirin' },
+      { id: 'bleedOrg', kind: 'bleed', label: 'CKD, Chronic Liver/Pancreatitis, Cancer, or ETOH', sub: 'Additional Fig 10 bleeding risk factors' }
+    ];
+
+    const asaState = { age: '40to59', cacHigh: false, highRisk: false, bleedMeds: false, bleedHx: false, bleedOrg: false };
+    let lastAsaSummary = '';
+
+    function setAsaAge(val) { asaState.age = val; renderAsaCalc(); }
+    function toggleAsaItem(id, val) { asaState[id] = val; renderAsaCalc(); }
+    function resetAsaCalc() {
+      asaState.age = '40to59';
+      ['cacHigh', 'highRisk', 'bleedMeds', 'bleedHx', 'bleedOrg'].forEach(k => { asaState[k] = false; });
+      renderAsaCalc();
+    }
+
+    function renderAsaCalc() {
+      const ageBox = document.getElementById('asa-age-btns');
+      const listBox = document.getElementById('asa-criteria');
+      const outBox = document.getElementById('asa-output');
+      if (!ageBox || !listBox || !outBox) return;
+
+      const ages = [
+        { id: 'lt40', label: '<40y' },
+        { id: '40to59', label: '40–59y' },
+        { id: '60to70', label: '60–70y' },
+        { id: 'gt70', label: '>70y' }
+      ];
+      ageBox.innerHTML = ages.map(a => {
+        const act = asaState.age === a.id;
+        return `<button type="button" onclick="setAsaAge('${a.id}')" class="py-1.5 px-1 rounded-xs border font-mono text-[10px] font-bold transition ${act ? (a.id === 'gt70' ? 'bg-red-700 text-white border-red-700' : 'bg-ink-900 text-white border-ink-900 dark:bg-sky-700 dark:border-sky-700') : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">${a.label}</button>`;
+      }).join('');
+
+      listBox.innerHTML = asaItems.map((item, i) => {
+        const isYes = asaState[item.id];
+        const tag = item.kind === 'isch' ? 'ISCH' : 'BLEED';
+        const tagColor = item.kind === 'isch' ? 'text-sky-700 dark:text-sky-400' : 'text-red-700 dark:text-red-400';
+        return `
+          <div class="px-3 py-1.5 flex items-center justify-between gap-2 bg-white dark:bg-slate-900">
+            <div class="min-w-0">
+              <div class="font-semibold text-[11px] text-slate-900 dark:text-white leading-snug">
+                <span class="font-mono text-[9.5px] ${tagColor} mr-1">[${tag}]</span>${item.label}
+              </div>
+              <div class="text-[9.5px] text-slate-500 dark:text-slate-400 leading-tight">${item.sub}</div>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" onclick="toggleAsaItem('${item.id}', false)"
+                class="px-2 py-1 rounded-xs font-mono text-[10px] font-semibold border transition ${!isYes ? 'bg-slate-700 text-white border-slate-700 dark:bg-slate-600' : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700'}">
+                No
+              </button>
+              <button type="button" onclick="toggleAsaItem('${item.id}', true)"
+                class="px-2 py-1 rounded-xs font-mono text-[10px] font-semibold border transition ${isYes ? (item.kind === 'bleed' ? 'bg-red-700 text-white border-red-700' : 'bg-sky-700 text-white border-sky-700') : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700'}">
+                Yes
+              </button>
+            </div>
+          </div>`;
+      }).join('');
+
+      const anyBleed = asaState.bleedMeds || asaState.bleedHx || asaState.bleedOrg;
+      const anyIsch = asaState.cacHigh || asaState.highRisk;
+
+      let badge = '';
+      let badgeCls = 'bg-emerald-700 text-white';
+      let boxCls = 'bg-emerald-50/60 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800';
+      let action = '';
+      let note = '';
+
+      if (asaState.age === 'gt70') {
+        badge = 'COR 3: HARM (B-R) — DO NOT INITIATE';
+        badgeCls = 'bg-red-700 text-white';
+        boxCls = 'bg-red-50/80 dark:bg-red-950/40 border-red-400 dark:border-red-700';
+        action = 'Routine low-dose aspirin for primary prevention in adults >70y is HARMFUL (ASPREE: ↑major hemorrhage, ↑all-cause/cancer mortality, no ASCVD benefit).';
+        note = 'If already taking aspirin, weigh bleeding vs ischemic risk via SDM for deprescribing (Sec 6.4).';
+      } else if (anyBleed) {
+        badge = 'AVOID / DEPRESCRIBE (HIGH BLEED RISK)';
+        badgeCls = 'bg-red-700 text-white';
+        boxCls = 'bg-red-50/80 dark:bg-red-950/40 border-red-400 dark:border-red-700';
+        action = 'Do NOT initiate primary prevention aspirin when bleeding risk factors are present. Deprescribing is appropriate if currently taking for primary prevention.';
+        note = 'Optimize statin, BP, and CKM therapies instead; see 2025 High BP Guideline separately for preeclampsia prevention.';
+      } else if (asaState.age === 'lt40') {
+        badge = 'INSUFFICIENT DATA (<40y)';
+        badgeCls = 'bg-slate-700 text-white';
+        boxCls = 'bg-slate-50 dark:bg-slate-800/60 border-slate-300 dark:border-slate-700';
+        action = 'Data remain insufficient to recommend primary prevention aspirin in adults <40 years of age.';
+        note = 'Prioritize lifestyle optimization and lipid/BP control (note: low-dose aspirin in pregnancy for preeclampsia prevention is separate).';
+      } else if (anyIsch) {
+        badge = 'COR 2b (A) — MAY CONSIDER VIA SDM';
+        badgeCls = 'bg-amber-600 text-white';
+        boxCls = 'bg-amber-50/75 dark:bg-amber-950/35 border-amber-300 dark:border-amber-800';
+        action = `Low-dose aspirin (75–100 mg PO daily) MAY be considered after SDM because high ischemic risk ${asaState.cacHigh ? '(CAC >100/300 AU)' : ''} outweighs low bleeding risk.`;
+        note = asaState.age === '60to70'
+          ? 'Caution age 60–70y: modeling suggests minimal/no net benefit >60y — ensure statin/BP are maximized first.'
+          : 'Confirm absence of hidden bleeding risks and prioritize contemporary statin/BP control first.';
+      } else {
+        badge = 'ROUTINE ASPIRIN NOT SUPPORTED';
+        badgeCls = 'bg-emerald-700 text-white';
+        action = 'Without elevated ischemic markers (e.g., CAC >100 AU or high-risk genetics), small MI benefit is counterbalanced by GI/extracranial bleeding.';
+        note = 'Deprescribe if CAC = 0 or low ischemic risk; focus on LE8, statins, and BP control.';
+      }
+
+      lastAsaSummary = `2026 ACC/AHA Primary Prevention Aspirin Triage (${asaState.age}): [${badge}] ${action} ${note}`;
+
+      outBox.className = `p-3 rounded-xs border space-y-1.5 transition-colors ${boxCls}`;
+      outBox.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="px-1.5 py-0.5 rounded-xs font-mono text-[10px] font-bold uppercase ${badgeCls}">${badge}</span>
+          <button id="asa-copy-btn" type="button" onclick="copyTextFallback(lastAsaSummary, 'asa-copy-btn')"
+            class="no-print px-2 py-0.5 rounded-xs bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono text-[10px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            Copy Note
+          </button>
+        </div>
+        <p class="text-[11px] font-medium text-slate-900 dark:text-slate-100 leading-snug">${action}</p>
+        <div class="pt-1 border-t border-slate-200/70 dark:border-slate-700/70 text-[10px] font-mono text-ink-800 dark:text-sky-300 leading-snug">${note}</div>
+      `;
+    }
+
+    // =========================================================================
+    // DATA-DRIVEN RISK ENHANCERS & SPECIAL POPULATIONS MATRIX (SEC 3.2.3 & 3.3)
+    // =========================================================================
+    const enhancerData = [
+      {
+        name: 'Family History of Premature ASCVD',
+        sub: 'Sec 3.3.4',
+        markers: '1st-deg relative: Men <55y, Women <65y (HR 1.5–2.5; higher in siblings)',
+        tag: 'COR 1 / 2a',
+        note: 'Screen routinely in adults & children ≥2y (COR 1). Measure Lp(a), ApoB, fasting lipids & BP q3y (COR 1). Note: CAC = 0 may NOT fully de-risk very strong family history.'
+      },
+      {
+        name: 'High-Risk Ancestry & SDOH',
+        sub: 'Sec 3.3.6 / 3.1.1.1',
+        markers: 'South Asian (2× risk), Filipino; Area Deprivation (ZIP/SDI)',
+        tag: 'COR 1 / 2a',
+        note: 'Race is a social construct — removed from PREVENT. Assess SDOH (5A model, COR 1) & use Asian adiposity cutoffs (BMI ≥23, WC ≥80W/90M cm).'
+      },
+      {
+        name: 'Lipid & Inflammatory Biomarkers',
+        sub: 'Table 8',
+        markers: 'Lp(a) ≥125 nmol/L (≥50 mg/dL); ApoB ≥120; LDL 160–189; TG ≥175 nonfast / ≥150 fast; hsCRP ≥2 mg/L (>1×)',
+        tag: 'COR 2a',
+        note: 'Measure Lp(a) at least ONCE in all adults. Elevated LDL 160–189 carries +70% long-term CVD mortality even at low 10-y risk.'
+      },
+      {
+        name: 'Female-Specific: APOs & Reproductive',
+        sub: 'Sec 3.3.1 / Tbl 12',
+        markers: 'Preeclampsia (RR 2.87 CAD/HF), Gest HTN, GDM, Preterm, Abruption, Stillbirth, PMOS (PCOS), Endometriosis, Menarche ≤10/≥15y, Breast/GYN Cancer Rx',
+        tag: 'COR 1 / 2a / 2b',
+        note: 'Take reproductive/OB history in all adults (COR 1); ≥2 APOs compound risk. Optimize RFs preconception & 4th trimester (3–12w postpartum, COR 2a). Consider CAC ages 40–60y w/ preeclampsia & <5% risk (COR 2b). Breastfeeding ≤12m is protective.'
+      },
+      {
+        name: 'Perimenopause & Menopause Transition',
+        sub: 'Sec 3.3.1.2',
+        markers: 'Early (<45y) / Premature (<40y) menopause, BSO, accelerated visceral fat & ↑LDL/Lp(a)',
+        tag: 'COR 1 / COR 3 NB',
+        note: 'Reassess ASCVD risk at perimenopause/menopause & before MHT (COR 1). Oral MHT is NOT recommended solely for ASCVD prevention (COR 3: No Benefit, A). Prefer transdermal MHT or nonhormonal NK antagonists (fezolinetant, elinzanetant) if VMS Rx needed.'
+      },
+      {
+        name: 'Male-Specific: Vasculogenic ED',
+        sub: 'Sec 3.3.2',
+        markers: 'ED w/ cardiometabolic RFs (excluding primary psychogenic or drug cause)',
+        tag: 'COR 2a',
+        note: 'Precedes clinical ASCVD by 2–5 years; use as enhancer at borderline 3–<5% risk. PDE5 inhibitors are safe. Low testosterone has inconclusive evidence as an independent enhancer.'
+      },
+      {
+        name: 'People Living With HIV',
+        sub: 'Sec 3.3.5 (REPRIEVE)',
+        markers: 'Ages 40–75y on stable ART (+50–100% ASCVD risk)',
+        tag: 'COR 1 (B-R)',
+        note: 'Statin therapy RECOMMENDED (COR 1, B-R; REPRIEVE pitavastatin 4 mg: -35% MACE, ↓noncalcified plaque). In adults <40y w/ borderline risk, treat HIV as risk enhancer (COR 2a).'
+      },
+      {
+        name: 'Chronic Inflammatory & Autoimmune',
+        sub: 'Sec 3.3.5',
+        markers: 'RA (+50–100%), SLE, Psoriasis/PsA/AS (+50%), IBD (+25%), Multiple Sclerosis (+30%)',
+        tag: 'COR 2a',
+        note: 'Risk scores underestimate risk; note "lipid paradox" in active RA (low cholesterol despite high risk). Persistent hsCRP >3 mg/L in remission signals high risk; consider CAC.'
+      }
+    ];
+
+    function renderEnhancerMatrix() {
+      const tbody = document.getElementById('enhancer-body');
+      const mobile = document.getElementById('enhancer-mobile');
+      if (!tbody || !mobile) return;
+
+      const tagCls = tag => {
+        if (tag.includes('COR 3')) return 'bg-red-50 dark:bg-red-950/60 border-red-200 dark:border-red-900 text-red-700 dark:text-red-300';
+        if (tag.includes('COR 1')) return 'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-200 dark:border-emerald-900 text-emerald-700 dark:text-emerald-300';
+        return 'bg-amber-50 dark:bg-amber-950/60 border-amber-200 dark:border-amber-900 text-amber-800 dark:text-amber-300';
+      };
+
+      tbody.innerHTML = enhancerData.map(item => `
+        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+          <td class="py-2.5 px-4 align-top">
+            <div class="font-semibold text-slate-900 dark:text-white leading-tight">${item.name}</div>
+            <div class="text-[10px] font-mono text-slate-500 dark:text-slate-400 mt-0.5">${item.sub}</div>
+          </td>
+          <td class="py-2.5 px-3 font-mono text-[10.5px] text-ink-800 dark:text-sky-300 align-top leading-snug">${item.markers}</td>
+          <td class="py-2.5 px-3 align-top">
+            <span class="inline-block px-1.5 py-0.5 rounded-xs border font-mono text-[9.5px] font-semibold ${tagCls(item.tag)}">${item.tag}</span>
+          </td>
+          <td class="py-2.5 px-3 text-[11px] text-slate-600 dark:text-slate-300 leading-snug align-top">${item.note}</td>
+        </tr>
+      `).join('');
+
+      mobile.innerHTML = enhancerData.map(item => `
+        <div class="px-4 py-3 space-y-1.5 text-xs num">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="font-semibold text-slate-900 dark:text-white leading-tight">${item.name}</div>
+              <div class="text-[10px] font-mono text-slate-500 dark:text-slate-400">${item.sub}</div>
+            </div>
+            <span class="px-1.5 py-0.5 rounded-xs border font-mono text-[9.5px] font-semibold shrink-0 ${tagCls(item.tag)}">${item.tag}</span>
+          </div>
+          <div class="px-2 py-1 rounded-xs bg-sky-50 dark:bg-sky-950/40 text-sky-900 dark:text-sky-200 font-mono text-[10px] leading-snug">${item.markers}</div>
+          <p class="text-[10.5px] text-slate-600 dark:text-slate-300 leading-snug">${item.note}</p>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // DIETARY PATTERN ALIGNMENT BAR CHART (GUIDELINE FIG 9)
+    // =========================================================================
+    const dietScores = [
+      { name: 'DASH-Style', score: 100, cls: 'bg-emerald-600' },
+      { name: 'Pescatarian', score: 92, cls: 'bg-emerald-600' },
+      { name: 'Mediterranean', score: 89, cls: 'bg-emerald-600' },
+      { name: 'Ovo / Lacto Vegetarian', score: 86, cls: 'bg-emerald-600' },
+      { name: 'Vegan (>10% fat) & Low-Fat', score: 78, cls: 'bg-sky-600' },
+      { name: 'Very-Low Fat (<10% fat)', score: 72, cls: 'bg-amber-500' },
+      { name: 'Low Carbohydrate', score: 64, cls: 'bg-amber-500' },
+      { name: 'Paleo', score: 53, cls: 'bg-red-600' },
+      { name: 'Ketogenic (Very-Low Carb)', score: 31, cls: 'bg-red-700' }
+    ];
+
+    function renderDietBars() {
+      const box = document.getElementById('diet-bars');
+      if (!box) return;
+      box.innerHTML = dietScores.map(d => `
+        <div class="grid grid-cols-12 items-center gap-2 text-[10.5px]">
+          <div class="col-span-5 text-slate-700 dark:text-slate-300 font-medium truncate">${d.name}</div>
+          <div class="col-span-6 h-3.5 bg-slate-100 dark:bg-slate-800 rounded-xs overflow-hidden border border-slate-200 dark:border-slate-700">
+            <div class="h-full ${d.cls}" style="width: ${d.score}%"></div>
+          </div>
+          <div class="col-span-1 text-right font-mono font-bold text-slate-800 dark:text-slate-200">${d.score}</div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // PATHWAY HIGHLIGHTING, QUICK SEARCH, MODAL, THEME, MOBILE NAV & SCROLLSPY
+    // =========================================================================
+    const searchIndex = [
+      { title: 'Core 2026 Rules & Major Shifts', tag: 'Overview', anchor: '#overview', kw: 'prevent pce acc aha 2026 khera resistance sodium alcohol mht hiv aspirin' },
+      { title: 'Fig 1: PREVENT Risk Tiers, CAC & CKM Cadence', tag: 'Thresholds', anchor: '#risk-thresholds', kw: 'prevent ascvd cvd hf 3 5 7.5 10 30 year cac 100 300 ckm stage asian bmi waist lp(a) cimt abi carotid' },
+      { title: 'Tool 1A & 1B: CPR/CAC & Aspirin Triage Tools', tag: 'Tools', anchor: '#calculators', kw: 'calculator tool 1a 1b prevent cac aspirin bleeding aspree 70 40 75 hiv diabetes' },
+      { title: 'Fig 2: CPR Assessment & Companion Flowchart', tag: 'Flowchart', anchor: '#algorithm', kw: 'cpr calculate personalize reclassify borderline intermediate high low sglt2 glp1 bp 130 80 120' },
+      { title: 'Fig 3: Risk Enhancers, Sex-Specific & HIV Matrix', tag: 'Enhancers', anchor: '#risk-enhancers', kw: 'family history south asian filipino lp(a) apob hscrp apo preeclampsia pmos pcos menopause mht fezolinetant ed erectile hiv reprieve pitavastatin ra sle psoriasis ibd sgm gaht vaccine influenza rsv zoster' },
+      { title: 'Fig 4A & 4B: Diet, Exercise, Substances, Mind & Sleep', tag: 'Behaviors', anchor: '#behaviors', kw: 'dash mediterranean predimed keto paleo sfa mufa pufa sodium 2300 1500 sugar ssb coffee resistance 150 75 tobacco ends vape alcohol binge cocaine marijuana depression phq gad stress sleep 7 9 osa stop-bang cpap' },
+      { title: 'Fig 5: Tobacco Cessation Rx & Companion Goals', tag: 'Rx / Goals', anchor: '#pharmacotherapy', kw: 'nrt patch gum lozenge inhaler spray varenicline bupropion smoking cessation obesity hypertension diabetes dyslipidemia' },
+      { title: 'Table 1: Pediatrics (<18y) & Older Adults (>75y)', tag: 'Life Course', anchor: '#life-course', kw: 'pediatric children adolescent 9 11 fh kawasaki cancer sleep 60 min frailty fried competing risk deprescribing beers sdoh 5a sdm bac femoral' },
+      { title: 'Table 2: Clinical Action & Multidisciplinary Triage', tag: 'Triage', anchor: '#action-triage', kw: 'referral triage harm override 4th trimester postpartum rdn pharmacist exercise physiologist' }
+    ];
+
+    function highlightPath(path) {
+      document.querySelectorAll('.path-tab').forEach(btn => {
+        const active = btn.dataset.path === path;
+        btn.classList.toggle('bg-ink-900', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('border-ink-900', active);
+        btn.classList.toggle('font-medium', active);
+        btn.classList.toggle('border-slate-300', !active);
+        btn.classList.toggle('dark:border-slate-700', !active);
+        btn.classList.toggle('text-slate-600', !active);
+        btn.classList.toggle('dark:text-slate-300', !active);
+        btn.classList.toggle('hover:bg-slate-100', !active);
+        btn.classList.toggle('dark:hover:bg-slate-800', !active);
+      });
+
+      document.querySelectorAll('.algo-branch').forEach(card => {
+        const match = path === 'all' || card.id === `branch-${path}`;
+        card.classList.toggle('opacity-25', !match);
+        card.classList.toggle('ring-2', path !== 'all' && match);
+        card.classList.toggle('ring-ink-900', path !== 'all' && match);
+        card.classList.toggle('dark:ring-sky-400', path !== 'all' && match);
+      });
+    }
+
+    function bindSearchInput(inputId, boxId, isMobile) {
+      const input = document.getElementById(inputId);
+      const box = document.getElementById(boxId);
+      if (!input || !box) return;
+
+      input.addEventListener('input', () => {
+        const q = input.value.trim().toLowerCase();
+        if (!q) { box.classList.add('hidden'); return; }
+        const matches = searchIndex.filter(i =>
+          i.title.toLowerCase().includes(q) || i.tag.toLowerCase().includes(q) || i.kw.includes(q)
+        );
+        box.innerHTML = matches.length
+          ? matches.map(m => `
+              <a href="${m.anchor}" onclick="clearAllSearches()" class="flex items-center justify-between px-3 py-2.5 sm:py-2 text-xs hover:bg-slate-50 dark:hover:bg-slate-800 border-b border-slate-100 dark:border-slate-800 last:border-0">
+                <span class="font-medium text-slate-800 dark:text-slate-100">${m.title}</span>
+                <span class="font-mono text-[10px] text-slate-500 ml-2 shrink-0">${m.tag}</span>
+              </a>`).join('')
+          : `<div class="p-3 text-xs text-slate-500">No matches for "${q}"</div>`;
+        box.classList.remove('hidden');
+      });
+
+      document.addEventListener('click', e => {
+        if (!input.contains(e.target) && !box.contains(e.target) && !(isMobile && e.target.closest('[aria-label="Toggle search"]'))) {
+          box.classList.add('hidden');
+        }
+      });
+    }
+
+    function clearAllSearches() {
+      ['search-results', 'search-results-mobile'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
+      });
+      ['quick-search', 'quick-search-mobile'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      const mobileBar = document.getElementById('mobile-search-bar');
+      if (mobileBar) mobileBar.classList.add('hidden');
+    }
+
+    function toggleMobileSearch() {
+      const bar = document.getElementById('mobile-search-bar');
+      const input = document.getElementById('quick-search-mobile');
+      if (!bar) return;
+      if (bar.classList.contains('hidden')) {
+        bar.classList.remove('hidden');
+        if (input) setTimeout(() => input.focus(), 50);
+      } else {
+        bar.classList.add('hidden');
+        const res = document.getElementById('search-results-mobile');
+        if (res) res.classList.add('hidden');
+      }
+    }
+
+    function initQuickSearch() {
+      bindSearchInput('quick-search', 'search-results', false);
+      bindSearchInput('quick-search-mobile', 'search-results-mobile', true);
+
+      document.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement.tagName !== 'INPUT') {
+          e.preventDefault();
+          if (window.innerWidth < 768) {
+            toggleMobileSearch();
+          } else {
+            const el = document.getElementById('quick-search');
+            if (el) el.focus();
+          }
+        }
+        if (e.key === 'Escape') {
+          clearAllSearches();
+          closeEvidenceModal();
+        }
+      });
+    }
+
+    function openEvidenceModal() {
+      const m = document.getElementById('evidence-modal');
+      if (!m) return;
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeEvidenceModal() {
+      const m = document.getElementById('evidence-modal');
+      if (!m) return;
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('acc-aha-prev-2026-theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light'); } catch (e) {}
+    }
+    function initTheme() {
+      try {
+        const s = localStorage.getItem('acc-aha-prev-2026-theme');
+        if (s === 'dark') document.documentElement.classList.add('dark');
+      } catch (e) {}
+    }
+
+    function toggleMobileNav() {
+      const n = document.getElementById('sidebar-nav');
+      const b = document.getElementById('mobile-backdrop');
+      if (!n || !b) return;
+      if (n.classList.contains('-translate-x-full')) {
+        n.classList.remove('-translate-x-full'); b.classList.remove('hidden');
+      } else { closeMobileNav(); }
+    }
+    function closeMobileNav() {
+      const n = document.getElementById('sidebar-nav');
+      const b = document.getElementById('mobile-backdrop');
+      if (n) n.classList.add('-translate-x-full');
+      if (b) b.classList.add('hidden');
+    }
+
+    function initScrollSpy() {
+      const sections = document.querySelectorAll('main section[id]');
+      const links = document.querySelectorAll('.toc-link');
+      if (!sections.length || !('IntersectionObserver' in window)) return;
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            const id = e.target.getAttribute('id');
+            links.forEach(l => {
+              const active = l.getAttribute('href') === `#${id}`;
+              l.classList.toggle('border-ink-900', active);
+              l.classList.toggle('dark:border-sky-400', active);
+              l.classList.toggle('text-ink-900', active);
+              l.classList.toggle('dark:text-white', active);
+              l.classList.toggle('font-semibold', active);
+              l.classList.toggle('border-transparent', !active);
+            });
+          }
+        });
+      }, { rootMargin: '-15% 0px -70% 0px' });
+      sections.forEach(s => obs.observe(s));
+    }
+
+    function initApp() {
+      try { initTheme(); } catch (e) {}
+      try { renderCprCalc(); } catch (e) {}
+      try { renderAsaCalc(); } catch (e) {}
+      try { renderEnhancerMatrix(); } catch (e) {}
+      try { renderDietBars(); } catch (e) {}
+      try { initQuickSearch(); } catch (e) {}
+      try { initScrollSpy(); } catch (e) {}
+    }
+
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
