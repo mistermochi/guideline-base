@@ -175,3 +175,19 @@ details[open] .summary-chevron {
     font-size: 16px !important;
   }
 }
+
+/* Smallest labels use slate-400 (~2.5:1 on white, hard to read in clinic light).
+   Deepen one step in light mode only; dark mode contrast is already adequate. */
+.text-slate-400 {
+  color: var(--color-slate-500);
+}
+.dark .text-slate-400 {
+  color: var(--color-slate-400);
+}
+
+/* Mobile section chip bar adds ~40px under the sticky header on guideline pages */
+@media (max-width: 1023px) {
+  section[id] {
+    scroll-margin-top: 92px;
+  }
+}
