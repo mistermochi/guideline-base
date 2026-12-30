@@ -178,11 +178,14 @@ export function HomeHub({ guidelines, recentSlugs, onNavigate }: HomeHubProps) {
               Clinical Reference Suite
             </h1>
             <p className="text-xs sm:text-[13px] text-slate-600 dark:text-slate-300 leading-relaxed">
-              {guidelines.length} condensed international and Hong Kong clinical guidelines organized into {SPECIALTY_ORDER.length} focused specialties with versioned provenance, change logs, and cross-guideline comparisons. Press{' '}
-              <kbd className="px-1.5 py-0.5 rounded-xs border border-slate-300 dark:border-slate-600 bg-slate-100 dark:bg-slate-800 font-mono text-[10px]">
-                /
-              </kbd>{' '}
-              anywhere for tokenized search across IDs, drugs, cutoffs, and updates.
+              {guidelines.length} condensed international and Hong Kong clinical guidelines organized into {SPECIALTY_ORDER.length} focused specialties with versioned provenance, change logs, and cross-guideline comparisons.
+              <span className="hidden sm:inline">
+                {' '}Press{' '}
+                <kbd className="px-1.5 py-0.5 rounded-xs border border-slate-300 dark:border-slate-600 bg-slate-100 dark:bg-slate-800 font-mono text-[10px]">
+                  /
+                </kbd>{' '}
+                anywhere for tokenized search across IDs, drugs, cutoffs, and updates.
+              </span>
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2 shrink-0">
