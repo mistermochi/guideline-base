@@ -53,7 +53,7 @@ const DRUG_DATA: KdigoDrug[] = [
     name: 'Short-Acting ESAs',
     examples: 'Epoetin alfa · Epoetin beta (incl. biosimilars)',
     tag: 'ESA (1st-Line)',
-    regimen: '50–$1 units/kg 1–3×/wk (SC or IV)',
+    regimen: '50–100 units/kg 1–3×/wk (SC or IV)',
     role: '1st-Line [2D]',
     note: 'SC preferred in ND-CKD & PD (20–30% lower dose than IV); IV or SC in HD. Monitor BP & Hb q2–4 wks; target Hb <11.5 g/dL [1D].',
   },
@@ -341,7 +341,7 @@ export function KdigoAnemiaPage() {
                 <li>• <strong>Core Initial Panel (All Patients):</strong> <strong>CBC</strong> (Hb, MCV, WBC, Plt), <strong>reticulocyte count</strong>, <strong>serum ferritin</strong>, and <strong>TSAT</strong>. <em>(Hb preferred over Hct.)</em></li>
                 <li>• <strong>2026 Change (B12 &amp; Folate):</strong> No longer mandatory for every initial screen — test selectively if <strong>macrocytosis</strong>, malnutrition, frailty, metformin use, or unexplained anaemia.</li>
                 <li>• <strong>Expanded Panel (If Cause Unclear / Hyporesponse):</strong> Peripheral smear, LDH &amp; haptoglobin, CRP, LFTs, <strong>SPEP/SFLC/Bence-Jones</strong>, TSH, PTH, stool parasites.</li>
-                <li>• <strong>Paediatric WHO Cutoffs:</strong> 0.5–4y <strong>&lt;11.0</strong> · 5–11y <strong>&lt;11.5</strong> · 12–14y <strong>&lt;$1$2/dL</strong>.</li>
+                <li>• <strong>Paediatric WHO Cutoffs:</strong> 0.5–4y <strong>&lt;11</strong> · 5–11y <strong>&lt;11.5</strong> · 12–14y <strong>&lt;12 g/dL</strong>.</li>
               </ul>
             </div>
           </div>
@@ -982,7 +982,7 @@ export function KdigoAnemiaPage() {
                 badge: 'Paed / KTR',
                 tone: 'sky',
                 content:
-                  'Children (<15y): WHO cutoffs 0.5–4y <11.0; 5–11y <11.5; 12–14y <$1$2/dL. Individualize ESA target (commonly 11.0–$1$2/dL, avoid >$1$2/dL) for growth & cognition; HIF-PHIs NOT recommended in children. KTRs: manage similar to ND-CKD; check immunosuppressants (MMF, azathioprine, mTORi), parvovirus B19, CMV, and rejection.',
+                  'Children (<15y): WHO cutoffs 0.5–4y <11; 5–11y <11.5; 12–14y <12 g/dL. Individualize ESA target (commonly 11–12 g/dL, avoid >13 g/dL) for growth & cognition; HIF-PHIs NOT recommended in children. KTRs: manage similar to ND-CKD; check immunosuppressants (MMF, azathioprine, mTORi), parvovirus B19, CMV, and rejection.',
               },
               {
                 title: 'SGLT2 Inhibitors, Pregnancy & Heart Failure Interactions (2026 Commentary Pearls)',

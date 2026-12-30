@@ -35,7 +35,6 @@ export function ProvenanceBar({
   const related = prov.relatedSlugs
     .map((slug) => allGuidelines.find((g) => g.slug === slug))
     .filter((g): g is GuidelineMeta => Boolean(g));
-  const conflictCount = prov.jurisdictionConflicts.length;
 
   return (
     <div
@@ -81,10 +80,7 @@ export function ProvenanceBar({
               className="inline-flex items-center gap-1 px-2 py-1 rounded-xs border border-sky-200 dark:border-sky-800 bg-sky-50/70 dark:bg-sky-950/40 hover:bg-sky-100 dark:hover:bg-sky-950/70 text-sky-800 dark:text-sky-300 font-medium transition cursor-pointer"
             >
               <GitCompare className="w-3 h-3" />
-              <span>
-                Compare Related
-                {conflictCount > 0 ? ` (${conflictCount} diff)` : ''}
-              </span>
+              <span>Compare Related</span>
             </button>
           )}
 

@@ -1,0 +1,1696 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tinnitus Evaluation, Risk Stratification &amp; Management — AAO-HNSF 2026 Clinical Practice Guideline</title>
+  <!-- Crisp editorial clinical typography: Inter + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            ink: {
+              900: '#0f2942',
+              800: '#163a5c',
+              700: '#1e4e79',
+              50:  '#f0f4f8',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Tabular numerals for clinical precision */
+    body { font-feature-settings: "cv02", "cv03", "cv04", "cv11"; }
+    .num { font-variant-numeric: tabular-nums; }
+
+    /* Minimal hairline scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.45); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.7); }
+
+    /* Subtle hatch pattern for caution / conditional clinical chart bands */
+    .bg-hatch-amber {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(217, 119, 6, 0.16),
+        rgba(217, 119, 6, 0.16) 4px,
+        rgba(245, 158, 11, 0.05) 4px,
+        rgba(245, 158, 11, 0.05) 8px
+      );
+    }
+    .dark .bg-hatch-amber {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(245, 158, 11, 0.24),
+        rgba(245, 158, 11, 0.24) 4px,
+        rgba(245, 158, 11, 0.08) 4px,
+        rgba(245, 158, 11, 0.08) 8px
+      );
+    }
+
+    /* Crisp clinical range slider for interactive tools */
+    input[type="range"].clinical-range {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 5px;
+      border-radius: 2px;
+      outline: none;
+    }
+    input[type="range"].clinical-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 2px;
+      background: #0f2942;
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 1px 2px rgba(15, 41, 66, 0.35);
+      cursor: pointer;
+    }
+    .dark input[type="range"].clinical-range::-webkit-slider-thumb {
+      background: #38bdf8;
+      border-color: #0f172a;
+    }
+    input[type="range"].clinical-range::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 2px;
+      background: #0f2942;
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 1px 2px rgba(15, 41, 66, 0.35);
+      cursor: pointer;
+    }
+
+    /* Clean details accordion chevron */
+    details > summary { list-style: none; }
+    details > summary::-webkit-details-marker { display: none; }
+    details[open] .summary-chevron { transform: rotate(90deg); }
+
+    /* Publication-grade print styling (A4 clinic reference sheet) */
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; color: #0f172a !important; font-size: 10px !important; }
+      main { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
+      section { break-inside: avoid; page-break-inside: avoid; margin-bottom: 14px !important; }
+      details { display: block !important; }
+      .border { border-color: #cbd5e1 !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-[#0b1120] dark:text-slate-100 font-sans antialiased">
+
+  <!-- AAO-HNSF 2026 TINNITUS REVISION KEY MODAL -->
+  <div id="evidence-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/50 p-4" role="dialog" aria-modal="true" aria-labelledby="ev-title">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-md border border-slate-300 dark:border-slate-700 shadow-lg overflow-hidden">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/70">
+        <h3 id="ev-title" class="text-sm font-semibold text-slate-900 dark:text-white">What’s New in the 2026 AAO-HNSF Tinnitus Update</h3>
+        <button type="button" onclick="closeEvidenceModal()" class="p-1 rounded text-slate-500 hover:text-slate-900 dark:hover:text-white" aria-label="Close">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-4 divide-y divide-slate-100 dark:divide-slate-800 text-xs max-h-[75vh] overflow-y-auto">
+        <div class="pb-2.5 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[10.5px] font-semibold bg-emerald-50 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800 rounded shrink-0">Scope &amp; Terms</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>Replaces 2014 CPG:</strong> Built on <strong>28 CPGs, 223 SRs, 5 MAs &amp; 362 RCTs</strong> (2014–2025). Drops <em>"primary vs secondary"</em> terminology, removes acupuncture KAS &amp; standalone persistent-tinnitus KAS, and renames <em>sound therapy</em> → <strong>sound enrichment</strong>.</p>
+        </div>
+        <div class="py-2.5 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[10.5px] font-semibold bg-red-50 dark:bg-red-950 text-red-800 dark:text-red-300 border border-red-300 dark:border-red-800 rounded shrink-0">5 New KASs</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>Added in 2026:</strong> (1) <strong>KAS 3</strong> self-harm risk inquiry (<em>Strong Rec</em>), (2) <strong>KAS 4</strong> somatosensory features (<em>Option</em>), (3) <strong>KAS 9</strong> cochlear implant referral (<em>Rec</em>), (4) <strong>KAS 14B</strong> bimodal neuromodulation (<em>Option</em>), and (5) <strong>KAS 15</strong> follow-up &amp; outcome documentation (<em>Rec</em>).</p>
+        </div>
+        <div class="py-2.5 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[10.5px] font-semibold bg-sky-50 dark:bg-sky-950 text-sky-800 dark:text-sky-300 border border-sky-300 dark:border-sky-800 rounded shrink-0">Eval &amp; Flow</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>Universal Audiology &amp; New Algorithm:</strong> <strong>KAS 5</strong> broadened to recommend a comprehensive audiological evaluation for <em>all</em> patients with tinnitus (not only unilateral/persistent). Adds a new clinical flow algorithm clarifying action-statement order.</p>
+        </div>
+        <div class="pt-2.5 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[10.5px] font-semibold bg-amber-50 dark:bg-amber-950 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-800 rounded shrink-0">Active vs Not</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>Core Pillars:</strong> Prioritize <strong>CBT</strong>, <strong>hearing aids</strong>, <strong>CI referral</strong> (if eligible), <strong>sound enrichment</strong>, and optional <strong>bimodal neuromodulation</strong>. Reaffirms <strong>against</strong> routine meds (incl. intratympanic), supplements, and rTMS for primary tinnitus treatment.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ULTRA-CLEAN STICKY HEADER (DYNAMED EDITORIAL BAR) -->
+  <header class="no-print sticky top-0 z-40 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-[1440px] mx-auto px-4 h-12 flex items-center justify-between gap-4">
+      <!-- Left: Mobile Drawer Button + Clinical Title -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <button type="button" onclick="toggleMobileNav()" class="lg:hidden p-1.5 -ml-1.5 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Contents">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="inline-block w-2 h-5 bg-ink-900 dark:bg-sky-400 rounded-xs shrink-0"></span>
+          <span class="font-semibold text-sm text-ink-900 dark:text-white tracking-tight truncate">AAO-HNSF Clinical Reference</span>
+          <span class="hidden sm:inline text-slate-300 dark:text-slate-700">|</span>
+          <span class="hidden sm:inline text-xs text-slate-500 dark:text-slate-400 truncate">Tinnitus CPG Update (2026)</span>
+        </div>
+      </div>
+
+      <!-- Center: Minimal Jump Search -->
+      <div class="flex-1 max-w-sm hidden md:block relative">
+        <div class="relative">
+          <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <input id="quick-search" type="text" placeholder="Jump to KAS 3, CBT, CI, Bimodal, rTMS, TFI, Red Flags... (/)" class="w-full pl-8 pr-8 py-1 text-xs rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-ink-700 focus:bg-white dark:focus:bg-slate-900 transition" />
+        </div>
+        <div id="search-results" class="hidden absolute left-0 right-0 mt-1 bg-white dark:bg-slate-900 rounded border border-slate-300 dark:border-slate-700 shadow-lg max-h-72 overflow-y-auto z-50"></div>
+      </div>
+
+      <!-- Right: Concise Utility Actions -->
+      <div class="flex items-center gap-1 shrink-0">
+        <button type="button" onclick="toggleMobileSearch()" class="md:hidden p-1.5 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="Search" aria-label="Toggle search">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </button>
+        <button type="button" onclick="openEvidenceModal()" class="px-2 py-1 sm:px-2.5 text-[11px] sm:text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded transition"><span class="hidden sm:inline">2026 </span>Key</button>
+        <button type="button" onclick="window.print()" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded transition" title="Print A4 Sheet">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+          Print
+        </button>
+        <button type="button" onclick="toggleTheme()" class="p-1.5 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="Toggle theme" aria-label="Toggle dark mode">
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          <svg class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Mobile Jump Search Bar -->
+    <div id="mobile-search-bar" class="hidden md:hidden px-3 py-2 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 relative">
+      <div class="relative">
+        <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        <input id="quick-search-mobile" type="text" placeholder="Jump to KAS 3, CBT, CI, Bimodal, rTMS, TFI..." class="w-full pl-8 pr-8 py-1.5 text-xs rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-ink-700" />
+        <button type="button" onclick="toggleMobileSearch()" class="p-1 absolute right-1.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 dark:hover:text-white" aria-label="Close search">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="search-results-mobile" class="hidden absolute left-3 right-3 mt-1 bg-white dark:bg-slate-900 rounded border border-slate-300 dark:border-slate-700 shadow-lg max-h-64 overflow-y-auto z-50"></div>
+    </div>
+  </header>
+
+  <!-- Mobile Backdrop -->
+  <div id="mobile-backdrop" onclick="toggleMobileNav()" class="no-print fixed inset-0 bg-slate-950/40 z-40 hidden lg:hidden"></div>
+
+  <!-- MAIN EDITORIAL LAYOUT -->
+  <div class="max-w-[1440px] mx-auto flex items-start">
+
+    <!-- LEFT STICKY CONTENTS RAIL (DYNAMED STYLE) -->
+    <aside id="sidebar-nav" class="no-print fixed lg:sticky top-0 lg:top-12 left-0 z-50 lg:z-30 h-screen lg:h-[calc(100vh-3rem)] w-60 shrink-0 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 transform -translate-x-full lg:translate-x-0 transition-transform duration-150 flex flex-col">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-slate-800 lg:hidden">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Contents</span>
+        <button type="button" onclick="closeMobileNav()" class="p-1 text-slate-500 hover:text-slate-900 dark:hover:text-white">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <nav class="flex-1 overflow-y-auto py-4 px-2 space-y-0.5 text-[12.5px]" aria-label="Contents">
+        <div class="px-3 pb-2 text-[10px] font-semibold uppercase tracking-widest text-slate-400">On This Page</div>
+        <a href="#overview" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Core Rules &amp; 2026 Shifts</a>
+        <a href="#eval-screening" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Duration, Red Flags &amp; Screen</a>
+        <a href="#calculators" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Triage &amp; Pathway Tools</a>
+        <a href="#algorithm" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Clinical Flow Algorithm</a>
+        <a href="#interventions" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Interventions &amp; Avoid List</a>
+        <a href="#kas-matrix" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Somatic &amp; KAS 1–15 Matrix</a>
+        <a href="#outcomes-selfharm" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Self-Harm &amp; Outcomes (KAS 15)</a>
+        <a href="#updates-pearls" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">2014 → 2026 &amp; Clinical Pearls</a>
+        <a href="#referrals" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Escalation &amp; Referral Triage</a>
+
+        <!-- Compact Pathway Index -->
+        <div class="mt-6 pt-4 mx-3 border-t border-slate-200 dark:border-slate-800">
+          <div class="text-[10px] font-semibold uppercase tracking-widest text-slate-400 mb-2">Pathway Quick Key</div>
+          <div class="grid grid-cols-2 gap-y-1 text-[10.5px] font-mono text-slate-500 dark:text-slate-400">
+            <span>≥6m Persist</span><span>16 KASs</span>
+            <span>C-SSRS</span><span>PHQ-9 ≥10</span>
+            <span>No Imaging</span><span>CBT 1st</span>
+            <span>TFI / THI</span><span>No rTMS</span>
+          </div>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- MAIN CLINICAL DOCUMENT COLUMN -->
+    <main class="flex-1 min-w-0 max-w-5xl px-3 sm:px-7 lg:px-10 py-4 sm:py-6 space-y-5 sm:space-y-8">
+
+      <!-- =================================================================== -->
+      <!-- SECTION 1: TOPIC HEADER + CORE PARAMETERS STRIP                     -->
+      <!-- =================================================================== -->
+      <section id="overview" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <!-- Editorial Header -->
+        <div class="px-4 sm:px-5 py-3.5 sm:py-4 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <div class="text-[10.5px] sm:text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">AAO-HNSF · Otolaryngology–Head and Neck Surgery 2026;175(S1):S1–S62 · Adams et al. · DOI: 10.1002/ohn.70417</div>
+            <h1 class="text-lg sm:text-2xl font-bold text-ink-900 dark:text-white tracking-tight mt-0.5 leading-snug">Tinnitus Evaluation, Risk Stratification &amp; Management — 2026 Clinical Practice Guideline Update</h1>
+          </div>
+          <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400 shrink-0">Adults ≥18y · Persistent ≥6m</span>
+        </div>
+
+        <!-- Mobile-First Core Numbers Grid -->
+        <div class="md:hidden print:hidden grid grid-cols-2 text-xs num border-b border-slate-200 dark:border-slate-800 bg-slate-200/70 dark:bg-slate-800 gap-px">
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Scope Threshold</div>
+            <div class="font-mono font-bold text-sm text-ink-900 dark:text-sky-300 mt-0.5">≥6 mo Bothersome</div>
+            <div class="text-[10px] text-slate-500">Adults ≥18y (3m emerging)</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Self-Harm (KAS 3)</div>
+            <div class="font-mono font-bold text-sm text-red-700 dark:text-red-400 mt-0.5">Screen ALL (Strong)</div>
+            <div class="text-[10px] text-slate-500">C-SSRS · PHQ-9 ≥10</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Imaging (KAS 6)</div>
+            <div class="font-mono font-bold text-xs text-red-700 dark:text-red-400 mt-1">NO Routine MRI/CT</div>
+            <div class="text-[10px] text-slate-500">Unless red flags</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Audiology (KAS 5)</div>
+            <div class="font-mono font-semibold text-xs text-sky-800 dark:text-sky-300 mt-1">Full Eval (ALL)</div>
+            <div class="text-[10px] text-slate-500">Broadened in 2026</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Core Rx (KAS 8/9/11)</div>
+            <div class="font-mono font-semibold text-xs text-emerald-700 dark:text-emerald-400 mt-1">CBT · HA · CI Ref</div>
+            <div class="text-[10px] text-slate-500">+ Sound / Bimodal opt.</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Do NOT Use (12–14A)</div>
+            <div class="font-mono font-semibold text-xs text-slate-800 dark:text-slate-200 mt-1">Meds · Supp · rTMS</div>
+            <div class="text-[10px] text-slate-500">No FDA-approved drug</div>
+          </div>
+        </div>
+
+        <!-- Desktop Core Parameters Table -->
+        <div class="hidden md:block print:block overflow-x-auto border-b border-slate-200 dark:border-slate-800">
+          <table class="w-full text-xs text-left border-collapse num">
+            <thead class="bg-slate-50 dark:bg-slate-800/70 text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-700">
+              <tr>
+                <th class="py-2 px-4 font-semibold">AAO-HNSF 2026</th>
+                <th class="py-2 px-3 font-semibold">Target Population</th>
+                <th class="py-2 px-3 font-semibold">Strong Recs (3)</th>
+                <th class="py-2 px-3 font-semibold">Universal Eval</th>
+                <th class="py-2 px-3 font-semibold">Core Active Rx</th>
+                <th class="py-2 px-3 font-semibold">Options ('26 Δ)</th>
+                <th class="py-2 px-4 font-semibold">Rec Against (3)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-x divide-slate-100 dark:divide-slate-800 font-mono">
+              <tr class="bg-white dark:bg-slate-900">
+                <td class="py-2.5 px-4 font-sans font-semibold text-slate-600 dark:text-slate-300">Guideline Rule</td>
+                <td class="py-2.5 px-3 font-bold text-ink-900 dark:text-sky-300">≥18y · ≥6m Persist</td>
+                <td class="py-2.5 px-3 font-bold text-red-700 dark:text-red-400">KAS 2 · 3 · No-Img 6</td>
+                <td class="py-2.5 px-3 font-bold text-sky-800 dark:text-sky-300">Full Audiology (ALL)</td>
+                <td class="py-2.5 px-3 font-bold text-emerald-700 dark:text-emerald-400">CBT · HA · CI Ref</td>
+                <td class="py-2.5 px-3 text-amber-800 dark:text-amber-300">Somato · Sound · Bimod</td>
+                <td class="py-2.5 px-4 text-slate-800 dark:text-slate-200">Meds · Supp · rTMS</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Bottom-Line Clinical Summary -->
+        <div class="px-4 sm:px-5 py-3.5 grid sm:grid-cols-2 gap-x-8 gap-y-2 text-[12.5px] text-slate-700 dark:text-slate-300">
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-red-700 dark:text-red-400 mt-0.5 shrink-0">[Strong Δ]</span>
+            <span><strong>Safety &amp; Imaging Gates:</strong> Distinguish bothersome vs non-bothersome (<strong>KAS 2</strong>), screen <strong>self-harm risk</strong> in ALL bothersome cases (<strong>KAS 3 — NEW</strong>), and do <strong>NOT</strong> order MRI/CT unless concerning red flags are present (<strong>KAS 6</strong>).</span>
+          </div>
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-sky-700 dark:text-sky-400 mt-0.5 shrink-0">[Eval '26]</span>
+            <span><strong>Universal Audiology &amp; Somatosensory Check:</strong> Obtain a <strong>comprehensive audiological evaluation in ALL tinnitus patients</strong> (<strong>KAS 5</strong>); optionally screen head/neck/jaw modulation (<strong>KAS 4 — NEW</strong>). Note: 10–15% adult prevalence; up to <strong>33% MDD</strong>, <strong>&gt;50% sleep disturbance</strong>.</span>
+          </div>
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-emerald-700 dark:text-emerald-400 mt-0.5 shrink-0">[Active Rx]</span>
+            <span><strong>Evidence-Based Pillars:</strong> Educate (<strong>KAS 7</strong>; never say <em>"just live with it"</em>), recommend <strong>hearing aids</strong> (<strong>KAS 8</strong>), refer eligible patients for <strong>cochlear implant</strong> eval (<strong>KAS 9 — NEW</strong>), offer <strong>CBT</strong> (<strong>KAS 11</strong>), and document outcomes (<strong>KAS 15 — NEW</strong>).</span>
+          </div>
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-amber-700 dark:text-amber-400 mt-0.5 shrink-0">[Avoid / Opt]</span>
+            <span><strong>Stewardship &amp; Options:</strong> <em>Options:</em> <strong>sound enrichment</strong> (<strong>KAS 10</strong>) &amp; <strong>bimodal neuromodulation</strong> (<strong>KAS 14B — NEW</strong>). <em>Against:</em> routine meds incl. intratympanic (<strong>KAS 12</strong>), dietary supplements (<strong>KAS 13</strong>), and <strong>rTMS</strong> (<strong>KAS 14A</strong>).</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 2: FIG 1 — DURATION, SEVERITY, RED FLAGS & SCREENERS        -->
+      <!-- =================================================================== -->
+      <section id="eval-screening" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 1</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Duration Spectrum, Outcome Scales, Red Flags &amp; Comorbidity Screeners <span class="font-normal text-slate-500 text-xs">(KAS 1–6 · Tables 6–8)</span></h2>
+          </div>
+          <span class="text-[10.5px] sm:text-[11px] font-mono text-slate-500">Excluded: Pulsatile · Objective · Transient &lt;5m</span>
+        </div>
+
+        <div class="p-4 sm:p-5 space-y-5">
+          <!-- Visual Clinical Spectrum Bars -->
+          <div class="space-y-4 text-xs num">
+            <!-- Bar 1: Duration & Scope Classification -->
+            <div class="flex flex-col sm:grid sm:grid-cols-12 gap-1 sm:gap-3 sm:items-center">
+              <div class="sm:col-span-3 flex items-baseline justify-between sm:block gap-2">
+                <div>
+                  <div class="font-semibold text-slate-900 dark:text-white leading-tight">Duration &amp; Scope</div>
+                  <div class="text-[10px] sm:text-[10.5px] text-slate-500 font-mono">Table 1 · Onset Timeline</div>
+                </div>
+                <span class="sm:hidden font-mono text-[9.5px] font-bold px-1.5 py-0.5 rounded-xs bg-sky-100 dark:bg-sky-950 text-sky-800 dark:text-sky-300 border border-sky-200 dark:border-sky-900 shrink-0">CPG: ≥6 mo</span>
+              </div>
+              <div class="sm:col-span-9">
+                <div class="relative h-7 flex rounded-xs overflow-hidden border border-slate-300 dark:border-slate-700 font-mono text-[9.5px] sm:text-[10px] font-bold">
+                  <div class="h-full bg-slate-500/85 text-white flex items-center justify-center px-1 text-center" style="width: 22%">&lt;5 min: Transient*</div>
+                  <div class="h-full bg-hatch-amber border-l-2 border-amber-600 text-amber-950 dark:text-amber-200 flex items-center justify-center px-1 text-center" style="width: 34%">&lt;6 mo: Recent-Onset (Acute)</div>
+                  <div class="h-full bg-ink-900/95 border-l-2 border-white text-white flex items-center justify-center px-1 text-center" style="width: 44%">≥6 mo: Persistent (CPG Target Scope)</div>
+                </div>
+                <div class="relative h-4 mt-0.5 text-[9.5px] sm:text-[10px] font-mono text-slate-500">
+                  <span class="absolute left-0">*Out of scope</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-amber-700 dark:text-amber-400" style="left: 39%">3m (Trial shift)</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-ink-900 dark:text-sky-300" style="left: 56%">6 mo</span>
+                  <span class="absolute right-0">18% resolve over 4–5y</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bar 2: TFI / THI Severity & Distress Reference (0–100) -->
+            <div class="flex flex-col sm:grid sm:grid-cols-12 gap-1 sm:gap-3 sm:items-center">
+              <div class="sm:col-span-3">
+                <div class="font-semibold text-slate-900 dark:text-white leading-tight">TFI / THI Severity</div>
+                <div class="text-[10px] sm:text-[10.5px] text-slate-500 font-mono">0–100 Score · Loudness ≠ Bother</div>
+              </div>
+              <div class="sm:col-span-9">
+                <div class="relative h-7 flex rounded-xs overflow-hidden border border-slate-300 dark:border-slate-700 font-mono text-[9px] sm:text-[10px] font-bold">
+                  <div class="h-full bg-emerald-600/90 text-white flex items-center justify-center px-1 text-center" style="width: 25%">0–24: Mild / Non-Bother</div>
+                  <div class="h-full bg-hatch-amber border-l-2 border-amber-600 text-amber-950 dark:text-amber-200 flex items-center justify-center px-1 text-center" style="width: 29%">25–53: Moderate (Active Rx)</div>
+                  <div class="h-full bg-red-700/90 border-l-2 border-white text-white flex items-center justify-center px-1 text-center" style="width: 46%">≥54: Severe / Catastrophic → C-SSRS &amp; Psych</div>
+                </div>
+                <div class="relative h-4 mt-0.5 text-[9.5px] sm:text-[10px] font-mono text-slate-500">
+                  <span class="absolute left-0">Educate (KAS 7)</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-amber-700 dark:text-amber-400" style="left: 25%">25</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-red-700 dark:text-red-400" style="left: 54%">54</span>
+                  <span class="absolute right-0">MCID: TFI ~13 pts · THI ~7–11 pts</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2-Column Assessment Grid: Red Flags + Table 8 Comorbidity Screeners -->
+          <div class="grid md:grid-cols-2 gap-4 pt-3 border-t border-slate-200 dark:border-slate-800 text-[11px] num">
+            <!-- Box A: History/Exam Red Flags & Imaging Gate (KAS 1 & 6) -->
+            <div class="border border-slate-200 dark:border-slate-700 rounded-xs overflow-hidden flex flex-col">
+              <div class="px-3 py-1.5 bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-700 font-semibold text-[10.5px] uppercase tracking-wider text-slate-600 dark:text-slate-300 flex justify-between">
+                <span>KAS 1 &amp; 6: Red Flags Triggering Imaging / Escalation</span>
+                <span class="font-mono text-red-700 dark:text-red-400">Tables 6–7</span>
+              </div>
+              <div class="p-2.5 space-y-2 flex-1 flex flex-col justify-between">
+                <div class="p-2.5 rounded-xs bg-red-50/70 dark:bg-red-950/35 border border-red-300 dark:border-red-800">
+                  <div class="font-mono font-bold text-xs text-red-800 dark:text-red-300">MRI / CT Indicated ONLY If Concerning Features:</div>
+                  <div class="text-[10.5px] text-slate-700 dark:text-slate-300 mt-1">• <strong>Unilateral</strong> or strictly localized tinnitus<br>• <strong>Pulsatile</strong> tinnitus (pulse-sync = vascular; async = myoclonus)<br>• <strong>Asymmetric hearing loss</strong> on audiometry<br>• <strong>Focal neurologic abnormalities</strong> / CN deficits / severe vertigo (HINTS Plus)</div>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <div class="p-2 rounded-xs bg-amber-50/60 dark:bg-amber-950/25 border border-amber-300 dark:border-amber-800">
+                    <div class="font-mono font-bold text-[10.5px] text-amber-800 dark:text-amber-300">Emergent / ENT Exam</div>
+                    <div class="text-[10px] text-slate-700 dark:text-slate-300 mt-0.5">Sudden SNHL (≤72h), otalgia/otorrhea/mass, objective clicking/bruit, trauma, paroxysmal "typewriter" tinnitus.</div>
+                  </div>
+                  <div class="p-2 rounded-xs bg-emerald-50/60 dark:bg-emerald-950/25 border border-emerald-300 dark:border-emerald-800">
+                    <div class="font-mono font-bold text-[10.5px] text-emerald-800 dark:text-emerald-300">NO Routine Imaging</div>
+                    <div class="text-[10px] text-slate-700 dark:text-slate-300 mt-0.5">Bilateral, symmetric, non-pulsatile tinnitus w/ normal neuro exam &amp; symmetric hearing (Strong Against).</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Box B: Table 8 Validated Comorbidity Screeners -->
+            <div class="border border-slate-200 dark:border-slate-700 rounded-xs overflow-hidden flex flex-col">
+              <div class="px-3 py-1.5 bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-700 font-semibold text-[10.5px] uppercase tracking-wider text-slate-600 dark:text-slate-300 flex justify-between">
+                <span>Validated Comorbidity Screeners (Table 8)</span>
+                <span class="font-mono text-ink-800 dark:text-sky-300">Cutoffs</span>
+              </div>
+              <div class="p-2.5 grid grid-cols-2 gap-1.5 text-[10.5px] flex-1">
+                <div class="p-1.5 rounded-xs bg-red-50/60 dark:bg-red-950/25 border border-red-200 dark:border-red-900">
+                  <div class="font-mono font-bold text-red-800 dark:text-red-300">PHQ-2 / PHQ-9 · C-SSRS</div>
+                  <div class="text-slate-600 dark:text-slate-300">Depression &amp; Self-Harm<br><strong>PHQ-9 ≥10</strong> or suicidal → Psych</div>
+                </div>
+                <div class="p-1.5 rounded-xs bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                  <div class="font-mono font-bold text-ink-900 dark:text-sky-300">GAD-2 / GAD-7</div>
+                  <div class="text-slate-600 dark:text-slate-300">Anxiety disorder screen<br>Treat comorbid anxiety</div>
+                </div>
+                <div class="p-1.5 rounded-xs bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                  <div class="font-mono font-bold text-ink-900 dark:text-sky-300">ISI &gt;10 · ESS ≥11</div>
+                  <div class="text-slate-600 dark:text-slate-300">Insomnia / Daytime Sleepiness<br>&gt;50% have sleep disturbance</div>
+                </div>
+                <div class="p-1.5 rounded-xs bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                  <div class="font-mono font-bold text-ink-900 dark:text-sky-300">STOP-BANG ≥3</div>
+                  <div class="text-slate-600 dark:text-slate-300">Obstructive Sleep Apnea<br>Refer sleep study</div>
+                </div>
+                <div class="p-1.5 rounded-xs bg-amber-50/50 dark:bg-amber-950/25 border border-amber-200 dark:border-amber-900">
+                  <div class="font-mono font-bold text-amber-800 dark:text-amber-300">TMD Pain ≥3 · NDI</div>
+                  <div class="text-slate-600 dark:text-slate-300">Jaw / Neck (KAS 4)<br>Somatosensory subtype</div>
+                </div>
+                <div class="p-1.5 rounded-xs bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                  <div class="font-mono font-bold text-ink-900 dark:text-sky-300">ID-Migraine ≥2 · MMSE &lt;24</div>
+                  <div class="text-slate-600 dark:text-slate-300">Migraine / Cognitive screen<br>Tailor counseling &amp; care</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 3: INTERACTIVE CLINICAL TOOLS — TOOL 1A & TOOL 1B           -->
+      <!-- =================================================================== -->
+      <section id="calculators" class="scroll-mt-16 grid lg:grid-cols-2 gap-5">
+        <!-- Tool 1A: Red-Flag, Imaging & Self-Harm Triage Screener (KAS 1–6) -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-red-700 text-white rounded-xs shrink-0">Tool 1A</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white truncate">Red-Flag, Imaging &amp; Self-Harm Screener <span class="text-xs font-normal text-slate-500">(KAS 1–6)</span></h2>
+            </div>
+            <button type="button" onclick="resetTriageTool()" class="no-print px-2 py-0.5 text-[10.5px] font-mono text-slate-600 dark:text-slate-300 border border-slate-300 dark:border-slate-700 rounded-xs hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0 transition">Reset</button>
+          </div>
+
+          <div class="p-4 space-y-3 text-xs flex-1 flex flex-col justify-between num">
+            <div class="space-y-2.5">
+              <!-- 1. Duration & Bother -->
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">1. Duration</div>
+                  <div id="tr-dur-btns" class="grid grid-cols-3 gap-1"></div>
+                </div>
+                <div>
+                  <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">2. Impact (KAS 2)</div>
+                  <div id="tr-bother-btns" class="grid grid-cols-2 gap-1"></div>
+                </div>
+              </div>
+
+              <!-- 3. PHQ-9 Slider -->
+              <div class="p-2.5 rounded-xs border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/40 space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <div class="font-semibold text-slate-900 dark:text-white leading-tight">3. PHQ-9 Depression Score (0–27)</div>
+                    <div id="tr-phq-hint" class="text-[10px] font-mono text-slate-500 dark:text-slate-400">PHQ-9 &lt;10: Routine mental health follow-up</div>
+                  </div>
+                  <div class="flex items-center gap-1 shrink-0">
+                    <button type="button" onclick="adjustPhq(-1)" aria-label="Decrease PHQ-9" class="w-6 h-6 rounded-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-800 dark:text-white font-mono font-bold hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center">&minus;</button>
+                    <span id="tr-phq-val" class="w-8 text-center font-mono font-bold text-sm text-ink-900 dark:text-white">6</span>
+                    <button type="button" onclick="adjustPhq(1)" aria-label="Increase PHQ-9" class="w-6 h-6 rounded-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-800 dark:text-white font-mono font-bold hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center">+</button>
+                  </div>
+                </div>
+                <input id="tr-phq-slider" type="range" min="0" max="27" value="6" oninput="setPhq(this.value)" class="clinical-range w-full bg-slate-200 dark:bg-slate-700" />
+              </div>
+
+              <!-- 4. Red Flag & Feature Toggles -->
+              <div>
+                <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">4. Concerning Features / Red Flags (KAS 1, 3, 4, 6)</div>
+                <div id="tr-flag-btns" class="grid grid-cols-2 gap-1.5"></div>
+              </div>
+            </div>
+
+            <!-- Live Triage Output -->
+            <div id="tr-output" class="p-3 rounded-xs border transition-colors"></div>
+          </div>
+        </div>
+
+        <!-- Tool 1B: Personalized Intervention & KAS 15 MCID Tracker -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Tool 1B</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white truncate">Tinnitus Rx &amp; TFI/THI MCID Tracker <span class="text-xs font-normal text-slate-500">(KAS 7–15)</span></h2>
+            </div>
+            <button type="button" onclick="resetRxTool()" class="no-print px-2 py-0.5 text-[10.5px] font-mono text-slate-600 dark:text-slate-300 border border-slate-300 dark:border-slate-700 rounded-xs hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0 transition">Reset</button>
+          </div>
+
+          <div class="p-4 space-y-3 text-xs flex-1 flex flex-col justify-between num">
+            <div class="space-y-2.5">
+              <!-- 1. Hearing Status -->
+              <div>
+                <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">1. Audiology / Hearing Status (KAS 5, 8, 9)</div>
+                <div id="rx-hl-btns" class="grid grid-cols-3 gap-1"></div>
+              </div>
+
+              <!-- 2. Patient Modifiers -->
+              <div>
+                <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">2. Patient Factors &amp; Preferences</div>
+                <div id="rx-mod-btns" class="grid grid-cols-2 gap-1.5"></div>
+              </div>
+
+              <!-- 3. KAS 15 Outcome Tracker (TFI / THI MCID) -->
+              <div class="p-2.5 rounded-xs border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/40 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="font-semibold text-slate-900 dark:text-white leading-tight">3. KAS 15 Outcome Score Change</div>
+                  <div id="rx-inst-btns" class="flex gap-1"></div>
+                </div>
+                <div class="grid grid-cols-2 gap-2.5">
+                  <div>
+                    <div class="flex justify-between text-[10px] font-mono text-slate-500 dark:text-slate-400 mb-0.5">
+                      <span>Baseline</span><strong id="rx-base-val" class="text-ink-900 dark:text-white">58</strong>
+                    </div>
+                    <input id="rx-base-slider" type="range" min="0" max="100" value="58" oninput="setRxScore('base', this.value)" class="clinical-range w-full bg-slate-200 dark:bg-slate-700" />
+                  </div>
+                  <div>
+                    <div class="flex justify-between text-[10px] font-mono text-slate-500 dark:text-slate-400 mb-0.5">
+                      <span>Follow-up</span><strong id="rx-fu-val" class="text-ink-900 dark:text-white">42</strong>
+                    </div>
+                    <input id="rx-fu-slider" type="range" min="0" max="100" value="42" oninput="setRxScore('fu', this.value)" class="clinical-range w-full bg-slate-200 dark:bg-slate-700" />
+                  </div>
+                </div>
+                <div id="rx-mcid-bar" class="text-[10px] font-mono px-2 py-1 rounded-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700"></div>
+              </div>
+            </div>
+
+            <!-- Live Care Plan Output -->
+            <div id="rx-output" class="p-3 rounded-xs border transition-colors"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 4: FIG 2 — AAO-HNSF 2026 CLINICAL FLOW ALGORITHM            -->
+      <!-- =================================================================== -->
+      <section id="algorithm" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 2</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">AAO-HNSF 2026 Tinnitus Clinical Flow Algorithm <span class="font-normal text-slate-500 text-xs">(CPG Figure 1)</span></h2>
+          </div>
+          <!-- Touch-friendly Highlight Tabs -->
+          <div class="no-print flex flex-wrap items-center gap-1 text-[11px]">
+            <span class="text-slate-400 mr-1 hidden sm:inline">Highlight:</span>
+            <button type="button" onclick="highlightPath('all')" data-path="all" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-ink-900 bg-ink-900 text-white font-medium">All</button>
+            <button type="button" onclick="highlightPath('nonbother')" data-path="nonbother" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Non-Bother</button>
+            <button type="button" onclick="highlightPath('redflag')" data-path="redflag" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Red Flag / Img</button>
+            <button type="button" onclick="highlightPath('active')" data-path="active" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Active Rx</button>
+            <button type="button" onclick="highlightPath('avoid')" data-path="avoid" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Do NOT Use</button>
+          </div>
+        </div>
+
+        <div class="p-4 sm:p-5">
+          <div class="flex flex-col items-center gap-0">
+            <!-- Universal Entry Banner -->
+            <div class="w-full md:max-w-2xl bg-ink-900 text-white rounded-xs px-4 sm:px-5 py-2.5 text-center">
+              <div class="text-[10px] font-mono uppercase tracking-wider text-sky-200">Universal Initial Evaluation (KAS 1 · KAS 2 · KAS 4 · KAS 5)</div>
+              <div class="text-xs font-semibold mt-0.5 leading-snug">Targeted H&amp;P → Bothersome vs Non-Bothersome → Comprehensive Audiology (ALL) ± Somatosensory Check → Self-Harm Screen if Bothersome (KAS 3)</div>
+            </div>
+
+            <!-- Side Callout Connector -->
+            <div class="w-full md:max-w-2xl flex flex-col md:flex-row items-center justify-center relative py-2 gap-1.5">
+              <div class="w-px h-4 md:h-5 bg-slate-400 dark:bg-slate-600"></div>
+              <div class="w-full md:w-auto md:absolute md:right-0 md:top-1/2 md:-translate-y-1/2 bg-red-50 dark:bg-red-950/60 border border-red-300 dark:border-red-800 px-2.5 py-1.5 md:py-1 rounded-xs text-[10.5px] text-center md:text-left text-red-900 dark:text-red-200">
+                <strong>Self-Harm / Suicidal (KAS 3) or SSNHL ≤72h?</strong> → Immediate Crisis / ED / ENT Action
+              </div>
+              <div class="md:hidden text-[10px] font-mono uppercase tracking-wider text-slate-400 pt-1">Stratified Clinical Pathways ↓</div>
+            </div>
+
+            <!-- Horizontal Distribution Bracket (Desktop only) -->
+            <div class="hidden md:block print:block w-[88%] h-3 border-t border-l border-r border-slate-400 dark:border-slate-600"></div>
+
+            <!-- 4 Parallel Branch Nodes -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 print:grid-cols-4 gap-2.5 md:gap-3 w-full">
+              <!-- Branch 1: Non-Bothersome -->
+              <div id="branch-nonbother" class="algo-branch border border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-emerald-800 dark:text-emerald-300 pb-1.5 mb-2 border-b border-emerald-200 dark:border-emerald-900">Non-Bothersome</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">Reassurance &amp; Educate</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• Complete <strong>KAS 5</strong> audiology eval</li>
+                    <li>• <strong>KAS 7:</strong> Educate on natural history (18% resolve over 4–5y) &amp; hearing conservation</li>
+                    <li>• No imaging unless red flags</li>
+                    <li>• Address any identifiable hearing loss</li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-emerald-200/70 dark:border-emerald-900/60 text-[10px] font-mono text-emerald-800 dark:text-emerald-300">Return if bother increases</div>
+              </div>
+
+              <!-- Branch 2: Red Flags / Imaging (KAS 6) -->
+              <div id="branch-redflag" class="algo-branch border border-red-300 dark:border-red-800 bg-red-50/40 dark:bg-red-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-red-800 dark:text-red-300 pb-1.5 mb-2 border-b border-red-200 dark:border-red-900">Red Flags (KAS 6)</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">Targeted MRI / CT &amp; ENT</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• <strong>Unilateral</strong> or <strong>asymmetric HL</strong> → MRI IAC w/wo contrast</li>
+                    <li>• <strong>Pulsatile</strong> → Vascular imaging (CT/CTA/MRA/MRV) + ENT</li>
+                    <li>• <strong>Focal neuro / vertigo</strong> → Urgent imaging + Neuro/ENT</li>
+                    <li>• Treat underlying pathology outside CPG scope</li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-red-200/70 dark:border-red-900/60 text-[10px] font-mono text-red-700 dark:text-red-400">ACR Appropriateness Criteria</div>
+              </div>
+
+              <!-- Branch 3: Persistent, Bothersome Active Rx -->
+              <div id="branch-active" class="algo-branch border border-sky-300 dark:border-sky-800 bg-sky-50/40 dark:bg-sky-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-sky-800 dark:text-sky-300 pb-1.5 mb-2 border-b border-sky-200 dark:border-sky-900">Active Rx (KAS 7–11, 14B)</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">Individualized Multi-Modal</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• <strong>Recommend:</strong> Education (7) · <strong>Hearing aids</strong> if hearing difficulty (8) · <strong>CI referral</strong> if meets criteria (9) · <strong>CBT</strong> (11)</li>
+                    <li>• <strong>Option:</strong> <strong>Sound enrichment</strong> (10) · <strong>Bimodal neuromod</strong> (14B)</li>
+                    <li>• <strong>Comorbidities:</strong> Treat MDD, insomnia, TMD/cervical</li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-sky-200/70 dark:border-sky-900/60 text-[10px] font-mono text-sky-800 dark:text-sky-300">Track TFI/THI at follow-up (15)</div>
+              </div>
+
+              <!-- Branch 4: Recommend AGAINST -->
+              <div id="branch-avoid" class="algo-branch border border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-amber-800 dark:text-amber-300 pb-1.5 mb-2 border-b border-amber-200 dark:border-amber-900">Do NOT Use (KAS 12–14A)</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">Avoid Low-Value Therapies</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• <strong>KAS 12:</strong> No routine antidepressants, anticonvulsants, anxiolytics, or IT meds <em>for tinnitus alone</em></li>
+                    <li>• <strong>KAS 13:</strong> No Ginkgo, melatonin, B12, zinc, or supplements</li>
+                    <li>• <strong>KAS 14A:</strong> No rTMS</li>
+                    <li>• Acupuncture KAS removed ('26)</li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-amber-200/70 dark:border-amber-900/60 text-[10px] font-mono text-amber-800 dark:text-amber-300">OK if treating comorbid MDD/anx</div>
+              </div>
+            </div>
+
+            <!-- Converging Bracket -->
+            <div class="hidden md:block print:block w-[88%] h-3 border-b border-l border-r border-slate-400 dark:border-slate-600"></div>
+            <div class="w-px h-4 md:h-3 bg-slate-400 dark:bg-slate-600"></div>
+
+            <!-- Summary Strips -->
+            <div class="w-full md:max-w-3xl space-y-2">
+              <div class="border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 rounded-xs px-4 py-2.5 text-[11.5px]">
+                <span class="font-mono text-[10px] font-bold uppercase text-ink-900 dark:text-sky-300 mr-1.5">KAS 15 Outcome Follow-Up Rule ('26 New)</span>
+                Clinicians (or designees) should <strong>assess and document intervention outcomes</strong> using validated instruments (e.g., <strong>TFI</strong> or <strong>THI</strong>) and shared decision-making to verify whether symptoms, QOL, sleep, or distress improved — and adjust care if not.
+              </div>
+              <div class="border border-emerald-200 dark:border-emerald-900 bg-emerald-50/50 dark:bg-emerald-950/25 rounded-xs px-4 py-2 text-[11px] text-slate-700 dark:text-slate-300">
+                <span class="font-mono text-[10px] font-bold uppercase text-emerald-800 dark:text-emerald-300 mr-1.5">Perceptual vs Reactive Counseling Mandate</span>
+                Never tell patients <em>"you just have to live with it."</em> Clarify whether an intervention targets <strong>sound perception</strong> (cerumen removal, hearing aids, CI) vs <strong>reactions &amp; distress</strong> (CBT, education, sound enrichment).
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 5: FIG 3 — INTERVENTIONS & AVOIDANCE EVIDENCE MATRIX        -->
+      <!-- =================================================================== -->
+      <section id="interventions" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 3</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Tinnitus Therapeutic Interventions &amp; Avoidance Matrix <span class="font-normal text-slate-500 text-xs">(KAS 4, 7–14B)</span></h2>
+          </div>
+          <div class="flex items-center gap-2.5 text-[10.5px] text-slate-600 dark:text-slate-300">
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 bg-emerald-600 rounded-xs"></span>Recommend</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 bg-sky-600 rounded-xs"></span>Option</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 bg-red-600 rounded-xs"></span>Against</span>
+          </div>
+        </div>
+
+        <!-- Mobile-First Stacked Cards -->
+        <div id="rx-mobile" class="md:hidden print:hidden divide-y divide-slate-200 dark:divide-slate-800"></div>
+
+        <!-- Desktop Editorial Table -->
+        <div class="hidden md:block print:block overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse num min-w-[780px]">
+            <thead class="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-700 text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <tr>
+                <th class="py-2.5 px-4 font-semibold w-52">Intervention / KAS</th>
+                <th class="py-2.5 px-3 font-semibold w-44">Primary Target / Mechanism</th>
+                <th class="py-2.5 px-3 font-semibold w-48">Key Evidence / Regulatory</th>
+                <th class="py-2.5 px-3 font-semibold">Clinical Pearls, Caveats &amp; Access</th>
+              </tr>
+            </thead>
+            <tbody id="rx-body" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+          </table>
+        </div>
+
+        <!-- Regulatory & Comorbidity Footer Bar -->
+        <div class="px-4 sm:px-5 py-3 bg-slate-50/80 dark:bg-slate-800/40 border-t border-slate-200 dark:border-slate-800 grid sm:grid-cols-2 gap-3 text-[11px] num">
+          <div class="p-2.5 rounded-xs bg-white dark:bg-slate-900 border border-red-200 dark:border-red-900">
+            <div class="font-mono text-[10px] font-bold uppercase text-red-800 dark:text-red-300">FDA Status &amp; Comorbidity Medication Nuance</div>
+            <p class="text-slate-700 dark:text-slate-300 mt-0.5 leading-snug"><strong>Zero medications are FDA-approved</strong> for tinnitus treatment. <strong>Do NOT stop</strong> antidepressants or anxiolytics prescribed for co-existing MDD, anxiety, or insomnia — KAS 12 opposes prescribing them <em>primarily</em> to suppress tinnitus.</p>
+          </div>
+          <div class="p-2.5 rounded-xs bg-white dark:bg-slate-900 border border-sky-200 dark:border-sky-900">
+            <div class="font-mono text-[10px] font-bold uppercase text-sky-800 dark:text-sky-300">Bimodal Cost &amp; Shared Decision-Making</div>
+            <p class="text-slate-700 dark:text-slate-300 mt-0.5 leading-snug">FDA De Novo–cleared bimodal stimulation (sound + tongue stimulation) requires a prescription and carries substantial out-of-pocket cost (~$1,000–$4,000+). Offer via shared decision-making alongside lower-cost CBT, hearing aids, and sound enrichment.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 6: FIG 4A & 4B — SOMATOSENSORY / NATURAL HX & KAS MATRIX    -->
+      <!-- =================================================================== -->
+      <section id="kas-matrix" class="scroll-mt-16 grid lg:grid-cols-2 gap-5">
+        <!-- Fig 4A: Somatosensory Subtype, Natural History & Burden -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 4A</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white">Natural History, Burden &amp; Somatosensory Care <span class="text-xs font-normal text-slate-500">(KAS 4 · 7)</span></h2>
+            </div>
+            <span class="font-mono text-[10.5px] font-bold text-ink-800 dark:text-sky-300">Counseling Data</span>
+          </div>
+          <div class="p-4 space-y-2.5 text-xs flex-1 flex flex-col justify-between">
+            <div class="space-y-2">
+              <div class="p-2.5 rounded-xs border border-emerald-200 dark:border-emerald-900 bg-emerald-50/40 dark:bg-emerald-950/25 flex items-start gap-2.5">
+                <span class="font-mono text-[10px] font-bold text-emerald-800 dark:text-emerald-300 mt-0.5 shrink-0">01</span>
+                <div><strong class="text-slate-900 dark:text-white">Spontaneous Resolution Rates:</strong> Blue Mountain Hearing Study: <strong>18% over 5y</strong>. UK Biobank: <strong>18% over 4y</strong> (persistent: 82% unchanged, 9% improved, 9% worsened). Mild resolves more often (<strong>40%</strong>) than severe (<strong>20%</strong>).</div>
+              </div>
+              <div class="p-2.5 rounded-xs border border-sky-200 dark:border-sky-900 bg-sky-50/40 dark:bg-sky-950/25 flex items-start gap-2.5">
+                <span class="font-mono text-[10px] font-bold text-sky-800 dark:text-sky-300 mt-0.5 shrink-0">02</span>
+                <div><strong class="text-slate-900 dark:text-white">Post-SSNHL Trajectory (3 Months):</strong> Tinnitus resolves within 3 months in <strong>65%</strong> of mild-to-moderate SSNHL vs only <strong>23%</strong> of severe SSNHL — highlights early expectations &amp; audiologic rehab.</div>
+              </div>
+              <div class="p-2.5 rounded-xs border border-amber-200 dark:border-amber-900 bg-amber-50/40 dark:bg-amber-950/25 flex items-start gap-2.5">
+                <span class="font-mono text-[10px] font-bold text-amber-800 dark:text-amber-300 mt-0.5 shrink-0">03</span>
+                <div><strong class="text-slate-900 dark:text-white">Somatosensory Tinnitus (KAS 4 — NEW Option):</strong> Ask if head, neck, jaw (TMD), or eye movements alter pitch/loudness (cross-modal dorsal cochlear nucleus convergence). Targeted TMD/cervical manual PT or dental splints may reduce bother when present.</div>
+              </div>
+              <div class="p-2.5 rounded-xs border border-slate-200 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/40 flex items-start gap-2.5">
+                <span class="font-mono text-[10px] font-bold text-ink-800 dark:text-sky-300 mt-0.5 shrink-0">04</span>
+                <div><strong class="text-slate-900 dark:text-white">Epidemiology &amp; Economic Impact:</strong> <strong>10–15% adults</strong> (&gt;50M US; 1–2% severely bothersome); ~50% bilateral (left &gt; right if unilateral). #1 US veteran disability (~3M compensated, FY24). EU cost: €1,500–2,200 direct + €2,300–3,700 indirect/patient-yr.</div>
+              </div>
+            </div>
+            <div class="px-3 py-2 rounded-xs bg-ink-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-[10.5px] text-slate-700 dark:text-slate-200">
+              <strong>Tinnitus Disorder Concept:</strong> Proposed when auditory perception co-occurs with emotional distress, cognitive dysfunction, autonomic arousal, and functional disability — shifting care to biopsychosocial management.
+            </div>
+          </div>
+        </div>
+
+        <!-- Fig 4B: Complete KAS 1–15 Strength Matrix (All 16 Statements) -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 4B</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white">Summary of All 16 Key Action Statements <span class="text-xs font-normal text-slate-500">(Table 5)</span></h2>
+            </div>
+            <span class="font-mono text-[10.5px] font-bold text-ink-800 dark:text-sky-300">KAS 1–15</span>
+          </div>
+          <div class="p-3 sm:p-3.5 flex-1 overflow-x-auto">
+            <table class="w-full text-[10.5px] border-collapse text-left num">
+              <thead>
+                <tr class="bg-slate-50 dark:bg-slate-800/70 font-mono font-bold text-slate-700 dark:text-slate-200">
+                  <th class="border border-slate-200 dark:border-slate-700 py-1 px-1.5 w-16">KAS</th>
+                  <th class="border border-slate-200 dark:border-slate-700 py-1 px-2">Action Summary</th>
+                  <th class="border border-slate-200 dark:border-slate-700 py-1 px-1.5 w-28">Strength</th>
+                </tr>
+              </thead>
+              <tbody id="kas-summary-body" class="divide-y divide-slate-200 dark:divide-slate-700"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 7: FIG 5 — SELF-HARM (KAS 3) & OUTCOME TRACKING (KAS 15)    -->
+      <!-- =================================================================== -->
+      <section id="outcomes-selfharm" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-red-700 text-white rounded-xs shrink-0">Fig 5</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Self-Harm Safety Protocol &amp; Longitudinal Outcome Tracking <span class="font-normal text-slate-500 text-xs">(KAS 3 &amp; KAS 15 — Both NEW '26)</span></h2>
+          </div>
+          <span class="font-mono text-[10.5px] font-bold text-red-700 dark:text-red-400">Screen Every Bothersome Patient</span>
+        </div>
+
+        <div class="p-4 sm:p-5 space-y-4">
+          <!-- 3-Tier Distress & Risk Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs num">
+            <!-- Tier 1: Non-Bothersome / Mild -->
+            <div class="border border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/25 rounded-xs p-3 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between border-b border-emerald-200 dark:border-emerald-900 pb-1.5 mb-2">
+                  <span class="font-mono text-[10px] font-bold uppercase text-emerald-800 dark:text-emerald-300">Non-Bothersome / Mild</span>
+                  <span class="font-mono text-[10px] font-bold text-emerald-800 dark:text-emerald-300">Reassure</span>
+                </div>
+                <p class="text-[11px] font-semibold text-slate-800 dark:text-slate-100 mb-1.5">TFI / THI &lt;25 · Low Distress</p>
+                <ul class="text-[11px] text-slate-700 dark:text-slate-300 space-y-1 leading-snug">
+                  <li>• Complete targeted H&amp;P + full audiology (KAS 5).</li>
+                  <li>• Provide education on natural history &amp; noise protection.</li>
+                  <li>• Manage hearing loss if present; self-harm screen not required unless bothersome.</li>
+                </ul>
+              </div>
+              <div class="mt-2.5 pt-2 border-t border-emerald-200/70 dark:border-emerald-900/60 text-[10px] font-mono text-emerald-800 dark:text-emerald-300">Re-assess if intrusiveness worsens</div>
+            </div>
+
+            <!-- Tier 2: Moderate Bothersome -->
+            <div class="border border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/25 rounded-xs p-3 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between border-b border-amber-200 dark:border-amber-900 pb-1.5 mb-2">
+                  <span class="font-mono text-[10px] font-bold uppercase text-amber-800 dark:text-amber-300">Moderate Bothersome</span>
+                  <span class="font-mono text-[10px] font-bold text-amber-800 dark:text-amber-300">Active Rx</span>
+                </div>
+                <p class="text-[11px] font-semibold text-slate-800 dark:text-slate-100 mb-1.5">TFI / THI 25–53 · Sleep / Focus Impact</p>
+                <ul class="text-[11px] text-slate-700 dark:text-slate-300 space-y-1 leading-snug">
+                  <li>• <strong>Screen self-harm (KAS 3)</strong> + PHQ-9 / GAD-7 / ISI.</li>
+                  <li>• Offer <strong>CBT</strong>, <strong>hearing aids</strong> (or CI eval), sound enrichment, and optional bimodal neuromodulation.</li>
+                  <li>• Repeat validated questionnaire after intervention.</li>
+                </ul>
+              </div>
+              <div class="mt-2.5 pt-2 border-t border-amber-200/70 dark:border-amber-900/60 text-[10px] font-mono text-amber-800 dark:text-amber-300">Target ≥MCID drop (TFI ~13 / THI ~7–11)</div>
+            </div>
+
+            <!-- Tier 3: Severe / Crisis -->
+            <div class="border border-red-300 dark:border-red-800 bg-red-50/50 dark:bg-red-950/35 rounded-xs p-3 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between border-b border-red-200 dark:border-red-900 pb-1.5 mb-2">
+                  <span class="font-mono text-[10px] font-bold uppercase text-red-800 dark:text-red-300">Severe / Crisis Risk</span>
+                  <span class="font-mono text-[10px] font-bold text-red-700 dark:text-red-400">Urgent Psych</span>
+                </div>
+                <p class="text-[11px] font-semibold text-red-950 dark:text-red-200 mb-1.5">PHQ-9 ≥10 · C-SSRS Positive · TFI/THI ≥54</p>
+                <ul class="text-[11px] text-slate-800 dark:text-slate-200 space-y-1 leading-snug">
+                  <li>• Ask directly about suicidal ideation, intent, plan &amp; means (<strong>C-SSRS</strong>).</li>
+                  <li>• <strong>Immediate safety plan / ED / 988 Lifeline</strong> (US) or local crisis team if acute risk.</li>
+                  <li>• Refer psychiatry for comorbid MDD/anxiety; treat psychiatric disorder directly.</li>
+                </ul>
+              </div>
+              <div class="mt-2.5 pt-2 border-t border-red-200/70 dark:border-red-900/60 text-[10px] font-mono text-red-800 dark:text-red-300">Do NOT leave high-risk patient unattended</div>
+            </div>
+          </div>
+
+          <!-- 4-Step Outcome Documentation Bundle -->
+          <div class="border border-ink-700/30 dark:border-sky-800 bg-ink-50/70 dark:bg-slate-800/60 rounded-xs p-3.5 text-xs">
+            <div class="font-mono text-[10px] font-bold uppercase text-ink-900 dark:text-sky-300 mb-1.5">KAS 15 Outcome Assessment &amp; Documentation Bundle</div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-[11px] text-slate-700 dark:text-slate-300">
+              <div><strong>1. Validated Baseline Tool:</strong> Use <strong>TFI</strong> or <strong>THI</strong> (most widely used; no single mandatory tool). Record functional domains: sleep, concentration, emotion, QOL.</div>
+              <div><strong>2. Define Meaningful Change:</strong> Track score delta vs MCID (<strong>TFI ~13 pts</strong>; <strong>THI ~7 pts</strong> trial threshold, 11–13 pts conservative) over 8–12+ weeks of active therapy.</div>
+              <div><strong>3. Document Comorbidities:</strong> Re-check PHQ-9, GAD-7, ISI, and hearing aid / CI wear-time adherence alongside tinnitus scores to capture full benefit.</div>
+              <div><strong>4. Iterative Adjustment:</strong> If minimal/no improvement, review red flags, reinforce CBT/habituation expectations, check TMD/OSA, or switch/layer evidence-based options.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 8: TABLE 1 — 2014 → 2026 EVOLUTION & CLINICAL PEARLS        -->
+      <!-- =================================================================== -->
+      <section id="updates-pearls" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Tbl 1</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">What Changed: 2014 vs 2026 AAO-HNSF Guideline &amp; NICE NG155 Notes</h2>
+          </div>
+        </div>
+
+        <!-- Mobile-First List -->
+        <div class="md:hidden print:hidden divide-y divide-slate-100 dark:divide-slate-800 text-xs">
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Audiology (KAS 5)</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-sky-100 dark:bg-sky-950 text-sky-900 dark:text-sky-200 border border-sky-200 dark:border-sky-800 shrink-0">Broadened</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">2014: prompt only if unilateral/≥6m/hearing loss. 2026: comprehensive audiology for <strong>ALL patients</strong> with tinnitus.</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">5 New Action Statements</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-red-100 dark:bg-red-950 text-red-900 dark:text-red-200 border border-red-200 dark:border-red-800 shrink-0">New '26</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Self-harm (KAS 3), somatosensory (KAS 4), cochlear implant referral (KAS 9), bimodal neuromodulation (KAS 14B), and follow-up/outcomes (KAS 15).</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Terminology &amp; Removals</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 shrink-0">Streamlined</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Dropped "primary vs secondary" labels, removed acupuncture &amp; standalone persistent-tinnitus KAS, renamed sound therapy → <strong>sound enrichment</strong>.</p>
+          </div>
+        </div>
+
+        <!-- Desktop Matrix Table -->
+        <div class="hidden md:block print:block overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse min-w-[600px]">
+            <thead class="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-700 text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <tr>
+                <th class="py-2 px-4 font-semibold w-44">Domain</th>
+                <th class="py-2 px-3 font-semibold w-52">2014 Guideline</th>
+                <th class="py-2 px-4 font-semibold">2026 Update Standard</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800 text-[11.5px]">
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Audiology (KAS 5)</td>
+                <td class="py-2 px-3 text-slate-500">Prompt if unilateral, ≥6m, or HL; option otherwise</td>
+                <td class="py-2 px-4 text-slate-700 dark:text-slate-200"><strong>Recommend for ALL patients</strong> presenting with tinnitus</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Safety &amp; Subtypes</td>
+                <td class="py-2 px-3 text-slate-500">Not separate KASs</td>
+                <td class="py-2 px-4 text-slate-700 dark:text-slate-200"><strong>KAS 3</strong> Self-harm screen (<em>Strong Rec</em>) · <strong>KAS 4</strong> Somatosensory features (<em>Option</em>)</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Devices &amp; Implants</td>
+                <td class="py-2 px-3 text-slate-500">Hearing aids only; sound therapy</td>
+                <td class="py-2 px-4 text-slate-700 dark:text-slate-200"><strong>KAS 9</strong> Cochlear implant referral (<em>Rec</em>) · <strong>KAS 10</strong> Sound enrichment · <strong>KAS 14B</strong> Bimodal neuromodulation (<em>Option</em>)</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Outcomes &amp; Removals</td>
+                <td class="py-2 px-3 text-slate-500">Primary/secondary terms; acupuncture (no rec)</td>
+                <td class="py-2 px-4 text-slate-700 dark:text-slate-200"><strong>KAS 15</strong> Document outcomes (<em>Rec</em>); drops primary/secondary terms, persistent-ID KAS &amp; acupuncture KAS</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Collapsible Practical Pearls -->
+        <div class="divide-y divide-slate-200 dark:divide-slate-800 border-t border-slate-200 dark:border-slate-800 text-xs">
+          <details class="group px-4 sm:px-5 py-2.5">
+            <summary class="flex items-center justify-between cursor-pointer font-semibold text-slate-800 dark:text-slate-200">
+              <span>Why Loudness Correlates Poorly with Bother &amp; Guideline Scope Exclusions</span>
+              <svg class="summary-chevron w-3.5 h-3.5 text-slate-400 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <p class="pt-2 pb-1 text-slate-600 dark:text-slate-300 leading-relaxed">
+              Psychoacoustic loudness matching to an external signal can be relatively loud yet non-distressing in one patient, and very soft yet disabling in another — reflecting central attentional, emotional, and salience networks. Accordingly, clinical assessment relies on validated distress/QOL tools rather than pitch/loudness matching. Note that this CPG <strong>excludes</strong> identifiable non-SNHL diagnoses (otosclerosis, Ménière’s, vestibular schwannoma, vascular tumors, intracranial hypertension), objective/pulsatile tinnitus, transient ear noise (&lt;5 min), and complex auditory hallucinations.
+            </p>
+          </details>
+          <details class="group px-4 sm:px-5 py-2.5">
+            <summary class="flex items-center justify-between cursor-pointer font-semibold text-slate-800 dark:text-slate-200">
+              <span>Comparison Note: AAO-HNSF 2026 vs NICE NG155 (UK)</span>
+              <svg class="summary-chevron w-3.5 h-3.5 text-slate-400 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <p class="pt-2 pb-1 text-slate-600 dark:text-slate-300 leading-relaxed">
+              Both guidelines place <strong>CBT</strong> at the center of care (NICE NG155 recommends stepped digital → group → individual CBT), recommend hearing aids when hearing loss affects communication, oppose routine imaging in symmetric non-pulsatile tinnitus, and advise against betahistine/routine drugs for tinnitus alone. Key divergence: <strong>AAO-HNSF 2026</strong> lists <strong>sound enrichment</strong> and <strong>bimodal neuromodulation</strong> as options, whereas NICE NG155 (2020) made no recommendation pending further research.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 9: TABLE 2 — ESCALATION & MULTIDISCIPLINARY REFERRALS       -->
+      <!-- =================================================================== -->
+      <section id="referrals" class="scroll-mt-16 pb-10">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+          <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-red-700 text-white rounded-xs shrink-0">Tbl 2</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Emergency, Otolaryngology, Audiology &amp; Mental Health Triage Matrix</h2>
+            </div>
+          </div>
+
+          <div class="divide-y divide-slate-200 dark:divide-slate-800 text-xs">
+            <div class="flex flex-col md:flex-row">
+              <div class="md:w-44 shrink-0 px-4 py-2.5 md:py-3 bg-red-50 dark:bg-red-950/50 border-b md:border-b-0 md:border-r border-red-200 dark:border-red-900 flex md:block items-baseline justify-between gap-2">
+                <div class="font-mono text-[10px] font-bold uppercase text-red-700 dark:text-red-400">Priority 1</div>
+                <div class="font-bold text-red-950 dark:text-red-200 md:mt-0.5">Immediate ED / Crisis / ENT</div>
+              </div>
+              <div class="flex-1 px-4 py-3 text-slate-700 dark:text-slate-200">
+                <ul class="grid sm:grid-cols-2 gap-x-6 gap-y-1.5">
+                  <li>• <strong>Acute Self-Harm Risk (KAS 3):</strong> Positive C-SSRS with intent/plan → immediate psychiatric evaluation / ED / 988 crisis line</li>
+                  <li>• <strong>Sudden SNHL (≤72h):</strong> Emergent audiogram + ENT for time-sensitive corticosteroid therapy window</li>
+                  <li>• <strong>Focal Neuro / Acute Vertigo:</strong> Cranial nerve deficits, stroke signs (HINTS Plus), severe head trauma → ED</li>
+                  <li>• <strong>Pulsatile + Neuro/Ocular Signs:</strong> Concern for dural AVF, dissection, tumor, or intracranial HTN → urgent neurovascular imaging</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row">
+              <div class="md:w-44 shrink-0 px-4 py-2.5 md:py-3 bg-amber-50 dark:bg-amber-950/40 border-b md:border-b-0 md:border-r border-amber-200 dark:border-amber-900 flex md:block items-baseline justify-between gap-2">
+                <div class="font-mono text-[10px] font-bold uppercase text-amber-700 dark:text-amber-400">Priority 2</div>
+                <div class="font-bold text-amber-950 dark:text-amber-200 md:mt-0.5">ENT / Neurotology / Psych</div>
+              </div>
+              <div class="flex-1 px-4 py-3 text-slate-700 dark:text-slate-200">
+                <ul class="grid sm:grid-cols-2 gap-x-6 gap-y-1.5">
+                  <li>• <strong>Imaging-Eligible Red Flags (KAS 6):</strong> Unilateral tinnitus, asymmetric HL, persistent pulsatile, or middle ear mass/effusion</li>
+                  <li>• <strong>Cochlear Implant Eval (KAS 9):</strong> Persistent bothersome tinnitus meeting audiologic CI candidacy criteria</li>
+                  <li>• <strong>Psychiatry / Psychology:</strong> <strong>PHQ-9 ≥10</strong>, severe anxiety/GAD-7, or structured tinnitus-focused <strong>CBT (KAS 11)</strong></li>
+                  <li>• <strong>Objective / Typewriter Tinnitus:</strong> Suspected palatal/middle ear myoclonus or neurovascular compression</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row">
+              <div class="md:w-44 shrink-0 px-4 py-2.5 md:py-3 bg-slate-50 dark:bg-slate-800/60 border-b md:border-b-0 md:border-r border-slate-200 dark:border-slate-700 flex md:block items-baseline justify-between gap-2">
+                <div class="font-mono text-[10px] font-bold uppercase text-slate-500">Routine / MDT</div>
+                <div class="font-bold text-slate-900 dark:text-white md:mt-0.5">Audiology, Primary Care &amp; PT</div>
+              </div>
+              <div class="flex-1 px-4 py-3 text-slate-700 dark:text-slate-200">
+                Refer <strong>ALL</strong> tinnitus patients for comprehensive audiology (<strong>KAS 5</strong>) and hearing aid evaluation if hearing difficulty is present (<strong>KAS 8</strong>). Coordinate sleep medicine (ISI &gt;10 / STOP-BANG ≥3), dentist/physical therapy for TMD or cervical somatosensory tinnitus (<strong>KAS 4</strong>), and ongoing <strong>KAS 15</strong> outcome documentation.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="mt-5 text-[10.5px] text-slate-500 dark:text-slate-400 flex flex-col sm:flex-row justify-between gap-1 px-1">
+          <span>Source: <em>Adams ME, Cramer JD, Tunkel DE, et al. Clinical Practice Guideline: Tinnitus Update. Otolaryngol Head Neck Surg 2026;175(S1):S1–S62</em> (DOI: 10.1002/ohn.70417).</span>
+          <span>For licensed clinicians — complementary to clinical judgment &amp; individual patient preferences.</span>
+        </footer>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CLIPBOARD FALLBACK (IFRAME-SAFE)
+    // =========================================================================
+    function copyTextFallback(text, btnId) {
+      const btn = document.getElementById(btnId);
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        if (btn) {
+          const orig = btn.textContent;
+          btn.textContent = 'Copied';
+          setTimeout(() => { btn.textContent = orig; }, 1500);
+        }
+      } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    // =========================================================================
+    // TOOL 1A: RED-FLAG, IMAGING & SELF-HARM SCREENER (KAS 1–6)
+    // =========================================================================
+    const triageState = {
+      dur: 'ge6m',     // 'lt5m' | 'lt6m' | 'ge6m'
+      bother: true,    // true = bothersome | false = non-bothersome
+      phq9: 6,         // 0..27
+      unilateral: false,
+      pulsatile: false,
+      asymHL: false,
+      suddenHL: false,
+      neuro: false,
+      selfHarm: false,
+      somato: false
+    };
+    let lastTriageSummary = '';
+
+    function setTriageDur(v) { triageState.dur = v; renderTriageTool(); }
+    function setTriageBother(v) { triageState.bother = v; renderTriageTool(); }
+    function setPhq(v) { triageState.phq9 = Math.max(0, Math.min(27, parseInt(v, 10) || 0)); renderTriageTool(); }
+    function adjustPhq(d) { setPhq(triageState.phq9 + d); }
+    function toggleTriageFlag(k) { triageState[k] = !triageState[k]; renderTriageTool(); }
+    function resetTriageTool() {
+      triageState.dur = 'ge6m'; triageState.bother = true; triageState.phq9 = 6;
+      ['unilateral', 'pulsatile', 'asymHL', 'suddenHL', 'neuro', 'selfHarm', 'somato'].forEach(k => { triageState[k] = false; });
+      renderTriageTool();
+    }
+
+    function renderTriageTool() {
+      const durBox = document.getElementById('tr-dur-btns');
+      const bthBox = document.getElementById('tr-bother-btns');
+      const phqVal = document.getElementById('tr-phq-val');
+      const phqSlider = document.getElementById('tr-phq-slider');
+      const phqHint = document.getElementById('tr-phq-hint');
+      const flgBox = document.getElementById('tr-flag-btns');
+      const outBox = document.getElementById('tr-output');
+      if (!durBox || !bthBox || !flgBox || !outBox) return;
+
+      const durs = [
+        { id: 'lt5m', label: '<5m' },
+        { id: 'lt6m', label: '<6m' },
+        { id: 'ge6m', label: '≥6m' }
+      ];
+      durBox.innerHTML = durs.map(d => {
+        const act = triageState.dur === d.id;
+        return `<button type="button" onclick="setTriageDur('${d.id}')" class="py-1.5 px-1 rounded-xs border font-mono text-[10px] font-bold transition ${act ? 'bg-ink-900 text-white border-ink-900 dark:bg-sky-700 dark:border-sky-700' : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">${d.label}</button>`;
+      }).join('');
+
+      bthBox.innerHTML = [
+        { v: false, label: 'Non-Bother' },
+        { v: true, label: 'Bothersome' }
+      ].map(b => {
+        const act = triageState.bother === b.v;
+        return `<button type="button" onclick="setTriageBother(${b.v})" class="py-1.5 px-1 rounded-xs border text-[10px] font-bold transition ${act ? (b.v ? 'bg-amber-600 text-white border-amber-600' : 'bg-emerald-700 text-white border-emerald-700') : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">${b.label}</button>`;
+      }).join('');
+
+      if (phqVal) phqVal.textContent = triageState.phq9;
+      if (phqSlider) phqSlider.value = triageState.phq9;
+      if (phqHint) {
+        if (triageState.phq9 >= 10) {
+          phqHint.textContent = 'PHQ-9 ≥10: Refer psychiatric evaluation + screen C-SSRS';
+          phqHint.className = 'text-[10px] font-mono font-bold text-red-700 dark:text-red-400';
+        } else {
+          phqHint.textContent = 'PHQ-9 <10: Routine mental health follow-up';
+          phqHint.className = 'text-[10px] font-mono text-slate-500 dark:text-slate-400';
+        }
+      }
+
+      const flags = [
+        { id: 'selfHarm', label: 'Self-Harm / C-SSRS+ (KAS 3)' },
+        { id: 'suddenHL', label: 'Sudden HL ≤72h' },
+        { id: 'neuro', label: 'Focal Neuro / Vertigo' },
+        { id: 'pulsatile', label: 'Pulsatile Tinnitus' },
+        { id: 'unilateral', label: 'Unilateral Tinnitus' },
+        { id: 'asymHL', label: 'Asymmetric HL (Audio)' },
+        { id: 'somato', label: 'Jaw / Neck Modulates (KAS 4)' }
+      ];
+      flgBox.innerHTML = flags.map((f, idx) => {
+        const act = triageState[f.id];
+        const spanCls = idx === flags.length - 1 ? 'col-span-2' : '';
+        const activeColor = (f.id === 'selfHarm' || f.id === 'suddenHL' || f.id === 'neuro') ? 'bg-red-700 border-red-700' : (f.id === 'somato' ? 'bg-sky-700 border-sky-700' : 'bg-amber-600 border-amber-600');
+        return `<button type="button" onclick="toggleTriageFlag('${f.id}')" class="${spanCls} px-2 py-1.5 rounded-xs border text-[10px] font-semibold transition text-center ${act ? activeColor + ' text-white' : 'bg-slate-50/70 dark:bg-slate-800/50 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">${act ? '✓ ' : ''}${f.label}</button>`;
+      }).join('');
+
+      const imgRed = triageState.unilateral || triageState.pulsatile || triageState.asymHL || triageState.neuro;
+      const urgent = triageState.selfHarm || triageState.suddenHL || triageState.neuro;
+
+      let badge = '';
+      let badgeCls = 'bg-emerald-700 text-white';
+      let boxCls = 'bg-emerald-50/60 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800';
+      let headline = '';
+      let action = '';
+      let notes = [];
+
+      if (triageState.dur === 'lt5m' && !urgent && !imgRed) {
+        badge = 'TRANSIENT EAR NOISE (<5M)';
+        badgeCls = 'bg-slate-600 text-white';
+        boxCls = 'bg-slate-50 dark:bg-slate-800/60 border-slate-300 dark:border-slate-700';
+        headline = 'Outside CPG Scope — Typically Benign & Self-Limited';
+        action = 'Reassure patient; no imaging or active tinnitus therapy needed. Return if symptoms persist, become unilateral/pulsatile, or impair hearing.';
+      } else if (urgent) {
+        badge = 'URGENT / IMMEDIATE ACTION';
+        badgeCls = 'bg-red-700 text-white';
+        boxCls = 'bg-red-50/80 dark:bg-red-950/40 border-red-400 dark:border-red-700';
+        headline = 'Priority 1 Escalation Required';
+        const parts = [];
+        if (triageState.selfHarm) parts.push('Self-harm risk (KAS 3): Activate safety plan / ED / 988 crisis line & urgent psychiatry.');
+        if (triageState.suddenHL) parts.push('Sudden SNHL ≤72h: Emergent audiogram + ENT for steroid window.');
+        if (triageState.neuro) parts.push('Focal neuro / vertigo: Urgent ED neurovascular evaluation (HINTS Plus + imaging).');
+        action = parts.join(' ');
+      } else if (imgRed) {
+        badge = 'IMAGING INDICATED (KAS 6)';
+        badgeCls = 'bg-amber-600 text-white';
+        boxCls = 'bg-amber-50/75 dark:bg-amber-950/35 border-amber-300 dark:border-amber-800';
+        headline = 'Obtain Targeted Neuroradiologic Imaging + ENT Referral';
+        const imgs = [];
+        if (triageState.pulsatile) imgs.push('Pulsatile → vascular CT/CTA or MRA/MRV (out of primary CPG scope once structural cause identified)');
+        if (triageState.unilateral || triageState.asymHL) imgs.push('Unilateral/asymmetric HL → MRI IAC w/wo contrast per ACR criteria');
+        action = `${imgs.join(' · ')}. Still obtain comprehensive audiology (KAS 5).`;
+      } else if (!triageState.bother) {
+        badge = 'NON-BOTHERSOME · NO IMAGING';
+        badgeCls = 'bg-emerald-700 text-white';
+        boxCls = 'bg-emerald-50/60 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800';
+        headline = 'Routine Audiology (KAS 5) + Education (KAS 7)';
+        action = 'Do NOT order MRI/CT (KAS 6 Strong Against). Educate on benign natural history (18% resolve over 4–5y) & noise protection.';
+      } else {
+        badge = triageState.dur === 'lt6m' ? 'ACUTE BOTHERSOME · NO IMG' : 'PERSISTENT BOTHERSOME · NO IMG';
+        badgeCls = 'bg-sky-700 text-white';
+        boxCls = 'bg-sky-50/70 dark:bg-sky-950/30 border-sky-300 dark:border-sky-800';
+        headline = 'NO Routine Imaging (KAS 6) — Proceed to Audiology & Active Rx';
+        action = 'Complete KAS 5 audiology, KAS 3 self-harm screen, educate (KAS 7), and proceed to Tool 1B (HA/CI/CBT/sound enrichment/bimodal).';
+        if (triageState.dur === 'lt6m') notes.push('Duration <6m: CPG targets ≥6m, though recommendations may apply earlier (many recent trials use 3m).');
+      }
+
+      if (triageState.phq9 >= 10 && !triageState.selfHarm) notes.push(`PHQ-9 ${triageState.phq9} (≥10): Administer C-SSRS & refer for psychiatric evaluation.`);
+      if (triageState.somato) notes.push('Somatosensory positive (KAS 4): Consider TMD/cervical spine PT or dental evaluation alongside core care.');
+
+      lastTriageSummary = `AAO-HNSF 2026 Tinnitus Triage (${badge}, PHQ-9 ${triageState.phq9}): ${headline}. ${action}${notes.length ? ' Notes: ' + notes.join(' ') : ''}`;
+
+      outBox.className = `p-3 rounded-xs border space-y-1.5 transition-colors ${boxCls}`;
+      outBox.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="px-1.5 py-0.5 rounded-xs font-mono text-[10px] font-bold uppercase ${badgeCls}">${badge}</span>
+          <button id="tr-copy-btn" type="button" onclick="copyTextFallback(lastTriageSummary, 'tr-copy-btn')"
+            class="no-print px-2 py-0.5 rounded-xs bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono text-[10px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            Copy Note
+          </button>
+        </div>
+        <div class="font-semibold text-[11.5px] text-slate-900 dark:text-white leading-snug">${headline}</div>
+        <p class="text-[10.5px] text-slate-700 dark:text-slate-200 leading-snug">${action}</p>
+        ${notes.length ? `<div class="pt-1 border-t border-slate-200/70 dark:border-slate-700/70 text-[10px] font-mono text-ink-800 dark:text-sky-300 leading-snug">${notes.join(' · ')}</div>` : ''}
+      `;
+    }
+
+    // =========================================================================
+    // TOOL 1B: INTERVENTION SELECTOR & KAS 15 TFI/THI MCID TRACKER
+    // =========================================================================
+    const rxState = {
+      hearing: 'mildmod',  // 'normal' | 'mildmod' | 'ci'
+      wantsDevice: false,
+      comorbidMDD: false,
+      insomnia: false,
+      asksSupp: false,
+      inst: 'TFI',         // 'TFI' | 'THI'
+      base: 58,
+      fu: 42
+    };
+    let lastRxSummary = '';
+
+    function setRxHearing(v) { rxState.hearing = v; renderRxTool(); }
+    function toggleRxMod(k) { rxState[k] = !rxState[k]; renderRxTool(); }
+    function setRxInst(v) { rxState.inst = v; renderRxTool(); }
+    function setRxScore(k, v) { rxState[k] = Math.max(0, Math.min(100, parseInt(v, 10) || 0)); renderRxTool(); }
+    function resetRxTool() {
+      rxState.hearing = 'mildmod'; rxState.wantsDevice = false; rxState.comorbidMDD = false;
+      rxState.insomnia = false; rxState.asksSupp = false; rxState.inst = 'TFI'; rxState.base = 58; rxState.fu = 42;
+      renderRxTool();
+    }
+
+    function renderRxTool() {
+      const hlBox = document.getElementById('rx-hl-btns');
+      const modBox = document.getElementById('rx-mod-btns');
+      const instBox = document.getElementById('rx-inst-btns');
+      const baseVal = document.getElementById('rx-base-val');
+      const fuVal = document.getElementById('rx-fu-val');
+      const baseSl = document.getElementById('rx-base-slider');
+      const fuSl = document.getElementById('rx-fu-slider');
+      const mcidBar = document.getElementById('rx-mcid-bar');
+      const outBox = document.getElementById('rx-output');
+      if (!hlBox || !modBox || !instBox || !outBox) return;
+
+      const hls = [
+        { id: 'normal', label: 'Normal Hearing' },
+        { id: 'mildmod', label: 'Hearing Diff.' },
+        { id: 'ci', label: 'CI Criteria' }
+      ];
+      hlBox.innerHTML = hls.map(h => {
+        const act = rxState.hearing === h.id;
+        return `<button type="button" onclick="setRxHearing('${h.id}')" class="py-1.5 px-1 rounded-xs border text-[10px] font-bold transition ${act ? 'bg-ink-900 text-white border-ink-900 dark:bg-sky-700 dark:border-sky-700' : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">${h.label}</button>`;
+      }).join('');
+
+      const mods = [
+        { id: 'insomnia', label: 'Insomnia / Sleep Impact' },
+        { id: 'comorbidMDD', label: 'Comorbid MDD / Anxiety' },
+        { id: 'wantsDevice', label: 'Open to Bimodal Device' },
+        { id: 'asksSupp', label: 'Asks: Meds / Supp / rTMS' }
+      ];
+      modBox.innerHTML = mods.map(m => {
+        const act = rxState[m.id];
+        return `<button type="button" onclick="toggleRxMod('${m.id}')" class="px-2 py-1.5 rounded-xs border text-[10px] font-semibold transition text-center ${act ? 'bg-amber-600 text-white border-amber-600' : 'bg-slate-50/70 dark:bg-slate-800/50 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">${act ? '✓ ' : ''}${m.label}</button>`;
+      }).join('');
+
+      instBox.innerHTML = ['TFI', 'THI'].map(i => {
+        const act = rxState.inst === i;
+        return `<button type="button" onclick="setRxInst('${i}')" class="px-2 py-0.5 rounded-xs border font-mono text-[9.5px] font-bold ${act ? 'bg-ink-900 text-white border-ink-900 dark:bg-sky-700 dark:border-sky-700' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-300 dark:border-slate-700'}">${i}</button>`;
+      }).join('');
+
+      if (baseVal) baseVal.textContent = rxState.base;
+      if (fuVal) fuVal.textContent = rxState.fu;
+      if (baseSl) baseSl.value = rxState.base;
+      if (fuSl) fuSl.value = rxState.fu;
+
+      const delta = rxState.base - rxState.fu; // positive = improvement
+      const mcid = rxState.inst === 'TFI' ? 13 : 7;
+      let mcidTxt = '';
+      if (delta >= mcid) {
+        mcidTxt = `<span class="text-emerald-700 dark:text-emerald-400 font-bold">Δ −${delta} pts (${rxState.inst}): Clinically Meaningful Improvement</span> (MCID ≥${mcid}${rxState.inst === 'THI' ? '; 11–13 conservative' : ''})`;
+      } else if (delta > 0) {
+        mcidTxt = `<span class="text-amber-700 dark:text-amber-400 font-bold">Δ −${delta} pts (${rxState.inst}): Below MCID (≥${mcid})</span> — Reassess adherence &amp; layer CBT / options`;
+      } else if (delta === 0) {
+        mcidTxt = `<span class="text-slate-600 dark:text-slate-300 font-bold">Δ 0 pts (${rxState.inst}): Unchanged</span> — Consider switching or adding evidence-based Rx`;
+      } else {
+        mcidTxt = `<span class="text-red-700 dark:text-red-400 font-bold">Δ +${Math.abs(delta)} pts (${rxState.inst}): Worsening</span> — Re-screen red flags, MDD &amp; self-harm (KAS 3)`;
+      }
+      if (mcidBar) mcidBar.innerHTML = mcidTxt;
+
+      // Build Personalized Care Plan
+      const recs = ['Education & counseling (KAS 7)', 'CBT (KAS 11 — strongest evidence)'];
+      if (rxState.hearing === 'mildmod') recs.unshift('Hearing aid evaluation (KAS 8)');
+      if (rxState.hearing === 'ci') recs.unshift('Cochlear implant referral (KAS 9)');
+      if (rxState.insomnia) recs.push('Sound enrichment at night (KAS 10) + CBT-I principles & screen OSA (STOP-BANG)');
+      else recs.push('Optional sound enrichment (KAS 10)');
+      if (rxState.wantsDevice) recs.push('Optional bimodal neuromodulation (KAS 14B — counsel on high out-of-pocket cost)');
+
+      const alerts = [];
+      if (rxState.comorbidMDD) alerts.push('Comorbid MDD/Anxiety: Pharmacotherapy IS appropriate for the psychiatric disorder itself (never solely to silence tinnitus).');
+      if (rxState.asksSupp) alerts.push('KAS 12–14A AGAINST: Counsel against routine meds/IT injections, supplements (Ginkgo/melatonin/B12/zinc) & rTMS for primary tinnitus.');
+
+      const badgeCls = rxState.hearing === 'ci' ? 'bg-sky-700 text-white' : 'bg-emerald-700 text-white';
+      const boxCls = rxState.hearing === 'ci'
+        ? 'bg-sky-50/70 dark:bg-sky-950/30 border-sky-300 dark:border-sky-800'
+        : 'bg-emerald-50/60 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800';
+      const badge = `CARE PLAN · ${rxState.inst} Δ ${delta >= 0 ? '−' + delta : '+' + Math.abs(delta)}`;
+
+      lastRxSummary = `AAO-HNSF 2026 Tinnitus Plan (${rxState.inst} ${rxState.base}→${rxState.fu}, Δ${delta >= 0 ? '-' + delta : '+' + Math.abs(delta)}): ${recs.join('; ')}.${alerts.length ? ' Notes: ' + alerts.join(' ') : ''}`;
+
+      outBox.className = `p-3 rounded-xs border space-y-1.5 transition-colors ${boxCls}`;
+      outBox.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="px-1.5 py-0.5 rounded-xs font-mono text-[10px] font-bold uppercase ${badgeCls}">${badge}</span>
+          <button id="rx-copy-btn" type="button" onclick="copyTextFallback(lastRxSummary, 'rx-copy-btn')"
+            class="no-print px-2 py-0.5 rounded-xs bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono text-[10px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            Copy Plan
+          </button>
+        </div>
+        <div class="font-semibold text-[11.5px] text-slate-900 dark:text-white leading-snug">${recs.slice(0, 3).join(' · ')}</div>
+        <p class="text-[10.5px] text-slate-700 dark:text-slate-200 leading-snug">${recs.length > 3 ? recs.slice(3).join(' · ') + '. ' : ''}Document outcomes at follow-up (KAS 15).</p>
+        ${alerts.length ? `<div class="pt-1 border-t border-slate-200/70 dark:border-slate-700/70 text-[10px] font-mono text-red-700 dark:text-red-300 leading-snug">${alerts.join(' · ')}</div>` : ''}
+      `;
+    }
+
+    // =========================================================================
+    // DATA-DRIVEN INTERVENTIONS MATRIX (FIG 3) + KAS 1–15 SUMMARY (FIG 4B)
+    // =========================================================================
+    const rxData = [
+      {
+        name: 'Cognitive Behavioral Therapy (CBT)',
+        sub: 'KAS 11 · Individual / Group / Digital',
+        tag: 'Recommend',
+        target: 'Reactions & distress (maladaptive thought patterns, sleep, anxiety)',
+        evidence: '2020 Cochrane Review (28 studies, 2,733 pts): reduces tinnitus impact on QOL',
+        note: 'Strongest evidence base in tinnitus care — offer early, NOT as a last resort. Digital/iCBT improves access where specialist psychologists are scarce.'
+      },
+      {
+        name: 'Hearing Aid Evaluation',
+        sub: 'KAS 8 · Amplification + Sound',
+        tag: 'Recommend',
+        target: 'Auditory deprivation + environmental sound gain (perceptual & reactive)',
+        evidence: 'Guideline Recommendation — no minimum audiometric loss required if hearing difficulty exists',
+        note: 'Offer to patients with ANY hearing difficulties and persistent bothersome tinnitus. Proper audiologic fitting & counseling optimize outcomes.'
+      },
+      {
+        name: 'Cochlear Implant Evaluation',
+        sub: 'KAS 9 · NEW 2026',
+        tag: 'Recommend',
+        target: 'Severe-to-profound SNHL / eligible SSD (restores auditory input)',
+        evidence: 'New 2026 Recommendation — refer when meeting audiologic CI candidacy criteria',
+        note: 'Improves both speech recognition and tinnitus burden in eligible candidates; refer to CI center/neurotology for formal candidacy testing.'
+      },
+      {
+        name: 'Education & Counseling',
+        sub: 'KAS 7 · First-Line Foundation',
+        tag: 'Recommend',
+        target: 'Expectations, habituation & fear reduction',
+        evidence: 'Core Recommendation — paired with ALL interventions',
+        note: 'Cover natural history (18% resolve over 4–5y), perceptual vs reactive targets, and hearing conservation. NEVER say "just live with it."'
+      },
+      {
+        name: 'Sound Enrichment',
+        sub: 'KAS 10 · Updated term (was "Sound Therapy")',
+        tag: 'Option',
+        target: 'Contrast reduction, masking & relaxation (apps, fans, hearing-aid maskers)',
+        evidence: 'Option — pleasant background sound reduces perceived salience, esp. in quiet/sleep',
+        note: 'Low harm & low cost; avoid complete silence at bedtime. Do NOT buy costly devices promising a "cure" — simple ambient sounds often suffice.'
+      },
+      {
+        name: 'Bimodal Neuromodulation',
+        sub: 'KAS 14B · NEW 2026 · Sound + Tongue',
+        tag: 'Option',
+        target: 'Audio-somatosensory neuroplasticity retraining (~2 × 30 min/d × 12 wk)',
+        evidence: 'FDA De Novo cleared · TENT-A3: 58.6% resp. vs 43.2% sound alone (≥mod); TENT-A1/A2 sustained 12m',
+        note: 'Prescription device; high out-of-pocket cost (~$1,000–$4,000+). Somatic tinnitus is NOT required. Use shared decision-making & document KAS 15 outcomes.'
+      },
+      {
+        name: 'TMD / Cervical PT Care',
+        sub: 'KAS 4 · NEW 2026 (if Somatosensory+)',
+        tag: 'Option',
+        target: 'Head, neck, jaw or eye modulation of tinnitus pitch/loudness',
+        evidence: 'Optional inquiry — addresses co-existing TMD / cervical spine dysfunction',
+        note: 'Screen with TMD Pain Screener (≥3) or NDI. Appropriate referral to dental/TMJ or physical therapy when modulation is present.'
+      },
+      {
+        name: 'Routine Meds & IT Injections',
+        sub: 'KAS 12 · Antidepressants / Anticonvulsants / Anxiolytics / IT',
+        tag: 'Against',
+        target: 'NO FDA-approved drug exists for tinnitus suppression',
+        evidence: 'Recommendation AGAINST routine use for primary indication of tinnitus',
+        note: 'Adverse effects outweigh unproven benefit. EXCEPTION: Treating comorbid MDD, anxiety, or insomnia directly IS appropriate; never abruptly stop prescribed meds.'
+      },
+      {
+        name: 'Dietary Supplements',
+        sub: 'KAS 13 · Ginkgo, Melatonin, B12, Zinc, etc.',
+        tag: 'Against',
+        target: 'Unproven OTC remedies marketed as tinnitus "cures"',
+        evidence: 'Recommendation AGAINST for primary indication of persistent bothersome tinnitus',
+        note: 'No consistent RCT benefit; potential costs, contamination, and drug interactions (e.g., Ginkgo bleeding risk). Correct documented deficiency (e.g., B12) if clinically present.'
+      },
+      {
+        name: 'rTMS (Transcranial Magnetic Stim)',
+        sub: 'KAS 14A · Non-Invasive Brain Stimulation',
+        tag: 'Against',
+        target: 'Cortical excitability modulation',
+        evidence: 'Recommendation AGAINST for routine clinical treatment',
+        note: 'Insufficient durable benefit in sham-controlled trials relative to session burden, high cost, and access barriers.'
+      },
+      {
+        name: 'Acupuncture',
+        sub: 'Removed from 2026 CPG (was "No Rec" in 2014)',
+        tag: 'Removed',
+        target: 'Complementary / alternative modality',
+        evidence: 'Dropped as a separate KAS in 2026 due to limited evidence',
+        note: 'Insufficient evidence is NOT evidence of effectiveness; prioritize proven options (CBT, hearing aids, sound enrichment).'
+      }
+    ];
+
+    function renderRxMatrix() {
+      const tbody = document.getElementById('rx-body');
+      const mobile = document.getElementById('rx-mobile');
+      if (!tbody || !mobile) return;
+
+      const tagCls = tag => {
+        if (tag === 'Recommend') return 'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-200 dark:border-emerald-900 text-emerald-700 dark:text-emerald-300';
+        if (tag === 'Option') return 'bg-sky-50 dark:bg-sky-950/60 border-sky-200 dark:border-sky-900 text-sky-800 dark:text-sky-300';
+        if (tag === 'Against') return 'bg-red-50 dark:bg-red-950/60 border-red-200 dark:border-red-900 text-red-700 dark:text-red-300';
+        return 'bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300';
+      };
+
+      tbody.innerHTML = rxData.map(item => `
+        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+          <td class="py-2.5 px-4 align-top">
+            <div class="font-semibold text-slate-900 dark:text-white leading-tight">${item.name}</div>
+            <div class="text-[10px] font-mono text-slate-500 dark:text-slate-400 mt-0.5">${item.sub}</div>
+            <span class="inline-block mt-1 px-1.5 py-0.5 rounded-xs border font-mono text-[9.5px] font-semibold ${tagCls(item.tag)}">${item.tag}</span>
+          </td>
+          <td class="py-2.5 px-3 font-medium text-[11px] text-slate-800 dark:text-slate-200 leading-snug align-top">${item.target}</td>
+          <td class="py-2.5 px-3 font-mono text-[10px] text-ink-800 dark:text-sky-300 leading-snug align-top">${item.evidence}</td>
+          <td class="py-2.5 px-3 text-[11px] text-slate-600 dark:text-slate-300 leading-snug align-top">${item.note}</td>
+        </tr>
+      `).join('');
+
+      mobile.innerHTML = rxData.map(item => `
+        <div class="px-4 py-3 space-y-1.5 text-xs num">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="font-semibold text-slate-900 dark:text-white leading-tight">${item.name}</div>
+              <div class="text-[10px] font-mono text-slate-500 dark:text-slate-400">${item.sub}</div>
+            </div>
+            <span class="px-1.5 py-0.5 rounded-xs border font-mono text-[9.5px] font-semibold shrink-0 ${tagCls(item.tag)}">${item.tag}</span>
+          </div>
+          <div class="flex flex-col gap-1 font-mono text-[10px]">
+            <span class="px-1.5 py-0.5 rounded-xs bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200"><strong>Target:</strong> ${item.target}</span>
+            <span class="px-1.5 py-0.5 rounded-xs bg-sky-50 dark:bg-sky-950/50 text-sky-800 dark:text-sky-300"><strong>Evidence:</strong> ${item.evidence}</span>
+          </div>
+          <p class="text-[10.5px] text-slate-600 dark:text-slate-300 leading-snug">${item.note}</p>
+        </div>
+      `).join('');
+    }
+
+    const kasSummary = [
+      { id: 'KAS 1', desc: 'Targeted H&P at initial evaluation', str: 'Rec', cls: 'bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border-emerald-300 dark:border-emerald-800' },
+      { id: 'KAS 2', desc: 'Distinguish bothersome vs non-bothersome', str: 'Strong Rec', cls: 'bg-emerald-700 text-white border-emerald-700' },
+      { id: 'KAS 3', desc: 'Inquire about self-harm risk (bothersome) ★', str: 'Strong Rec', cls: 'bg-emerald-700 text-white border-emerald-700' },
+      { id: 'KAS 4', desc: 'Inquire about somatosensory features ★', str: 'Option', cls: 'bg-sky-50 dark:bg-sky-950 text-sky-800 dark:text-sky-300 border-sky-300 dark:border-sky-800' },
+      { id: 'KAS 5', desc: 'Comprehensive audiological eval (ALL)', str: 'Rec', cls: 'bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border-emerald-300 dark:border-emerald-800' },
+      { id: 'KAS 6', desc: 'No imaging unless concerning features', str: 'Strong Against', cls: 'bg-red-700 text-white border-red-700' },
+      { id: 'KAS 7', desc: 'Educate on natural history & options', str: 'Rec', cls: 'bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border-emerald-300 dark:border-emerald-800' },
+      { id: 'KAS 8', desc: 'Hearing aid eval if hearing difficulties', str: 'Rec', cls: 'bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border-emerald-300 dark:border-emerald-800' },
+      { id: 'KAS 9', desc: 'Cochlear implant referral if eligible ★', str: 'Rec', cls: 'bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border-emerald-300 dark:border-emerald-800' },
+      { id: 'KAS 10', desc: 'Sound enrichment (updated term)', str: 'Option', cls: 'bg-sky-50 dark:bg-sky-950 text-sky-800 dark:text-sky-300 border-sky-300 dark:border-sky-800' },
+      { id: 'KAS 11', desc: 'Cognitive Behavioral Therapy (CBT)', str: 'Rec', cls: 'bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border-emerald-300 dark:border-emerald-800' },
+      { id: 'KAS 12', desc: 'No routine meds / IT for primary tinnitus', str: 'Rec Against', cls: 'bg-red-50 dark:bg-red-950 text-red-700 dark:text-red-300 border-red-300 dark:border-red-800' },
+      { id: 'KAS 13', desc: 'No dietary supplements for tinnitus', str: 'Rec Against', cls: 'bg-red-50 dark:bg-red-950 text-red-700 dark:text-red-300 border-red-300 dark:border-red-800' },
+      { id: 'KAS 14A', desc: 'No rTMS for persistent tinnitus', str: 'Rec Against', cls: 'bg-red-50 dark:bg-red-950 text-red-700 dark:text-red-300 border-red-300 dark:border-red-800' },
+      { id: 'KAS 14B', desc: 'Bimodal neuromodulation ★', str: 'Option', cls: 'bg-sky-50 dark:bg-sky-950 text-sky-800 dark:text-sky-300 border-sky-300 dark:border-sky-800' },
+      { id: 'KAS 15', desc: 'Assess & document outcomes ★', str: 'Rec', cls: 'bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border-emerald-300 dark:border-emerald-800' }
+    ];
+
+    function renderKasSummary() {
+      const tbody = document.getElementById('kas-summary-body');
+      if (!tbody) return;
+      tbody.innerHTML = kasSummary.map(k => `
+        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+          <td class="border border-slate-200 dark:border-slate-700 py-1 px-1.5 font-mono font-bold text-ink-900 dark:text-sky-300 whitespace-nowrap">${k.id}</td>
+          <td class="border border-slate-200 dark:border-slate-700 py-1 px-2 text-slate-700 dark:text-slate-200 leading-tight">${k.desc}</td>
+          <td class="border border-slate-200 dark:border-slate-700 py-1 px-1 text-center"><span class="inline-block px-1.5 py-0.5 rounded-xs border font-mono text-[9px] font-bold whitespace-nowrap ${k.cls}">${k.str}</span></td>
+        </tr>
+      `).join('');
+    }
+
+    // =========================================================================
+    // PATHWAY HIGHLIGHTING, QUICK SEARCH, MODAL, THEME, MOBILE NAV & SCROLLSPY
+    // =========================================================================
+    const searchIndex = [
+      { title: 'Core AAO-HNSF 2026 Tinnitus Rules & Summary', tag: 'Overview', anchor: '#overview', kw: 'tinnitus aao-hnsf 2026 adams kas 6 months strong recommendation cbt imaging' },
+      { title: 'Fig 1: Duration, TFI/THI, Red Flags & Screeners', tag: 'Eval', anchor: '#eval-screening', kw: 'transient 5 min acute chronic phq-9 gad-7 isi ess stop-bang tmd ndi migraine mmse unilateral pulsatile asymmetric' },
+      { title: 'Tool 1A & 1B: Red-Flag Screener & MCID Tracker', tag: 'Tools', anchor: '#calculators', kw: 'calculator self-harm c-ssrs phq-9 imaging tfi thi mcid 13 7 cochlear implant bimodal' },
+      { title: 'Fig 2: AAO-HNSF 2026 Clinical Flow Algorithm', tag: 'Algorithm', anchor: '#algorithm', kw: 'flowchart non-bothersome red flag imaging active rx avoid sound enrichment' },
+      { title: 'Fig 3: Interventions & Avoidance Matrix', tag: 'Therapy', anchor: '#interventions', kw: 'cbt cochrane hearing aid cochlear implant sound enrichment bimodal lenire tent-a3 tmd meds supplements ginkgo melatonin b12 zinc rtms acupuncture' },
+      { title: 'Fig 4A & 4B: Natural History, Somatosensory & KAS 1–15', tag: 'Summary', anchor: '#kas-matrix', kw: 'blue mountain uk biobank 18% ssnhl 65% 23% somatosensory tmd veteran economic table 5' },
+      { title: 'Fig 5: Self-Harm (KAS 3) & Outcomes (KAS 15)', tag: 'Safety', anchor: '#outcomes-selfharm', kw: 'self-harm suicide 988 c-ssrs crisis phq-9 10 mcid tfi thi follow-up document' },
+      { title: 'Table 1: 2014 vs 2026 Changes & NICE NG155', tag: 'Updates', anchor: '#updates-pearls', kw: '2014 2026 removed primary secondary acupuncture loudness bother nice ng155' },
+      { title: 'Table 2: Escalation, ENT, CI & Crisis Referrals', tag: 'Referrals', anchor: '#referrals', kw: 'referral ed emergency sudden hearing loss hints plus psychiatry audiology pt' }
+    ];
+
+    function highlightPath(path) {
+      document.querySelectorAll('.path-tab').forEach(btn => {
+        const active = btn.dataset.path === path;
+        btn.classList.toggle('bg-ink-900', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('border-ink-900', active);
+        btn.classList.toggle('font-medium', active);
+        btn.classList.toggle('border-slate-300', !active);
+        btn.classList.toggle('dark:border-slate-700', !active);
+        btn.classList.toggle('text-slate-600', !active);
+        btn.classList.toggle('dark:text-slate-300', !active);
+        btn.classList.toggle('hover:bg-slate-100', !active);
+        btn.classList.toggle('dark:hover:bg-slate-800', !active);
+      });
+
+      document.querySelectorAll('.algo-branch').forEach(card => {
+        const match = path === 'all' || card.id === `branch-${path}`;
+        card.classList.toggle('opacity-25', !match);
+        card.classList.toggle('ring-2', path !== 'all' && match);
+        card.classList.toggle('ring-ink-900', path !== 'all' && match);
+        card.classList.toggle('dark:ring-sky-400', path !== 'all' && match);
+      });
+    }
+
+    function bindSearchInput(inputId, boxId, isMobile) {
+      const input = document.getElementById(inputId);
+      const box = document.getElementById(boxId);
+      if (!input || !box) return;
+
+      input.addEventListener('input', () => {
+        const q = input.value.trim().toLowerCase();
+        if (!q) { box.classList.add('hidden'); return; }
+        const matches = searchIndex.filter(i =>
+          i.title.toLowerCase().includes(q) || i.tag.toLowerCase().includes(q) || i.kw.includes(q)
+        );
+        box.innerHTML = matches.length
+          ? matches.map(m => `
+              <a href="${m.anchor}" onclick="clearAllSearches()" class="flex items-center justify-between px-3 py-2.5 sm:py-2 text-xs hover:bg-slate-50 dark:hover:bg-slate-800 border-b border-slate-100 dark:border-slate-800 last:border-0">
+                <span class="font-medium text-slate-800 dark:text-slate-100">${m.title}</span>
+                <span class="font-mono text-[10px] text-slate-500 ml-2 shrink-0">${m.tag}</span>
+              </a>`).join('')
+          : `<div class="p-3 text-xs text-slate-500">No matches for "${q}"</div>`;
+        box.classList.remove('hidden');
+      });
+
+      document.addEventListener('click', e => {
+        if (!input.contains(e.target) && !box.contains(e.target) && !(isMobile && e.target.closest('[aria-label="Toggle search"]'))) {
+          box.classList.add('hidden');
+        }
+      });
+    }
+
+    function clearAllSearches() {
+      ['search-results', 'search-results-mobile'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
+      });
+      ['quick-search', 'quick-search-mobile'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      const mobileBar = document.getElementById('mobile-search-bar');
+      if (mobileBar) mobileBar.classList.add('hidden');
+    }
+
+    function toggleMobileSearch() {
+      const bar = document.getElementById('mobile-search-bar');
+      const input = document.getElementById('quick-search-mobile');
+      if (!bar) return;
+      if (bar.classList.contains('hidden')) {
+        bar.classList.remove('hidden');
+        if (input) setTimeout(() => input.focus(), 50);
+      } else {
+        bar.classList.add('hidden');
+        const res = document.getElementById('search-results-mobile');
+        if (res) res.classList.add('hidden');
+      }
+    }
+
+    function initQuickSearch() {
+      bindSearchInput('quick-search', 'search-results', false);
+      bindSearchInput('quick-search-mobile', 'search-results-mobile', true);
+
+      document.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement.tagName !== 'INPUT') {
+          e.preventDefault();
+          if (window.innerWidth < 768) {
+            toggleMobileSearch();
+          } else {
+            const el = document.getElementById('quick-search');
+            if (el) el.focus();
+          }
+        }
+        if (e.key === 'Escape') {
+          clearAllSearches();
+          closeEvidenceModal();
+        }
+      });
+    }
+
+    function openEvidenceModal() {
+      const m = document.getElementById('evidence-modal');
+      if (!m) return;
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeEvidenceModal() {
+      const m = document.getElementById('evidence-modal');
+      if (!m) return;
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('aao-tinnitus-theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light'); } catch (e) {}
+    }
+    function initTheme() {
+      try {
+        const s = localStorage.getItem('aao-tinnitus-theme');
+        if (s === 'dark') document.documentElement.classList.add('dark');
+      } catch (e) {}
+    }
+
+    function toggleMobileNav() {
+      const n = document.getElementById('sidebar-nav');
+      const b = document.getElementById('mobile-backdrop');
+      if (!n || !b) return;
+      if (n.classList.contains('-translate-x-full')) {
+        n.classList.remove('-translate-x-full'); b.classList.remove('hidden');
+      } else { closeMobileNav(); }
+    }
+    function closeMobileNav() {
+      const n = document.getElementById('sidebar-nav');
+      const b = document.getElementById('mobile-backdrop');
+      if (n) n.classList.add('-translate-x-full');
+      if (b) b.classList.add('hidden');
+    }
+
+    function initScrollSpy() {
+      const sections = document.querySelectorAll('main section[id]');
+      const links = document.querySelectorAll('.toc-link');
+      if (!sections.length || !('IntersectionObserver' in window)) return;
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            const id = e.target.getAttribute('id');
+            links.forEach(l => {
+              const active = l.getAttribute('href') === `#${id}`;
+              l.classList.toggle('border-ink-900', active);
+              l.classList.toggle('dark:border-sky-400', active);
+              l.classList.toggle('text-ink-900', active);
+              l.classList.toggle('dark:text-white', active);
+              l.classList.toggle('font-semibold', active);
+              l.classList.toggle('border-transparent', !active);
+            });
+          }
+        });
+      }, { rootMargin: '-15% 0px -70% 0px' });
+      sections.forEach(s => obs.observe(s));
+    }
+
+    function initApp() {
+      try { initTheme(); } catch (e) {}
+      try { renderTriageTool(); } catch (e) {}
+      try { renderRxTool(); } catch (e) {}
+      try { renderRxMatrix(); } catch (e) {}
+      try { renderKasSummary(); } catch (e) {}
+      try { initQuickSearch(); } catch (e) {}
+      try { initScrollSpy(); } catch (e) {}
+    }
+
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>

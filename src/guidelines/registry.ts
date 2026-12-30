@@ -97,7 +97,7 @@ const RAW_GUIDELINES: GuidelineMeta[] = [
     keyStats: [
       { label: 'HbA1c', value: '<7.0%', tone: 'ink' },
       { label: 'BP Goal', value: '<130/80', tone: 'emerald' },
-      { label: 'LDL (CHD)', value: '<$1 mmol/L', tone: 'amber' },
+      { label: 'LDL (CHD)', value: '<1.8 mmol/L', tone: 'amber' },
     ],
     suiteIndexTitle: 'Key Modules',
     suiteIndexItems: ['M3 Dx/OGTT', 'M4–5 Diet', 'M6 HbA1c', 'M7 Drugs', 'M8–9 BP/LDL', 'M10–12 DKD'],
@@ -153,10 +153,10 @@ const RAW_GUIDELINES: GuidelineMeta[] = [
       { label: 'Glycaemic & Cardiorenal Algorithm', sublabel: 'Metformin · SGLT2i · GLP-1 RA · Insulin', sectionId: 'algorithm', keywords: 'step 1 2 3 basal insulin ascvd hf' },
       { label: 'Drug Efficacy & Weight Chart', sublabel: 'HbA1c ↓ & diverging kg bar chart', sectionId: 'drug-profile-chart', keywords: 'metformin gliclazide pioglitazone dpp4i acarbose weight' },
       { label: 'eGFR-Stratified Renal Dosing', sublabel: 'Metformin <30 STOP · Linagliptin no adj.', sectionId: 'renal-dosing-chart', keywords: 'egfr ckd renal sitagliptin vildagliptin empagliflozin dapagliflozin' },
-      { label: 'BP Control & LDL-C Thresholds', sublabel: 'ACEi/ARB · Statin <1.8 / <$1 mmol/L', sectionId: 'bp-lipids', keywords: 'statin fibrate tg hdl acei arb' },
+      { label: 'BP Control & LDL-C Thresholds', sublabel: 'ACEi/ARB · Statin <1.8 / <2.6 mmol/L', sectionId: 'bp-lipids', keywords: 'statin fibrate tg hdl acei arb' },
       { label: 'KDIGO DKD Heatmap', sublabel: 'G1–G5 × A1–A3 monitoring frequency', sectionId: 'dkd-heatmap', keywords: 'uacr albuminuria microalbuminuria nephropathy' },
       { label: 'Surveillance & SADMANS Sick-Day', sublabel: 'Eye, foot, B12, SGLT2i 3d surgical hold', sectionId: 'surveillance', keywords: 'sadmans surgery ketoacidosis monofilament retinopathy b12' },
-      { label: 'A&E & SOPD Referral Triage', sublabel: 'BG ≥25.0 · DKA/HHS · RAMP-DM', sectionId: 'referrals', keywords: 'dka hhs mody podiatry ophthalmology nephrology ramp-dm' },
+      { label: 'A&E & SOPD Referral Triage', sublabel: 'BG ≥25 mmol/L · DKA/HHS · RAMP-DM', sectionId: 'referrals', keywords: 'dka hhs mody podiatry ophthalmology nephrology ramp-dm' },
     ],
   },
   {
@@ -2081,14 +2081,14 @@ const RAW_GUIDELINES: GuidelineMeta[] = [
     toolCount: 2,
     toolNames: ['Traffic Light & Vital Sign Triage', 'Specialist Work-Up, LP & IV Rx Planner'],
     summary:
-      'Interactive 5-domain Traffic Light & APLS vital sign triage, <3m septic screen & WBC-gated LP/IV planner (Cefotaxime + Listeria cover), Nov 2025 $1 mL$2 shock bolus update, Kawasaki ≥5d criteria, and home care advice.',
+      'Interactive 5-domain Traffic Light & APLS vital sign triage, <3m septic screen & WBC-gated LP/IV planner (Cefotaxime + Listeria cover), Nov 2025 10 mL/kg shock bolus update, Kawasaki ≥5d criteria, and home care advice.',
     keyStats: [
       { label: 'Age <3 mo Cutoff', value: '≥38°C = RED', tone: 'red' },
       { label: "Kawasaki Gate ('19 Δ)", value: 'Fever ≥5 Days', tone: 'amber' },
-      { label: "Shock Bolus ('25 Δ)", value: '$1 mL$2 NaCl', tone: 'emerald' },
+      { label: "Shock Bolus ('25 Δ)", value: '10 mL/kg NaCl', tone: 'emerald' },
     ],
     suiteIndexTitle: 'NICE NG143 Scope',
-    suiteIndexItems: ['Traffic Light', '<3m ≥38°C RED', 'WBC 5–15 LP', 'Kawasaki ≥5d', '$1 mL$2 Bolus', 'Distress Only'],
+    suiteIndexItems: ['Traffic Light', '<3m ≥38°C RED', 'WBC 5–15 LP', 'Kawasaki ≥5d', '10 mL/kg Bolus', 'Distress Only'],
     toc: [
       { id: 'overview', label: "Core Rules & Nov '25 Shifts" },
       { id: 'traffic-light', label: 'Traffic Light & Vital Cutoffs' },
@@ -2122,7 +2122,7 @@ const RAW_GUIDELINES: GuidelineMeta[] = [
         tone: 'red',
         title: 'Shock Fluid Bolus & NG254 Alignment',
         description:
-          'Rec 1.5.16 updated immediate IV fluid bolus in fever and shock from $1 mL$2 to $1 mL$2 (0.9% NaCl), aligning with NICE NG254 suspected sepsis in under 16s.',
+          'Rec 1.5.16 updated immediate IV fluid bolus in fever and shock from 20 mL/kg to 10 mL/kg (0.9% NaCl), aligning with NICE NG254 suspected sepsis in under 16s.',
       },
       {
         badge: 'Safety Key',
@@ -2132,9 +2132,9 @@ const RAW_GUIDELINES: GuidelineMeta[] = [
           'Never use response to antipyretics (1–2h) or fever height/duration alone (>6m) to exclude serious illness; pulse oximetry may overestimate SpO₂ in dark skin.',
       },
     ],
-    searchPlaceholder: 'Search fever, traffic light, <3m, HR/RR, Kawasaki, LP, $1 mL$2, MenB... (/)',
+    searchPlaceholder: 'Search fever, traffic light, <3m, HR/RR, Kawasaki, LP, 10 mL/kg, MenB... (/)',
     searchEntries: [
-      { label: "Core Rules & Nov '25 Shifts", sublabel: '<3m ≥38°C · $1 mL$2 shock bolus', sectionId: 'overview', keywords: 'nice ng143 fever under 5s nov 2025 3 months 38 39 kawasaki $1 mL$2 shock bolus' },
+      { label: "Core Rules & Nov '25 Shifts", sublabel: '<3m ≥38°C · 10 mL/kg shock bolus', sectionId: 'overview', keywords: 'nice ng143 fever under 5s nov 2025 3 months 38 39 kawasaki 10 mL/kg shock bolus' },
       { label: 'Traffic Light & Vital Sign Cutoffs', sublabel: '5-domain table · RR >60 · HR cutoffs', sectionId: 'traffic-light', keywords: 'traffic light red amber green heart rate 160 150 140 rr 60 50 40 crt 3 spo2 95 turgor grunting' },
       { label: 'Traffic Light & Specialist Calculators', sublabel: 'Tool 1A & 1B · WBC 5/15/20 LP gate', sectionId: 'calculators', keywords: 'calculator tool 1a 1b triage vitals wbc lumbar puncture lp cefotaxime amoxicillin listeria aciclovir' },
       { label: 'Remote & Community Triage Algorithm', sublabel: '999 · F2F ≤2h · Safety net', sectionId: 'algorithm', keywords: 'algorithm remote 2 hours 999 safety net benzylpenicillin oral antibiotics cxr' },
@@ -2160,14 +2160,14 @@ const RAW_GUIDELINES: GuidelineMeta[] = [
     toolCount: 2,
     toolNames: ['Hydration Status & Red Flag Triage', 'ORS & IV Fluid Volume Calculator'],
     summary:
-      'Dehydration & red-flag triage, Holliday–Segar ORS & isotonic IV fluid calculator (Oct 2022 $1 mL$2 shock bolus), slow 48h hypernatraemia ceiling (<0.5 mmol/L/h), STEC/HUS stool gates, feeding phases, and 48h/2w exclusions.',
+      'Dehydration & red-flag triage, Holliday–Segar ORS & isotonic IV fluid calculator (Oct 2022 10 mL/kg shock bolus), slow 48h hypernatraemia ceiling (<0.5 mmol/L/h), STEC/HUS stool gates, feeding phases, and 48h/2w exclusions.',
     keyStats: [
       { label: 'Low-Osmolarity ORS', value: '240–250 mOsm/L', tone: 'emerald' },
-      { label: "Shock Bolus ('22 Δ)", value: '$1 mL$2 NaCl', tone: 'red' },
+      { label: "Shock Bolus ('22 Δ)", value: '10 mL/kg NaCl', tone: 'red' },
       { label: 'Exclusion Rules', value: '48h / 2w Swim', tone: 'amber' },
     ],
     suiteIndexTitle: 'NICE CG84 Scope',
-    suiteIndexItems: ['ORS $1 mL$2', '$1 mL$2 Bolus', 'HyperNa⁺ 48h', 'STEC / HUS', 'No Antidiarrhoeal', '48h / 2w Rules'],
+    suiteIndexItems: ['ORS 50 mL/kg', '10 mL/kg Bolus', 'HyperNa⁺ 48h', 'STEC / HUS', 'No Antidiarrhoeal', '48h / 2w Rules'],
     toc: [
       { id: 'overview', label: "Core Rules & Oct '22 Shifts" },
       { id: 'assessment', label: 'Dehydration & Shock Table' },
@@ -2199,9 +2199,9 @@ const RAW_GUIDELINES: GuidelineMeta[] = [
       {
         badge: "Oct '22 Δ",
         tone: 'red',
-        title: 'Shock Fluid Bolus Halved (20 → $1 mL$2)',
+        title: 'Shock Fluid Bolus Halved (20 → 10 mL/kg)',
         description:
-          'Initial and repeat rapid IV fluid boluses for suspected or confirmed shock updated from $1 mL$2 to $1 mL$2 of 0.9% NaCl, aligned with NICE NG29.',
+          'Initial and repeat rapid IV fluid boluses for suspected or confirmed shock updated from 20 mL/kg to 10 mL/kg of 0.9% NaCl, aligned with NICE NG29.',
       },
       {
         badge: 'Safety Key',
@@ -2211,17 +2211,187 @@ const RAW_GUIDELINES: GuidelineMeta[] = [
           'Never use antidiarrhoeals or routine antibiotics; avoid fruit juices/carbonated drinks; correct IV hypernatraemic dehydration slowly over 48h (<0.5 mmol/L/h).',
       },
     ],
-    searchPlaceholder: 'Search gastro, ORS, dehydration, $1 mL$2, hyperNa, stool, HUS, 48h, 2w... (/)',
+    searchPlaceholder: 'Search gastro, ORS, dehydration, 50 mL/kg, hyperNa, stool, HUS, 48h, 2w... (/)',
     searchEntries: [
-      { label: "Core Rules & Oct '22 Shifts", sublabel: 'ORS $1 mL$2 · $1 mL$2 bolus · 48h/2w', sectionId: 'overview', keywords: 'nice cg84 gastroenteritis diarrhoea vomiting ors 240 250 $1 mL$2 oct 2022' },
+      { label: "Core Rules & Oct '22 Shifts", sublabel: 'ORS 50 mL/kg · 10 mL/kg bolus · 48h/2w', sectionId: 'overview', keywords: 'nice cg84 gastroenteritis diarrhoea vomiting ors 240 250 50 mL/kg 10 mL/kg oct 2022' },
       { label: 'Dehydration, Red Flags & Shock Table', sublabel: 'Table 1 · 7 high-risk factors · HyperNa⁺', sectionId: 'assessment', keywords: 'dehydration shock red flags sunken eyes turgor tachycardia tachypnoea crt pulses risk factors' },
-      { label: 'Hydration & Fluid Volume Calculators', sublabel: 'Tool 1A & 1B · Holliday–Segar 4h/24h/48h', sectionId: 'calculators', keywords: 'calculator tool 1a 1b weight holliday segar maintenance deficit ors mL/$1 bolus $1 mL$2' },
+      { label: 'Hydration & Fluid Volume Calculators', sublabel: 'Tool 1A & 1B · Holliday–Segar 4h/24h/48h', sectionId: 'calculators', keywords: 'calculator tool 1a 1b weight holliday segar maintenance deficit ors mL/h bolus 10 mL/kg' },
       { label: 'Fluid Management & Route Pathway', sublabel: 'Shock → IV → NG/Oral ORT → Prevent', sectionId: 'algorithm', keywords: 'algorithm pathway shock iv ng tube nasogastric ors 4 hours recurrence' },
       { label: 'Fluids, Antibiotics & Bans Matrix', sublabel: '9 rows · ORS, NaCl, no loperamide', sectionId: 'pharmacology', keywords: 'dioralyte ors nacl potassium antibiotics salmonella antidiarrhoeal loperamide ondansetron fruit juice' },
       { label: 'Alternative Dx, Stool Micro & HyperNa⁺', sublabel: 'Bilious vomit · Day 7 · STEC/HUS', sectionId: 'diagnosis', keywords: 'bilious green vomit intussusception stool culture blood mucus day 7 hus stec e coli o157 hypernatraemia jittery' },
       { label: 'Nutritional & Milk Feeding Phases', sublabel: 'Breastfeed on · Full-strength milk · No juice', sectionId: 'nutrition', keywords: 'nutrition feeding breastfeeding full strength milk solids dilute lactose fruit juice syringe' },
       { label: 'Hygiene, Exclusions & Parent Advice', sublabel: 'Soap + water · 48h school · 2w swim', sectionId: 'home-care', keywords: 'handwashing soap towels 48 hours school nursery 2 weeks swimming pool hypotonic' },
       { label: 'Escalation & Referral Triage', sublabel: '999 Shock · F2F/Paed Unit · Home Care', sectionId: 'referrals', keywords: 'referral 999 resus shock secondary care remote safety net home care' },
+    ],
+  },
+
+  {
+    slug: 'aao-hnsf-tinnitus',
+    shortTitle: 'AAO-HNSF Tinnitus',
+    title: 'Tinnitus Evaluation, Risk Stratification & Management',
+    headerBrand: 'AAO-HNSF Clinical Reference',
+    headerSubtitle: 'Tinnitus CPG Update (2026)',
+    sourceLine: 'AAO-HNSF · Otolaryngol Head Neck Surg 2026;175(S1):S1–S62 · Adams et al.',
+    audienceTag: 'Adults ≥18 yr · Persistent ≥6 mo',
+    editionBadge: '2026 Update',
+    category: 'Respiratory & ENT',
+    accentTone: 'sky',
+    hasInteractiveTools: true,
+    toolCount: 2,
+    toolNames: ['Red-Flag & Self-Harm Screener', 'Care Plan & MCID Tracker'],
+    summary:
+      'Universal audiological evaluation, mandatory self-harm risk screening (KAS 3), no routine imaging without red flags, CBT, hearing aids, cochlear implant referral (KAS 9), optional sound enrichment / bimodal neuromodulation, and KAS 15 outcome tracking.',
+    keyStats: [
+      { label: 'Scope', value: '≥6 mo', tone: 'ink' },
+      { label: 'KAS 3', value: 'Self-Harm', tone: 'red' },
+      { label: 'Core Care', value: 'CBT/HA/CI', tone: 'emerald' },
+    ],
+    suiteIndexTitle: 'Pathway Quick Key',
+    suiteIndexItems: [
+      '≥6 mo Persist', '16 KASs',
+      'C-SSRS', 'PHQ-9 ≥10',
+      'No Imaging', 'CBT 1st',
+      'TFI / THI', 'No rTMS',
+    ],
+    toc: [
+      { id: 'overview', label: 'Core Rules & 2026 Shifts' },
+      { id: 'eval-screening', label: 'Duration, Red Flags & Screen' },
+      { id: 'calculators', label: 'Triage & Pathway Tools' },
+      { id: 'algorithm', label: 'Clinical Flow Algorithm' },
+      { id: 'interventions', label: 'Interventions & Avoid List' },
+      { id: 'kas-matrix', label: 'Somatic & KAS 1–15 Matrix' },
+      { id: 'outcomes-selfharm', label: 'Self-Harm & Outcomes (KAS 15)' },
+      { id: 'updates-pearls', label: '2014 → 2026 & Clinical Pearls' },
+      { id: 'referrals', label: 'Escalation & Referral Triage' },
+    ],
+    evidenceModalTitle: 'What’s New in the 2026 AAO-HNSF Tinnitus Update',
+    evidenceButtonLabel: '2026 Key',
+    evidenceItems: [
+      {
+        badge: 'Scope & Terms',
+        tone: 'emerald',
+        title: 'Replaces 2014 CPG (28 CPGs · 223 SRs · 362 RCTs)',
+        description:
+          'Drops "primary vs secondary" terminology, removes acupuncture KAS & standalone persistent-tinnitus KAS, and renames sound therapy → sound enrichment.',
+      },
+      {
+        badge: '5 New KASs',
+        tone: 'red',
+        title: 'Added Key Action Statements in 2026',
+        description:
+          'KAS 3 self-harm risk inquiry (Strong Rec), KAS 4 somatosensory features (Option), KAS 9 cochlear implant referral (Rec), KAS 14B bimodal neuromodulation (Option), and KAS 15 follow-up / outcome documentation (Rec).',
+      },
+      {
+        badge: 'Eval & Flow',
+        tone: 'sky',
+        title: 'Universal Audiology & Clinical Flow Algorithm',
+        description:
+          'KAS 5 broadened to recommend comprehensive audiological evaluation for ALL patients with tinnitus (not only unilateral / persistent).',
+      },
+      {
+        badge: 'Active vs Not',
+        tone: 'amber',
+        title: 'Core Pillars vs Low-Value Interventions',
+        description:
+          'Prioritise CBT, hearing aids, CI referral (if eligible), sound enrichment, and optional bimodal neuromodulation. Reaffirms against routine meds (incl. IT), supplements, and rTMS.',
+      },
+    ],
+    searchPlaceholder: 'Search KAS 3, CBT, CI, bimodal, rTMS, TFI, red flags... (/)',
+    searchEntries: [
+      { label: 'Core AAO-HNSF 2026 Tinnitus Rules', sublabel: '16 KASs · ≥6 mo · Strong Recs', sectionId: 'overview', keywords: 'tinnitus aao-hnsf 2026 adams kas 6 months strong recommendation cbt imaging' },
+      { label: 'Duration, TFI/THI & Red Flags', sublabel: 'PHQ-9 · GAD-7 · ISI · STOP-BANG', sectionId: 'eval-screening', keywords: 'transient 5 min acute chronic phq-9 gad-7 isi ess stop-bang tmd ndi migraine mmse unilateral pulsatile asymmetric' },
+      { label: 'Red-Flag Screener & MCID Tracker', sublabel: 'Tool 1A & 1B · C-SSRS · TFI/THI', sectionId: 'calculators', keywords: 'calculator self-harm c-ssrs phq-9 imaging tfi thi mcid 13 7 cochlear implant bimodal' },
+      { label: 'Clinical Flow Algorithm', sublabel: 'Non-bother · Red flags · Active care', sectionId: 'algorithm', keywords: 'flowchart non-bothersome red flag imaging active avoid sound enrichment' },
+      { label: 'Interventions & Avoidance Matrix', sublabel: 'CBT · HA · CI · Bimodal · No meds/rTMS', sectionId: 'interventions', keywords: 'cbt cochrane hearing aid cochlear implant sound enrichment bimodal lenire tent-a3 tmd meds supplements ginkgo melatonin b12 zinc rtms acupuncture' },
+      { label: 'Natural History & KAS 1–15 Matrix', sublabel: '18% resolve · Somatosensory · Table 5', sectionId: 'kas-matrix', keywords: 'blue mountain uk biobank ssnhl somatosensory tmd veteran economic table 5' },
+      { label: 'Self-Harm (KAS 3) & Outcomes (KAS 15)', sublabel: 'Crisis plan · MCID tracking', sectionId: 'outcomes-selfharm', keywords: 'self-harm suicide 988 c-ssrs crisis phq-9 10 mcid tfi thi follow-up document' },
+      { label: '2014 vs 2026 Shifts & NICE NG155', sublabel: 'Scope exclusions & comparison', sectionId: 'updates-pearls', keywords: '2014 2026 removed primary secondary acupuncture loudness bother nice ng155' },
+      { label: 'Escalation & Referral Triage', sublabel: 'A&E / Crisis · ENT / CI · Audiology', sectionId: 'referrals', keywords: 'referral a&e emergency sudden hearing loss hints plus psychiatry audiology physiotherapy' },
+    ],
+  },
+
+  {
+    slug: 'aga-masld',
+    shortTitle: 'AGA MASLD/MASH',
+    title: 'MASLD & MASH Risk Stratification and Management',
+    headerBrand: 'AGA Clinical Reference',
+    headerSubtitle: 'MASLD / MASH Pathway (July 2026)',
+    sourceLine: 'AGA · Gastroenterology 2026;171:164–183 · Kanwal et al.',
+    audienceTag: 'Primary Care · Endocrine · GI / Hep',
+    editionBadge: 'Jul 2026 Pathway',
+    category: 'Infectious Disease & Hepatology',
+    accentTone: 'teal',
+    hasInteractiveTools: true,
+    toolCount: 2,
+    toolNames: ['FIB-4 & Baveno VII Stratifier', 'MASH Rx & 12 mo Response Selector'],
+    summary:
+      'Targeted 2-tier fibrosis screening (FIB-4 → VCTE/ELF) in T2D and metabolic risk, AUDIT-C alcohol screen, FDA-approved F2–F3 MASH drugs (resmetirom & semaglutide 2.4 mg weekly) with CYP2C8/statin caps, 12 mo LSM response rules, and Baveno VII cirrhosis surveillance.',
+    keyStats: [
+      { label: 'FIB-4', value: '≥1.3 / ≥2', tone: 'ink' },
+      { label: 'VCTE / ELF', value: '≥8 / ≥9.2', tone: 'amber' },
+      { label: 'Cirrhosis', value: '≥20 kPa', tone: 'red' },
+    ],
+    suiteIndexTitle: 'Pathway Quick Key',
+    suiteIndexItems: [
+      'FIB-4 ≥1.3', '≥65 yr ≥2',
+      'VCTE ≥8 kPa', 'ELF ≥9.2',
+      'MRE ≥3.1', 'F4 ≥20 kPa',
+      'AUDIT-C', 'Baveno VII',
+    ],
+    toc: [
+      { id: 'overview', label: 'Core Rules & 2026 Shifts' },
+      { id: 'screening-nits', label: 'NIT Cutoffs & Workup' },
+      { id: 'calculators', label: 'FIB-4 & MASH Rx Tools' },
+      { id: 'algorithm', label: 'Clinical Care Flowchart' },
+      { id: 'pharmacology', label: 'MASH & Metabolic Drugs' },
+      { id: 'cardiometabolic', label: 'CVD, Lifestyle & Confirm' },
+      { id: 'response-cirrhosis', label: '12 mo Response & Cirrhosis' },
+      { id: 'implementation', label: 'Implementation & Pearls' },
+      { id: 'referrals', label: 'Referral & CSPH Triage' },
+    ],
+    evidenceModalTitle: 'What’s New in the 2026 AGA MASLD Clinical Care Pathway',
+    evidenceButtonLabel: '2026 Key',
+    evidenceItems: [
+      {
+        badge: 'Nomenclature',
+        tone: 'emerald',
+        title: 'MASLD / MASH / MetALD',
+        description:
+          'Replaces NAFLD / NASH. Adds MetALD for MASLD with moderate alcohol intake (140–350 g/wk women; 210–420 g/wk men) and standardises AUDIT-C / NIAAA screening.',
+      },
+      {
+        badge: 'Screen & NIT',
+        tone: 'sky',
+        title: 'Refined Eligibility & Simplified Cutoffs',
+        description:
+          'Screen T2D, overweight / obesity + ≥1 metabolic RF, and incidental steatosis / ↑ALT. Cutoffs: FIB-4 ≥1.3 (≥2 if ≥65 yr), VCTE ≥8 kPa, ELF ≥9.2; option to go direct to VCTE / MRE.',
+      },
+      {
+        badge: 'GI Confirm',
+        tone: 'amber',
+        title: 'Specialty Confirmatory Testing',
+        description:
+          'Confirm borderline F2 (VCTE 8–9.9 kPa or ELF 9.2–9.8) with a 2nd test; diagnose cirrhosis (F4) at VCTE ≥20 kPa, MRE ≥5 kPa, or ELF ≥11.3.',
+      },
+      {
+        badge: "MASH Rx '26",
+        tone: 'red',
+        title: 'FDA-Approved MASH Therapies & Implementation',
+        description:
+          'Resmetirom (MAESTRO-NASH) and semaglutide 2.4 mg weekly (ESSENCE) for non-cirrhotic F2–F3 with 12 mo NIT response thresholds (VCTE ≥25% / MRE ≥20%↓) plus CFIR / Proctor roadmap.',
+      },
+    ],
+    searchPlaceholder: 'Search FIB-4, VCTE, resmetirom, semaglutide, Baveno VII, AUDIT-C... (/)',
+    searchEntries: [
+      { label: 'Core AGA 2026 MASLD Rules', sublabel: 'MASLD / MASH / MetALD nomenclature', sectionId: 'overview', keywords: 'masld mash metald aga 2026 fib-4 vcte elf mre resmetirom semaglutide t2d' },
+      { label: 'NIT Thresholds & AUDIT-C Workup', sublabel: 'FIB-4 · VCTE · MRE · ELF · Viral rule-out', sectionId: 'screening-nits', keywords: 'fib-4 1.3 2.67 vcte 8 10 20 elf 9.2 9.8 11.3 mre 3.1 5 audit-c niaaa hcv hbv ana' },
+      { label: 'FIB-4 Stratifier & MASH Rx Selector', sublabel: 'Tool 1A & 1B · Baveno VII · CYP2C8 caps', sectionId: 'calculators', keywords: 'calculator tool fib-4 ast alt platelets baveno vii csph resmetirom dose cyp2c8 clopidogrel gemfibrozil statin cap' },
+      { label: 'End-to-End MASLD / MASH Flowchart', sublabel: 'Low risk · Confirm · F2–F3 · Cirrhosis', sectionId: 'algorithm', keywords: 'pathway low risk confirmatory f2 f3 cirrhosis f4 sequential combination 12 month response' },
+      { label: 'MASH & Cardiometabolic Drug Matrix', sublabel: 'Resmetirom · Semaglutide · Tirzepatide · Vit E', sectionId: 'pharmacology', keywords: 'resmetirom maestro-nash semaglutide essence tirzepatide synergy pioglitazone dapagliflozin sglt2 statin vitamin e' },
+      { label: 'Lifestyle, Bariatric & Confirmatory NITs', sublabel: '5/7/10% weight · BRAVES · Statins', sectionId: 'cardiometabolic', keywords: 'weight loss 5 7 10 mediterranean exercise bariatric surgery braves statins child-pugh confirmatory' },
+      { label: '12 mo Response & Baveno VII Bundle', sublabel: 'VCTE ≥25% / MRE ≥20%↓ · HCC · TSH/LFT', sectionId: 'response-cirrhosis', keywords: '12 months 25% 20% thyroid tsh lft 3 6 12 hcc surveillance baveno vii nsbb endoscopy' },
+      { label: 'CFIR/Proctor Framework & HK Pearls', sublabel: 'Auto-FIB-4 · Equity · Vitamin E · HK ALT', sectionId: 'implementation', keywords: 'implementation cfir proctor ehr pdsa equity hispanic black age 35 65 vitamin e sarcopenia hk alt' },
+      { label: 'GI/Hepatology Referral & CSPH Triage', sublabel: 'F4 · CSPH · Viral hepatitis · MetALD', sectionId: 'referrals', keywords: 'referral hepatology gastroenterology cirrhosis csph varices hcc primary care mdt' },
     ],
   },
 ];

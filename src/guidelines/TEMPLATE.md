@@ -13,4 +13,4 @@ npm run lint       # TypeScript strict type-checking (tsc --noEmit)
 npm run build      # Production Vite build (verifies lazy chunk splitting)
 ```
 
-For full add, update, retire, conflict-precedence (newest publication date), recovery playbooks, and copy-ready templates, always read and edit **`/AGENTS.md`**.
+For full add, update, retire, recovery playbooks, and copy-ready templates, always read and edit **`/AGENTS.md`**.

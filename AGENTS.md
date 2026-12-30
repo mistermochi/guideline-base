@@ -62,23 +62,7 @@ Every live guideline page (`src/guidelines/*.tsx`), `src/guidelines/registry.ts`
 
 ---
 
-## 3. Conflict Resolution Policy (Newest Publication Date Wins)
-
-Whenever two guidelines overlap and give conflicting cutoffs, drug preferences, or diagnostic rules:
-
-1. **Compare Dates Deterministically**: Compare the ISO date (`YYYY-MM` or `YYYY-MM-DD`). Use `lastUpdatedDate` when a substantive surveillance update/amendment modified the recommendation; otherwise use `publishedDate`.
-2. **Newest Date Governs**: Adopt the **newer** guideline's stance as the primary clinical recommendation across summaries and comparison takeaways.
-3. **Always Record Both Stances**: Never silently overwrite history. Add a structured entry to `jurisdictionConflicts[]` on **both** affected guidelines in `src/guidelines/provenance.ts` noting:
-   - `topic`: Exact clinical question.
-   - `peerSlug`: Counterpart guideline slug.
-   - `localStance` / `peerStance`: Concise side-by-side positions with dates.
-   - `implication`: Clear guidance stating that the newer publication date takes precedence.
-4. **Log Shifts in `changeLog[]`**: Record `previousValue` → `currentValue` whenever a conflict update changes a cutoff or recommendation shown to clinicians.
-5. **Direct Edition Replacement**: If a newer document directly replaces an older edition from the same issuer, follow the **Retire / Supersede** playbook below.
-
----
-
-## 4. Specialty Classification Matrix (8 Specialties)
+## 3. Specialty Classification Matrix (8 Specialties)
 
 Assign every guideline to **exactly one** key defined in `src/guidelines/categories.ts`:
 
@@ -97,22 +81,21 @@ When a single specialty exceeds ~10 guidelines or splits cleanly across unrelate
 
 ---
 
-## 5. Lifecycle Playbooks
+## 4. Lifecycle Playbooks
 
 ### Playbook A — Add a New Guideline
 
 - [ ] **1. Verify Source Archive**: Confirm the raw HTML attachment exists inside `public/assets/aistudio/<filename>.html`. Do **not** rename or remove it.
 - [ ] **2. Check Duplicates & Overlaps**: Search `src/guidelines/provenance.ts` for matching `canonicalId`, topic keywords, and overlapping peers. If the same `canonicalId` already exists, switch to **Playbook B (Update)** or **Playbook C (Retire / Supersede)**.
-- [ ] **3. Classify Specialty**: Pick one valid specialty key from Section 4.
+- [ ] **3. Classify Specialty**: Pick one valid specialty key from Section 3.
 - [ ] **4. Build Guideline Page**: Create `src/guidelines/<PascalName>Page.tsx`.
   - Reuse `TopicOverview`, `SectionCard`, `SpectrumBar`, `AlgorithmFlowchart`, `SeverityTierCards`, `ReferralTriage`, `CollapsiblePearls`, `ResponsiveMatrix`, and `ToolPrimitives` from `src/components/clinical`.
   - Ensure every `toc[].id` and `searchEntries[].sectionId` matches a real `id="..."` attribute (`<TopicOverview>` supplies `overview` and `<ReferralTriage>` supplies `referrals` by default).
   - Apply all HK/UK English, `BD`/`TDS`/`QID`, no `OD`/`QD`/bare `U`/trailing `.0`, and HK SI conversions (Section 2).
 - [ ] **5. Register Lazy Route**: Add `'<slug>': lazy(() => import('./<PascalName>Page').then((m) => ({ default: m.<PascalName>Page })))` in `src/guidelines/routes.ts`.
 - [ ] **6. Register Catalog Entry**: Append metadata to `RAW_GUIDELINES` in `src/guidelines/registry.ts`. Keep `toolCount === toolNames.length` whenever `hasInteractiveTools` is `true`.
-- [ ] **7. Add Provenance Record**: Add `'<slug>'` to `GUIDELINE_PROVENANCE` in `src/guidelines/provenance.ts` with `canonicalId`, `issuer`, `jurisdiction`, `versionLabel`, `status`, ISO dates, exact `sourceAttachment`, `relatedSlugs`, `overlapTopics`, `jurisdictionConflicts`, `changeLog`, `keyThresholds`, and `drugSummary`.
-- [ ] **8. Apply Newest-Date Conflict Check**: For every overlapping peer, compare dates (Section 3) and add `jurisdictionConflicts[]` on both sides if guidance diverges.
-- [ ] **9. Run Verification Gate**: Execute `npm run validate && npm run lint && npm run build`. Fix all errors and warnings before finishing.
+- [ ] **7. Add Provenance Record**: Add `'<slug>'` to `GUIDELINE_PROVENANCE` in `src/guidelines/provenance.ts` with `canonicalId`, `issuer`, `jurisdiction`, `versionLabel`, `status`, ISO dates, exact `sourceAttachment`, `relatedSlugs`, `overlapTopics`, `changeLog`, `keyThresholds`, and `drugSummary`.
+- [ ] **8. Run Verification Gate**: Execute `npm run validate && npm run lint && npm run build`. Fix all errors and warnings before finishing.
 
 ### Playbook B — Incrementally Update an Existing Guideline
 
@@ -124,8 +107,7 @@ When a single specialty exceeds ~10 guidelines or splits cleanly across unrelate
   - Append structured `changeLog[]` items (`date`, `sectionId`, `type`, `summary`, `previousValue`, `currentValue`, `rationale`).
   - Update `keyThresholds[]`, `drugSummary[]`, `versionLabel`, `lastUpdatedDate`, `lastVerifiedDate`, and `status: 'updated'`.
   - Update `editionBadge`, `sourceLine`, `keyStats`, or `summary` in `registry.ts` only if headline values changed.
-- [ ] **6. Re-Check Peer Conflicts**: Compare the new `lastUpdatedDate` against all `relatedSlugs` peers per Section 3.
-- [ ] **7. Run Verification Gate**: Execute `npm run validate && npm run lint && npm run build`.
+- [ ] **6. Run Verification Gate**: Execute `npm run validate && npm run lint && npm run build`.
 
 ### Playbook C — Retire / Supersede a Guideline
 
@@ -136,8 +118,7 @@ When a single specialty exceeds ~10 guidelines or splits cleanly across unrelate
   - Add `<newer-slug>` to `relatedSlugs`
   - Append an `editorial` entry in `changeLog[]` documenting the replacement date and peer link.
 - [ ] **3. Link From Replacement**: On the newer guideline, set `supersedes: '<old-canonical-id>'` and include the old slug in `relatedSlugs`.
-- [ ] **4. Update Conflict Precedence**: Ensure the newer guideline's clinical stance governs any overlapping comparisons (Section 3).
-- [ ] **5. Run Verification Gate**: Execute `npm run validate && npm run lint && npm run build`.
+- [ ] **4. Run Verification Gate**: Execute `npm run validate && npm run lint && npm run build`.
 
 ### Playbook D — Validation & Failure Recovery
 
@@ -156,7 +137,7 @@ npm run build      # Production Vite build (checks lazy chunks & ?raw imports)
 | `toolCount !== toolNames.length` | Out-of-sync tool count badge | Make `toolCount` match the exact length of `toolNames[]`. |
 | `Missing lazy route` / `Orphan route` | `registry.ts` and `routes.ts` diverged | Ensure every `slug` exists in both `registry.ts` and `routes.ts`. |
 | `Missing preserved attachment on disk` | Broken `sourceAttachment` path | Verify exact filename under `public/assets/aistudio/` and prefix with `/assets/aistudio/`. |
-| `Unresolved relatedSlugs / peerSlug` | Typo in cross-link slug | Match the exact target `slug` declared in `registry.ts`. |
+| `Unresolved relatedSlugs` | Typo in cross-link slug | Match the exact target `slug` declared in `registry.ts`. |
 | `Section id "..." not literally found` | TOC/search anchor mismatch | Add matching `id="..."` to the target `<SectionCard>` or JSX block. |
 | `[SAFETY] Do-Not-Use OD / QD / QDS` | Forbidden dosing shorthand | Replace `OD`/`QD` → `once daily`; `QDS` → `QID`. |
 | `[SAFETY] Trailing .0 / bare U / µg / ml / mM` | Formatting safety violation | Strip `.0`, write `units` (not `U`), `mcg`, `mL`, and `mmol/L`. |
@@ -166,7 +147,7 @@ npm run build      # Production Vite build (checks lazy chunks & ?raw imports)
 
 ---
 
-## 6. Copy-Ready Templates
+## 5. Copy-Ready Templates
 
 ### Lazy Route (`src/guidelines/routes.ts`)
 
@@ -190,7 +171,6 @@ npm run build      # Production Vite build (checks lazy chunks & ?raw imports)
   sourceAttachment: '/assets/aistudio/<exact-filename>.html',
   relatedSlugs: [],
   overlapTopics: [],
-  jurisdictionConflicts: [],
   changeLog: [
     {
       id: '<slug>-yyyy-change',
@@ -217,7 +197,7 @@ npm run build      # Production Vite build (checks lazy chunks & ?raw imports)
 - `public/assets/aistudio/` — Preserved raw source HTML archive (never delete or rename).
 - `src/guidelines/categories.ts` — Single source of truth for the 8 specialties & status/jurisdiction labels.
 - `src/guidelines/registry.ts` — Guideline display metadata, TOC, evidence keys, and search entries.
-- `src/guidelines/provenance.ts` — Structured agent-diffable provenance, conflicts, thresholds, drugs, and change logs.
+- `src/guidelines/provenance.ts` — Structured agent-diffable provenance, related cross-links, thresholds, drugs, and change logs.
 - `src/guidelines/routes.ts` — Lazy-loaded route map for all guidelines, Component Kit, and Agent Guide.
 - `src/components/clinical/` — Shared UI primitives (`ResponsiveMatrix`, `GlossaryModal`, `ProvenanceBar`, `ChangeLogDrawer`, `CompareRelatedModal`, `GuidelineErrorBoundary`, `LayoutShell`).
 - `scripts/validate-guidelines.mjs` — Automated integrity + clinical safety linter (`npm run validate`).

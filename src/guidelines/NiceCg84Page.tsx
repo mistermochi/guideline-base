@@ -42,9 +42,9 @@ const HY_RISK_FLAGS = [
 ];
 
 const FLUID_MODES: Array<{ value: FluidMode; label: string; sublabel: string }> = [
-  { value: 'ort', label: 'Oral / NG ORS (4h)', sublabel: '$1 mL$2 + 4h maint' },
-  { value: 'iv_std', label: 'IV Non-Shock (24h)', sublabel: '$1 mL$2 + 24h maint' },
-  { value: 'iv_shk', label: 'IV Post-Shock (24h)', sublabel: '10 bolus + $1 mL$2' },
+  { value: 'ort', label: 'Oral / NG ORS (4h)', sublabel: '50 mL/kg + 4h maint' },
+  { value: 'iv_std', label: 'IV Non-Shock (24h)', sublabel: '50 mL/kg + 24h maint' },
+  { value: 'iv_shk', label: 'IV Post-Shock (24h)', sublabel: '10 bolus + 100 mL/kg' },
   { value: 'iv_hna', label: 'IV HyperNa⁺ (48h)', sublabel: 'Slow 48h (<0.5/h)' },
 ];
 
@@ -129,8 +129,8 @@ const DRUG_DATA: DrugRow[] = [
     tag: '1st-Line Fluid',
     tagTone: 'emerald',
     status: 'Oral / NG Rehydration',
-    target: '$1 mL$2 over 4h + maint (§1.3.2)',
-    note: 'First-line for clinical dehydration (including non-shocked hypernatraemic dehydration). Give little & often; deliver via NG tube if unable to drink or persistently vomiting. Give $1 mL$2 per watery stool in high-risk children post-rehydration.',
+    target: '50 mL/kg over 4h + maint (§1.3.2)',
+    note: 'First-line for clinical dehydration (including non-shocked hypernatraemic dehydration). Give little & often; deliver via NG tube if unable to drink or persistently vomiting. Give 5 mL/kg per watery stool in high-risk children post-rehydration.',
   },
   {
     name: '0.9% Sodium Chloride Bolus',
@@ -138,8 +138,8 @@ const DRUG_DATA: DrugRow[] = [
     tag: "Hospital IV ['22 Δ]",
     tagTone: 'sky',
     status: 'Shock Resuscitation',
-    target: '$1 mL$2 Rapid Bolus (§1.3.3.2–3)',
-    note: 'Updated from $1 mL$2 → $1 mL$2 (aligned with NG29). If still shocked after first bolus, immediately give a second $1 mL$2 bolus and actively consider causes of shock other than dehydration (e.g. sepsis).',
+    target: '10 mL/kg Rapid Bolus (§1.3.3.2–3)',
+    note: 'Updated from 20 mL/kg → 10 mL/kg (aligned with NG29). If still shocked after first bolus, immediately give a second 10 mL/kg bolus and actively consider causes of shock other than dehydration (e.g. sepsis).',
   },
   {
     name: '0.9% NaCl (± 5% Glucose)',
@@ -147,7 +147,7 @@ const DRUG_DATA: DrugRow[] = [
     tag: 'Hospital IV',
     tagTone: 'sky',
     status: 'IV Rehydration',
-    target: '+$1 mL$2 (or +$1 mL$2 if shock)',
+    target: '+50 mL/kg (or +100 mL/kg if shock)',
     note: 'Use strictly isotonic fluid for IV deficit & maintenance (never hypotonic 0.18%/0.45% NaCl). In hypernatraemic dehydration, replace deficit slowly over 48h keeping Na⁺ fall <0.5 mmol/L/h.',
   },
   {
@@ -264,7 +264,7 @@ const HOME_ADVICE_ROWS: HomeAdviceRow[] = [
     rule: 'Exact Packet',
     ruleTone: 'sky',
     instruction:
-      'Make up ORS strictly per packaging instructions; give $1 mL$2 + maintenance over 4h in small, frequent amounts; seek advice if child refuses ORS or vomits persistently.',
+      'Make up ORS strictly per packaging instructions; give 50 mL/kg + maintenance over 4h in small, frequent amounts; seek advice if child refuses ORS or vomits persistently.',
   },
   {
     domain: '5 Dehydration Triggers',
@@ -315,25 +315,25 @@ export function NiceCg84Page() {
       tone = 'red';
       status = 'CLINICAL SHOCK — EMERGENCY';
       plan =
-        'IMMEDIATE 999 / RESUS: Give rapid $1 mL$2 IV/IO bolus of 0.9% NaCl (Oct 2022 Δ); repeat $1 mL$2 if still shocked & evaluate non-dehydration shock. Draw U&Es, glucose, venous gas & Cl⁻. Follow with IV isotonic + $1 mL$2 deficit.';
+        'IMMEDIATE 999 / RESUS: Give rapid 10 mL/kg IV/IO bolus of 0.9% NaCl (Oct 2022 Δ); repeat 10 mL/kg if still shocked & evaluate non-dehydration shock. Draw U&Es, glucose, venous gas & Cl⁻. Follow with IV isotonic + 100 mL/kg deficit.';
     } else if (rfCount > 0 || hyperNa) {
       tone = 'red';
       status = hyperNa
         ? 'SUSPECTED HYPERNATRAEMIC DEHYDRATION'
         : 'CLINICAL DEHYDRATION + RED FLAGS';
       plan = hyperNa
-        ? 'URGENT SECONDARY CARE: Check plasma Na⁺/K⁺/U/Cr/glucose. Low-osmolarity ORS ($1 mL$2 over 4h) is safe if tolerating & not shocked; if IV needed, obtain urgent expert advice & replace slowly over 48h (Na⁺ drop <0.5 mmol/L/h).'
-        : 'FACE-TO-FACE / SECONDARY CARE: High risk of progression to shock. Start low-osmolarity ORS ($1 mL$2 over 4h + maintenance) — ORS ONLY (no other drinks except breast milk), frequent clinical review, NG tube if vomiting, IV if deteriorating.';
+        ? 'URGENT SECONDARY CARE: Check plasma Na⁺/K⁺/U/Cr/glucose. Low-osmolarity ORS (50 mL/kg over 4h) is safe if tolerating & not shocked; if IV needed, obtain urgent expert advice & replace slowly over 48h (Na⁺ drop <0.5 mmol/L/h).'
+        : 'FACE-TO-FACE / SECONDARY CARE: High risk of progression to shock. Start low-osmolarity ORS (50 mL/kg over 4h + maintenance) — ORS ONLY (no other drinks except breast milk), frequent clinical review, NG tube if vomiting, IV if deteriorating.';
     } else if (minorDehy) {
       tone = 'amber';
       status = 'CLINICAL DEHYDRATION (NO RED FLAGS)';
       plan =
-        'Face-to-face assessment & low-osmolarity ORS (240–250 mOsm/L): $1 mL$2 over 4h + maintenance in small frequent sips. Keep breastfeeding, pause solids during 4h. If refusing ORS, may supplement with usual milk/water (no juice/fizzy).';
+        'Face-to-face assessment & low-osmolarity ORS (240–250 mOsm/L): 50 mL/kg over 4h + maintenance in small frequent sips. Keep breastfeeding, pause solids during 4h. If refusing ORS, may supplement with usual milk/water (no juice/fizzy).';
     } else if (riskCount > 0) {
       tone = 'sky';
       status = 'NO DEHYDRATION — HIGH RISK';
       plan =
-        'Face-to-face assessment advised from remote triage. Continue breastfeeding/usual feeds, avoid fruit juices/fizzy drinks, and offer supplemental ORS (consider $1 mL$2 after each large watery stool). Clear written safety net.';
+        'Face-to-face assessment advised from remote triage. Continue breastfeeding/usual feeds, avoid fruit juices/fizzy drinks, and offer supplemental ORS (consider 5 mL/kg after each large watery stool). Clear written safety net.';
     }
 
     const activeLabels = [...HY_SHOCK_FLAGS, ...HY_DEHY_FLAGS, ...HY_RISK_FLAGS]
@@ -367,13 +367,13 @@ export function NiceCg84Page() {
         tone: 'emerald' as const,
         badge: 'LOW-OSMOLARITY ORS (4 HOURS)',
         metrics: [
-          { label: '$1 mL$2 Deficit', value: `${def50} ml` },
-          { label: 'Total 4h (+Maint)', value: `${total4h} ml` },
-          { label: 'Target / 10 min', value: `~${per10min} ml` },
+          { label: '50 mL/kg Deficit', value: `${def50} mL` },
+          { label: 'Total 4h (+Maint)', value: `${total4h} mL` },
+          { label: 'Target / 10 min', value: `~${per10min} mL` },
         ],
-        line1: `Give ${def50} ml deficit + ${maint4} ml (4h maint) = ${total4h} ml low-osmolarity ORS (240–250 mOsm/L) over 4 hours (~${perHr} mL/$1, or ~${per10min} ml every 10 min).`,
-        line2: `Ongoing losses: After rehydration, consider ${stool5} ml ($1 mL$2) ORS per large watery stool if high risk.`,
-        copyText: `NICE CG84 ORT (${wt.toFixed(1)} kg): $1 mL$2 deficit (${def50} ml) + 4h maint (${maint4} ml) = ${total4h} ml low-osmolarity ORS over 4h (${perHr} mL/$1; ~${per10min} ml q10min). Post-rehydration stool replacement if high risk: ${stool5} ml/stool.`,
+        line1: `Give ${def50} mL deficit + ${maint4} mL (4h maint) = ${total4h} mL low-osmolarity ORS (240–250 mOsm/L) over 4 hours (~${perHr} mL/h, or ~${per10min} mL every 10 min).`,
+        line2: `Ongoing losses: After rehydration, consider ${stool5} mL (5 mL/kg) ORS per large watery stool if high risk.`,
+        copyText: `NICE CG84 ORT (${wt.toFixed(1)} kg): 50 mL/kg deficit (${def50} mL) + 4h maint (${maint4} mL) = ${total4h} mL low-osmolarity ORS over 4h (${perHr} mL/h; ~${per10min} mL q10min). Post-rehydration stool replacement if high risk: ${stool5} mL/stool.`,
       };
     }
 
@@ -385,13 +385,13 @@ export function NiceCg84Page() {
         tone: 'amber' as const,
         badge: 'IV ISOTONIC — NON-SHOCKED (24H)',
         metrics: [
-          { label: '$1 mL$2 Deficit', value: `${def50} ml` },
-          { label: '24h Maint + Def', value: `${total24} ml` },
-          { label: 'IV Rate (24h)', value: `${hrRate} mL/$1` },
+          { label: '50 mL/kg Deficit', value: `${def50} mL` },
+          { label: '24h Maint + Def', value: `${total24} mL` },
+          { label: 'IV Rate (24h)', value: `${hrRate} mL/h` },
         ],
-        line1: `Fluid: Isotonic 0.9% NaCl (or 0.9% NaCl + 5% glucose): ${def50} ml deficit + ${maint24} ml maintenance = ${total24} ml / 24h (${hrRate} mL/$1).`,
+        line1: `Fluid: Isotonic 0.9% NaCl (or 0.9% NaCl + 5% glucose): ${def50} mL deficit + ${maint24} mL maintenance = ${total24} mL / 24h (${hrRate} mL/h).`,
         line2: 'Safety: Check baseline & serial Na⁺, K⁺, U, Cr, glucose; add K⁺ once K⁺ known; transition early to oral ORS.',
-        copyText: `NICE CG84 IV Non-Shock (${wt.toFixed(1)} kg): 0.9% NaCl ± 5% glucose — $1 mL$2 deficit (${def50} ml) + 24h maint (${maint24} ml) = ${total24} ml/24h (${hrRate} mL/$1). Monitor U&Es/glucose & add K+ once level known.`,
+        copyText: `NICE CG84 IV Non-Shock (${wt.toFixed(1)} kg): 0.9% NaCl ± 5% glucose — 50 mL/kg deficit (${def50} mL) + 24h maint (${maint24} mL) = ${total24} mL/24h (${hrRate} mL/h). Monitor U&Es/glucose & add K+ once level known.`,
       };
     }
 
@@ -403,13 +403,13 @@ export function NiceCg84Page() {
         tone: 'red' as const,
         badge: 'IV SHOCK RESUS + 100 ML/KG (24H)',
         metrics: [
-          { label: '$1 mL$2 Bolus', value: `${bolus10} ml` },
-          { label: '$1 mL$2 + Maint', value: `${total24} ml` },
-          { label: 'IV Rate (24h)', value: `${hrRate} mL/$1` },
+          { label: '10 mL/kg Bolus', value: `${bolus10} mL` },
+          { label: '100 mL/kg + Maint', value: `${total24} mL` },
+          { label: 'IV Rate (24h)', value: `${hrRate} mL/h` },
         ],
-        line1: `Step 1 (Oct 2022 Δ): Rapid IV bolus of ${bolus10} ml ($1 mL$2) 0.9% NaCl; repeat ${bolus10} ml immediately if still shocked & seek non-dehydration causes.`,
-        line2: `Step 2 (Post-bolus): Isotonic 0.9% NaCl (±5% dex): ${def100} ml deficit ($1 mL$2) + ${maint24} ml maint = ${total24} ml/24h (${hrRate} mL/$1). Check U&Es, glucose, venous gas & Cl⁻.`,
-        copyText: `NICE CG84 Shock Resus (${wt.toFixed(1)} kg): Rapid $1 mL$2 bolus (${bolus10} ml 0.9% NaCl, repeat if shocked). Post-bolus isotonic IV: $1 mL$2 deficit (${def100} ml) + 24h maint (${maint24} ml) = ${total24} ml/24h (${hrRate} mL/$1). Check U&Es, glucose, venous gas & Cl-.`,
+        line1: `Step 1 (Oct 2022 Δ): Rapid IV bolus of ${bolus10} mL (10 mL/kg) 0.9% NaCl; repeat ${bolus10} mL immediately if still shocked & seek non-dehydration causes.`,
+        line2: `Step 2 (Post-bolus): Isotonic 0.9% NaCl (±5% dex): ${def100} mL deficit (100 mL/kg) + ${maint24} mL maint = ${total24} mL/24h (${hrRate} mL/h). Check U&Es, glucose, venous gas & Cl⁻.`,
+        copyText: `NICE CG84 Shock Resus (${wt.toFixed(1)} kg): Rapid 10 mL/kg bolus (${bolus10} mL 0.9% NaCl, repeat if shocked). Post-bolus isotonic IV: 100 mL/kg deficit (${def100} mL) + 24h maint (${maint24} mL) = ${total24} mL/24h (${hrRate} mL/h). Check U&Es, glucose, venous gas & Cl-.`,
       };
     }
 
@@ -421,13 +421,13 @@ export function NiceCg84Page() {
       tone: 'red' as const,
       badge: 'IV HYPERNATRAEMIC — SLOW 48H',
       metrics: [
-        { label: '48h Maint + 50/kg', value: `${total48} ml` },
-        { label: 'IV Rate (48h)', value: `${hrRate} mL/$1` },
+        { label: '48h Maint + 50/kg', value: `${total48} mL` },
+        { label: 'IV Rate (48h)', value: `${hrRate} mL/h` },
         { label: 'Max Na⁺ Drop', value: '<0.5/h' },
       ],
-      line1: `Urgent expert advice: Isotonic 0.9% NaCl (±5% dex). $1 mL$2 deficit (${def50} ml) + 48h maint (${maint48} ml) = ${total48} ml / 48h (${hrRate} mL/$1; adjust to $1 mL$2 deficit if shocked).`,
+      line1: `Urgent expert advice: Isotonic 0.9% NaCl (±5% dex). 50 mL/kg deficit (${def50} mL) + 48h maint (${maint48} mL) = ${total48} mL / 48h (${hrRate} mL/h; adjust to 100 mL/kg deficit if shocked).`,
       line2: 'Sodium ceiling: Check plasma Na⁺ frequently; reduce Na⁺ at <0.5 mmol/L per hour to prevent cerebral oedema.',
-      copyText: `NICE CG84 IV Hypernatraemic (${wt.toFixed(1)} kg): Urgent expert advice. Isotonic 0.9% NaCl ± 5% glucose over 48h: $1 mL$2 deficit (${def50} ml) + 48h maint (${maint48} ml) = ${total48} ml/48h (${hrRate} mL/$1). Monitor Na+ frequently (max drop <0.5 mmol/L/h).`,
+      copyText: `NICE CG84 IV Hypernatraemic (${wt.toFixed(1)} kg): Urgent expert advice. Isotonic 0.9% NaCl ± 5% glucose over 48h: 50 mL/kg deficit (${def50} mL) + 48h maint (${maint48} mL) = ${total48} mL/48h (${hrRate} mL/h). Monitor Na+ frequently (max drop <0.5 mmol/L/h).`,
     };
   }, [wt, mode]);
 
@@ -442,9 +442,9 @@ export function NiceCg84Page() {
         tableHeading="Standard Rule"
         parameters={[
           { label: 'ORS Osmolarity', value: '240–250 mOsm/L', tone: 'emerald' },
-          { label: 'Oral Rehydration', value: '$1 mL$2 / 4h', sublabel: '+ maintenance', tone: 'ink' },
-          { label: "Shock Bolus ('22 Δ)", value: '$1 mL$2 NaCl', sublabel: '0.9% rapid IV', tone: 'red' },
-          { label: 'IV Deficit (+Maint)', value: '50 (100 shock)', sublabel: 'mL/$1 isotonic', tone: 'slate' },
+          { label: 'Oral Rehydration', value: '50 mL/kg / 4h', sublabel: '+ maintenance', tone: 'ink' },
+          { label: "Shock Bolus ('22 Δ)", value: '10 mL/kg NaCl', sublabel: '0.9% rapid IV', tone: 'red' },
+          { label: 'IV Deficit (+Maint)', value: '50 (100 shock)', sublabel: 'mL/kg isotonic', tone: 'slate' },
           { label: 'HyperNa⁺ Drop', value: '<0.5 mmol/L/h', sublabel: 'Replace over 48h', tone: 'amber' },
           { label: 'Exclusion Gates', value: '48h / 2w Swim', sublabel: 'School / pool', tone: 'red' },
         ]}
@@ -454,7 +454,7 @@ export function NiceCg84Page() {
             tone: 'emerald',
             content: (
               <>
-                <strong>Oral Rehydration First:</strong> Use low-osmolarity ORS (<strong>240–250 mOsm/L</strong>) at <strong>$1 mL$2 over 4 hours</strong> plus maintenance, given little and often. Use an <strong>NG tube</strong> if unable to drink or persistently vomiting before escalating to IV.
+                <strong>Oral Rehydration First:</strong> Use low-osmolarity ORS (<strong>240–250 mOsm/L</strong>) at <strong>50 mL/kg over 4 hours</strong> plus maintenance, given little and often. Use an <strong>NG tube</strong> if unable to drink or persistently vomiting before escalating to IV.
               </>
             ),
           },
@@ -463,7 +463,7 @@ export function NiceCg84Page() {
             tone: 'red',
             content: (
               <>
-                <strong>$1 mL$2 Shock Bolus &amp; Isotonic IV:</strong> Oct 2022 reduced shock bolus to <strong>$1 mL$2 0.9% NaCl</strong>. If IV rehydration needed, use <strong>0.9% NaCl ± 5% glucose</strong>; add <strong>$1 mL$2</strong> deficit if shocked vs <strong>$1 mL$2</strong> if non-shocked.
+                <strong>10 mL/kg Shock Bolus &amp; Isotonic IV:</strong> Oct 2022 reduced shock bolus to <strong>10 mL/kg 0.9% NaCl</strong>. If IV rehydration needed, use <strong>0.9% NaCl ± 5% glucose</strong>; add <strong>100 mL/kg</strong> deficit if shocked vs <strong>50 mL/kg</strong> if non-shocked.
               </>
             ),
           },
@@ -522,15 +522,15 @@ export function NiceCg84Page() {
             />
             <SpectrumBar
               label="Fluid Deficit Scale"
-              sublabel="mL/$1 replacement (§1.3)"
+              sublabel="mL/kg replacement (§1.3)"
               segments={[
                 { label: 'No Dehy: Maint (+ORS if HR)', widthPct: 28, tone: 'emerald' },
-                { label: 'Clinical Dehy: $1 mL$2 (5%)', widthPct: 36, tone: 'hatch-amber', borderLeft: 'amber' },
-                { label: 'Shock: 10 Bolus + $1 mL$2', widthPct: 36, tone: 'red', borderLeft: 'white' },
+                { label: 'Clinical Dehy: 50 mL/kg (5%)', widthPct: 36, tone: 'hatch-amber', borderLeft: 'amber' },
+                { label: 'Shock: 10 Bolus + 100 mL/kg', widthPct: 36, tone: 'red', borderLeft: 'white' },
               ]}
               ticks={[
                 { label: '0%', align: 'left' },
-                { label: '$1 mL$2', leftPct: 28, tone: 'amber', bold: true },
+                { label: '50 mL/kg', leftPct: 28, tone: 'amber', bold: true },
                 { label: 'Shock (10%)', leftPct: 64, tone: 'red', bold: true },
                 { label: '+ Maintenance Fluids', align: 'right' },
               ]}
@@ -800,16 +800,16 @@ export function NiceCg84Page() {
           {
             id: 'shock',
             stepTag: '1 · Clinical Shock',
-            title: "Rapid $1 mL$2 NaCl ('22 Δ)",
+            title: "Rapid 10 mL/kg NaCl ('22 Δ)",
             tone: 'red',
             body: (
               <ul className="space-y-1">
                 <li>• Emergency 999 transfer &amp; IV/IO access</li>
                 <li>
-                  • Rapid <strong>$1 mL$2 0.9% NaCl</strong> bolus; repeat <strong>$1 mL$2</strong> if still shocked &amp; seek non-dehydration causes
+                  • Rapid <strong>10 mL/kg 0.9% NaCl</strong> bolus; repeat <strong>10 mL/kg</strong> if still shocked &amp; seek non-dehydration causes
                 </li>
                 <li>
-                  • Follow with IV isotonic + <strong>$1 mL$2</strong> deficit
+                  • Follow with IV isotonic + <strong>100 mL/kg</strong> deficit
                 </li>
               </ul>
             ),
@@ -824,7 +824,7 @@ export function NiceCg84Page() {
               <ul className="space-y-1">
                 <li>• Trigger: Red-flag deterioration on ORT OR persistent vomiting of oral &amp; NG ORS</li>
                 <li>
-                  • Use <strong>0.9% NaCl</strong> (± 5% glucose): add <strong>$1 mL$2</strong> deficit to maintenance
+                  • Use <strong>0.9% NaCl</strong> (± 5% glucose): add <strong>50 mL/kg</strong> deficit to maintenance
                 </li>
                 <li>• Check U&amp;Es/glucose; add K⁺ once K⁺ known</li>
               </ul>
@@ -839,7 +839,7 @@ export function NiceCg84Page() {
             body: (
               <ul className="space-y-1">
                 <li>
-                  • Give <strong>$1 mL$2 ORS</strong> (240–250 mOsm/L) over <strong>4h</strong> + maintenance in small frequent sips
+                  • Give <strong>50 mL/kg ORS</strong> (240–250 mOsm/L) over <strong>4h</strong> + maintenance in small frequent sips
                 </li>
                 <li>• Safe even in non-shocked hypernatraemia</li>
                 <li>• Keep breastfeeding; pause solids during 4h</li>
@@ -870,7 +870,7 @@ export function NiceCg84Page() {
               <span className="font-mono text-[10px] font-bold uppercase text-ink-700 dark:text-sky-400 mr-1.5">
                 Preventing Recurrence After Rehydration (§1.3.4)
               </span>
-              Encourage breastfeeding, full-strength milk &amp; usual fluids. In high-risk children (<strong>&lt;1y</strong>, low birth weight, <strong>&gt;5 loose stools/24h</strong>, <strong>&gt;2 vomits/24h</strong>), consider giving <strong>$1 mL$2 ORS</strong> after each large watery stool. Restart 4h ORT if dehydration recurs.
+              Encourage breastfeeding, full-strength milk &amp; usual fluids. In high-risk children (<strong>&lt;1y</strong>, low birth weight, <strong>&gt;5 loose stools/24h</strong>, <strong>&gt;2 vomits/24h</strong>), consider giving <strong>5 mL/kg ORS</strong> after each large watery stool. Restart 4h ORT if dehydration recurs.
             </div>
             <div className="border border-amber-200 dark:border-amber-900 bg-amber-50/50 dark:bg-amber-950/25 rounded-xs px-4 py-2 text-[11px] text-slate-700 dark:text-slate-300">
               <span className="font-mono text-[10px] font-bold uppercase text-amber-800 dark:text-amber-300 mr-1.5">
@@ -1184,7 +1184,7 @@ export function NiceCg84Page() {
                   Keep avoiding <strong>fruit juices &amp; carbonated drinks</strong> until diarrhoea completely stops.
                 </>,
                 <>
-                  High-risk children: give <strong>$1 mL$2 ORS</strong> after each large watery stool.
+                  High-risk children: give <strong>5 mL/kg ORS</strong> after each large watery stool.
                 </>,
               ],
               footer: (
@@ -1197,7 +1197,7 @@ export function NiceCg84Page() {
           bundleTitle="Practical Rehydration Execution & Reassessment Bundle"
           bundleItems={[
             <>
-              <strong>Syringe / Spoon Method:</strong> Offer 5–$1 mL$2 every 5–10 min via oral syringe or teaspoon — gulping large volumes triggers reflex emesis.
+              <strong>Syringe / Spoon Method:</strong> Offer 5–10 mL every 5–10 min via oral syringe or teaspoon — gulping large volumes triggers reflex emesis.
             </>,
             <>
               <strong>NG Tube Bridge:</strong> If an alert dehydrated child refuses ORS or vomits orally, a fine-bore NG tube delivering continuous ORS avoids IV cannulation.
@@ -1313,7 +1313,7 @@ export function NiceCg84Page() {
                 <strong>Surgical / Sepsis Emergency:</strong> Bilious (green) vomiting, peritonism/distension, non-blanching rash, neck stiffness, or bulging fontanelle.
               </>,
               <>
-                <strong>Immediate Resus Action:</strong> Rapid <strong>$1 mL$2 0.9% NaCl</strong> IV/IO bolus (Oct 2022 Δ); repeat $1 mL$2 if still shocked.
+                <strong>Immediate Resus Action:</strong> Rapid <strong>10 mL/kg 0.9% NaCl</strong> IV/IO bolus (Oct 2022 Δ); repeat 10 mL/kg if still shocked.
               </>,
             ],
           },
@@ -1352,7 +1352,7 @@ export function NiceCg84Page() {
         ]}
         sourceNote={
           <>
-            Source: <em>NICE Clinical Guideline CG84: Diarrhoea and vomiting caused by gastroenteritis in under 5s: diagnosis and management</em> (Apr 2009; HUS updated Jan 2019; $1 mL$2 shock bolus updated Oct 2022). Cross-check NICE NG29 (Paediatric IV Fluids), NG143 (Fever &lt;5s), NG254 (Sepsis) &amp; BNFC.
+            Source: <em>NICE Clinical Guideline CG84: Diarrhoea and vomiting caused by gastroenteritis in under 5s: diagnosis and management</em> (Apr 2009; HUS updated Jan 2019; 10 mL/kg shock bolus updated Oct 2022). Cross-check NICE NG29 (Paediatric IV Fluids), NG143 (Fever &lt;5s), NG254 (Sepsis) &amp; BNFC.
           </>
         }
       />

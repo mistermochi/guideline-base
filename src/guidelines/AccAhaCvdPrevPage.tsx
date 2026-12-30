@@ -202,7 +202,7 @@ export function AccAhaCvdPrevPage() {
       headline = 'Initiate / Intensify Preventive Pharmacotherapy + Optimal LE8';
       detail = cprMods.cacPos
         ? 'Subclinical atherosclerosis (CAC >0 or incidental NCCT CAC, COR 1 B-R) warrants LLT & risk factor optimization. Intensify if CAC ≥100 or ≥75th %ile.'
-        : 'Severe dyslipidemia (LDL ≥190 / FH) or ≥Stage 1 HTN requires direct guideline therapy regardless of PREVENT score.';
+        : 'Severe dyslipidemia (LDL ≥4.9 mmol/L / FH) or ≥Stage 1 HTN requires direct guideline therapy regardless of PREVENT score.';
       alerts.push(
         'COR 3: Harm — Do NOT use a low PREVENT score to delay or avoid aggressive lifestyle/pharmacotherapy.'
       );
@@ -222,7 +222,7 @@ export function AccAhaCvdPrevPage() {
       badge = 'DIABETES / CKM ≥STG 2';
       headline = 'Moderate- to High-Intensity Statin + CKM Multifactorial Care';
       detail =
-        'Target HbA1c <7%, BP <130/80, and add SGLT2i/GLP-1RA if PREVENT-CVD ≥7.5%. High-intensity statin (LDL <70) if ≥10% risk or multiple RFs.';
+        'Target HbA1c <7%, BP <130/80, and add SGLT2i/GLP-1RA if PREVENT-CVD ≥7.5%. High-intensity statin (LDL <1.8 mmol/L) if ≥10% risk or multiple RFs.';
       if (cprAge === '40to75') {
         alerts.push(
           'CAC optional (COR 2b) to guide intensification; CAC = 0 does NOT justify deferring statin in diabetes.'
@@ -517,13 +517,13 @@ export function AccAhaCvdPrevPage() {
               </div>
               <ul className="p-3 space-y-1.5 text-slate-700 dark:text-slate-300 leading-snug">
                 <li>
-                  • <strong className="text-red-700 dark:text-red-400">COR 3: Harm Override:</strong> Never let a low PREVENT score delay lifestyle/Rx in patients with <strong>CAC &gt;0</strong>, <strong>LDL ≥190</strong> (non-HDL &gt;220, ApoB &gt;140), or <strong>≥Stage 1 HTN</strong>.
+                  • <strong className="text-red-700 dark:text-red-400">COR 3: Harm Override:</strong> Never let a low PREVENT score delay lifestyle/Rx in patients with <strong>CAC &gt;0</strong>, <strong>LDL ≥4.9 mmol/L</strong> (non-HDL &gt;5.7 mmol/L, ApoB &gt;1.4 g/L), or <strong>≥Stage 1 HTN</strong>.
                 </li>
                 <li>
                   • <strong>Incidental CAC on Noncardiac CT (COR 1, B-R):</strong> Always integrate into SDM (qualitative mild/mod/severe). However, <em>absence</em> of CAC on nongated CT does not exclude plaque.
                 </li>
                 <li>
-                  • <strong>CAC = 0 Exceptions:</strong> Do not defer statin solely for CAC = 0 in <strong>FH/LDL ≥190, diabetes, active smoking, or very strong family history</strong>. Do not repeat CAC if already &gt;0 or on statin.
+                  • <strong>CAC = 0 Exceptions:</strong> Do not defer statin solely for CAC = 0 in <strong>FH/LDL ≥4.9 mmol/L, diabetes, active smoking, or very strong family history</strong>. Do not repeat CAC if already &gt;0 or on statin.
                 </li>
                 <li>
                   • <strong>Noncoronary Imaging (Tbl 10):</strong> <strong>Carotid plaque US</strong> is COR 2b if CAC unavailable; <strong>discourage</strong> routine CIMT, carotid stenosis screening, or average-risk ABI (ABI ok if high PAD risk).
@@ -598,7 +598,7 @@ export function AccAhaCvdPrevPage() {
             </div>
             <div className="grid grid-cols-2 gap-1.5">
               <FlagToggle
-                label="LDL ≥190 / FH / HTN"
+                label="LDL ≥4.9 mmol/L / FH / HTN"
                 active={cprMods.severeOverride}
                 tone="red"
                 onToggle={() => toggleCprMod('severeOverride')}
@@ -717,7 +717,7 @@ export function AccAhaCvdPrevPage() {
         rootTitle="Assess Life's Essential 8 & SDOH (5A Model) · Take Sex-Specific & Family History · Conduct Clinician-Patient Risk Discussion"
         urgentCallout={
           <>
-            <strong>Known CAC &gt;0, LDL ≥190, or ≥Stage 1 HTN?</strong> → Never defer Rx for low PREVENT (<strong>COR 3: Harm</strong>)
+            <strong>Known CAC &gt;0, LDL ≥4.9 mmol/L, or ≥Stage 1 HTN?</strong> → Never defer Rx for low PREVENT (<strong>COR 3: Harm</strong>)
           </>
         }
         tabs={[
@@ -1224,7 +1224,7 @@ export function AccAhaCvdPrevPage() {
               </div>
               <div className="text-slate-700 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
                 <div>
-                  <strong>High Risk:</strong> HoFH, ESRD/CKD, T1D/T2D, Kawasaki w/ persistent large aneurysms, transplant vasculopathy, cancer SCT survivor (LDL goal &lt;100; FH &lt;130).
+                  <strong>High Risk:</strong> HoFH, ESRD/CKD, T1D/T2D, Kawasaki w/ persistent large aneurysms, transplant vasculopathy, cancer SCT survivor (LDL goal &lt;2.6 mmol/L; FH &lt;3.4 mmol/L).
                 </div>
                 <div>
                   <strong>Moderate / At Risk:</strong> Severe obesity, HeFH, confirmed HTN, coarctation, ↑Lp(a), nephrotic, radiation/cardiotoxic chemo, MASLD, PMOS, JIA/SLE/IBD, HIV, &gt;4 ACEs.
@@ -1328,7 +1328,7 @@ export function AccAhaCvdPrevPage() {
             tone: 'red',
             items: [
               <>
-                <strong>No Delay Despite Low PREVENT (COR 3: Harm):</strong> Treat LDL ≥190 / FH, ≥Stage 1 HTN, or known CAC &gt;0 promptly.
+                <strong>No Delay Despite Low PREVENT (COR 3: Harm):</strong> Treat LDL ≥4.9 mmol/L / FH, ≥Stage 1 HTN, or known CAC &gt;0 promptly.
               </>,
               <>
                 <strong>HIV 40–75y on Stable ART (COR 1, B-R):</strong> Initiate statin therapy (pitavastatin/REPRIEVE evidence).

@@ -20,7 +20,7 @@ const KINETICS_DATA = [
   {
     name: 'Calcitriol (1,25(OH)₂D)',
     tag: '1st-Line Active',
-    dose: '0.25–$1$2 once daily–BD',
+    dose: '0.25–2 mcg once daily–BD',
     onsetMin: 1,
     onsetMax: 2,
     onsetTxt: '1–2 d',
@@ -32,7 +32,7 @@ const KINETICS_DATA = [
   {
     name: 'Alfacalcidol (1α(OH)D₃)',
     tag: '1st-Line Active',
-    dose: '0.5–$1$2 once daily',
+    dose: '0.5–4 mcg once daily',
     onsetMin: 1,
     onsetMax: 2,
     onsetTxt: '1–2 d',
@@ -44,7 +44,7 @@ const KINETICS_DATA = [
   {
     name: 'Dihydrotachysterol',
     tag: 'Alt Active',
-    dose: '0.3–$1$2 once daily',
+    dose: '0.3–1 mg once daily',
     onsetMin: 4,
     onsetMax: 7,
     onsetTxt: '4–7 d',
@@ -528,7 +528,7 @@ export function EseHypoptPage() {
             items: [
               <><strong>Acute Symptomatic Hypocalcaemia:</strong> Tetany, carpopedal spasm, laryngospasm, seizures, or ↑QTc</>,
               <><strong>Severe Biochemical ↓Ca:</strong> Adjusted Ca &lt;1.80–1.90 mmol/L or rapid acute fall (e.g., malabsorption)</>,
-              <><strong>Severe Hypercalcaemia:</strong> Vitamin D intoxication (Ca &gt;$1$2, AKI, dehydration, confusion)</>,
+              <><strong>Severe Hypercalcaemia:</strong> Vitamin D intoxication (Ca &gt;3 mmol/L, AKI, dehydration, confusion)</>,
               <><strong>Acute Renal Colic:</strong> With obstruction, sepsis, or AKI</>,
             ],
           },

@@ -12,7 +12,7 @@ const CORE_PARAMS: CoreParameter[] = [
   { label: 'HbA1c Target', value: '<7.0%', sublabel: 'individualize 6.5–8.5% [Gr A]', tone: 'ink' },
   { label: 'FPG / 2hPP', value: '4–7 / 5–10', sublabel: 'mmol/L capillary / plasma', tone: 'sky' },
   { label: 'BP Target', value: '<130/80', sublabel: 'mmHg in T2DM [Gr A]', tone: 'emerald' },
-  { label: 'LDL-C Target', value: '<$1 mmol/L', sublabel: '<1.8 if CHD / CVD [M9]', tone: 'amber' },
+  { label: 'LDL-C Target', value: '<2.6 mmol/L', sublabel: '<1.8 if CHD / CVD [M9]', tone: 'amber' },
   { label: 'TG / HDL-C', value: '<1.7 / >1.0M', sublabel: 'HDL >1.3F mmol/L', tone: 'ink' },
   { label: 'BMI / Waist (CN)', value: '<23.0 kg/m²', sublabel: '<90M / <80F cm', tone: 'emerald' },
 ];
@@ -170,8 +170,8 @@ const ALGO_BRANCHES: AlgoBranch[] = [
     tone: 'amber',
     body: (
       <div className="space-y-1.5 text-[11px] leading-relaxed text-slate-700 dark:text-slate-300">
-        <p>Prefer <strong>GLP-1 RA</strong> before insulin when injectable needed (unless catabolic weight loss, ketonuria, or severe hyperglycaemia ≥$1 mmol/L / HbA1c ≥10%).</p>
-        <p>Start <strong>basal insulin 10 units once daily</strong> (or 0.1–$1 units/kg) and titrate +2 units every 3 days to FPG 4–7 mmol/L.</p>
+        <p>Prefer <strong>GLP-1 RA</strong> before insulin when injectable needed (unless catabolic weight loss, ketonuria, or severe hyperglycaemia ≥25 mmol/L / HbA1c ≥10%).</p>
+        <p>Start <strong>basal insulin 10 units once daily</strong> (or 0.1–0.2 units/kg) and titrate +2 units every 3 days to FPG 4–7 mmol/L.</p>
       </div>
     ),
     footer: 'Review SMBG & hypo log closely',
@@ -227,7 +227,7 @@ export function HkDiabetesPage() {
             tone: 'red',
             content: (
               <>
-                Refer immediately if acutely ill/unstable, <strong>BG ≥$1$2</strong>, suspected <strong>DKA / HHS</strong>, or pregnancy with new/uncontrolled hyperglycaemia.
+                Refer immediately if acutely ill/unstable, <strong>BG ≥25 mmol/L</strong>, suspected <strong>DKA / HHS</strong>, or pregnancy with new/uncontrolled hyperglycaemia.
               </>
             ),
           },
@@ -346,7 +346,7 @@ export function HkDiabetesPage() {
         urgentCallout={
           <>
             <strong className="font-mono uppercase text-[9.5px] mr-1">Urgent A&amp;E:</strong>
-            BG ≥$1$2, suspected DKA / HHS, acute sepsis/instability, or pregnancy hyperglycaemia
+            BG ≥25 mmol/L, suspected DKA / HHS, acute sepsis/instability, or pregnancy hyperglycaemia
           </>
         }
         branches={ALGO_BRANCHES}
@@ -651,7 +651,7 @@ export function HkDiabetesPage() {
                 { label: 'Above Goal ≥1.8', widthPct: 60, tone: 'amber', borderLeft: 'white' },
               ]}
               ticks={[
-                { label: '$1 mmol/L', leftPct: 40, align: 'center', tone: 'emerald', bold: true },
+                { label: '1.8 mmol/L', leftPct: 40, align: 'center', tone: 'emerald', bold: true },
                 { label: '4.5', leftPct: 100, align: 'right' },
               ]}
             />
@@ -664,7 +664,7 @@ export function HkDiabetesPage() {
                 { label: '≥3.4 High', widthPct: 24, tone: 'red', borderLeft: 'white' },
               ]}
               ticks={[
-                { label: '$1 mmol/L', leftPct: 58, align: 'center', tone: 'emerald', bold: true },
+                { label: '2.6 mmol/L', leftPct: 58, align: 'center', tone: 'emerald', bold: true },
                 { label: '3.4', leftPct: 76, align: 'center', tone: 'red' },
               ]}
             />
@@ -832,7 +832,7 @@ export function HkDiabetesPage() {
             tone: 'red',
             items: [
               <>Acutely ill or haemodynamically unstable</>,
-              <>Blood glucose <strong>≥ $1$2</strong></>,
+              <>Blood glucose <strong>≥ 25 mmol/L</strong></>,
               <>Suspected <strong>DKA</strong> or <strong>HHS / HONK</strong></>,
               <>Pregnancy with new or uncontrolled hyperglycaemia</>,
             ],

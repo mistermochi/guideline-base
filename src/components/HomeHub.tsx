@@ -5,7 +5,11 @@ import {
   ArrowRight,
   Calculator,
   Clock,
+  GitCompare,
   Layers,
+  LayoutGrid,
+  List,
+  Pin,
   RotateCcw,
   Search,
 } from 'lucide-react';
@@ -28,6 +32,31 @@ interface HomeHubProps {
 }
 
 type StatusFilter = 'all' | 'updated' | 'review-due';
+type HubViewMode = 'cards' | 'table';
+
+const PINS_KEY = 'clinical-suite-pins';
+const HUB_VIEW_KEY = 'clinical-suite-hub-view';
+
+function getInitialPins(): string[] {
+  try {
+    const raw = localStorage.getItem(PINS_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed.filter((x) => typeof x === 'string') : [];
+  } catch {
+    return [];
+  }
+}
+
+function getInitialHubView(): HubViewMode {
+  try {
+    const saved = localStorage.getItem(HUB_VIEW_KEY);
+    if (saved === 'table' || saved === 'cards') return saved;
+  } catch {
+    // Ignore storage errors in restricted iframes
+  }
+  return 'cards';
+}
 
 export function HomeHub({ guidelines, recentSlugs, onNavigate }: HomeHubProps) {
   const [selectedCategory, setSelectedCategory] = useState<'All' | GuidelineCategory>('All');
@@ -35,6 +64,35 @@ export function HomeHub({ guidelines, recentSlugs, onNavigate }: HomeHubProps) {
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('all');
   const [toolsOnly, setToolsOnly] = useState(false);
   const [filterText, setFilterText] = useState('');
+  const [pinnedSlugs, setPinnedSlugs] = useState<string[]>(getInitialPins);
+  const [viewMode, setViewMode] = useState<HubViewMode>(getInitialHubView);
+
+  const togglePin = (slug: string) => {
+    setPinnedSlugs((prev) => {
+      const next = prev.includes(slug) ? prev.filter((s) => s !== slug) : [slug, ...prev];
+      try {
+        localStorage.setItem(PINS_KEY, JSON.stringify(next));
+      } catch {
+        // Ignore storage errors
+      }
+      return next;
+    });
+  };
+
+  const changeViewMode = (mode: HubViewMode) => {
+    setViewMode(mode);
+    try {
+      localStorage.setItem(HUB_VIEW_KEY, mode);
+    } catch {
+      // Ignore storage errors
+    }
+  };
+
+  const pinnedGuidelines = useMemo(() => {
+    return pinnedSlugs
+      .map((slug) => guidelines.find((g) => g.slug === slug))
+      .filter((g): g is GuidelineMeta => Boolean(g));
+  }, [pinnedSlugs, guidelines]);
 
   const recentGuidelines = useMemo(() => {
     return recentSlugs
@@ -130,6 +188,14 @@ export function HomeHub({ guidelines, recentSlugs, onNavigate }: HomeHubProps) {
           <div className="flex flex-wrap items-center gap-2 shrink-0">
             <button
               type="button"
+              onClick={() => onNavigate('updates')}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xs border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-xs font-semibold text-ink-900 dark:text-slate-100 transition cursor-pointer"
+            >
+              <GitCompare className="w-3.5 h-3.5" />
+              Updates &amp; Reviews
+            </button>
+            <button
+              type="button"
               onClick={() => onNavigate('design-system')}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xs border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-xs font-semibold text-ink-900 dark:text-slate-100 transition cursor-pointer"
             >
@@ -177,6 +243,48 @@ export function HomeHub({ guidelines, recentSlugs, onNavigate }: HomeHubProps) {
           </div>
         </div>
       </section>
+
+      {/* Pinned Favourites Strip */}
+      {pinnedGuidelines.length > 0 && (
+        <section className="space-y-2">
+          <div className="flex items-center justify-between gap-2 px-0.5">
+            <div className="flex items-center gap-1.5 text-[10.5px] font-mono font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300">
+              <Pin className="w-3.5 h-3.5" />
+              <span>Pinned Favourites ({pinnedGuidelines.length})</span>
+            </div>
+          </div>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5">
+            {pinnedGuidelines.map((g) => (
+              <div
+                key={g.slug}
+                className="bg-amber-50/60 dark:bg-amber-950/25 border border-amber-300/80 dark:border-amber-800/80 hover:border-amber-500 rounded-md px-3 py-2.5 transition flex items-start justify-between gap-2 group"
+              >
+                <button
+                  type="button"
+                  onClick={() => onNavigate(g.slug)}
+                  className="text-left min-w-0 flex-1 cursor-pointer"
+                >
+                  <div className="text-[11.5px] font-bold text-ink-900 dark:text-white group-hover:text-amber-900 dark:group-hover:text-amber-200 truncate">
+                    {g.shortTitle}
+                  </div>
+                  <div className="text-[10px] font-mono text-slate-600 dark:text-slate-400 mt-0.5 truncate">
+                    {g.provenance?.canonicalId ?? g.editionBadge} · {SPECIALTY_META[g.category].shortLabel}
+                  </div>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => togglePin(g.slug)}
+                  aria-label={`Unpin ${g.shortTitle}`}
+                  title="Unpin favourite"
+                  className="p-1 -mr-1 -mt-0.5 rounded-xs text-amber-700 dark:text-amber-400 hover:bg-amber-200/60 dark:hover:bg-amber-900/50 transition cursor-pointer shrink-0"
+                >
+                  <Pin className="w-3.5 h-3.5 fill-current" />
+                </button>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Recently Viewed Strip */}
       {recentGuidelines.length > 0 && (
@@ -322,7 +430,7 @@ export function HomeHub({ guidelines, recentSlugs, onNavigate }: HomeHubProps) {
             </button>
           </div>
 
-          <div className="flex items-center gap-2 text-[10.5px] font-mono text-slate-500 dark:text-slate-400">
+          <div className="flex items-center gap-2.5 text-[10.5px] font-mono text-slate-500 dark:text-slate-400">
             <span>Showing {filtered.length} of {guidelines.length}</span>
             {hasActiveFilters && (
               <button
@@ -334,6 +442,40 @@ export function HomeHub({ guidelines, recentSlugs, onNavigate }: HomeHubProps) {
                 Reset
               </button>
             )}
+            <div
+              className="inline-flex items-center rounded-xs border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 p-0.5"
+              role="group"
+              aria-label="Library view mode"
+            >
+              <button
+                type="button"
+                aria-pressed={viewMode === 'cards'}
+                onClick={() => changeViewMode('cards')}
+                className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded-xs text-[10px] font-semibold transition cursor-pointer ${
+                  viewMode === 'cards'
+                    ? 'bg-ink-900 text-white dark:bg-sky-600'
+                    : 'text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white'
+                }`}
+                title="Card grid view"
+              >
+                <LayoutGrid className="w-3 h-3" />
+                Cards
+              </button>
+              <button
+                type="button"
+                aria-pressed={viewMode === 'table'}
+                onClick={() => changeViewMode('table')}
+                className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded-xs text-[10px] font-semibold transition cursor-pointer ${
+                  viewMode === 'table'
+                    ? 'bg-ink-900 text-white dark:bg-sky-600'
+                    : 'text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white'
+                }`}
+                title="Compact table index view"
+              >
+                <List className="w-3 h-3" />
+                Table
+              </button>
+            </div>
           </div>
         </div>
       </section>
@@ -353,11 +495,105 @@ export function HomeHub({ guidelines, recentSlugs, onNavigate }: HomeHubProps) {
             Reset Filters
           </button>
         </div>
+      ) : viewMode === 'table' ? (
+        <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 font-mono text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  <th className="py-2.5 pl-3 pr-1 w-8" aria-label="Pin" />
+                  <th className="py-2.5 px-3">Guideline</th>
+                  <th className="py-2.5 px-3">Specialty</th>
+                  <th className="py-2.5 px-3">Region</th>
+                  <th className="py-2.5 px-3">Updated</th>
+                  <th className="py-2.5 px-3">Tools</th>
+                  <th className="py-2.5 px-3 text-right">Open</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                {filtered.map((g) => {
+                  const prov = g.provenance;
+                  const isPinned = pinnedSlugs.includes(g.slug);
+                  return (
+                    <tr
+                      key={g.slug}
+                      className="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition"
+                    >
+                      <td className="py-2 pl-3 pr-1">
+                        <button
+                          type="button"
+                          aria-pressed={isPinned}
+                          aria-label={isPinned ? `Unpin ${g.shortTitle}` : `Pin ${g.shortTitle}`}
+                          title={isPinned ? 'Unpin favourite' : 'Pin to favourites'}
+                          onClick={() => togglePin(g.slug)}
+                          className={`p-1 rounded-xs transition cursor-pointer ${
+                            isPinned
+                              ? 'text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/60'
+                              : 'text-slate-400 hover:text-ink-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800'
+                          }`}
+                        >
+                          <Pin className={`w-3.5 h-3.5 ${isPinned ? 'fill-current' : ''}`} />
+                        </button>
+                      </td>
+                      <td className="py-2 px-3">
+                        <button
+                          type="button"
+                          onClick={() => onNavigate(g.slug)}
+                          className="text-left group cursor-pointer"
+                        >
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            {prov && (
+                              <span className="font-mono text-[9px] font-bold px-1.5 py-0.5 rounded-xs bg-ink-900 text-white dark:bg-sky-700 shrink-0">
+                                {prov.canonicalId}
+                              </span>
+                            )}
+                            <span className="font-semibold text-ink-900 dark:text-white group-hover:text-sky-700 dark:group-hover:text-sky-300">
+                              {g.title}
+                            </span>
+                          </div>
+                        </button>
+                      </td>
+                      <td className="py-2 px-3 text-[11px] text-slate-600 dark:text-slate-300 whitespace-nowrap">
+                        {SPECIALTY_META[g.category].shortLabel}
+                      </td>
+                      <td className="py-2 px-3 font-mono text-[10.5px] text-slate-600 dark:text-slate-400 whitespace-nowrap">
+                        {prov ? JURISDICTION_LABEL[prov.jurisdiction] : '—'}
+                      </td>
+                      <td className="py-2 px-3 font-mono text-[11px] text-slate-700 dark:text-slate-300 whitespace-nowrap">
+                        {prov?.lastUpdatedDate ?? g.editionBadge}
+                      </td>
+                      <td className="py-2 px-3 font-mono text-[10.5px] whitespace-nowrap">
+                        {g.hasInteractiveTools ? (
+                          <span className="inline-flex items-center gap-1 font-bold text-sky-700 dark:text-sky-300">
+                            <Calculator className="w-3 h-3" />
+                            {g.toolCount}T
+                          </span>
+                        ) : (
+                          <span className="text-slate-400">—</span>
+                        )}
+                      </td>
+                      <td className="py-2 px-3 text-right whitespace-nowrap">
+                        <button
+                          type="button"
+                          onClick={() => onNavigate(g.slug)}
+                          className="inline-flex items-center gap-1 text-[11.5px] font-semibold text-ink-900 dark:text-sky-300 hover:underline cursor-pointer"
+                        >
+                          Open <ArrowRight className="w-3 h-3" />
+                        </button>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </section>
       ) : (
         <section className="grid md:grid-cols-2 gap-4">
           {filtered.map((g) => {
             const prov = g.provenance;
             const statusMeta = prov ? STATUS_META[prov.status] : null;
+            const isPinned = pinnedSlugs.includes(g.slug);
             return (
               <article
                 key={g.slug}
@@ -398,15 +634,31 @@ export function HomeHub({ guidelines, recentSlugs, onNavigate }: HomeHubProps) {
                       {g.category}
                     </div>
                   </div>
-                  {g.hasInteractiveTools && (
-                    <span
-                      className="inline-flex items-center gap-1 font-mono text-[9.5px] font-bold px-1.5 py-0.5 rounded-xs bg-sky-50 dark:bg-sky-950/70 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800 shrink-0"
-                      title={g.toolNames?.join(' · ')}
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    {g.hasInteractiveTools && (
+                      <span
+                        className="inline-flex items-center gap-1 font-mono text-[9.5px] font-bold px-1.5 py-0.5 rounded-xs bg-sky-50 dark:bg-sky-950/70 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800 shrink-0"
+                        title={g.toolNames?.join(' · ')}
+                      >
+                        <Calculator className="w-3 h-3" />
+                        {g.toolCount}T
+                      </span>
+                    )}
+                    <button
+                      type="button"
+                      aria-pressed={isPinned}
+                      aria-label={isPinned ? `Unpin ${g.shortTitle}` : `Pin ${g.shortTitle}`}
+                      title={isPinned ? 'Unpin favourite' : 'Pin to favourites'}
+                      onClick={() => togglePin(g.slug)}
+                      className={`p-1 rounded-xs border transition cursor-pointer ${
+                        isPinned
+                          ? 'border-amber-300 bg-amber-50 dark:border-amber-700 dark:bg-amber-950/60 text-amber-700 dark:text-amber-400'
+                          : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-400 hover:text-ink-900 dark:hover:text-white'
+                      }`}
                     >
-                      <Calculator className="w-3 h-3" />
-                      {g.toolCount}T
-                    </span>
-                  )}
+                      <Pin className={`w-3.5 h-3.5 ${isPinned ? 'fill-current' : ''}`} />
+                    </button>
+                  </div>
                 </div>
 
                 {/* Card Body */}

@@ -9,7 +9,6 @@ import {
   Copy,
   Download,
   FileText,
-  GitCompare,
 } from 'lucide-react';
 import agentsMarkdown from '../../AGENTS.md?raw';
 import { SPECIALTY_ORDER } from '../guidelines/categories';
@@ -249,21 +248,12 @@ export function AgentGuidePage({ guidelines, onNavigate }: AgentGuidePageProps) 
     const reviewDue = guidelines.filter((g) => g.provenance?.status === 'review-due');
     const updated = guidelines.filter((g) => g.provenance?.status === 'updated');
     const superseded = guidelines.filter((g) => g.provenance?.status === 'superseded');
-    const conflictCount = guidelines.reduce(
-      (sum, g) => sum + (g.provenance?.jurisdictionConflicts.length ?? 0),
-      0
-    );
-    const conflictingGuidelines = guidelines.filter(
-      (g) => (g.provenance?.jurisdictionConflicts.length ?? 0) > 0
-    );
     return {
       total: guidelines.length,
       specialties: SPECIALTY_ORDER.length,
       reviewDue,
       updatedCount: updated.length,
       supersededCount: superseded.length,
-      conflictCount,
-      conflictingGuidelines,
     };
   }, [guidelines]);
 
@@ -311,7 +301,7 @@ export function AgentGuidePage({ guidelines, onNavigate }: AgentGuidePageProps) 
                 <code className="font-mono font-bold px-1 py-px rounded-xs bg-white/80 dark:bg-slate-900 border border-amber-300 dark:border-amber-700">
                   AGENTS.md
                 </code>
-                . When updating workflows, clinical safety standards, or conflict rules,{' '}
+                . When updating workflows or clinical safety standards,{' '}
                 <strong>read and edit root <code>AGENTS.md</code> directly</strong>—never create duplicate instruction copies inside UI components.
               </p>
             </div>
@@ -357,56 +347,28 @@ export function AgentGuidePage({ guidelines, onNavigate }: AgentGuidePageProps) 
             {stats.total} guidelines · {stats.specialties} specialties · {stats.updatedCount} updated · {stats.reviewDue.length} review-due · {stats.supersededCount} superseded
           </div>
         </div>
-        {(stats.reviewDue.length > 0 || stats.conflictingGuidelines.length > 0) && (
-          <div className="px-4 py-3 grid md:grid-cols-2 gap-3 text-[11.5px]">
-            {stats.reviewDue.length > 0 && (
-              <div className="space-y-1.5">
-                <div className="flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-amber-800 dark:text-amber-400">
-                  <AlertCircle className="w-3 h-3" />
-                  <span>Review-Due Queue ({stats.reviewDue.length})</span>
-                </div>
-                <div className="flex flex-wrap gap-1.5">
-                  {stats.reviewDue.map((g) => (
-                    <button
-                      key={g.slug}
-                      type="button"
-                      onClick={() => onNavigate(g.slug)}
-                      className="inline-flex items-center gap-1 px-2 py-0.5 rounded-xs border border-amber-300 dark:border-amber-800 bg-amber-50/70 dark:bg-amber-950/30 text-amber-950 dark:text-amber-200 hover:bg-amber-100 dark:hover:bg-amber-950/60 font-medium transition cursor-pointer"
-                    >
-                      <span>{g.shortTitle}</span>
-                      <span className="font-mono text-[9.5px] opacity-75">
-                        {g.provenance?.lastUpdatedDate}
-                      </span>
-                      <ArrowRight className="w-2.5 h-2.5" />
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {stats.conflictingGuidelines.length > 0 && (
-              <div className="space-y-1.5">
-                <div className="flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-sky-800 dark:text-sky-400">
-                  <GitCompare className="w-3 h-3" />
-                  <span>Logged Overlaps / Diffs ({stats.conflictCount})</span>
-                </div>
-                <div className="flex flex-wrap gap-1.5">
-                  {stats.conflictingGuidelines.map((g) => (
-                    <button
-                      key={g.slug}
-                      type="button"
-                      onClick={() => onNavigate(g.slug)}
-                      className="inline-flex items-center gap-1 px-2 py-0.5 rounded-xs border border-sky-200 dark:border-sky-800 bg-sky-50/70 dark:bg-sky-950/30 text-sky-900 dark:text-sky-200 hover:bg-sky-100 dark:hover:bg-sky-950/60 font-medium transition cursor-pointer"
-                    >
-                      <span>{g.shortTitle}</span>
-                      <span className="font-mono text-[9.5px] opacity-75">
-                        ({g.provenance?.jurisdictionConflicts.length})
-                      </span>
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
+        {stats.reviewDue.length > 0 && (
+          <div className="px-4 py-3 text-[11.5px] space-y-1.5">
+            <div className="flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-amber-800 dark:text-amber-400">
+              <AlertCircle className="w-3 h-3" />
+              <span>Review-Due Queue ({stats.reviewDue.length})</span>
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {stats.reviewDue.map((g) => (
+                <button
+                  key={g.slug}
+                  type="button"
+                  onClick={() => onNavigate(g.slug)}
+                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded-xs border border-amber-300 dark:border-amber-800 bg-amber-50/70 dark:bg-amber-950/30 text-amber-950 dark:text-amber-200 hover:bg-amber-100 dark:hover:bg-amber-950/60 font-medium transition cursor-pointer"
+                >
+                  <span>{g.shortTitle}</span>
+                  <span className="font-mono text-[9.5px] opacity-75">
+                    {g.provenance?.lastUpdatedDate}
+                  </span>
+                  <ArrowRight className="w-2.5 h-2.5" />
+                </button>
+              ))}
+            </div>
           </div>
         )}
       </section>

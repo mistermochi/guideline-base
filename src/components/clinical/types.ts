@@ -44,14 +44,6 @@ export interface DrugSummaryItem {
   sectionId: string;
 }
 
-export interface JurisdictionConflict {
-  topic: string;
-  peerSlug: string;
-  localStance: string;
-  peerStance: string;
-  implication: string;
-}
-
 export interface GuidelineProvenance {
   canonicalId: string;
   issuer: string;
@@ -68,7 +60,6 @@ export interface GuidelineProvenance {
   supersededBy?: string;
   relatedSlugs: string[];
   overlapTopics: string[];
-  jurisdictionConflicts: JurisdictionConflict[];
   changeLog: ChangeLogEntry[];
   keyThresholds: KeyThreshold[];
   drugSummary: DrugSummaryItem[];

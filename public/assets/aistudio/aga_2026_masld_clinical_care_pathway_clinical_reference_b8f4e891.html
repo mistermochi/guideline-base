@@ -1,0 +1,1851 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MASLD &amp; MASH Risk Stratification and Management — AGA 2026 Clinical Care Pathway</title>
+  <!-- Crisp editorial clinical typography: Inter + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            ink: {
+              900: '#0f2942',
+              800: '#163a5c',
+              700: '#1e4e79',
+              50:  '#f0f4f8',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Tabular numerals for clinical precision */
+    body { font-feature-settings: "cv02", "cv03", "cv04", "cv11"; }
+    .num { font-variant-numeric: tabular-nums; }
+
+    /* Minimal hairline scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.45); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.7); }
+
+    /* Subtle hatch pattern for indeterminate / confirmatory clinical chart bands */
+    .bg-hatch-amber {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(217, 119, 6, 0.16),
+        rgba(217, 119, 6, 0.16) 4px,
+        rgba(245, 158, 11, 0.05) 4px,
+        rgba(245, 158, 11, 0.05) 8px
+      );
+    }
+    .dark .bg-hatch-amber {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(245, 158, 11, 0.24),
+        rgba(245, 158, 11, 0.24) 4px,
+        rgba(245, 158, 11, 0.08) 4px,
+        rgba(245, 158, 11, 0.08) 8px
+      );
+    }
+
+    /* Crisp clinical range slider for interactive tools */
+    input[type="range"].clinical-range {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 5px;
+      border-radius: 2px;
+      outline: none;
+    }
+    input[type="range"].clinical-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 2px;
+      background: #0f2942;
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 1px 2px rgba(15, 41, 66, 0.35);
+      cursor: pointer;
+    }
+    .dark input[type="range"].clinical-range::-webkit-slider-thumb {
+      background: #38bdf8;
+      border-color: #0f172a;
+    }
+    input[type="range"].clinical-range::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 2px;
+      background: #0f2942;
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 1px 2px rgba(15, 41, 66, 0.35);
+      cursor: pointer;
+    }
+
+    /* Clean details accordion chevron */
+    details > summary { list-style: none; }
+    details > summary::-webkit-details-marker { display: none; }
+    details[open] .summary-chevron { transform: rotate(90deg); }
+
+    /* Publication-grade print styling (A4 clinic reference sheet) */
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; color: #0f172a !important; font-size: 10px !important; }
+      main { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
+      section { break-inside: avoid; page-break-inside: avoid; margin-bottom: 14px !important; }
+      details { display: block !important; }
+      .border { border-color: #cbd5e1 !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-[#0b1120] dark:text-slate-100 font-sans antialiased">
+
+  <!-- AGA 2026 MASLD PATHWAY REVISION KEY MODAL -->
+  <div id="evidence-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/50 p-4" role="dialog" aria-modal="true" aria-labelledby="ev-title">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-md border border-slate-300 dark:border-slate-700 shadow-lg overflow-hidden">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/70">
+        <h3 id="ev-title" class="text-sm font-semibold text-slate-900 dark:text-white">What’s New in the 2026 AGA MASLD Clinical Care Pathway</h3>
+        <button type="button" onclick="closeEvidenceModal()" class="p-1 rounded text-slate-500 hover:text-slate-900 dark:hover:text-white" aria-label="Close">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-4 divide-y divide-slate-100 dark:divide-slate-800 text-xs max-h-[75vh] overflow-y-auto">
+        <div class="pb-2.5 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[10.5px] font-semibold bg-emerald-50 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800 rounded shrink-0">Nomenclature</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>MASLD / MASH / MetALD:</strong> Replaces NAFLD/NASH. Adds <strong>MetALD</strong> for MASLD with moderate alcohol intake (140–350 g/wk women; 210–420 g/wk men) and standardizes screening via <strong>AUDIT-C</strong> or NIAAA single question.</p>
+        </div>
+        <div class="py-2.5 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[10.5px] font-semibold bg-sky-50 dark:bg-sky-950 text-sky-800 dark:text-sky-300 border border-sky-300 dark:border-sky-800 rounded shrink-0">Screen &amp; NIT</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>Refined Eligibility &amp; Simplified Cutoffs:</strong> Screen overweight/obesity <strong>+ ≥1 additional metabolic RF</strong> (plus T2D &amp; incidental steatosis/↑ALT). Simplified cutoffs: <strong>FIB-4 ≥1.3 (≥2.0 if ≥65y)</strong>, <strong>VCTE ≥8.0 kPa</strong>, <strong>ELF ≥9.2</strong>; option to skip FIB-4 directly to VCTE/MRE if readily available (esp. T2D).</p>
+        </div>
+        <div class="py-2.5 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[10.5px] font-semibold bg-amber-50 dark:bg-amber-950 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-800 rounded shrink-0">GI Confirm</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>Specialty Confirmatory Testing:</strong> New GI/hepatology pathway — confirm borderline F2 (<strong>VCTE 8.0–9.9 kPa</strong> or <strong>ELF 9.2–9.8</strong>) with a 2nd test; diagnose cirrhosis (F4) at <strong>VCTE ≥20 kPa</strong>, <strong>MRE ≥5.0 kPa</strong>, or <strong>ELF ≥11.3</strong>.</p>
+        </div>
+        <div class="pt-2.5 flex items-start gap-3">
+          <span class="px-1.5 py-0.5 font-mono text-[10.5px] font-semibold bg-red-50 dark:bg-red-950 text-red-800 dark:text-red-300 border border-red-300 dark:border-red-800 rounded shrink-0">MASH Rx '26</span>
+          <p class="text-slate-700 dark:text-slate-300"><strong>FDA-Approved MASH Therapies &amp; Implementation:</strong> Guidance on <strong>Resmetirom</strong> (MAESTRO-NASH) and <strong>Semaglutide 2.4 mg QW</strong> (ESSENCE) for F2–F3 with 12-month NIT response thresholds (VCTE ≥25% / MRE ≥20%↓) plus CFIR/Proctor implementation roadmap.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ULTRA-CLEAN STICKY HEADER (DYNAMED EDITORIAL BAR) -->
+  <header class="no-print sticky top-0 z-40 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-[1440px] mx-auto px-4 h-12 flex items-center justify-between gap-4">
+      <!-- Left: Mobile Drawer Button + Clinical Title -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <button type="button" onclick="toggleMobileNav()" class="lg:hidden p-1.5 -ml-1.5 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Contents">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="inline-block w-2 h-5 bg-ink-900 dark:bg-sky-400 rounded-xs shrink-0"></span>
+          <span class="font-semibold text-sm text-ink-900 dark:text-white tracking-tight truncate">AGA Clinical Reference</span>
+          <span class="hidden sm:inline text-slate-300 dark:text-slate-700">|</span>
+          <span class="hidden sm:inline text-xs text-slate-500 dark:text-slate-400 truncate">MASLD / MASH Pathway (July 2026)</span>
+        </div>
+      </div>
+
+      <!-- Center: Minimal Jump Search -->
+      <div class="flex-1 max-w-sm hidden md:block relative">
+        <div class="relative">
+          <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <input id="quick-search" type="text" placeholder="Jump to FIB-4, VCTE 8.0, Resmetirom, Semaglutide, Baveno... (/)" class="w-full pl-8 pr-8 py-1 text-xs rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-ink-700 focus:bg-white dark:focus:bg-slate-900 transition" />
+        </div>
+        <div id="search-results" class="hidden absolute left-0 right-0 mt-1 bg-white dark:bg-slate-900 rounded border border-slate-300 dark:border-slate-700 shadow-lg max-h-72 overflow-y-auto z-50"></div>
+      </div>
+
+      <!-- Right: Concise Utility Actions -->
+      <div class="flex items-center gap-1 shrink-0">
+        <button type="button" onclick="toggleMobileSearch()" class="md:hidden p-1.5 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="Search" aria-label="Toggle search">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </button>
+        <button type="button" onclick="openEvidenceModal()" class="px-2 py-1 sm:px-2.5 text-[11px] sm:text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded transition"><span class="hidden sm:inline">2026 </span>Key</button>
+        <button type="button" onclick="window.print()" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded transition" title="Print A4 Sheet">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+          Print
+        </button>
+        <button type="button" onclick="toggleTheme()" class="p-1.5 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="Toggle theme" aria-label="Toggle dark mode">
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          <svg class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Mobile Jump Search Bar -->
+    <div id="mobile-search-bar" class="hidden md:hidden px-3 py-2 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 relative">
+      <div class="relative">
+        <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        <input id="quick-search-mobile" type="text" placeholder="Jump to FIB-4, VCTE, ELF, Resmetirom, Semaglutide..." class="w-full pl-8 pr-8 py-1.5 text-xs rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-ink-700" />
+        <button type="button" onclick="toggleMobileSearch()" class="p-1 absolute right-1.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 dark:hover:text-white" aria-label="Close search">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="search-results-mobile" class="hidden absolute left-3 right-3 mt-1 bg-white dark:bg-slate-900 rounded border border-slate-300 dark:border-slate-700 shadow-lg max-h-64 overflow-y-auto z-50"></div>
+    </div>
+  </header>
+
+  <!-- Mobile Backdrop -->
+  <div id="mobile-backdrop" onclick="toggleMobileNav()" class="no-print fixed inset-0 bg-slate-950/40 z-40 hidden lg:hidden"></div>
+
+  <!-- MAIN EDITORIAL LAYOUT -->
+  <div class="max-w-[1440px] mx-auto flex items-start">
+
+    <!-- LEFT STICKY CONTENTS RAIL (DYNAMED STYLE) -->
+    <aside id="sidebar-nav" class="no-print fixed lg:sticky top-0 lg:top-12 left-0 z-50 lg:z-30 h-screen lg:h-[calc(100vh-3rem)] w-60 shrink-0 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 transform -translate-x-full lg:translate-x-0 transition-transform duration-150 flex flex-col">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-slate-800 lg:hidden">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Contents</span>
+        <button type="button" onclick="closeMobileNav()" class="p-1 text-slate-500 hover:text-slate-900 dark:hover:text-white">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <nav class="flex-1 overflow-y-auto py-4 px-2 space-y-0.5 text-[12.5px]" aria-label="Contents">
+        <div class="px-3 pb-2 text-[10px] font-semibold uppercase tracking-widest text-slate-400">On This Page</div>
+        <a href="#overview" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Core Rules &amp; 2026 Shifts</a>
+        <a href="#screening-nits" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">NIT Cutoffs &amp; Workup</a>
+        <a href="#calculators" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">FIB-4 &amp; MASH Rx Tools</a>
+        <a href="#algorithm" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Clinical Care Flowchart</a>
+        <a href="#pharmacology" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">MASH &amp; Metabolic Drugs</a>
+        <a href="#cardiometabolic" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">CVD, Lifestyle &amp; Confirm</a>
+        <a href="#response-cirrhosis" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">12m Response &amp; Cirrhosis</a>
+        <a href="#implementation" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Implementation &amp; Pearls</a>
+        <a href="#referrals" onclick="closeMobileNav()" class="toc-link block px-3 py-1.5 border-l-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-ink-900 dark:hover:text-white transition">Referral &amp; CSPH Triage</a>
+
+        <!-- Compact Pathway Index -->
+        <div class="mt-6 pt-4 mx-3 border-t border-slate-200 dark:border-slate-800">
+          <div class="text-[10px] font-semibold uppercase tracking-widest text-slate-400 mb-2">Pathway Quick Key</div>
+          <div class="grid grid-cols-2 gap-y-1 text-[10.5px] font-mono text-slate-500 dark:text-slate-400">
+            <span>FIB-4 ≥1.3</span><span>≥65y ≥2.0</span>
+            <span>VCTE ≥8.0</span><span>ELF ≥9.2</span>
+            <span>MRE ≥3.1</span><span>F4 ≥20 kPa</span>
+            <span>AUDIT-C</span><span>Baveno VII</span>
+          </div>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- MAIN CLINICAL DOCUMENT COLUMN -->
+    <main class="flex-1 min-w-0 max-w-5xl px-3 sm:px-7 lg:px-10 py-4 sm:py-6 space-y-5 sm:space-y-8">
+
+      <!-- =================================================================== -->
+      <!-- SECTION 1: TOPIC HEADER + CORE PARAMETERS STRIP                     -->
+      <!-- =================================================================== -->
+      <section id="overview" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <!-- Editorial Header -->
+        <div class="px-4 sm:px-5 py-3.5 sm:py-4 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <div class="text-[10.5px] sm:text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">American Gastroenterological Association (AGA) · Gastroenterology 2026;171:164–183 · Kanwal et al.</div>
+            <h1 class="text-lg sm:text-2xl font-bold text-ink-900 dark:text-white tracking-tight mt-0.5 leading-snug">MASLD &amp; MASH Risk Stratification and Management — 2026 Clinical Care Pathway</h1>
+          </div>
+          <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400 shrink-0">Primary Care · Endocrine · GI/Hep</span>
+        </div>
+
+        <!-- Mobile-First Core Numbers Grid -->
+        <div class="md:hidden print:hidden grid grid-cols-2 text-xs num border-b border-slate-200 dark:border-slate-800 bg-slate-200/70 dark:bg-slate-800 gap-px">
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Tier-1 FIB-4 Gate</div>
+            <div class="font-mono font-bold text-sm text-ink-900 dark:text-sky-300 mt-0.5">≥1.3 (≥2.0 if ≥65y)</div>
+            <div class="text-[10px] text-slate-500">Repeat q1–2y if low</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Tier-2 NIT Gate</div>
+            <div class="font-mono font-bold text-sm text-amber-800 dark:text-amber-300 mt-0.5">VCTE ≥8.0 / ELF ≥9.2</div>
+            <div class="text-[10px] text-slate-500">Refer GI/Hep if high</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Cirrhosis (F4)</div>
+            <div class="font-mono font-bold text-xs text-red-700 dark:text-red-400 mt-1">VCTE ≥20 / MRE ≥5.0</div>
+            <div class="text-[10px] text-slate-500">or ELF ≥11.3 → HCC surv.</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">MASH F2–F3 Rx ('26)</div>
+            <div class="font-mono font-semibold text-xs text-emerald-700 dark:text-emerald-400 mt-1">Resmetirom / Sema 2.4</div>
+            <div class="text-[10px] text-slate-500">FDA-approved F2–F3</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">12m NIT Response</div>
+            <div class="font-mono font-semibold text-xs text-slate-800 dark:text-slate-200 mt-1">VCTE ≥25% / MRE ≥20%↓</div>
+            <div class="text-[10px] text-slate-500">Significant improvement</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 px-3 py-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Weight Loss Goal</div>
+            <div class="font-mono font-semibold text-xs text-slate-800 dark:text-slate-200 mt-1">≥5% Low / ≥10% High</div>
+            <div class="text-[10px] text-slate-500">+ Stop alcohol &amp; statins</div>
+          </div>
+        </div>
+
+        <!-- Desktop Core Parameters Table -->
+        <div class="hidden md:block print:block overflow-x-auto border-b border-slate-200 dark:border-slate-800">
+          <table class="w-full text-xs text-left border-collapse num">
+            <thead class="bg-slate-50 dark:bg-slate-800/70 text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-700">
+              <tr>
+                <th class="py-2 px-4 font-semibold">AGA 2026 Core</th>
+                <th class="py-2 px-3 font-semibold">Tier-1 FIB-4 Gate</th>
+                <th class="py-2 px-3 font-semibold">Tier-2 VCTE / ELF</th>
+                <th class="py-2 px-3 font-semibold">Cirrhosis (F4)</th>
+                <th class="py-2 px-3 font-semibold">MASH F2–F3 Rx ('26)</th>
+                <th class="py-2 px-3 font-semibold">12m NIT Response</th>
+                <th class="py-2 px-4 font-semibold">Weight Target</th>
+              </tr>
+            </thead>
+            <tbody class="divide-x divide-slate-100 dark:divide-slate-800 font-mono">
+              <tr class="bg-white dark:bg-slate-900">
+                <td class="py-2.5 px-4 font-sans font-semibold text-slate-600 dark:text-slate-300">Pathway Rule</td>
+                <td class="py-2.5 px-3 font-bold text-ink-900 dark:text-sky-300">≥1.3 (≥2.0 if ≥65y)</td>
+                <td class="py-2.5 px-3 font-bold text-amber-800 dark:text-amber-300">≥8.0 kPa / ≥9.2</td>
+                <td class="py-2.5 px-3 font-bold text-red-700 dark:text-red-400">VCTE ≥20 / MRE ≥5.0</td>
+                <td class="py-2.5 px-3 font-bold text-emerald-700 dark:text-emerald-400">Resmetirom / Sema 2.4</td>
+                <td class="py-2.5 px-3 text-slate-800 dark:text-slate-200">VCTE ≥25% / MRE ≥20%↓</td>
+                <td class="py-2.5 px-4 text-slate-800 dark:text-slate-200">≥5% (Low) / ≥10% (F2+)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Bottom-Line Clinical Summary -->
+        <div class="px-4 sm:px-5 py-3.5 grid sm:grid-cols-2 gap-x-8 gap-y-2 text-[12.5px] text-slate-700 dark:text-slate-300">
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-ink-700 dark:text-sky-400 mt-0.5 shrink-0">[Step 1]</span>
+            <span><strong>Targeted Fibrosis Screening (F2+):</strong> Screen adults with (1) <strong>T2D</strong> (~23% F2–F4), (2) <strong>overweight/obesity + ≥1 additional metabolic RF</strong>, or (3) <strong>incidental steatosis / ↑ALT-AST</strong>. Abdominal US is <em>not</em> needed before NITs.</span>
+          </div>
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-amber-700 dark:text-amber-400 mt-0.5 shrink-0">[2026 Δ]</span>
+            <span><strong>Simplified 2-Tier NITs &amp; Direct Imaging Option:</strong> Single screening thresholds (<strong>FIB-4 ≥1.3 [≥2.0 if ≥65y]</strong> → <strong>VCTE ≥8.0 kPa</strong> or <strong>ELF ≥9.2</strong>). Clinicians may skip FIB-4 directly to VCTE/MRE if readily available, especially in T2D.</span>
+          </div>
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-emerald-700 dark:text-emerald-400 mt-0.5 shrink-0">[MASH Rx]</span>
+            <span><strong>FDA-Approved F2–F3 Therapies:</strong> Initiate <strong>Resmetirom</strong> (80/100 mg daily; 60 mg w/ mod CYP2C8i) and/or <strong>Semaglutide 2.4 mg SQ QW</strong> for non-cirrhotic MASH F2–F3; evaluate response via repeat NIT at ~12 months.</span>
+          </div>
+          <div class="flex gap-2">
+            <span class="font-mono text-[10px] font-semibold text-red-700 dark:text-red-400 mt-0.5 shrink-0">[CVD/EtOH]</span>
+            <span><strong>Cardiometabolic Priority &amp; Alcohol Screening:</strong> CVD is the #1 cause of mortality in MASLD — statins are safe through Child-Pugh B (cap dose on resmetirom). Screen systematically with <strong>AUDIT-C</strong> &amp; advise alcohol cessation.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 2: FIG 1 — NIT THRESHOLDS, SCREENING & RULE-OUT WORKUP      -->
+      <!-- =================================================================== -->
+      <section id="screening-nits" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 1</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Noninvasive Fibrosis Thresholds, Screening Eligibility &amp; Alcohol / Liver Workup <span class="font-normal text-slate-500 text-xs">(Steps 1–4)</span></h2>
+          </div>
+          <span class="text-[10.5px] sm:text-[11px] font-mono text-slate-500">Target: Clinically Significant Fibrosis (≥F2)</span>
+        </div>
+
+        <div class="p-4 sm:p-5 space-y-5">
+          <!-- Proportional Clinical Spectrum Bars -->
+          <div class="space-y-4 text-xs num">
+            <!-- Bar 1: FIB-4 Index (Step 3) -->
+            <div class="flex flex-col sm:grid sm:grid-cols-12 gap-1 sm:gap-3 sm:items-center">
+              <div class="sm:col-span-3 flex items-baseline justify-between sm:block gap-2">
+                <div>
+                  <div class="font-semibold text-slate-900 dark:text-white leading-tight">Tier-1 FIB-4 Index</div>
+                  <div class="text-[10px] sm:text-[10.5px] text-slate-500 font-mono">Age · AST · ALT · Platelets</div>
+                </div>
+                <span class="sm:hidden font-mono text-[9.5px] font-bold px-1.5 py-0.5 rounded-xs bg-sky-100 dark:bg-sky-950 text-sky-800 dark:text-sky-300 border border-sky-200 dark:border-sky-900 shrink-0">≥65y Cutoff: 2.0</span>
+              </div>
+              <div class="sm:col-span-9">
+                <div class="relative h-7 flex rounded-xs overflow-hidden border border-slate-300 dark:border-slate-700 font-mono text-[9.5px] sm:text-[10px] font-bold">
+                  <div class="h-full bg-emerald-600/90 text-white flex items-center justify-center px-1 text-center" style="width: 34%">&lt;1.3 (&lt;2.0 if ≥65y): Low Risk</div>
+                  <div class="h-full bg-hatch-amber border-l-2 border-amber-600 text-amber-950 dark:text-amber-200 flex items-center justify-center px-1 text-center" style="width: 36%">1.3–2.67: Order VCTE or ELF</div>
+                  <div class="h-full bg-red-700/90 border-l-2 border-white text-white flex items-center justify-center px-1 text-center" style="width: 30%">&gt;2.67: Direct GI/Hep Ref*</div>
+                </div>
+                <div class="relative h-4 mt-0.5 text-[9.5px] sm:text-[10px] font-mono text-slate-500">
+                  <span class="absolute left-0">Repeat q1–2y</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-amber-700 dark:text-amber-400" style="left: 34%">1.3 (2.0 ≥65y)</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-red-700 dark:text-red-400" style="left: 70%">2.67</span>
+                  <span class="absolute right-0">*if 2nd test unavailable</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bar 2: VCTE LSM (kPa) -->
+            <div class="flex flex-col sm:grid sm:grid-cols-12 gap-1 sm:gap-3 sm:items-center">
+              <div class="sm:col-span-3">
+                <div class="font-semibold text-slate-900 dark:text-white leading-tight">VCTE (FibroScan) LSM</div>
+                <div class="text-[10px] sm:text-[10.5px] text-slate-500 font-mono">Kilopascals (kPa)</div>
+              </div>
+              <div class="sm:col-span-9">
+                <div class="relative h-7 flex rounded-xs overflow-hidden border border-slate-300 dark:border-slate-700 font-mono text-[9px] sm:text-[10px] font-bold">
+                  <div class="h-full bg-emerald-600/90 text-white flex items-center justify-center px-1 text-center" style="width: 28%">&lt;8.0: Low (F0–F1)</div>
+                  <div class="h-full bg-hatch-amber border-l-2 border-amber-600 text-amber-950 dark:text-amber-200 flex items-center justify-center px-1 text-center" style="width: 18%">8.0–9.9: Confirm</div>
+                  <div class="h-full bg-amber-600/90 border-l-2 border-white text-white flex items-center justify-center px-1 text-center" style="width: 28%">10.0–19.9: F2–F3*</div>
+                  <div class="h-full bg-red-700/90 border-l-2 border-white text-white flex items-center justify-center px-1 text-center" style="width: 26%">≥20.0: Cirrhosis (F4)</div>
+                </div>
+                <div class="relative h-4 mt-0.5 text-[9.5px] sm:text-[10px] font-mono text-slate-500">
+                  <span class="absolute left-0">q3y (PC)</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-amber-700 dark:text-amber-400" style="left: 28%">8.0</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-amber-700 dark:text-amber-400" style="left: 46%">10.0</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-red-700 dark:text-red-400" style="left: 74%">20.0 kPa</span>
+                  <span class="absolute right-0">*Confirm 15–&lt;20 cACLD</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bar 3: MRE (kPa) & ELF Score -->
+            <div class="flex flex-col sm:grid sm:grid-cols-12 gap-1 sm:gap-3 sm:items-center">
+              <div class="sm:col-span-3">
+                <div class="font-semibold text-slate-900 dark:text-white leading-tight">MRE (kPa) &amp; ELF Test</div>
+                <div class="text-[10px] sm:text-[10.5px] text-slate-500 font-mono">Confirmatory / Blood NIT</div>
+              </div>
+              <div class="sm:col-span-9">
+                <div class="relative h-7 flex rounded-xs overflow-hidden border border-slate-300 dark:border-slate-700 font-mono text-[9px] sm:text-[10px] font-bold">
+                  <div class="h-full bg-emerald-600/90 text-white flex items-center justify-center px-1 text-center" style="width: 30%">MRE &lt;3.1 · ELF &lt;9.2</div>
+                  <div class="h-full bg-hatch-amber border-l-2 border-amber-600 text-amber-950 dark:text-amber-200 flex items-center justify-center px-1 text-center" style="width: 42%">MRE 3.1–4.9* · ELF 9.2–11.2† (F2–F3)</div>
+                  <div class="h-full bg-red-700/90 border-l-2 border-white text-white flex items-center justify-center px-1 text-center" style="width: 28%">MRE ≥5.0 · ELF ≥11.3 (F4)</div>
+                </div>
+                <div class="relative h-4 mt-0.5 text-[9.5px] sm:text-[10px] font-mono text-slate-500">
+                  <span class="absolute left-0">Low Risk</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-amber-700 dark:text-amber-400" style="left: 30%">3.1 / 9.2</span>
+                  <span class="absolute -translate-x-1/2 font-bold text-red-700 dark:text-red-400" style="left: 72%">5.0 / 11.3</span>
+                  <span class="absolute right-0">†Confirm ELF 9.2–9.8 · *MRE 4.5–4.9</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2-Column Assessment Grid: Step 1 Target Groups + Step 2 Alcohol & Rule-Out -->
+          <div class="grid md:grid-cols-2 gap-4 pt-3 border-t border-slate-200 dark:border-slate-800 text-[11px] num">
+            <!-- Box A: Step 1 Target Screening Groups -->
+            <div class="border border-slate-200 dark:border-slate-700 rounded-xs overflow-hidden flex flex-col">
+              <div class="px-3 py-1.5 bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-700 font-semibold text-[10.5px] uppercase tracking-wider text-slate-600 dark:text-slate-300 flex justify-between">
+                <span>Step 1: Who to Screen for Fibrosis (≥F2)</span>
+                <span class="font-mono text-ink-800 dark:text-sky-300">3 High-Risk Groups</span>
+              </div>
+              <div class="p-2.5 space-y-2 flex-1 flex flex-col justify-between">
+                <div class="p-2.5 rounded-xs bg-sky-50/70 dark:bg-sky-950/35 border border-sky-300 dark:border-sky-800">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-mono font-bold text-xs text-sky-900 dark:text-sky-300">1. Type 2 Diabetes (T2D)</span>
+                    <span class="font-mono text-[10px] font-bold text-sky-800 dark:text-sky-300">~65% MASLD · ~23% F2–F4</span>
+                  </div>
+                  <div class="text-[10.5px] text-slate-700 dark:text-slate-300 mt-1">May proceed <strong>directly to imaging-based NIT</strong> (skipping FIB-4) if VCTE/MRE readily available; FIB-4 false-negative rate is 21.1% in T2D.</div>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <div class="p-2.5 rounded-xs bg-emerald-50/60 dark:bg-emerald-950/25 border border-emerald-300 dark:border-emerald-800">
+                    <div class="font-mono font-bold text-[11px] text-emerald-800 dark:text-emerald-300">2. Overweight/Obesity + ≥1 RF</div>
+                    <div class="text-[10.5px] text-slate-700 dark:text-slate-300 mt-1">↑Waist, ↑TG, ↓HDL-C, HTN, prediabetes, or IR (11% F2+ vs 0% w/ obesity alone).</div>
+                  </div>
+                  <div class="p-2.5 rounded-xs bg-amber-50/60 dark:bg-amber-950/25 border border-amber-300 dark:border-amber-800">
+                    <div class="font-mono font-bold text-[11px] text-amber-800 dark:text-amber-300">3. Steatosis / ↑ALT-AST</div>
+                    <div class="text-[10.5px] text-slate-700 dark:text-slate-300 mt-1">Incidental steatosis on any imaging (~11% high risk) or elevated ALT/AST.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Box B: Step 2 Alcohol Screening & Other Liver Disease Rule-Out -->
+            <div class="border border-slate-200 dark:border-slate-700 rounded-xs overflow-hidden">
+              <div class="px-3 py-1.5 bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-700 font-semibold text-[10.5px] uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                Step 2: Alcohol Screening &amp; Secondary Workup (Fig 2)
+              </div>
+              <ul class="p-3 space-y-1.5 text-slate-700 dark:text-slate-300 leading-snug">
+                <li>• <strong>Standardized Alcohol Screen (All):</strong> <strong>AUDIT-C</strong> (≥4 men, ≥3 women = positive) OR <strong>NIAAA single question</strong> ("≥4 [women] / ≥5 [men] drinks/day in past year"; ≥1 = quantify weekly intake).</li>
+                <li>• <strong>MetALD Threshold:</strong> MASLD + moderate alcohol (<strong>≥2 drinks/d [140–350 g/wk] women</strong>; <strong>≥3 drinks/d [210–420 g/wk] men</strong>).</li>
+                <li>• <strong>Core Labs:</strong> CBC + LFTs (protein, albumin, bilirubin, ALT, AST, ALP). Review steatogenic drugs (estrogens, steroids, amiodarone, methotrexate).</li>
+                <li>• <strong>If ↑ALT/AST, Rule Out Other Causes:</strong> <strong>HCV Ab</strong> w/ reflex RNA; consider <strong>HBsAg, HBsAb</strong> (selective HBcAb IgG), <strong>ANA, AMA, ASMA, Ig, ferritin &amp; TSAT, ceruloplasmin, A1AT</strong>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 3: INTERACTIVE CLINICAL TOOLS — TOOL 1A & TOOL 1B           -->
+      <!-- =================================================================== -->
+      <section id="calculators" class="scroll-mt-16 grid lg:grid-cols-2 gap-5">
+        <!-- Tool 1A: FIB-4, Two-Tier NIT & Baveno VII Stratifier -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Tool 1A</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white truncate">FIB-4, Two-Tier NIT &amp; Baveno VII Stratifier <span class="text-xs font-normal text-slate-500">(Steps 3–4)</span></h2>
+            </div>
+            <button type="button" onclick="resetFib4Tool()" class="no-print px-2 py-0.5 text-[10.5px] font-mono text-slate-600 dark:text-slate-300 border border-slate-300 dark:border-slate-700 rounded-xs hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0 transition">Reset</button>
+          </div>
+
+          <div class="p-4 space-y-3 text-xs flex-1 flex flex-col justify-between num">
+            <div class="space-y-2.5">
+              <!-- Age Slider -->
+              <div class="p-2.5 rounded-xs border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/40 space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <div class="font-semibold text-slate-900 dark:text-white leading-tight">1. Patient Age (years)</div>
+                    <div id="fib4-age-hint" class="text-[10px] font-mono text-slate-500 dark:text-slate-400">Age &lt;65: FIB-4 cutoff 1.3</div>
+                  </div>
+                  <div class="flex items-center gap-1 shrink-0">
+                    <button type="button" onclick="adjustFib4Field('age', -1)" aria-label="Decrease Age" class="w-6 h-6 rounded-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-800 dark:text-white font-mono font-bold hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center">&minus;</button>
+                    <span id="fib4-age-val" class="w-9 text-center font-mono font-bold text-sm text-ink-900 dark:text-white">54</span>
+                    <button type="button" onclick="adjustFib4Field('age', 1)" aria-label="Increase Age" class="w-6 h-6 rounded-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-800 dark:text-white font-mono font-bold hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center">+</button>
+                  </div>
+                </div>
+                <input id="fib4-age-slider" type="range" min="18" max="85" value="54" oninput="setFib4Field('age', this.value)" class="clinical-range w-full bg-slate-200 dark:bg-slate-700" />
+              </div>
+
+              <!-- AST, ALT, Platelets Inputs -->
+              <div class="grid grid-cols-3 gap-2">
+                <div class="p-2 rounded-xs border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900">
+                  <label for="fib4-ast" class="block text-[10px] font-mono uppercase text-slate-500 dark:text-slate-400">AST (U/L)</label>
+                  <input id="fib4-ast" type="number" min="5" max="500" value="42" oninput="setFib4Field('ast', this.value)" class="mt-0.5 w-full font-mono font-bold text-sm bg-transparent text-ink-900 dark:text-white focus:outline-none" />
+                </div>
+                <div class="p-2 rounded-xs border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900">
+                  <label for="fib4-alt" class="block text-[10px] font-mono uppercase text-slate-500 dark:text-slate-400">ALT (U/L)</label>
+                  <input id="fib4-alt" type="number" min="5" max="500" value="52" oninput="setFib4Field('alt', this.value)" class="mt-0.5 w-full font-mono font-bold text-sm bg-transparent text-ink-900 dark:text-white focus:outline-none" />
+                </div>
+                <div class="p-2 rounded-xs border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900">
+                  <label for="fib4-plt" class="block text-[10px] font-mono uppercase text-slate-500 dark:text-slate-400">Plt (×10⁹/L)</label>
+                  <input id="fib4-plt" type="number" min="30" max="600" value="185" oninput="setFib4Field('plt', this.value)" class="mt-0.5 w-full font-mono font-bold text-sm bg-transparent text-ink-900 dark:text-white focus:outline-none" />
+                </div>
+              </div>
+
+              <!-- Step 4 / Confirmatory NIT Modality Selector -->
+              <div>
+                <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">2. Second-Tier / Confirmatory NIT (Optional)</div>
+                <div id="nit-mode-btns" class="grid grid-cols-4 gap-1"></div>
+              </div>
+
+              <!-- Dynamic NIT Value Slider (Hidden when 'none') -->
+              <div id="nit-slider-wrap" class="hidden p-2.5 rounded-xs border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/40 space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <div id="nit-slider-label" class="font-semibold text-slate-900 dark:text-white">VCTE LSM (kPa)</div>
+                  <div class="flex items-center gap-1 shrink-0">
+                    <button type="button" onclick="adjustNitVal(-1)" aria-label="Decrease NIT" class="w-6 h-6 rounded-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-800 dark:text-white font-mono font-bold hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center">&minus;</button>
+                    <span id="nit-val-display" class="w-12 text-center font-mono font-bold text-sm text-ink-900 dark:text-white">9.2</span>
+                    <button type="button" onclick="adjustNitVal(1)" aria-label="Increase NIT" class="w-6 h-6 rounded-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-800 dark:text-white font-mono font-bold hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center">+</button>
+                  </div>
+                </div>
+                <input id="nit-slider" type="range" min="3" max="35" step="0.1" value="9.2" oninput="setNitVal(this.value)" class="clinical-range w-full bg-slate-200 dark:bg-slate-700" />
+              </div>
+            </div>
+
+            <!-- Live Risk Stratification Output Box -->
+            <div id="fib4-output" class="p-3 rounded-xs border transition-colors"></div>
+          </div>
+        </div>
+
+        <!-- Tool 1B: MASH Therapy, Resmetirom DDI & 12-Month Response Selector -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-red-700 text-white rounded-xs shrink-0">Tool 1B</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white truncate">MASH Therapy, DDI &amp; 12m Response Selector <span class="text-xs font-normal text-slate-500">(Figs 4–5)</span></h2>
+            </div>
+            <button type="button" onclick="resetMashTool()" class="no-print px-2 py-0.5 text-[10.5px] font-mono text-slate-600 dark:text-slate-300 border border-slate-300 dark:border-slate-700 rounded-xs hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0 transition">Reset</button>
+          </div>
+
+          <div class="p-4 space-y-3 text-xs flex-1 flex flex-col justify-between num">
+            <div class="space-y-2.5">
+              <!-- 1. Fibrosis Stage -->
+              <div>
+                <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">1. Confirmed Fibrosis Stage</div>
+                <div id="mash-stage-btns" class="grid grid-cols-4 gap-1"></div>
+              </div>
+
+              <!-- 2. Body Weight + 12-Month Response -->
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">2. Weight (Resmetirom)</div>
+                  <div id="mash-wt-btns" class="grid grid-cols-2 gap-1"></div>
+                </div>
+                <div>
+                  <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">3. 12m Repeat NIT</div>
+                  <div id="mash-resp-btns" class="grid grid-cols-2 gap-1"></div>
+                </div>
+              </div>
+
+              <!-- 4. Comorbidities & Drug Interaction Modifiers -->
+              <div>
+                <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">4. Comorbidities &amp; Concomitant Meds / DDIs</div>
+                <div id="mash-mod-btns" class="grid grid-cols-2 gap-1.5"></div>
+              </div>
+            </div>
+
+            <!-- Live MASH Therapy Output -->
+            <div id="mash-output" class="p-3 rounded-xs border transition-colors"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 4: FIG 2 — AGA 2026 MASLD CLINICAL CARE FLOWCHART           -->
+      <!-- =================================================================== -->
+      <section id="algorithm" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 2</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">AGA 2026 End-to-End MASLD / MASH Management Flowchart <span class="font-normal text-slate-500 text-xs">(Figs 1 &amp; 4)</span></h2>
+          </div>
+          <!-- Touch-friendly Highlight Tabs -->
+          <div class="no-print flex flex-wrap items-center gap-1 text-[11px]">
+            <span class="text-slate-400 mr-1 hidden sm:inline">Highlight:</span>
+            <button type="button" onclick="highlightPath('all')" data-path="all" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-ink-900 bg-ink-900 text-white font-medium">All</button>
+            <button type="button" onclick="highlightPath('low')" data-path="low" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Low Risk</button>
+            <button type="button" onclick="highlightPath('confirm')" data-path="confirm" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Confirmatory</button>
+            <button type="button" onclick="highlightPath('f2f3')" data-path="f2f3" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">MASH F2–F3</button>
+            <button type="button" onclick="highlightPath('f4')" data-path="f4" class="path-tab px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Cirrhosis F4</button>
+          </div>
+        </div>
+
+        <div class="p-4 sm:p-5">
+          <div class="flex flex-col items-center gap-0">
+            <!-- Step 1–2 Root Banner -->
+            <div class="w-full md:max-w-2xl bg-ink-900 text-white rounded-xs px-4 sm:px-5 py-2.5 text-center">
+              <div class="text-[10px] font-mono uppercase tracking-wider text-sky-200">Universal Entry: Steps 1 &amp; 2 (Primary Care · Endocrine · Cardio · Obesity · GI)</div>
+              <div class="text-xs font-semibold mt-0.5 leading-snug">Identify At-Risk Group → Alcohol Screen (AUDIT-C) + CBC/LFTs (Rule Out Other Liver Disease if ↑ALT/AST) → Lifestyle &amp; CVD Control</div>
+            </div>
+
+            <!-- Side Callout Connector -->
+            <div class="w-full md:max-w-2xl flex flex-col md:flex-row items-center justify-center relative py-2 gap-1.5">
+              <div class="w-px h-4 md:h-5 bg-slate-400 dark:bg-slate-600"></div>
+              <div class="w-full md:w-auto md:absolute md:right-0 md:top-1/2 md:-translate-y-1/2 bg-sky-50 dark:bg-sky-950/60 border border-sky-300 dark:border-sky-800 px-2.5 py-1.5 md:py-1 rounded-xs text-[10.5px] text-center md:text-left text-sky-900 dark:text-sky-200">
+                <strong>Direct Imaging Option ('26 Δ):</strong> Skip FIB-4 → VCTE/MRE if readily available (esp. T2D)
+              </div>
+              <div class="md:hidden text-[10px] font-mono uppercase tracking-wider text-slate-400 pt-1">Risk-Stratified Clinical Pathways ↓</div>
+            </div>
+
+            <!-- Horizontal Distribution Bracket (Desktop only) -->
+            <div class="hidden md:block print:block w-[88%] h-3 border-t border-l border-r border-slate-400 dark:border-slate-600"></div>
+
+            <!-- 4 Parallel Branch Nodes -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 print:grid-cols-4 gap-2.5 md:gap-3 w-full">
+              <!-- Branch 1: Low Risk (F0-F1) -->
+              <div id="branch-low" class="algo-branch border border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-emerald-800 dark:text-emerald-300 pb-1.5 mb-2 border-b border-emerald-200 dark:border-emerald-900">Low Risk (F0–F1)</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">Primary Care / Endocrine</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• FIB-4 &lt;1.3 (&lt;2.0 if ≥65y) OR VCTE &lt;8.0 / ELF &lt;9.2 / MRE &lt;3.1</li>
+                    <li>• <strong>Weight Goal:</strong> ≥5% loss + stop alcohol + statins/CVD control</li>
+                    <li>• <strong>Weight Rx:</strong> Tirzepatide / Semaglutide</li>
+                    <li>• <strong>T2D Rx:</strong> Tirzepatide / Sema / Pioglitazone / SGLT2i</li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-emerald-200/70 dark:border-emerald-900/60 text-[10px] font-mono text-emerald-800 dark:text-emerald-300">Repeat FIB-4 q1–2y (or NIT q3y)</div>
+              </div>
+
+              <!-- Branch 2: GI/Hep Confirmatory Zone -->
+              <div id="branch-confirm" class="algo-branch border border-sky-300 dark:border-sky-800 bg-sky-50/40 dark:bg-sky-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-sky-800 dark:text-sky-300 pb-1.5 mb-2 border-b border-sky-200 dark:border-sky-900">GI Confirmatory Zone</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">Confirm Borderline F2 / cACLD</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• Trigger: VCTE ≥8.0 kPa or ELF ≥9.2 (or FIB-4 &gt;2.67 if no 2nd test)</li>
+                    <li>• <strong>VCTE 8.0–9.9</strong> or <strong>ELF 9.2–9.8:</strong> confirm w/ 2nd test (MRE, repeat VCTE, ELF, or biopsy)</li>
+                    <li>• <strong>VCTE 15–&lt;20</strong> or <strong>MRE 4.5–&lt;5.0:</strong> confirm stage vs cirrhosis</li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-sky-200/70 dark:border-sky-900/60 text-[10px] font-mono text-sky-800 dark:text-sky-300">Biopsy only if discordant NITs</div>
+              </div>
+
+              <!-- Branch 3: Significant Fibrosis (F2-F3) -->
+              <div id="branch-f2f3" class="algo-branch border border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-amber-800 dark:text-amber-300 pb-1.5 mb-2 border-b border-amber-200 dark:border-amber-900">MASH F2–F3 (Non-Cirrhotic)</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">Resmetirom &amp;/or Semaglutide</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• Confirmed VCTE 8.0–19.9 / MRE 3.1–4.9 / ELF 9.2–11.2</li>
+                    <li>• <strong>Weight Goal:</strong> ≥10% loss + MDT care</li>
+                    <li>• <strong>MASH Rx:</strong> Resmetirom (80/100 mg) &amp;/or Semaglutide 2.4 mg QW</li>
+                    <li>• Tailor by T2D, CVD, CKD, HFpEF, OSA</li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-amber-200/70 dark:border-amber-900/60 text-[10px] font-mono text-amber-800 dark:text-amber-300">Repeat NIT at ~12m for response</div>
+              </div>
+
+              <!-- Branch 4: Cirrhosis (F4) -->
+              <div id="branch-f4" class="algo-branch border border-red-300 dark:border-red-800 bg-red-50/40 dark:bg-red-950/25 rounded-xs p-3 flex flex-col justify-between transition-opacity">
+                <div>
+                  <div class="text-[10px] font-mono font-bold uppercase text-red-800 dark:text-red-300 pb-1.5 mb-2 border-b border-red-200 dark:border-red-900">Cirrhosis (Stage F4)</div>
+                  <div class="text-[11.5px] font-bold text-slate-900 dark:text-white leading-snug">Hepatology + HCC &amp; CSPH</div>
+                  <ul class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-snug">
+                    <li>• VCTE ≥20.0 kPa, MRE ≥5.0 kPa, or ELF ≥11.3</li>
+                    <li>• <strong>Start HCC surveillance</strong> (3-yr HCC 5.25% if MRE ≥5)</li>
+                    <li>• <strong>Baveno VII CSPH:</strong> NSBB or EGD variceal screen</li>
+                    <li>• <strong>NO Resmetirom</strong>; GLP-1RA safe in compensated F4 (unproven liver benefit)</li>
+                  </ul>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-red-200/70 dark:border-red-900/60 text-[10px] font-mono text-red-700 dark:text-red-400">Decomp: NO bariatric / caution statin</div>
+              </div>
+            </div>
+
+            <!-- Converging Bracket -->
+            <div class="hidden md:block print:block w-[88%] h-3 border-b border-l border-r border-slate-400 dark:border-slate-600"></div>
+            <div class="w-px h-4 md:h-3 bg-slate-400 dark:bg-slate-600"></div>
+
+            <!-- Summary Strips -->
+            <div class="w-full md:max-w-3xl space-y-2">
+              <div class="border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 rounded-xs px-4 py-2.5 text-[11.5px]">
+                <span class="font-mono text-[10px] font-bold uppercase text-ink-900 dark:text-sky-300 mr-1.5">12-Month Repeat NIT Decision Rule (MASH F2–F3)</span>
+                <strong>Significant LSM improvement</strong> (VCTE ≥25% or MRE ≥20%↓) → Continue &amp; monitor annually. <strong>Moderate improvement</strong> (VCTE &lt;25% / MRE &lt;20%↓) → Consider combination therapy. <strong>Unchanged/worse</strong> → Consider stopping (only stop semaglutide if no other indication), switching, or combination therapy.
+              </div>
+              <div class="border border-emerald-200 dark:border-emerald-900 bg-emerald-50/50 dark:bg-emerald-950/25 rounded-xs px-4 py-2 text-[11px] text-slate-700 dark:text-slate-300">
+                <span class="font-mono text-[10px] font-bold uppercase text-emerald-800 dark:text-emerald-300 mr-1.5">Sequential Combination Strategy</span>
+                Post-hoc MAESTRO-NASH data show ≥5% weight loss and resmetirom confer <strong>independent, complementary</strong> histologic benefits. In treatment-naïve patients, prefer a <strong>sequential approach</strong> tailored to T2D, obesity, CVD, CKD, HFpEF, cost, and access.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 5: FIG 3 — PHARMACOTHERAPY & CARDIOMETABOLIC MATRIX         -->
+      <!-- =================================================================== -->
+      <section id="pharmacology" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 3</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">MASLD / MASH &amp; Cardiometabolic Pharmacotherapy Matrix <span class="font-normal text-slate-500 text-xs">(Fig 5 &amp; Text)</span></h2>
+          </div>
+          <div class="flex items-center gap-2.5 text-[10.5px] text-slate-600 dark:text-slate-300">
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 bg-emerald-600 rounded-xs"></span>FDA MASH F2–F3</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 bg-sky-600 rounded-xs"></span>Metabolic / Off-Label</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 bg-red-600 rounded-xs"></span>Avoid / Caution</span>
+          </div>
+        </div>
+
+        <!-- Mobile-First Stacked Drug Cards -->
+        <div id="drug-mobile" class="md:hidden print:hidden divide-y divide-slate-200 dark:divide-slate-800"></div>
+
+        <!-- Desktop Editorial Pharmacology Table -->
+        <div class="hidden md:block print:block overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse num min-w-[780px]">
+            <thead class="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-700 text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <tr>
+                <th class="py-2.5 px-4 font-semibold w-52">Agent / Mechanism / Dose</th>
+                <th class="py-2.5 px-3 font-semibold w-40">Liver Histology (RCT)</th>
+                <th class="py-2.5 px-3 font-semibold w-44">Metabolic &amp; Organ Impact</th>
+                <th class="py-2.5 px-3 font-semibold">Clinical Pearls, DDIs &amp; Monitoring</th>
+              </tr>
+            </thead>
+            <tbody id="drug-body" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+          </table>
+        </div>
+
+        <!-- Critical DDI & Monitoring Footer Bar -->
+        <div class="px-4 sm:px-5 py-3 bg-slate-50/80 dark:bg-slate-800/40 border-t border-slate-200 dark:border-slate-800 grid sm:grid-cols-2 gap-3 text-[11px] num">
+          <div class="p-2.5 rounded-xs bg-white dark:bg-slate-900 border border-amber-200 dark:border-amber-900">
+            <div class="font-mono text-[10px] font-bold uppercase text-amber-800 dark:text-amber-300">Resmetirom Drug-Drug Interaction Caps</div>
+            <p class="text-slate-700 dark:text-slate-300 mt-0.5 leading-snug"><strong>Avoid strong CYP2C8 inhibitors</strong> (gemfibrozil). With moderate CYP2C8 inhibitors (clopidogrel) → <strong>60 mg/d</strong>. Cap statins: <strong>Rosuva/Simva ≤20 mg/d</strong>; <strong>Atorva/Prava ≤40 mg/d</strong>. Cap <strong>Pioglitazone ≤15 mg/d</strong>.</p>
+          </div>
+          <div class="p-2.5 rounded-xs bg-white dark:bg-slate-900 border border-sky-200 dark:border-sky-900">
+            <div class="font-mono text-[10px] font-bold uppercase text-sky-800 dark:text-sky-300">Incretin Safety &amp; Non-Beneficial T2D Drugs</div>
+            <p class="text-slate-700 dark:text-slate-300 mt-0.5 leading-snug">Titrate semaglutide/tirzepatide q4w; watch <strong>sarcopenia</strong>, GI dehydration (renal check), and adjust insulin/SU. <strong>Metformin, sulfonylureas, insulin, and DPP-4i</strong> have <em>no</em> proven histologic benefit on steatohepatitis in RCTs.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 6: FIG 4A & 4B — CARDIOMETABOLIC & CONFIRMATORY MATRIX      -->
+      <!-- =================================================================== -->
+      <section id="cardiometabolic" class="scroll-mt-16 grid lg:grid-cols-2 gap-5">
+        <!-- Fig 4A: Cardiometabolic Risk, Lifestyle & Bariatric Surgery -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 4A</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white">Lifestyle, CVD Control &amp; Bariatric Surgery <span class="text-xs font-normal text-slate-500">(Fig 3)</span></h2>
+            </div>
+            <span class="font-mono text-[10.5px] font-bold text-ink-800 dark:text-sky-300">All Risk Tiers</span>
+          </div>
+          <div class="p-4 space-y-2.5 text-xs flex-1 flex flex-col justify-between">
+            <div class="space-y-2">
+              <div class="p-2.5 rounded-xs border border-emerald-200 dark:border-emerald-900 bg-emerald-50/40 dark:bg-emerald-950/25 flex items-start gap-2.5">
+                <span class="font-mono text-[10px] font-bold text-emerald-800 dark:text-emerald-300 mt-0.5 shrink-0">01</span>
+                <div><strong class="text-slate-900 dark:text-white">Dose-Response Weight Loss:</strong> <strong>≥5%</strong> reduces steatosis &amp; improves metabolism (low-risk goal); <strong>≥7%</strong> resolves MASH; <strong>≥10%</strong> improves liver fibrosis (high-risk F2+ goal).</div>
+              </div>
+              <div class="p-2.5 rounded-xs border border-slate-200 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/40 flex items-start gap-2.5">
+                <span class="font-mono text-[10px] font-bold text-ink-800 dark:text-sky-300 mt-0.5 shrink-0">02</span>
+                <div><strong class="text-slate-900 dark:text-white">Diet, Exercise &amp; Alcohol Cessation:</strong> Mediterranean diet + <strong>150–300 min/wk moderate</strong> (3–6 METs) or <strong>75–150 min/wk vigorous</strong> exercise (even in lean MASLD). <strong>Discourage ALL alcohol</strong> (even low intake raises cirrhosis &amp; cancer risk).</div>
+              </div>
+              <div class="p-2.5 rounded-xs border border-sky-200 dark:border-sky-900 bg-sky-50/40 dark:bg-sky-950/25 flex items-start gap-2.5">
+                <span class="font-mono text-[10px] font-bold text-sky-800 dark:text-sky-300 mt-0.5 shrink-0">03</span>
+                <div><strong class="text-slate-900 dark:text-white">Bariatric / Metabolic Surgery:</strong> BRAVES RCT showed 3.6× (RYGB) &amp; 3.7× (SG) MASH resolution vs lifestyle. In <strong>compensated MASH cirrhosis</strong>, reduces MALO by 72% &amp; decompensation by 80% (experienced centers + portal HTN workup + pre/post alcohol monitoring). <strong>Contraindicated in decompensated cirrhosis.</strong></div>
+              </div>
+              <div class="p-2.5 rounded-xs border border-slate-200 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/40 flex items-start gap-2.5">
+                <span class="font-mono text-[10px] font-bold text-ink-800 dark:text-sky-300 mt-0.5 shrink-0">04</span>
+                <div><strong class="text-slate-900 dark:text-white">Statins &amp; Lipid Safety:</strong> Safe &amp; recommended across MASLD, MASH, mild ↑ALT/AST, and <strong>Child-Pugh A/B cirrhosis</strong>. Avoid or use reduced dose in <strong>decompensated (Child-Pugh C) cirrhosis</strong>. Ezetimibe, PCSK9i, icosapent ethyl safe.</div>
+              </div>
+            </div>
+            <div class="px-3 py-2 rounded-xs bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900 text-[10.5px] text-amber-900 dark:text-amber-200">
+              <strong>Cardiovascular Mandate:</strong> CVD drives mortality in MASLD prior to cirrhosis — control LDL-C, BP, and A1C aggressively at every visit.
+            </div>
+          </div>
+        </div>
+
+        <!-- Fig 4B: Confirmatory NIT Reference Matrix -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Fig 4B</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white">GI / Hepatology Confirmatory NIT Matrix <span class="text-xs font-normal text-slate-500">(Fig 1)</span></h2>
+            </div>
+            <span class="font-mono text-[10.5px] font-bold text-ink-800 dark:text-sky-300">VCTE · MRE · ELF</span>
+          </div>
+          <div class="p-3 sm:p-4 flex-1 flex flex-col justify-between space-y-2.5">
+            <table class="w-full table-fixed text-[10px] sm:text-[10.5px] border-collapse text-left num">
+              <thead>
+                <tr class="bg-slate-50 dark:bg-slate-800/70 font-mono font-bold text-slate-700 dark:text-slate-200">
+                  <th class="w-[88px] sm:w-[100px] border border-slate-300 dark:border-slate-700 py-1.5 px-1.5">Stage / Risk</th>
+                  <th class="border border-slate-300 dark:border-slate-700 py-1.5 px-1.5">VCTE (kPa)</th>
+                  <th class="border border-slate-300 dark:border-slate-700 py-1.5 px-1.5">MRE (kPa)</th>
+                  <th class="border border-slate-300 dark:border-slate-700 py-1.5 px-1.5">ELF Score</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-emerald-50/50 dark:bg-emerald-950/30 px-1.5 py-2 align-top">
+                    <div class="font-bold text-slate-900 dark:text-white">Low (F0–F1)</div>
+                    <div class="font-mono text-[9.5px] text-emerald-700 dark:text-emerald-400">Repeat q1–3y</div>
+                  </td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top font-mono font-semibold text-slate-800 dark:text-slate-200">&lt;8.0<div class="font-sans font-normal text-[9.5px] text-slate-500">NPV 98–99% (PC)</div></td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top font-mono font-semibold text-slate-800 dark:text-slate-200">&lt;3.1</td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top font-mono font-semibold text-slate-800 dark:text-slate-200">&lt;9.2</td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-amber-50/50 dark:bg-amber-950/30 px-1.5 py-2 align-top">
+                    <div class="font-bold text-slate-900 dark:text-white">Borderline F2</div>
+                    <div class="font-mono text-[9.5px] text-amber-800 dark:text-amber-300">Confirm 2nd Test</div>
+                  </td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top font-mono font-semibold text-amber-800 dark:text-amber-300">8.0–9.9<div class="font-sans font-normal text-[9.5px] text-slate-500">PPV 64% at 8.0</div></td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top font-mono text-slate-600 dark:text-slate-300">3.1–3.5<div class="font-sans text-[9.5px] text-slate-500">AUC 0.92 ≥F2</div></td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top font-mono font-semibold text-amber-800 dark:text-amber-300">9.2–9.8<div class="font-sans font-normal text-[9.5px] text-slate-500">Individualize</div></td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-sky-50/50 dark:bg-sky-950/30 px-1.5 py-2 align-top">
+                    <div class="font-bold text-slate-900 dark:text-white">Sig. (F2–F3)</div>
+                    <div class="font-mono text-[9.5px] text-sky-800 dark:text-sky-300">MASH Rx Eligible</div>
+                  </td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top font-mono font-semibold text-slate-800 dark:text-slate-200">10.0–19.9*<div class="font-sans font-normal text-[9.5px] text-slate-500">Spec &gt;90% ≥10</div></td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top font-mono font-semibold text-slate-800 dark:text-slate-200">3.1–4.9*<div class="font-sans font-normal text-[9.5px] text-slate-500">*Confirm 4.5–4.9</div></td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top font-mono font-semibold text-slate-800 dark:text-slate-200">9.8–11.2<div class="font-sans font-normal text-[9.5px] text-slate-500">PPV 76% ≥9.8</div></td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-300 dark:border-slate-700 bg-red-50/50 dark:bg-red-950/30 px-1.5 py-2 align-top">
+                    <div class="font-bold text-slate-900 dark:text-white">Cirrhosis (F4)</div>
+                    <div class="font-mono text-[9.5px] text-red-700 dark:text-red-400">HCC &amp; CSPH</div>
+                  </td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top font-mono font-bold text-red-700 dark:text-red-400">≥20.0<div class="font-sans font-normal text-[9.5px] text-slate-500">Spec 95% (20.4)</div></td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top font-mono font-bold text-red-700 dark:text-red-400">≥5.0<div class="font-sans font-normal text-[9.5px] text-slate-500">3y HCC 5.25%</div></td>
+                  <td class="border border-slate-300 dark:border-slate-700 px-1.5 py-2 align-top font-mono font-bold text-red-700 dark:text-red-400">≥11.3</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="text-[10px] text-slate-500 leading-snug">
+              <strong>Specialty NITs &amp; Operator Caveat:</strong> 2D-SWE, pSWE, FAST, Agile scores, and MRI cT1 may assist in specialty clinics. Consider repeating elevated primary care VCTE due to operator/machine variability. *Confirm fibrosis stage vs cirrhosis in VCTE 15–&lt;20 kPa or MRE 4.5–&lt;5.0 kPa.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 7: FIG 5 — 12-MONTH RESPONSE & CIRRHOSIS / CSPH PATHWAY     -->
+      <!-- =================================================================== -->
+      <section id="response-cirrhosis" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-red-700 text-white rounded-xs shrink-0">Fig 5</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">12-Month MASH Therapy Response &amp; Cirrhosis / CSPH Monitoring <span class="font-normal text-slate-500 text-xs">(Fig 4 &amp; Baveno VII)</span></h2>
+          </div>
+          <span class="font-mono text-[10.5px] font-bold text-amber-800 dark:text-amber-300">Repeat Imaging NIT at ~12 Months</span>
+        </div>
+
+        <div class="p-4 sm:p-5 space-y-4">
+          <!-- 3-Tier 12-Month Response Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs num">
+            <!-- Tier 1: Significant LSM Improvement -->
+            <div class="border border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/25 rounded-xs p-3 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between border-b border-emerald-200 dark:border-emerald-900 pb-1.5 mb-2">
+                  <span class="font-mono text-[10px] font-bold uppercase text-emerald-800 dark:text-emerald-300">Significant Improvement</span>
+                  <span class="font-mono text-[10px] font-bold text-emerald-800 dark:text-emerald-300">Continue</span>
+                </div>
+                <p class="text-[11px] font-semibold text-slate-800 dark:text-slate-100 mb-1.5">VCTE LSM ≥25% ↓ OR MRE LSM ≥20% ↓</p>
+                <ul class="text-[11px] text-slate-700 dark:text-slate-300 space-y-1 leading-snug">
+                  <li>• Validated noninvasive surrogate of histologic improvement.</li>
+                  <li>• <strong>Action:</strong> Continue current MASH therapy and monitor annually.</li>
+                  <li>• <em>Exception:</em> If NIT remains consistent with F2–F3 despite significant drop, reasonable to consider combination therapy.</li>
+                </ul>
+              </div>
+              <div class="mt-2.5 pt-2 border-t border-emerald-200/70 dark:border-emerald-900/60 text-[10px] font-mono text-emerald-800 dark:text-emerald-300">Annual imaging NIT + LFT/metabolic check</div>
+            </div>
+
+            <!-- Tier 2: Moderate LSM Improvement -->
+            <div class="border border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/25 rounded-xs p-3 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between border-b border-amber-200 dark:border-amber-900 pb-1.5 mb-2">
+                  <span class="font-mono text-[10px] font-bold uppercase text-amber-800 dark:text-amber-300">Moderate Improvement</span>
+                  <span class="font-mono text-[10px] font-bold text-amber-800 dark:text-amber-300">Add / Combo</span>
+                </div>
+                <p class="text-[11px] font-semibold text-slate-800 dark:text-slate-100 mb-1.5">VCTE LSM &lt;25% ↓ OR MRE LSM &lt;20% ↓</p>
+                <ul class="text-[11px] text-slate-700 dark:text-slate-300 space-y-1 leading-snug">
+                  <li>• Partial response while remaining in high-risk fibrosis range.</li>
+                  <li>• <strong>Action:</strong> Consider <strong>combination therapy</strong> (e.g., adding resmetirom to GLP-1RA or vice versa) + intensify weight loss.</li>
+                  <li>• <em>Exception:</em> If NIT already regressed to F0–F1, continue monotherapy &amp; monitor annually.</li>
+                </ul>
+              </div>
+              <div class="mt-2.5 pt-2 border-t border-amber-200/70 dark:border-amber-900/60 text-[10px] font-mono text-amber-800 dark:text-amber-300">Assess adherence &amp; GLP-1 weight confounding</div>
+            </div>
+
+            <!-- Tier 3: Unchanged or Worse -->
+            <div class="border border-red-300 dark:border-red-800 bg-red-50/50 dark:bg-red-950/35 rounded-xs p-3 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between border-b border-red-200 dark:border-red-900 pb-1.5 mb-2">
+                  <span class="font-mono text-[10px] font-bold uppercase text-red-800 dark:text-red-300">Unchanged or Worse</span>
+                  <span class="font-mono text-[10px] font-bold text-red-700 dark:text-red-400">Stop / Switch</span>
+                </div>
+                <p class="text-[11px] font-semibold text-red-950 dark:text-red-200 mb-1.5">No LSM Drop or Progression Toward F4</p>
+                <ul class="text-[11px] text-slate-800 dark:text-slate-200 space-y-1 leading-snug">
+                  <li>• Re-check adherence, alcohol intake, and metabolic control.</li>
+                  <li>• <strong>Action:</strong> Consider stopping, switching agent, or adding combination therapy.</li>
+                  <li>• <em>Rule:</em> Only stop <strong>semaglutide</strong> if patient has <strong>no other indication</strong> (T2D, obesity, CVD, CKD).</li>
+                </ul>
+              </div>
+              <div class="mt-2.5 pt-2 border-t border-red-200/70 dark:border-red-900/60 text-[10px] font-mono text-red-800 dark:text-red-300">Evaluate for cirrhosis / HCC if progressing</div>
+            </div>
+          </div>
+
+          <!-- Monitoring & Cirrhosis Safety Bundle -->
+          <div class="border border-ink-700/30 dark:border-sky-800 bg-ink-50/70 dark:bg-slate-800/60 rounded-xs p-3.5 text-xs">
+            <div class="font-mono text-[10px] font-bold uppercase text-ink-900 dark:text-sky-300 mb-1.5">Resmetirom Lab Safety &amp; Baveno VII Cirrhosis Surveillance Bundle</div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-[11px] text-slate-700 dark:text-slate-300">
+              <div><strong>1. Resmetirom Baseline Thyroid:</strong> Check TSH/free T4 before starting; treat overt hypo/hyperthyroidism first. No routine repeat needed unless symptomatic (central FT4 suppression expected).</div>
+              <div><strong>2. Resmetirom LFT Schedule:</strong> Check liver panel at <strong>baseline, 3, 6, and 12 months</strong> (transient month-1 ALT/AST elevation can occur, especially with statins).</div>
+              <div><strong>3. HCC Surveillance Threshold:</strong> Initiate regular HCC surveillance once cirrhosis confirmed: <strong>VCTE ≥20 kPa</strong>, <strong>MRE ≥5.0 kPa</strong> (3-yr HCC 5.25% vs 0.35%), or <strong>ELF ≥11.3</strong>.</div>
+              <div><strong>4. Baveno VII CSPH Criteria:</strong> High risk if <strong>VCTE 20–25 kPa + Plt &lt;150</strong> or <strong>VCTE 15–20 kPa + Plt &lt;110</strong> (or VCTE ≥25) → consider <strong>NSBB</strong> or variceal endoscopy.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 8: TABLE 1 — HEALTH SYSTEM IMPLEMENTATION & PEARLS          -->
+      <!-- =================================================================== -->
+      <section id="implementation" class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-ink-900 text-white rounded-xs shrink-0">Tbl 1</span>
+            <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">Pragmatic Implementation Framework &amp; Equity Roadmap <span class="font-normal text-slate-500 text-xs">(Fig 6 · CFIR + Proctor)</span></h2>
+          </div>
+        </div>
+
+        <!-- Mobile-First List -->
+        <div class="md:hidden print:hidden divide-y divide-slate-100 dark:divide-slate-800 text-xs">
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Contextual Readiness (CFIR)</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-ink-900 text-white shrink-0">Pre-Launch</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Assess Innovation fit, People (champions &amp; leadership), Processes, Work Environment (EHR), and External Environment (reimbursement/access).</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Implementation Strategies</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-sky-100 dark:bg-sky-950 text-sky-900 dark:text-sky-200 border border-sky-200 dark:border-sky-800 shrink-0">EHR + PDSA</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Combine automated EHR FIB-4 scoring/alerts, provider education, audit &amp; feedback, facilitation, and iterative PDSA quality-improvement cycles.</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Implementation &amp; Quality Outcomes</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-emerald-100 dark:bg-emerald-950 text-emerald-900 dark:text-emerald-200 border border-emerald-200 dark:border-emerald-800 shrink-0">Proctor</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Track Acceptability, Adoption, Feasibility, Cost, Sustainability; Safety (fewer biopsies), Timeliness, Efficiency, and F2+ detection Effectiveness.</p>
+          </div>
+          <div class="px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-white">Health Equity &amp; Patient Outcomes</span>
+              <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-xs bg-amber-100 dark:bg-amber-950 text-amber-900 dark:text-amber-200 border border-amber-200 dark:border-amber-800 shrink-0">Priority</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Proactive screening in safety-net clinics to address higher MASLD burden in Hispanic patients and worse clinical outcomes in Black patients.</p>
+          </div>
+        </div>
+
+        <!-- Desktop Matrix Table -->
+        <div class="hidden md:block print:block overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse min-w-[600px]">
+            <thead class="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-700 text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <tr>
+                <th class="py-2 px-4 font-semibold w-48">Framework Domain</th>
+                <th class="py-2 px-3 font-semibold w-44">Core Constructs</th>
+                <th class="py-2 px-4 font-semibold">Actionable Health-System Application</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800 text-[11.5px]">
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Contextual Factors (CFIR)</td>
+                <td class="py-2 px-3 font-mono text-[10.5px] text-ink-800 dark:text-sky-300">People · Process · EHR · Financing</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Identify clinic champions, assess EHR capabilities &amp; NIT access/reimbursement, and tailor pathway to primary care vs specialty workflows.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Implementation Strategies</td>
+                <td class="py-2 px-3 font-mono text-[10.5px] text-ink-800 dark:text-sky-300">Auto-FIB-4 · Audit · PDSA</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Deploy automated EHR FIB-4 calculation &amp; reminder alerts (proven in RCTs), targeted clinician education, audit-and-feedback, and iterative PDSA tests.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Pathway &amp; Quality Outcomes</td>
+                <td class="py-2 px-3 font-mono text-[10.5px] text-emerald-700 dark:text-emerald-400">Safety · Timeliness · Efficiency</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Monitor acceptability, adoption, cost, sustainability; reduce unnecessary liver biopsies, shorten time to specialist referral, and increase F2+ treatment initiation.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-semibold text-slate-900 dark:text-white">Equity &amp; Patient Outcomes</td>
+                <td class="py-2 px-3 font-mono text-[10.5px] text-amber-800 dark:text-amber-300">Safety-Net · Shared Decisions</td>
+                <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Embed equitable access in safety-net clinics (addressing higher MASLD prevalence in Hispanic &amp; worse outcomes in Black patients) with patient-centered care.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Collapsible Practical Pearls -->
+        <div class="divide-y divide-slate-200 dark:divide-slate-800 border-t border-slate-200 dark:border-slate-800 text-xs">
+          <details class="group px-4 sm:px-5 py-2.5">
+            <summary class="flex items-center justify-between cursor-pointer font-semibold text-slate-800 dark:text-slate-200">
+              <span>FIB-4 Age Nuances (&lt;35y &amp; ≥65y) &amp; Emerging Primary-Care Scores</span>
+              <svg class="summary-chevron w-3.5 h-3.5 text-slate-400 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <p class="pt-2 pb-1 text-slate-600 dark:text-slate-300 leading-relaxed">
+              In adults <strong>≥65 years</strong>, raising the FIB-4 cutoff from 1.3 to <strong>2.0</strong> drops the false-positive rate from 52% to 15% (false-negative 13%) — however, clinical judgment still justifies VCTE/ELF case-finding in older patients with FIB-4 1.3–2.0 plus T2D and multiple metabolic risk factors. Conversely, FIB-4 performs suboptimally in adults <strong>&lt;35 years</strong>; young adults with both T2D and obesity (≥3 risk factors) have ~15.7% fibrosis prevalence and may merit direct imaging NIT. Serial FIB-4 testing boosts cirrhosis/HCC sensitivity from 60.6% to 80.7%. Emerging scores (LiverPRO, SAFE, LiverRisk) may supplement FIB-4 as validation matures.
+            </p>
+          </details>
+          <details class="group px-4 sm:px-5 py-2.5">
+            <summary class="flex items-center justify-between cursor-pointer font-semibold text-slate-800 dark:text-slate-200">
+              <span>Why Vitamin E Is Deprioritized &amp; Interpreting LSM After Rapid Weight Loss</span>
+              <svg class="summary-chevron w-3.5 h-3.5 text-slate-400 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <p class="pt-2 pb-1 text-slate-600 dark:text-slate-300 leading-relaxed">
+              <strong>Vitamin E</strong> improved steatohepatitis only in non-diabetic MASH without fibrosis benefit and failed in T2D RCTs; given potential risks of prostate cancer (SELECT), hemorrhagic stroke/bleeding (especially on anticoagulants), and all-cause mortality, it is <strong>not recommended</strong> when other therapies are available. When monitoring patients on <strong>GLP-1RAs</strong> at 12 months, interpret VCTE/MRE cautiously because substantial weight loss itself can confound liver stiffness measurements; also monitor muscle mass to prevent <strong>sarcopenia</strong>.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 9: TABLE 2 — REFERRAL & PORTAL HYPERTENSION TRIAGE          -->
+      <!-- =================================================================== -->
+      <section id="referrals" class="scroll-mt-16 pb-10">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+          <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-red-700 text-white rounded-xs shrink-0">Tbl 2</span>
+              <h2 class="text-sm font-bold text-ink-900 dark:text-white leading-snug">GI / Hepatology Referral, Cirrhosis &amp; Multidisciplinary Triage Matrix</h2>
+            </div>
+          </div>
+
+          <div class="divide-y divide-slate-200 dark:divide-slate-800 text-xs">
+            <div class="flex flex-col md:flex-row">
+              <div class="md:w-44 shrink-0 px-4 py-2.5 md:py-3 bg-red-50 dark:bg-red-950/50 border-b md:border-b-0 md:border-r border-red-200 dark:border-red-900 flex md:block items-baseline justify-between gap-2">
+                <div class="font-mono text-[10px] font-bold uppercase text-red-700 dark:text-red-400">Priority 1</div>
+                <div class="font-bold text-red-950 dark:text-red-200 md:mt-0.5">Urgent Hepatology / Cirrhosis</div>
+              </div>
+              <div class="flex-1 px-4 py-3 text-slate-700 dark:text-slate-200">
+                <ul class="grid sm:grid-cols-2 gap-x-6 gap-y-1.5">
+                  <li>• <strong>Suspected Cirrhosis (F4):</strong> VCTE ≥20.0 kPa, MRE ≥5.0 kPa, ELF ≥11.3, or clinical signs of decompensation</li>
+                  <li>• <strong>Baveno VII CSPH Risk:</strong> VCTE 20–25 kPa + Plt &lt;150, VCTE 15–20 kPa + Plt &lt;110, or VCTE ≥25 kPa (NSBB / EGD)</li>
+                  <li>• <strong>Other Liver Diseases:</strong> Positive viral hepatitis (HCV RNA+, HBsAg+), autoimmune, hemochromatosis, Wilson, or A1AT</li>
+                  <li>• <strong>MetALD / Heavy Alcohol:</strong> Positive AUDIT-C with advanced fibrosis or cirrhosis — co-manage with hepatology &amp; addiction care</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row">
+              <div class="md:w-44 shrink-0 px-4 py-2.5 md:py-3 bg-amber-50 dark:bg-amber-950/40 border-b md:border-b-0 md:border-r border-amber-200 dark:border-amber-900 flex md:block items-baseline justify-between gap-2">
+                <div class="font-mono text-[10px] font-bold uppercase text-amber-700 dark:text-amber-400">Priority 2</div>
+                <div class="font-bold text-amber-950 dark:text-amber-200 md:mt-0.5">GI / Hepatology Specialty</div>
+              </div>
+              <div class="flex-1 px-4 py-3 text-slate-700 dark:text-slate-200">
+                <ul class="grid sm:grid-cols-2 gap-x-6 gap-y-1.5">
+                  <li>• <strong>High-Risk 2nd-Tier NIT:</strong> VCTE LSM ≥8.0 kPa or ELF ≥9.2 for confirmatory fibrosis staging</li>
+                  <li>• <strong>High FIB-4 Without 2nd Test:</strong> FIB-4 &gt;2.67 (direct referral) or FIB-4 ≥1.3 (≥2.0 if ≥65y) when VCTE/ELF unavailable</li>
+                  <li>• <strong>MASH-Directed Therapy:</strong> Confirmed F2–F3 candidates for Resmetirom, Semaglutide 2.4 mg QW, or combination therapy</li>
+                  <li>• <strong>Discordant NITs / Biopsy:</strong> Conflicting VCTE/ELF/MRE results or uncertainty between F3 and compensated F4</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row">
+              <div class="md:w-44 shrink-0 px-4 py-2.5 md:py-3 bg-slate-50 dark:bg-slate-800/60 border-b md:border-b-0 md:border-r border-slate-200 dark:border-slate-700 flex md:block items-baseline justify-between gap-2">
+                <div class="font-mono text-[10px] font-bold uppercase text-slate-500">Routine / MDT</div>
+                <div class="font-bold text-slate-900 dark:text-white md:mt-0.5">Primary Care, Endo &amp; Cardio</div>
+              </div>
+              <div class="flex-1 px-4 py-3 text-slate-700 dark:text-slate-200">
+                Manage low-risk MASLD (FIB-4 &lt;1.3 [&lt;2.0 if ≥65y] or VCTE &lt;8.0 / ELF &lt;9.2) longitudinally with dietitians, endocrinologists, obesity specialists, and cardiologists: repeat FIB-4 q1–2y (or VCTE/ELF q3y), target ≥5% weight loss, optimize T2D/lipids/BP, and reinforce zero alcohol.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="mt-5 text-[10.5px] text-slate-500 dark:text-slate-400 flex flex-col sm:flex-row justify-between gap-1 px-1">
+          <span>Source: <em>Kanwal F, Bril F, Wong VWS, et al. AGA Clinical Care Pathway for MASLD. Gastroenterology 2026;171:164–183</em> (gastro.org/MASLD).</span>
+          <span>For licensed clinicians — complementary to society practice guidelines; apply independent judgment.</span>
+        </footer>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CLIPBOARD FALLBACK (IFRAME-SAFE)
+    // =========================================================================
+    function copyTextFallback(text, btnId) {
+      const btn = document.getElementById(btnId);
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        if (btn) {
+          const orig = btn.textContent;
+          btn.textContent = 'Copied';
+          setTimeout(() => { btn.textContent = orig; }, 1500);
+        }
+      } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    // =========================================================================
+    // TOOL 1A: FIB-4, TWO-TIER NIT & BAVENO VII STRATIFIER (STEPS 3–4)
+    // =========================================================================
+    const fib4State = {
+      age: 54,
+      ast: 42,
+      alt: 52,
+      plt: 185,
+      nitMode: 'none', // 'none' | 'vcte' | 'elf' | 'mre'
+      vcte: 9.2,
+      elf: 9.5,
+      mre: 3.4
+    };
+    let lastFib4Summary = '';
+
+    function setFib4Field(key, val) {
+      const n = parseFloat(val);
+      if (isNaN(n)) return;
+      if (key === 'age') fib4State.age = Math.max(18, Math.min(85, Math.round(n)));
+      if (key === 'ast') fib4State.ast = Math.max(5, Math.min(500, n));
+      if (key === 'alt') fib4State.alt = Math.max(5, Math.min(500, n));
+      if (key === 'plt') fib4State.plt = Math.max(30, Math.min(600, n));
+      renderFib4Tool();
+    }
+    function adjustFib4Field(key, delta) { setFib4Field(key, fib4State[key] + delta); }
+
+    function setNitMode(mode) {
+      fib4State.nitMode = mode;
+      renderFib4Tool();
+    }
+    function setNitVal(val) {
+      const n = parseFloat(val);
+      if (isNaN(n)) return;
+      if (fib4State.nitMode === 'vcte') fib4State.vcte = Math.max(2.0, Math.min(40.0, n));
+      if (fib4State.nitMode === 'elf') fib4State.elf = Math.max(6.5, Math.min(13.5, n));
+      if (fib4State.nitMode === 'mre') fib4State.mre = Math.max(1.5, Math.min(9.0, n));
+      renderFib4Tool();
+    }
+    function adjustNitVal(dir) {
+      if (fib4State.nitMode === 'vcte') setNitVal((fib4State.vcte + dir * 0.5).toFixed(1));
+      if (fib4State.nitMode === 'elf') setNitVal((fib4State.elf + dir * 0.1).toFixed(1));
+      if (fib4State.nitMode === 'mre') setNitVal((fib4State.mre + dir * 0.1).toFixed(1));
+    }
+    function resetFib4Tool() {
+      fib4State.age = 54; fib4State.ast = 42; fib4State.alt = 52; fib4State.plt = 185;
+      fib4State.nitMode = 'none'; fib4State.vcte = 9.2; fib4State.elf = 9.5; fib4State.mre = 3.4;
+      const astEl = document.getElementById('fib4-ast');
+      const altEl = document.getElementById('fib4-alt');
+      const pltEl = document.getElementById('fib4-plt');
+      if (astEl) astEl.value = 42;
+      if (altEl) altEl.value = 52;
+      if (pltEl) pltEl.value = 185;
+      renderFib4Tool();
+    }
+
+    function renderFib4Tool() {
+      const ageVal = document.getElementById('fib4-age-val');
+      const ageSlider = document.getElementById('fib4-age-slider');
+      const ageHint = document.getElementById('fib4-age-hint');
+      const modeBox = document.getElementById('nit-mode-btns');
+      const wrap = document.getElementById('nit-slider-wrap');
+      const nitLabel = document.getElementById('nit-slider-label');
+      const nitDisp = document.getElementById('nit-val-display');
+      const nitSlider = document.getElementById('nit-slider');
+      const outBox = document.getElementById('fib4-output');
+      if (!modeBox || !outBox) return;
+
+      if (ageVal) ageVal.textContent = fib4State.age;
+      if (ageSlider) ageSlider.value = fib4State.age;
+      if (ageHint) {
+        if (fib4State.age < 35) {
+          ageHint.textContent = 'Age <35: FIB-4 suboptimal; consider imaging NIT if ≥3 RFs';
+          ageHint.className = 'text-[10px] font-mono font-bold text-amber-700 dark:text-amber-400';
+        } else if (fib4State.age >= 65) {
+          ageHint.textContent = 'Age ≥65: Raised FIB-4 cutoff 2.0 (reduces false+)';
+          ageHint.className = 'text-[10px] font-mono font-bold text-sky-700 dark:text-sky-400';
+        } else {
+          ageHint.textContent = 'Age 35–64: Standard FIB-4 cutoff 1.3';
+          ageHint.className = 'text-[10px] font-mono text-slate-500 dark:text-slate-400';
+        }
+      }
+
+      const modes = [
+        { id: 'none', label: 'FIB-4 Only' },
+        { id: 'vcte', label: 'VCTE (kPa)' },
+        { id: 'elf', label: 'ELF Score' },
+        { id: 'mre', label: 'MRE (kPa)' }
+      ];
+      modeBox.innerHTML = modes.map(m => {
+        const act = fib4State.nitMode === m.id;
+        return `<button type="button" onclick="setNitMode('${m.id}')" class="py-1.5 px-1 rounded-xs border font-mono text-[10px] font-bold transition ${act ? 'bg-ink-900 text-white border-ink-900 dark:bg-sky-700 dark:border-sky-700' : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">${m.label}</button>`;
+      }).join('');
+
+      if (wrap && nitLabel && nitDisp && nitSlider) {
+        if (fib4State.nitMode === 'none') {
+          wrap.classList.add('hidden');
+        } else {
+          wrap.classList.remove('hidden');
+          if (fib4State.nitMode === 'vcte') {
+            nitLabel.textContent = 'VCTE LSM (kPa)';
+            nitSlider.min = 2.0; nitSlider.max = 35.0; nitSlider.step = 0.1; nitSlider.value = fib4State.vcte;
+            nitDisp.textContent = `${fib4State.vcte.toFixed(1)} kPa`;
+          } else if (fib4State.nitMode === 'elf') {
+            nitLabel.textContent = 'ELF Score (Blood Biomarker)';
+            nitSlider.min = 7.0; nitSlider.max = 13.0; nitSlider.step = 0.1; nitSlider.value = fib4State.elf;
+            nitDisp.textContent = fib4State.elf.toFixed(1);
+          } else {
+            nitLabel.textContent = 'MRE LSM (kPa)';
+            nitSlider.min = 1.5; nitSlider.max = 8.0; nitSlider.step = 0.1; nitSlider.value = fib4State.mre;
+            nitDisp.textContent = `${fib4State.mre.toFixed(1)} kPa`;
+          }
+        }
+      }
+
+      // Calculate FIB-4
+      const fib4 = (fib4State.age * fib4State.ast) / (fib4State.plt * Math.sqrt(fib4State.alt));
+      const fib4Str = fib4.toFixed(2);
+      const cutoff = fib4State.age >= 65 ? 2.0 : 1.3;
+
+      let badge = '';
+      let badgeCls = 'bg-emerald-700 text-white';
+      let boxCls = 'bg-emerald-50/60 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800';
+      let headline = '';
+      let action = '';
+      let alerts = [];
+
+      if (fib4State.nitMode === 'none') {
+        if (fib4 < cutoff) {
+          badge = `LOW RISK · FIB-4 ${fib4Str}`;
+          badgeCls = 'bg-emerald-700 text-white';
+          boxCls = 'bg-emerald-50/60 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800';
+          headline = 'Low Risk for Clinically Significant Fibrosis (Manage in Primary Care / Endocrine)';
+          action = 'Target ≥5% weight loss, alcohol cessation, statins/CVD control. Repeat FIB-4 in 1–2 years (annual aligns with T2D visits).';
+          if (fib4State.age >= 65 && fib4 >= 1.3) {
+            alerts.push('Age ≥65 w/ FIB-4 1.3–2.0: Consider VCTE/ELF if T2D + multiple metabolic RFs.');
+          }
+          if (fib4State.age < 35) {
+            alerts.push('Age <35: FIB-4 has suboptimal accuracy; consider imaging NIT if T2D + obesity.');
+          }
+        } else if (fib4 <= 2.67) {
+          badge = `ELEVATED · FIB-4 ${fib4Str}`;
+          badgeCls = 'bg-amber-600 text-white';
+          boxCls = 'bg-amber-50/75 dark:bg-amber-950/35 border-amber-300 dark:border-amber-800';
+          headline = 'Proceed to Step 4 Second-Tier Test (VCTE LSM or ELF)';
+          action = 'Order VCTE (cutoff ≥8.0 kPa) or ELF blood test (cutoff ≥9.2). If 2nd test unavailable, consider GI/hepatology referral.';
+        } else {
+          badge = `HIGH PROBABILITY · FIB-4 ${fib4Str}`;
+          badgeCls = 'bg-red-700 text-white';
+          boxCls = 'bg-red-50/75 dark:bg-red-950/40 border-red-400 dark:border-red-700';
+          headline = 'FIB-4 >2.67: Order 2nd Test OR Refer Directly to GI / Hepatology';
+          action = 'High probability of clinically significant fibrosis (annual liver-event risk 2.7%). Direct GI/hepatology referral is appropriate if VCTE/ELF unavailable.';
+        }
+      } else if (fib4State.nitMode === 'vcte') {
+        const v = fib4State.vcte;
+        if (v < 8.0) {
+          badge = `LOW RISK · VCTE ${v.toFixed(1)} kPa`;
+          badgeCls = 'bg-emerald-700 text-white';
+          boxCls = 'bg-emerald-50/60 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800';
+          headline = 'Low Risk for Significant Fibrosis (F0–F1; FIB-4 ' + fib4Str + ')';
+          action = 'Manage in primary care/endocrinology (≥5% weight loss, CVD control). Repeat VCTE in 3 years (or 1–3y in specialty).';
+        } else if (v < 10.0) {
+          badge = `BORDERLINE F2 · VCTE ${v.toFixed(1)} kPa`;
+          badgeCls = 'bg-amber-600 text-white';
+          boxCls = 'bg-amber-50/75 dark:bg-amber-950/35 border-amber-300 dark:border-amber-800';
+          headline = 'Refer GI/Hepatology — Confirm F2 with 2nd Test (VCTE 8.0–9.9 kPa)';
+          action = 'VCTE 8.0 kPa has ~64% PPV; confirm stage ≥F2 via MRE, repeat VCTE, ELF, or liver biopsy prior to initiating MASH-directed therapy.';
+        } else if (v < 20.0) {
+          badge = `SIGNIFICANT F2–F3 · VCTE ${v.toFixed(1)} kPa`;
+          badgeCls = 'bg-sky-700 text-white';
+          boxCls = 'bg-sky-50/70 dark:bg-sky-950/30 border-sky-300 dark:border-sky-800';
+          headline = 'Confirmed Clinically Significant Fibrosis (F2–F3) — MASH Rx Eligible';
+          action = 'Target ≥10% weight loss + initiate Resmetirom and/or Semaglutide 2.4 mg QW. Repeat VCTE in ~12 months (target ≥25%↓).';
+          if (v >= 15.0) {
+            alerts.push('VCTE 15–<20 kPa (cACLD zone): Confirm stage vs cirrhosis with additional test (MRE/ELF/biopsy).');
+            if (fib4State.plt < 110) {
+              alerts.push('BAVENO VII CSPH ALERT: VCTE 15–20 kPa + Plt <110 → Consider NSBB or variceal EGD.');
+            }
+          }
+        } else {
+          badge = `CIRRHOSIS (F4) · VCTE ${v.toFixed(1)} kPa`;
+          badgeCls = 'bg-red-700 text-white';
+          boxCls = 'bg-red-50/80 dark:bg-red-950/40 border-red-400 dark:border-red-700';
+          headline = 'Cirrhosis (Stage F4) — Hepatology, HCC Surveillance & Portal HTN';
+          action = 'Initiate HCC surveillance. Resmetirom is NOT advised in cirrhosis; GLP-1RA safe in compensated F4 (unproven liver benefit).';
+          if (v >= 25.0 || fib4State.plt < 150) {
+            alerts.push('BAVENO VII CSPH ALERT: VCTE ≥25 kPa or VCTE 20–25 + Plt <150 → High risk of CSPH; consider NSBB or EGD.');
+          }
+        }
+      } else if (fib4State.nitMode === 'elf') {
+        const e = fib4State.elf;
+        if (e < 9.2) {
+          badge = `LOW RISK · ELF ${e.toFixed(1)}`;
+          badgeCls = 'bg-emerald-700 text-white';
+          boxCls = 'bg-emerald-50/60 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800';
+          headline = 'Low Risk for Significant Fibrosis (F0–F1; FIB-4 ' + fib4Str + ')';
+          action = 'Manage in primary care/endocrinology. Repeat ELF or VCTE in 3 years (or 1–3y in specialty).';
+        } else if (e <= 9.8) {
+          badge = `BORDERLINE F2 · ELF ${e.toFixed(1)}`;
+          badgeCls = 'bg-amber-600 text-white';
+          boxCls = 'bg-amber-50/75 dark:bg-amber-950/35 border-amber-300 dark:border-amber-800';
+          headline = 'Refer GI/Hepatology — Confirm F2 with 2nd Test (ELF 9.2–9.8)';
+          action = 'Individualize decision and confirm clinically significant fibrosis with VCTE, MRE, or biopsy before MASH-directed therapy.';
+        } else if (e < 11.3) {
+          badge = `SIGNIFICANT F2–F3 · ELF ${e.toFixed(1)}`;
+          badgeCls = 'bg-sky-700 text-white';
+          boxCls = 'bg-sky-50/70 dark:bg-sky-950/30 border-sky-300 dark:border-sky-800';
+          headline = 'Clinically Significant Fibrosis (F2–F3; PPV 76% at ≥9.8)';
+          action = 'GI/Hepatology co-management; target ≥10% weight loss + assess for Resmetirom and/or Semaglutide 2.4 mg QW.';
+        } else {
+          badge = `CIRRHOSIS (F4) · ELF ${e.toFixed(1)}`;
+          badgeCls = 'bg-red-700 text-white';
+          boxCls = 'bg-red-50/80 dark:bg-red-950/40 border-red-400 dark:border-red-700';
+          headline = 'Cirrhosis (Stage F4; High Specificity at ELF ≥11.3)';
+          action = 'Refer Hepatology for HCC surveillance and portal hypertension evaluation. Do NOT start Resmetirom.';
+        }
+      } else {
+        const m = fib4State.mre;
+        if (m < 3.1) {
+          badge = `LOW RISK · MRE ${m.toFixed(1)} kPa`;
+          badgeCls = 'bg-emerald-700 text-white';
+          boxCls = 'bg-emerald-50/60 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800';
+          headline = 'Low Risk for Significant Fibrosis (F0–F1; FIB-4 ' + fib4Str + ')';
+          action = 'Repeat MRE/VCTE/ELF in 1–3 years unless clinical circumstances change.';
+        } else if (m < 5.0) {
+          badge = `SIGNIFICANT F2–F3 · MRE ${m.toFixed(1)} kPa`;
+          badgeCls = 'bg-sky-700 text-white';
+          boxCls = 'bg-sky-50/70 dark:bg-sky-950/30 border-sky-300 dark:border-sky-800';
+          headline = 'Confirmed Significant Fibrosis (F2–F3; AUC 0.92)';
+          action = 'Target ≥10% weight loss + MASH-directed therapy (Resmetirom &/or Semaglutide 2.4 mg QW). Repeat MRE in ~12m (target ≥20%↓).';
+          if (m >= 4.5) {
+            alerts.push('MRE 4.5–<5.0 kPa: Consider additional testing to distinguish F3 vs early cirrhosis (F4).');
+          }
+        } else {
+          badge = `CIRRHOSIS (F4) · MRE ${m.toFixed(1)} kPa`;
+          badgeCls = 'bg-red-700 text-white';
+          boxCls = 'bg-red-50/80 dark:bg-red-950/40 border-red-400 dark:border-red-700';
+          headline = 'Cirrhosis (Stage F4) — 3-Year HCC Risk 5.25%';
+          action = 'Initiate HCC surveillance and evaluate for portal hypertension. Resmetirom not advised in cirrhosis.';
+        }
+      }
+
+      lastFib4Summary = `AGA 2026 MASLD Stratification (Age ${fib4State.age}, AST ${fib4State.ast}, ALT ${fib4State.alt}, Plt ${fib4State.plt}, FIB-4 ${fib4Str}): ${badge}. ${headline}. ${action}${alerts.length ? ' Alerts: ' + alerts.join(' ') : ''}`;
+
+      outBox.className = `p-3 rounded-xs border space-y-1.5 transition-colors ${boxCls}`;
+      outBox.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="px-1.5 py-0.5 rounded-xs font-mono text-[10px] font-bold uppercase ${badgeCls}">${badge}</span>
+          <button id="fib4-copy-btn" type="button" onclick="copyTextFallback(lastFib4Summary, 'fib4-copy-btn')"
+            class="no-print px-2 py-0.5 rounded-xs bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono text-[10px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            Copy Note
+          </button>
+        </div>
+        <div class="font-semibold text-[11.5px] text-slate-900 dark:text-white leading-snug">${headline}</div>
+        <p class="text-[10.5px] text-slate-700 dark:text-slate-200 leading-snug">${action}</p>
+        ${alerts.length ? `<div class="pt-1 border-t border-slate-200/70 dark:border-slate-700/70 text-[10px] font-mono text-red-700 dark:text-red-300 leading-snug">${alerts.join(' · ')}</div>` : ''}
+      `;
+    }
+
+    // =========================================================================
+    // TOOL 1B: MASH THERAPY, RESMETIROM DDI & 12-MONTH RESPONSE SELECTOR
+    // =========================================================================
+    const mashState = {
+      stage: 'f2f3',    // 'f0f1' | 'f2f3' | 'f4comp' | 'f4decomp'
+      weight: 'lt100',  // 'lt100' | 'ge100'
+      resp: 'init',     // 'init' | 'sig' | 'mod' | 'worse'
+      metabolic: true,  // T2D / Obesity / CVD / CKD / HFpEF
+      statin: true,
+      modCyp: false,    // Clopidogrel
+      strongCyp: false, // Gemfibrozil
+      pio: false,       // Pioglitazone
+      thyroid: false    // Overt hypo/hyperthyroidism
+    };
+    let lastMashSummary = '';
+
+    function setMashStage(v) { mashState.stage = v; if (v !== 'f2f3') mashState.resp = 'init'; renderMashTool(); }
+    function setMashWeight(v) { mashState.weight = v; renderMashTool(); }
+    function setMashResp(v) { mashState.resp = v; if (v !== 'init') mashState.stage = 'f2f3'; renderMashTool(); }
+    function toggleMashMod(k) {
+      if (k === 'modCyp' && !mashState.modCyp) mashState.strongCyp = false;
+      if (k === 'strongCyp' && !mashState.strongCyp) mashState.modCyp = false;
+      mashState[k] = !mashState[k];
+      renderMashTool();
+    }
+    function resetMashTool() {
+      mashState.stage = 'f2f3'; mashState.weight = 'lt100'; mashState.resp = 'init';
+      mashState.metabolic = true; mashState.statin = true;
+      mashState.modCyp = false; mashState.strongCyp = false; mashState.pio = false; mashState.thyroid = false;
+      renderMashTool();
+    }
+
+    function renderMashTool() {
+      const stgBox = document.getElementById('mash-stage-btns');
+      const wtBox = document.getElementById('mash-wt-btns');
+      const rspBox = document.getElementById('mash-resp-btns');
+      const modBox = document.getElementById('mash-mod-btns');
+      const outBox = document.getElementById('mash-output');
+      if (!stgBox || !wtBox || !rspBox || !modBox || !outBox) return;
+
+      const stages = [
+        { id: 'f0f1', label: 'F0–F1' },
+        { id: 'f2f3', label: 'F2–F3' },
+        { id: 'f4comp', label: 'F4 Comp' },
+        { id: 'f4decomp', label: 'F4 Decomp' }
+      ];
+      stgBox.innerHTML = stages.map(s => {
+        const act = mashState.stage === s.id;
+        return `<button type="button" onclick="setMashStage('${s.id}')" class="py-1.5 px-1 rounded-xs border font-mono text-[10px] font-bold transition ${act ? (s.id === 'f4decomp' ? 'bg-red-700 text-white border-red-700' : 'bg-ink-900 text-white border-ink-900 dark:bg-sky-700 dark:border-sky-700') : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">${s.label}</button>`;
+      }).join('');
+
+      const wts = [
+        { id: 'lt100', label: '<100 kg' },
+        { id: 'ge100', label: '≥100 kg' }
+      ];
+      wtBox.innerHTML = wts.map(w => {
+        const act = mashState.weight === w.id;
+        return `<button type="button" onclick="setMashWeight('${w.id}')" class="py-1.5 px-1 rounded-xs border font-mono text-[10px] font-bold transition ${act ? 'bg-ink-900 text-white border-ink-900 dark:bg-sky-700 dark:border-sky-700' : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">${w.label}</button>`;
+      }).join('');
+
+      const resps = [
+        { id: 'init', label: 'Start' },
+        { id: 'sig', label: '≥25%/20%↓' },
+        { id: 'mod', label: '<25%/20%↓' },
+        { id: 'worse', label: 'No ↓/Worse' }
+      ];
+      rspBox.innerHTML = resps.map(r => {
+        const act = mashState.resp === r.id;
+        return `<button type="button" onclick="setMashResp('${r.id}')" class="py-1 px-1 rounded-xs border font-mono text-[9.5px] font-bold transition ${act ? 'bg-amber-600 text-white border-amber-600' : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">${r.label}</button>`;
+      }).join('');
+
+      const mods = [
+        { id: 'metabolic', label: 'T2D / Obesity / CVD / CKD' },
+        { id: 'statin', label: 'Taking Statin' },
+        { id: 'modCyp', label: 'Mod CYP2C8i (Clopidogrel)' },
+        { id: 'strongCyp', label: 'Strong CYP2C8i (Gemfibrozil)' },
+        { id: 'pio', label: 'Taking Pioglitazone' },
+        { id: 'thyroid', label: 'Overt Thyroid Disease' }
+      ];
+      modBox.innerHTML = mods.map(m => {
+        const act = mashState[m.id];
+        return `<button type="button" onclick="toggleMashMod('${m.id}')" class="px-2 py-1.5 rounded-xs border text-[10px] font-semibold transition text-center ${act ? 'bg-amber-600 text-white border-amber-600' : 'bg-slate-50/70 dark:bg-slate-800/50 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">${act ? '✓ ' : ''}${m.label}</button>`;
+      }).join('');
+
+      // Compute Therapy Plan
+      let badge = '';
+      let badgeCls = 'bg-emerald-700 text-white';
+      let boxCls = 'bg-emerald-50/60 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800';
+      let primary = '';
+      let detail = '';
+      let ddis = [];
+
+      if (mashState.stage === 'f0f1') {
+        badge = 'LOW RISK (F0–F1)';
+        badgeCls = 'bg-emerald-700 text-white';
+        boxCls = 'bg-emerald-50/60 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800';
+        primary = 'Lifestyle (≥5% Weight Loss) + Metabolic / CVD Therapy (No MASH-Specific Rx)';
+        detail = mashState.metabolic
+          ? 'Prioritize Tirzepatide or Semaglutide for obesity/T2D (or Pioglitazone / SGLT2i for T2D). Statins safe & recommended.'
+          : 'Mediterranean diet, 150–300 min/wk exercise, zero alcohol, CVD risk factor control. Repeat FIB-4 q1–2y.';
+      } else if (mashState.stage === 'f4decomp') {
+        badge = 'DECOMPENSATED CIRRHOSIS';
+        badgeCls = 'bg-red-700 text-white';
+        boxCls = 'bg-red-50/80 dark:bg-red-950/40 border-red-400 dark:border-red-700';
+        primary = 'Hepatology / Transplant Care — NO Resmetirom · NO Bariatric Surgery';
+        detail = 'Avoid MASH-directed agents & bariatric surgery. Focus on decompensation management, nutrition/sarcopenia prevention, and HCC surveillance.';
+        if (mashState.statin) ddis.push('Statin Caution (Child-Pugh C): Avoid or use reduced dose only in selected high-CV-risk cases (rhabdomyolysis risk).');
+      } else if (mashState.stage === 'f4comp') {
+        badge = 'COMPENSATED CIRRHOSIS (F4)';
+        badgeCls = 'bg-amber-600 text-white';
+        boxCls = 'bg-amber-50/75 dark:bg-amber-950/35 border-amber-300 dark:border-amber-800';
+        primary = 'Hepatology + HCC Surveillance + Baveno VII CSPH — NO Resmetirom';
+        detail = mashState.metabolic
+          ? 'GLP-1RAs (Semaglutide/Tirzepatide) are safe for T2D/obesity/CVD in compensated F4 (unproven fibrosis regression). Statins safe (Child-Pugh A/B). Bariatric surgery may be considered at experienced centers after portal HTN workup.'
+          : 'Target ≥10% weight loss, zero alcohol, statins safe (Child-Pugh A/B), and regular HCC surveillance.';
+      } else {
+        // F2-F3 Non-Cirrhotic MASH
+        const resDose = mashState.modCyp ? '60 mg PO daily' : (mashState.weight === 'ge100' ? '100 mg PO daily' : '80 mg PO daily');
+        badge = mashState.resp === 'init' ? 'MASH F2–F3 · RX ELIGIBLE' : `12M REVIEW · ${mashState.resp.toUpperCase()}`;
+        badgeCls = mashState.resp === 'worse' ? 'bg-red-700 text-white' : 'bg-sky-700 text-white';
+        boxCls = mashState.resp === 'worse'
+          ? 'bg-red-50/75 dark:bg-red-950/40 border-red-400 dark:border-red-700'
+          : 'bg-sky-50/70 dark:bg-sky-950/30 border-sky-300 dark:border-sky-800';
+
+        if (mashState.resp === 'init') {
+          if (mashState.strongCyp) {
+            primary = 'Semaglutide 2.4 mg SQ QW (Titrate q4w) — AVOID Resmetirom';
+            detail = 'Strong CYP2C8 inhibitor (gemfibrozil) contraindicates resmetirom. Target ≥10% weight loss; repeat VCTE/MRE at ~12m.';
+          } else if (mashState.metabolic) {
+            primary = `Semaglutide 2.4 mg SQ QW (Preferred if T2D/Obesity/CVD/CKD) AND/OR Resmetirom ${resDose}`;
+            detail = 'Sequential start preferred in treatment-naïve patients. Continue Tirzepatide if already prescribed for T2D/obesity/OSA. Target ≥10% weight loss.';
+          } else {
+            primary = `Resmetirom ${resDose} OR Semaglutide 2.4 mg SQ QW`;
+            detail = 'Baseline TSH/FT4 + LFTs (baseline, 3, 6, 12m) for resmetirom. Repeat VCTE/MRE at ~12m to assess response.';
+          }
+        } else if (mashState.resp === 'sig') {
+          primary = 'Significant Improvement (VCTE ≥25% / MRE ≥20%↓): Continue & Monitor Annually';
+          detail = 'Continue current MASH regimen. If NIT remains in F2–F3 range despite significant drop, reasonable to consider combination therapy.';
+        } else if (mashState.resp === 'mod') {
+          primary = 'Moderate Improvement (<25% VCTE / <20% MRE↓): Consider Combination Therapy';
+          detail = `Add complementary agent (e.g., Resmetirom ${resDose} + Semaglutide 2.4 mg QW). If NIT already regressed to F0–F1, continue monotherapy.`;
+        } else {
+          primary = 'LSM Unchanged or Worse: Stop, Switch, or Combine Therapy';
+          detail = 'Verify adherence & alcohol abstinence. Do NOT stop semaglutide if prescribed for T2D/obesity/CVD/CKD; consider switching or adding resmetirom.';
+        }
+
+        // Resmetirom-specific DDIs & Monitoring
+        if (!mashState.strongCyp) {
+          if (mashState.statin) ddis.push('On Resmetirom → Cap Rosuvastatin/Simvastatin ≤20 mg/d & Atorvastatin/Pravastatin ≤40 mg/d.');
+          if (mashState.modCyp) ddis.push('Moderate CYP2C8 inhibitor (clopidogrel) → Reduce Resmetirom to 60 mg daily.');
+          if (mashState.pio) ddis.push('Pioglitazone (CYP2C8 substrate) → Cap at 15 mg daily with Resmetirom.');
+          if (mashState.thyroid) ddis.push('Overt Thyroid Disease → Delay Resmetirom until hypo/hyperthyroidism is treated.');
+        } else {
+          ddis.push('CONTRAINDICATION: Do NOT co-prescribe Resmetirom with strong CYP2C8 inhibitors (gemfibrozil).');
+        }
+      }
+
+      lastMashSummary = `AGA 2026 MASH Selector (${badge}): ${primary}. ${detail}${ddis.length ? ' Alerts: ' + ddis.join(' ') : ''}`;
+
+      outBox.className = `p-3 rounded-xs border space-y-1.5 transition-colors ${boxCls}`;
+      outBox.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="px-1.5 py-0.5 rounded-xs font-mono text-[10px] font-bold uppercase ${badgeCls}">${badge}</span>
+          <button id="mash-copy-btn" type="button" onclick="copyTextFallback(lastMashSummary, 'mash-copy-btn')"
+            class="no-print px-2 py-0.5 rounded-xs bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono text-[10px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            Copy Note
+          </button>
+        </div>
+        <div class="font-semibold text-[11.5px] text-slate-900 dark:text-white leading-snug">${primary}</div>
+        <p class="text-[10.5px] text-slate-700 dark:text-slate-200 leading-snug">${detail}</p>
+        ${ddis.length ? `<div class="pt-1 border-t border-slate-200/70 dark:border-slate-700/70 text-[10px] font-mono text-red-700 dark:text-red-300 leading-snug">${ddis.join(' · ')}</div>` : ''}
+      `;
+    }
+
+    // =========================================================================
+    // DATA-DRIVEN MASLD / MASH PHARMACOTHERAPY MATRIX (FIG 5 & TEXT)
+    // =========================================================================
+    const drugData = [
+      {
+        name: 'Resmetirom',
+        examples: 'THR-β Agonist · <100kg: 80mg / ≥100kg: 100mg PO QD (60mg w/ mod CYP2C8i)',
+        tag: 'FDA MASH F2–F3',
+        histology: 'MAESTRO-NASH (Ph3): MASH res 25.9–29.9% vs 9.7%; Fibrosis ↑ 24–25.9% vs 14.2%',
+        metabolic: 'Weight ↔ · A1C ↔ · LDL −13–20% · Lp(a) ~−30% · ↓TG · ↑SHBG',
+        note: 'Not for cirrhosis. Avoid gemfibrozil; cap rosuva/simva ≤20mg, atorva/prava ≤40mg, pioglitazone ≤15mg. Check baseline TSH/FT4 & LFTs at 0, 3, 6, 12m.'
+      },
+      {
+        name: 'Semaglutide',
+        examples: 'GLP-1RA · Start 0.25mg SQ QW → titrate q4w to 2.4mg QW (1.7mg if not tol.)',
+        tag: 'FDA MASH F2–F3',
+        histology: 'ESSENCE (Ph3, 72w): MASH res 63% vs 34%; Fibrosis ↑ 37% vs 22.5%',
+        metabolic: 'Wt −9–13% · A1C −1.2–1.9% · LDL −1–7% · +Ph3 CV, CKD, HFpEF',
+        note: 'Safe in compensated cirrhosis (no proven cirrhosis fibrosis benefit). Monitor GI dehydration/renal fx, sarcopenia, and adjust insulin/SU/BP meds.'
+      },
+      {
+        name: 'Tirzepatide',
+        examples: 'GLP-1/GIP RA · Start 2.5mg SQ QW → q4w up to 5–15mg QW',
+        tag: 'Metabolic / Ph2b',
+        histology: 'SYNERGY-NASH (Ph2b): MASH res 44/56/62% vs 10% + Fibrosis ↑ (Ph3 pending)',
+        metabolic: 'Wt −14–19% (−20.2% SURMOUNT-5) · A1C −1.9–2.4% · +Ph3 CV, OSA, HFpEF',
+        note: 'FDA-approved for T2D, obesity, and mod-severe OSA+obesity. Reasonable to continue if prescribed for another indication instead of switching to semaglutide.'
+      },
+      {
+        name: 'Pioglitazone',
+        examples: 'PPAR-γ Agonist · 15–30mg PO QD (max 45mg; max 15mg w/ Resmetirom)',
+        tag: 'Metabolic / T2D',
+        histology: 'Ph3 Steatohepatitis ↑ (w/ & w/o T2D); Fibrosis ↔ single RCTs (meta-analysis ↑)',
+        metabolic: 'Wt ↑ (+2–4%) · A1C −0.6–1.0% · +Ph3 CV · −Worsens HFpEF',
+        note: 'Favorable fat distribution, ↓TG/↑HDL-C, but increases risk of HF hospitalizations, bone fractures, weight gain, and anemia.'
+      },
+      {
+        name: 'SGLT2 Inhibitors (Dapagliflozin)',
+        examples: 'SGLT2i · Dapagliflozin 10mg PO QD (T2D / HF / CKD)',
+        tag: 'Metabolic / RCT',
+        histology: '2025 BMJ RCT (48w): MASH improvement w/o fibrosis worsening 53% vs 30%; MRI fat −20%',
+        metabolic: 'Cardiorenal protection (T2D, HF, CKD) + modest weight/BP reduction',
+        note: 'Consider in MASLD/MASH patients who already have a standard indication (T2D, heart failure, or CKD); confirmatory studies ongoing.'
+      },
+      {
+        name: 'Statins (Lipid Control)',
+        examples: 'Standard ACC/AHA Intensity (Cap doses if co-prescribed w/ Resmetirom)',
+        tag: 'Metabolic / CVD',
+        histology: 'Safe across MASLD, MASH, mild ↑ALT/AST & Child-Pugh A/B cirrhosis',
+        metabolic: 'Primary & secondary ASCVD prevention (#1 mortality cause in MASLD)',
+        note: 'Avoid or use cautiously at reduced dose in decompensated (Child-Pugh C) cirrhosis (rhabdomyolysis risk). Ezetimibe/PCSK9i/icosapent ethyl safe.'
+      },
+      {
+        name: 'Vitamin E',
+        examples: 'Antioxidant (Previously studied 800 IU daily in non-diabetic MASH)',
+        tag: 'Avoid / Caution',
+        histology: 'Steatohepatitis ↑ in non-T2D only; NO fibrosis improvement; ineffective in T2D',
+        metabolic: 'No cardiometabolic benefit',
+        note: 'NOT recommended if other treatments are available due to risks of prostate cancer (SELECT), bleeding (esp. w/ anticoagulants), and all-cause mortality.'
+      }
+    ];
+
+    function renderDrugMatrix() {
+      const tbody = document.getElementById('drug-body');
+      const mobile = document.getElementById('drug-mobile');
+      if (!tbody || !mobile) return;
+
+      const tagCls = tag => {
+        if (tag.includes('FDA MASH')) return 'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-200 dark:border-emerald-900 text-emerald-700 dark:text-emerald-300';
+        if (tag.includes('Avoid')) return 'bg-red-50 dark:bg-red-950/60 border-red-200 dark:border-red-900 text-red-700 dark:text-red-300';
+        return 'bg-sky-50 dark:bg-sky-950/60 border-sky-200 dark:border-sky-900 text-sky-800 dark:text-sky-300';
+      };
+
+      tbody.innerHTML = drugData.map(item => `
+        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+          <td class="py-2.5 px-4 align-top">
+            <div class="font-semibold text-slate-900 dark:text-white leading-tight">${item.name}</div>
+            <div class="text-[10px] font-mono text-slate-500 dark:text-slate-400 mt-0.5">${item.examples}</div>
+            <span class="inline-block mt-1 px-1.5 py-0.5 rounded-xs border font-mono text-[9.5px] font-semibold ${tagCls(item.tag)}">${item.tag}</span>
+          </td>
+          <td class="py-2.5 px-3 font-medium text-[11px] text-slate-800 dark:text-slate-200 leading-snug align-top">${item.histology}</td>
+          <td class="py-2.5 px-3 font-mono text-[10.5px] text-ink-800 dark:text-sky-300 leading-snug align-top">${item.metabolic}</td>
+          <td class="py-2.5 px-3 text-[11px] text-slate-600 dark:text-slate-300 leading-snug align-top">${item.note}</td>
+        </tr>
+      `).join('');
+
+      mobile.innerHTML = drugData.map(item => `
+        <div class="px-4 py-3 space-y-1.5 text-xs num">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="font-semibold text-slate-900 dark:text-white leading-tight">${item.name}</div>
+              <div class="text-[10px] font-mono text-slate-500 dark:text-slate-400">${item.examples}</div>
+            </div>
+            <span class="px-1.5 py-0.5 rounded-xs border font-mono text-[9.5px] font-semibold shrink-0 ${tagCls(item.tag)}">${item.tag}</span>
+          </div>
+          <div class="flex flex-col gap-1 font-mono text-[10px]">
+            <span class="px-1.5 py-0.5 rounded-xs bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200"><strong>Liver:</strong> ${item.histology}</span>
+            <span class="px-1.5 py-0.5 rounded-xs bg-sky-50 dark:bg-sky-950/50 text-sky-800 dark:text-sky-300"><strong>Metabolic:</strong> ${item.metabolic}</span>
+          </div>
+          <p class="text-[10.5px] text-slate-600 dark:text-slate-300 leading-snug">${item.note}</p>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // PATHWAY HIGHLIGHTING, QUICK SEARCH, MODAL, THEME, MOBILE NAV & SCROLLSPY
+    // =========================================================================
+    const searchIndex = [
+      { title: 'Core AGA 2026 MASLD Rules & Nomenclature', tag: 'Overview', anchor: '#overview', kw: 'masld mash metald aga 2026 fib-4 vcte elf mre resmetirom semaglutide t2d' },
+      { title: 'Fig 1: NIT Thresholds, Screening & AUDIT-C Workup', tag: 'Screening', anchor: '#screening-nits', kw: 'fib-4 1.3 2.0 2.67 vcte 8.0 10 20 elf 9.2 9.8 11.3 mre 3.1 5.0 audit-c niaaa hcv hbv ana' },
+      { title: 'Tool 1A & 1B: FIB-4 Stratifier & MASH Rx Selector', tag: 'Tools', anchor: '#calculators', kw: 'calculator tool fib-4 ast alt platelets baveno vii csph resmetirom dose cyp2c8 clopidogrel gemfibrozil statin cap' },
+      { title: 'Fig 2: End-to-End MASLD / MASH Flowchart', tag: 'Algorithm', anchor: '#algorithm', kw: 'pathway low risk confirmatory f2 f3 cirrhosis f4 sequential combination 12 month response' },
+      { title: 'Fig 3: MASH & Cardiometabolic Pharmacotherapy Matrix', tag: 'Drugs', anchor: '#pharmacology', kw: 'resmetirom maestro-nash semaglutide essence tirzepatide synergy pioglitazone dapagliflozin sglt2 statin vitamin e' },
+      { title: 'Fig 4A & 4B: Lifestyle, Bariatric Surgery & Confirmatory NITs', tag: 'CVD/Confirm', anchor: '#cardiometabolic', kw: 'weight loss 5 7 10 mediterranean exercise bariatric surgery braves statins child-pugh confirmatory 8.0 9.9' },
+      { title: 'Fig 5: 12-Month Response & Baveno VII Cirrhosis Bundle', tag: 'Monitoring', anchor: '#response-cirrhosis', kw: '12 months 25% 20% thyroid tsh lft 3 6 12 hcc surveillance baveno vii nsbb endoscopy' },
+      { title: 'Table 1: Implementation Framework (CFIR/Proctor) & Pearls', tag: 'Systems', anchor: '#implementation', kw: 'implementation cfir proctor ehr pdsa equity hispanic black age 35 65 vitamin e sarcopenia' },
+      { title: 'Table 2: GI/Hepatology Referral & CSPH Triage Matrix', tag: 'Referrals', anchor: '#referrals', kw: 'referral hepatology gastroenterology cirrhosis csph varices hcc primary care mdt' }
+    ];
+
+    function highlightPath(path) {
+      document.querySelectorAll('.path-tab').forEach(btn => {
+        const active = btn.dataset.path === path;
+        btn.classList.toggle('bg-ink-900', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('border-ink-900', active);
+        btn.classList.toggle('font-medium', active);
+        btn.classList.toggle('border-slate-300', !active);
+        btn.classList.toggle('dark:border-slate-700', !active);
+        btn.classList.toggle('text-slate-600', !active);
+        btn.classList.toggle('dark:text-slate-300', !active);
+        btn.classList.toggle('hover:bg-slate-100', !active);
+        btn.classList.toggle('dark:hover:bg-slate-800', !active);
+      });
+
+      document.querySelectorAll('.algo-branch').forEach(card => {
+        const match = path === 'all' || card.id === `branch-${path}`;
+        card.classList.toggle('opacity-25', !match);
+        card.classList.toggle('ring-2', path !== 'all' && match);
+        card.classList.toggle('ring-ink-900', path !== 'all' && match);
+        card.classList.toggle('dark:ring-sky-400', path !== 'all' && match);
+      });
+    }
+
+    function bindSearchInput(inputId, boxId, isMobile) {
+      const input = document.getElementById(inputId);
+      const box = document.getElementById(boxId);
+      if (!input || !box) return;
+
+      input.addEventListener('input', () => {
+        const q = input.value.trim().toLowerCase();
+        if (!q) { box.classList.add('hidden'); return; }
+        const matches = searchIndex.filter(i =>
+          i.title.toLowerCase().includes(q) || i.tag.toLowerCase().includes(q) || i.kw.includes(q)
+        );
+        box.innerHTML = matches.length
+          ? matches.map(m => `
+              <a href="${m.anchor}" onclick="clearAllSearches()" class="flex items-center justify-between px-3 py-2.5 sm:py-2 text-xs hover:bg-slate-50 dark:hover:bg-slate-800 border-b border-slate-100 dark:border-slate-800 last:border-0">
+                <span class="font-medium text-slate-800 dark:text-slate-100">${m.title}</span>
+                <span class="font-mono text-[10px] text-slate-500 ml-2 shrink-0">${m.tag}</span>
+              </a>`).join('')
+          : `<div class="p-3 text-xs text-slate-500">No matches for "${q}"</div>`;
+        box.classList.remove('hidden');
+      });
+
+      document.addEventListener('click', e => {
+        if (!input.contains(e.target) && !box.contains(e.target) && !(isMobile && e.target.closest('[aria-label="Toggle search"]'))) {
+          box.classList.add('hidden');
+        }
+      });
+    }
+
+    function clearAllSearches() {
+      ['search-results', 'search-results-mobile'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
+      });
+      ['quick-search', 'quick-search-mobile'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      const mobileBar = document.getElementById('mobile-search-bar');
+      if (mobileBar) mobileBar.classList.add('hidden');
+    }
+
+    function toggleMobileSearch() {
+      const bar = document.getElementById('mobile-search-bar');
+      const input = document.getElementById('quick-search-mobile');
+      if (!bar) return;
+      if (bar.classList.contains('hidden')) {
+        bar.classList.remove('hidden');
+        if (input) setTimeout(() => input.focus(), 50);
+      } else {
+        bar.classList.add('hidden');
+        const res = document.getElementById('search-results-mobile');
+        if (res) res.classList.add('hidden');
+      }
+    }
+
+    function initQuickSearch() {
+      bindSearchInput('quick-search', 'search-results', false);
+      bindSearchInput('quick-search-mobile', 'search-results-mobile', true);
+
+      document.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement.tagName !== 'INPUT') {
+          e.preventDefault();
+          if (window.innerWidth < 768) {
+            toggleMobileSearch();
+          } else {
+            const el = document.getElementById('quick-search');
+            if (el) el.focus();
+          }
+        }
+        if (e.key === 'Escape') {
+          clearAllSearches();
+          closeEvidenceModal();
+        }
+      });
+    }
+
+    function openEvidenceModal() {
+      const m = document.getElementById('evidence-modal');
+      if (!m) return;
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeEvidenceModal() {
+      const m = document.getElementById('evidence-modal');
+      if (!m) return;
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('aga-masld-theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light'); } catch (e) {}
+    }
+    function initTheme() {
+      try {
+        const s = localStorage.getItem('aga-masld-theme');
+        if (s === 'dark') document.documentElement.classList.add('dark');
+      } catch (e) {}
+    }
+
+    function toggleMobileNav() {
+      const n = document.getElementById('sidebar-nav');
+      const b = document.getElementById('mobile-backdrop');
+      if (!n || !b) return;
+      if (n.classList.contains('-translate-x-full')) {
+        n.classList.remove('-translate-x-full'); b.classList.remove('hidden');
+      } else { closeMobileNav(); }
+    }
+    function closeMobileNav() {
+      const n = document.getElementById('sidebar-nav');
+      const b = document.getElementById('mobile-backdrop');
+      if (n) n.classList.add('-translate-x-full');
+      if (b) b.classList.add('hidden');
+    }
+
+    function initScrollSpy() {
+      const sections = document.querySelectorAll('main section[id]');
+      const links = document.querySelectorAll('.toc-link');
+      if (!sections.length || !('IntersectionObserver' in window)) return;
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            const id = e.target.getAttribute('id');
+            links.forEach(l => {
+              const active = l.getAttribute('href') === `#${id}`;
+              l.classList.toggle('border-ink-900', active);
+              l.classList.toggle('dark:border-sky-400', active);
+              l.classList.toggle('text-ink-900', active);
+              l.classList.toggle('dark:text-white', active);
+              l.classList.toggle('font-semibold', active);
+              l.classList.toggle('border-transparent', !active);
+            });
+          }
+        });
+      }, { rootMargin: '-15% 0px -70% 0px' });
+      sections.forEach(s => obs.observe(s));
+    }
+
+    function initApp() {
+      try { initTheme(); } catch (e) {}
+      try { renderFib4Tool(); } catch (e) {}
+      try { renderMashTool(); } catch (e) {}
+      try { renderDrugMatrix(); } catch (e) {}
+      try { initQuickSearch(); } catch (e) {}
+      try { initScrollSpy(); } catch (e) {}
+    }
+
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>

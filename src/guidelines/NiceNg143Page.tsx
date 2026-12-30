@@ -215,12 +215,12 @@ const DRUG_DATA: DrugRow[] = [
   },
   {
     name: '0.9% Sodium Chloride Bolus',
-    examples: '$1 mL$2 IV/IO Rapid Bolus (Nov 2025 Δ)',
+    examples: '10 mL/kg IV/IO Rapid Bolus (Nov 2025 Δ)',
     tag: "Support ['25 Δ]",
     tagTone: 'sky',
     role: 'Immediate Shock Resus',
     target: 'Fever + Clinical Shock (§1.5.16)',
-    note: 'Updated from $1 mL$2 → $1 mL$2 to align with NICE NG254 Sepsis. Reassess perfusion, HR, CRT, lung crackles & liver edge after each bolus.',
+    note: 'Updated from 20 mL/kg → 10 mL/kg to align with NICE NG254 Sepsis. Reassess perfusion, HR, CRT, lung crackles & liver edge after each bolus.',
   },
   {
     name: 'Supplemental Oxygen',
@@ -467,7 +467,7 @@ export function NiceNg143Page() {
     }
 
     if (spMods.shock) {
-      ivText.push("SHOCK: Immediate $1 mL$2 IV 0.9% NaCl bolus (Nov 2025 Δ) + O₂ if SpO₂ <92%/shock");
+      ivText.push("SHOCK: Immediate 10 mL/kg IV 0.9% NaCl bolus (Nov 2025 Δ) + O₂ if SpO₂ <92%/shock");
     }
     if (spMods.hsv) {
       ivText.push('HSV ENCEPHALITIS: Consider empiric IV Aciclovir');
@@ -498,7 +498,7 @@ export function NiceNg143Page() {
           { label: 'Age 3–6 mo Cutoff', value: '≥39°C = AMBER', sublabel: 'At least intermediate', tone: 'amber' },
           { label: "Kawasaki Gate ('19 Δ)", value: 'Fever ≥5 days', tone: 'ink' },
           { label: 'Red F2F Target', value: 'Within 2 hours', tone: 'red' },
-          { label: "Shock Bolus ('25 Δ)", value: '$1 mL$2 NaCl', tone: 'emerald' },
+          { label: "Shock Bolus ('25 Δ)", value: '10 mL/kg NaCl', tone: 'emerald' },
           { label: 'Antipyretic Rule', value: 'Distress only', sublabel: 'No dual / no seizure', tone: 'slate' },
         ]}
         bottomLine={[
@@ -525,7 +525,7 @@ export function NiceNg143Page() {
             tone: 'emerald',
             content: (
               <>
-                <strong>$1 mL$2 Shock Bolus &amp; Antipyretic Trap:</strong> Nov 2025 aligned shock fluid bolus to <strong>$1 mL$2</strong> 0.9% NaCl. Never use fever fall after paracetamol/ibuprofen to rule out serious illness, and never give antipyretics to prevent febrile seizures.
+                <strong>10 mL/kg Shock Bolus &amp; Antipyretic Trap:</strong> Nov 2025 aligned shock fluid bolus to <strong>10 mL/kg</strong> 0.9% NaCl. Never use fever fall after paracetamol/ibuprofen to rule out serious illness, and never give antipyretics to prevent febrile seizures.
               </>
             ),
           },
@@ -1261,7 +1261,7 @@ export function NiceNg143Page() {
               ],
               footer: (
                 <span className="font-mono text-[10px] text-amber-800 dark:text-amber-300">
-                  Shock → $1 mL$2 0.9% NaCl bolus (&apos;25 Δ)
+                  Shock → 10 mL/kg 0.9% NaCl bolus (&apos;25 Δ)
                 </span>
               ),
             },
@@ -1421,7 +1421,7 @@ export function NiceNg143Page() {
                 <strong>Neurological Emergency:</strong> Status epilepticus, focal seizures, focal neurological signs, bulging fontanelle, or neck stiffness.
               </>,
               <>
-                <strong>Shock / Hypoxia:</strong> Pale/mottled/ashen/blue, weak pulse, grunting, severe indrawing, or SpO₂ &lt;92% ($1 mL$2 0.9% NaCl bolus if shocked).
+                <strong>Shock / Hypoxia:</strong> Pale/mottled/ashen/blue, weak pulse, grunting, severe indrawing, or SpO₂ &lt;92% (10 mL/kg 0.9% NaCl bolus if shocked).
               </>,
             ],
           },

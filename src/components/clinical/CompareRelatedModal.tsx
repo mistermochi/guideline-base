@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { AlertTriangle, ArrowRight, GitCompare, X } from 'lucide-react';
+import { ArrowRight, GitCompare, X } from 'lucide-react';
 import { JURISDICTION_LABEL } from '../../guidelines/categories';
 import type { GuidelineMeta } from './types';
 
@@ -12,7 +12,7 @@ interface CompareRelatedModalProps {
   onNavigate: (slug: string, sectionId?: string) => void;
 }
 
-type CompareTab = 'thresholds' | 'drugs' | 'conflicts';
+type CompareTab = 'thresholds' | 'drugs';
 
 export function CompareRelatedModal({
   open,
@@ -42,11 +42,7 @@ export function CompareRelatedModal({
         ? initialPeerSlug
         : peers[0]?.slug ?? '';
     setSelectedPeerSlug(defaultPeer);
-    if (prov?.jurisdictionConflicts.length) {
-      setActiveTab('conflicts');
-    } else {
-      setActiveTab('thresholds');
-    }
+    setActiveTab('thresholds');
 
     lastFocusRef.current = document.activeElement as HTMLElement | null;
     closeBtnRef.current?.focus();
@@ -68,9 +64,6 @@ export function CompareRelatedModal({
 
   const peer = peers.find((p) => p.slug === selectedPeerSlug) ?? peers[0];
   const peerProv = peer.provenance;
-  const relevantConflicts = prov.jurisdictionConflicts.filter(
-    (c) => c.peerSlug === peer.slug
-  );
 
   return (
     <div
@@ -135,7 +128,6 @@ export function CompareRelatedModal({
           <div className="flex items-center gap-1">
             {(
               [
-                ['conflicts', `Differences (${relevantConflicts.length})`],
                 ['thresholds', 'Key Thresholds'],
                 ['drugs', 'Key Drugs'],
               ] as Array<[CompareTab, string]>
@@ -159,52 +151,6 @@ export function CompareRelatedModal({
 
         {/* Body */}
         <div className="flex-1 overflow-y-auto p-4 space-y-4">
-          {activeTab === 'conflicts' && (
-            <div className="space-y-3">
-              {relevantConflicts.length === 0 ? (
-                <div className="text-xs text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700 rounded-xs p-5 text-center">
-                  No major jurisdiction divergence flagged between{' '}
-                  <strong>{guideline.shortTitle}</strong> and{' '}
-                  <strong>{peer.shortTitle}</strong>. Switch to Key Thresholds or Key Drugs to inspect side-by-side.
-                </div>
-              ) : (
-                relevantConflicts.map((c) => (
-                  <article
-                    key={c.topic}
-                    className="border border-amber-300 dark:border-amber-800/80 bg-amber-50/40 dark:bg-amber-950/20 rounded-xs p-3 space-y-2"
-                  >
-                    <div className="flex items-center gap-1.5 text-xs font-bold text-amber-950 dark:text-amber-200">
-                      <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
-                      <span>{c.topic}</span>
-                    </div>
-                    <div className="grid sm:grid-cols-2 gap-2.5 text-[11.5px]">
-                      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xs p-2.5">
-                        <div className="font-mono text-[9.5px] font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">
-                          {guideline.shortTitle} ({JURISDICTION_LABEL[prov.jurisdiction]})
-                        </div>
-                        <p className="text-slate-800 dark:text-slate-100 leading-snug">
-                          {c.localStance}
-                        </p>
-                      </div>
-                      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xs p-2.5">
-                        <div className="font-mono text-[9.5px] font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">
-                          {peer.shortTitle} (
-                          {peerProv ? JURISDICTION_LABEL[peerProv.jurisdiction] : 'Peer'})
-                        </div>
-                        <p className="text-slate-800 dark:text-slate-100 leading-snug">
-                          {c.peerStance}
-                        </p>
-                      </div>
-                    </div>
-                    <p className="text-[11px] text-slate-700 dark:text-slate-300 leading-snug">
-                      <strong>Clinical takeaway:</strong> {c.implication}
-                    </p>
-                  </article>
-                ))
-              )}
-            </div>
-          )}
-
           {activeTab === 'thresholds' && (
             <div className="grid md:grid-cols-2 gap-4">
               {[

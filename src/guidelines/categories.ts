@@ -34,13 +34,13 @@ export const SPECIALTY_META: Record<GuidelineCategory, SpecialtyConfig> = {
   'Respiratory & ENT': {
     label: 'Respiratory & ENT',
     shortLabel: 'Respiratory & ENT',
-    description: 'Chronic airway disease plus acute upper and lower respiratory tract antimicrobial stewardship.',
+    description: 'Chronic airway disease, tinnitus, and acute upper / lower respiratory tract antimicrobial stewardship.',
     tone: 'sky',
   },
   'Infectious Disease & Hepatology': {
     label: 'Infectious Disease & Hepatology',
     shortLabel: 'ID & Hepatology',
-    description: 'Chronic hepatitis B, post-exposure prophylaxis, UTI, skin/soft tissue infection, and bites.',
+    description: 'Chronic hepatitis B, MASLD/MASH, post-exposure prophylaxis, UTI, skin/soft tissue infection, and bites.',
     tone: 'teal',
   },
   'Rheumatology & MSK': {

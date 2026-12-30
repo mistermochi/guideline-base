@@ -1,7 +1,7 @@
 import { lazy, type ComponentType, type LazyExoticComponent } from 'react';
 
 /**
- * Route-level lazy loaders for all 28 guideline pages.
+ * Route-level lazy loaders for all guideline pages and suite utility views.
  * Keeps initial bundle light and ensures every guideline chunk
  * loads on demand behind a Suspense fallback and ErrorBoundary.
  */
@@ -34,6 +34,8 @@ export const GUIDELINE_ROUTES: Record<string, LazyExoticComponent<ComponentType>
   'esc-af-2024': lazy(() => import('./EscAf2024Page').then((m) => ({ default: m.EscAf2024Page }))),
   'nice-ng143': lazy(() => import('./NiceNg143Page').then((m) => ({ default: m.NiceNg143Page }))),
   'nice-cg84': lazy(() => import('./NiceCg84Page').then((m) => ({ default: m.NiceCg84Page }))),
+  'aao-hnsf-tinnitus': lazy(() => import('./AaoHnsfTinnitusPage').then((m) => ({ default: m.AaoHnsfTinnitusPage }))),
+  'aga-masld': lazy(() => import('./AgaMasldPage').then((m) => ({ default: m.AgaMasldPage }))),
 };
 
 export const DesignSystemGuideLazy = lazy(() =>
@@ -43,4 +45,9 @@ export const DesignSystemGuideLazy = lazy(() =>
 export const AgentGuidePageLazy = lazy(() =>
   import('../components/AgentGuidePage').then((m) => ({ default: m.AgentGuidePage }))
 );
+
+export const UpdatesConflictsPageLazy = lazy(() =>
+  import('../components/UpdatesConflictsPage').then((m) => ({ default: m.UpdatesConflictsPage }))
+);
+
 

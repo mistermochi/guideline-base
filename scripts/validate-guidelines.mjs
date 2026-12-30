@@ -139,18 +139,13 @@ for (const att of attachments) {
   }
 }
 
-// 6. Verify relatedSlugs & peerSlug references resolve
+// 6. Verify relatedSlugs references resolve
 for (const m of provenanceSrc.matchAll(/relatedSlugs:\s*\[([^\]]*)\]/g)) {
   const refs = [...m[1].matchAll(/'([^']+)'/g)].map((r) => r[1]);
   for (const r of refs) {
     if (!slugSet.has(r)) {
       errors.push(`Unresolved relatedSlugs reference: "${r}"`);
     }
-  }
-}
-for (const m of provenanceSrc.matchAll(/peerSlug:\s*'([^']+)'/g)) {
-  if (!slugSet.has(m[1])) {
-    errors.push(`Unresolved jurisdictionConflicts peerSlug: "${m[1]}"`);
   }
 }
 
@@ -173,26 +168,60 @@ const guidelineFiles = fs
   .filter((f) => f.endsWith('.tsx') || f === 'registry.ts' || f === 'provenance.ts');
 
 const safetyPatterns = [
+  { name: 'Leaked regex backreference ($1/$2) — restore exact value from archived HTML', re: /(?<!US|HK|AU|CA|SG|NT)\$[0-9]/ },
+  { name: 'Dangling mL/ unit without denominator', re: /\bmL\/(?=\s|['"`.,;)\]]|$)/ },
   { name: 'Do-Not-Use OD dosing abbreviation (use "once daily")', re: /\bOD\b/ },
   { name: 'Do-Not-Use QD dosing abbreviation (use "once daily")', re: /\bQD\b/ },
   { name: 'Non-standard QDS (standardize to QID alongside BD/TDS)', re: /\bQDS\b/i },
   { name: 'Microgram glyph µg (use "mcg")', re: /µg\b/ },
-  { name: 'Lowercase ml (use "mL")', re: /\b\d+(?:\.\d+)?\s*ml(?:\/kg|\/h|\/hr|\/d|\/day|\/min|\b)/ },
+  { name: 'Lowercase ml (use "mL")', re: /(?:(?<![a-zA-Z0-9-])\d+(?:\.\d+)?|\$\{[^}]+\})\s*ml(?:\/kg|\/h|\/hr|\/d|\/day|\/min|\/stool|(?![a-zA-Z0-9-]))|(?<![a-zA-Z0-9-])ml\/(?:kg|h|hr|d|day|min|stool)\b/ },
   { name: 'mM shorthand (use "mmol/L")', re: /\b\d+(?:\.\d+)?\s*mM\b/ },
   { name: 'Trailing .0 zero on dose/lab', re: /\b\d+\.0\s*(?:mg|mcg|g|mL|mmol|IU|units|%)\b/ },
   { name: 'Bare U dose (use "units"; U/L is allowed)', re: /\b\d+(?:\.\d+)?\s*U(?:\b(?!\/L))/ },
   { name: 'US drug name (use paracetamol/adrenaline/co-trimoxazole)', re: /\b(?:acetaminophen|epinephrine|TMP-SMX)\b/i },
   { name: 'US clinical spelling (use HK/UK spelling)', re: /\b(?:diarrhea|edema|hematuria|hemorrhage|ischemia|hemoglobin|pediatrics?)\b/i },
   { name: 'CRP/UPCR US unit leakage (use mg/L or mg/mmol)', re: /(?:CRP[^,\n;]{0,20}mg\/dL|UPCR[^,\n;]{0,20}mg\/g)/ },
+  { name: 'US mg/dL lipid target leakage (use mmol/L for LDL/HDL/non-HDL/TG, g/L for ApoB)', re: /\b(?:LDL(?:-C)?|non-HDL(?:-C)?|HDL(?:-C)?|ApoB)\s*(?:goal\s*)?(?:&lt;|&gt;|[<>≥≤=])\s*(?:5[0-9]|6[0-9]|7[0-9]|8[0-9]|9[0-9]|[1-9][0-9]{2})\b/i },
 ];
 
-for (const gf of guidelineFiles) {
-  const rel = `src/guidelines/${gf}`;
+const walkTsFiles = (dirRel) => {
+  const results = [];
+  const fullDir = path.join(root, dirRel);
+  if (!fs.existsSync(fullDir)) return results;
+  for (const entry of fs.readdirSync(fullDir, { withFileTypes: true })) {
+    const rel = path.posix.join(dirRel, entry.name);
+    if (entry.isDirectory()) {
+      results.push(...walkTsFiles(rel));
+    } else if (entry.name.endsWith('.ts') || entry.name.endsWith('.tsx')) {
+      results.push(rel);
+    }
+  }
+  return results;
+};
+
+const safetyTargets = [
+  ...guidelineFiles.map((gf) => `src/guidelines/${gf}`),
+  ...walkTsFiles('src/components').filter((rel) => !rel.endsWith('GlossaryModal.tsx')),
+];
+
+for (const rel of safetyTargets) {
   const lines = read(rel).split('\n');
   lines.forEach((line, idx) => {
     for (const rule of safetyPatterns) {
       if (rule.re.test(line)) {
         errors.push(`[SAFETY] ${rule.name} at ${rel}:${idx + 1}`);
+      }
+    }
+  });
+}
+
+// Check GlossaryModal separately for leaked backreferences & dangling units only
+if (exists('src/components/clinical/GlossaryModal.tsx')) {
+  const glossaryLines = read('src/components/clinical/GlossaryModal.tsx').split('\n');
+  glossaryLines.forEach((line, idx) => {
+    for (const rule of safetyPatterns.slice(0, 2)) {
+      if (rule.re.test(line)) {
+        errors.push(`[SAFETY] ${rule.name} at src/components/clinical/GlossaryModal.tsx:${idx + 1}`);
       }
     }
   });

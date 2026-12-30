@@ -4,6 +4,7 @@ import {
   BookOpen,
   Bot,
   ChevronDown,
+  GitCompare,
   Home,
   Layers,
   Menu,
@@ -532,6 +533,8 @@ export function LayoutShell({
                   ? 'Design System Kit'
                   : activeRoute === 'agent-guide'
                   ? 'Agent Guide'
+                  : activeRoute === 'updates'
+                  ? 'Updates & Reviews'
                   : 'Clinical Reference Suite'}
               </span>
             </button>
@@ -543,6 +546,8 @@ export function LayoutShell({
                 ? 'Reusable Infographic Primitives'
                 : activeRoute === 'agent-guide'
                 ? 'Canonical AGENTS.md (Raw Source)'
+                : activeRoute === 'updates'
+                ? 'Change Logs & Review Queue'
                 : `${guidelines.length} Guidelines · ${SPECIALTY_ORDER.length} Specialties`}
             </span>
           </div>
@@ -753,6 +758,18 @@ export function LayoutShell({
               >
                 <Layers className="w-3.5 h-3.5 shrink-0" />
                 <span>Component Kit</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => handleJump('updates')}
+                className={`w-full flex items-center gap-2 px-2.5 py-1.5 rounded-xs text-left font-medium transition cursor-pointer ${
+                  activeRoute === 'updates'
+                    ? 'bg-ink-50 dark:bg-sky-950/50 text-ink-900 dark:text-sky-300 border-l-2 border-ink-900 dark:border-sky-400'
+                    : 'text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/70 hover:text-ink-900 dark:hover:text-white'
+                }`}
+              >
+                <GitCompare className="w-3.5 h-3.5 shrink-0" />
+                <span>Updates &amp; Reviews</span>
               </button>
               <button
                 type="button"

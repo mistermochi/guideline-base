@@ -6,6 +6,7 @@ import {
   AgentGuidePageLazy,
   DesignSystemGuideLazy,
   GUIDELINE_ROUTES,
+  UpdatesConflictsPageLazy,
 } from './guidelines/routes';
 
 const THEME_KEY = 'clinical-suite-theme';
@@ -103,6 +104,8 @@ export default function App() {
       document.title = 'Component Kit · Clinical Reference Suite';
     } else if (route === 'agent-guide') {
       document.title = 'Agent Guide · Clinical Reference Suite';
+    } else if (route === 'updates') {
+      document.title = "What's New & Review Queue · Clinical Reference Suite";
     } else {
       document.title = BASE_TITLE;
     }
@@ -198,6 +201,22 @@ export default function App() {
       );
     }
 
+    if (route === 'updates') {
+      return (
+        <GuidelineErrorBoundary
+          routeKey="updates"
+          onGoHome={() => handleNavigate('home')}
+        >
+          <Suspense fallback={<GuidelineLoadingSkeleton />}>
+            <UpdatesConflictsPageLazy
+              guidelines={GUIDELINES}
+              onNavigate={handleNavigate}
+            />
+          </Suspense>
+        </GuidelineErrorBoundary>
+      );
+    }
+
     const LazyGuidelinePage = GUIDELINE_ROUTES[route];
     if (LazyGuidelinePage && activeGuideline) {
       return (
@@ -232,6 +251,8 @@ export default function App() {
           ? 'design-system'
           : route === 'agent-guide'
           ? 'agent-guide'
+          : route === 'updates'
+          ? 'updates'
           : 'home'
       }
       onNavigate={handleNavigate}

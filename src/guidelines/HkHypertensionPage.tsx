@@ -106,7 +106,7 @@ const DRUG_CLASSES: DrugRow[] = [
     elderly: 'opt',
     preg: 'contra',
     monitor: 'K⁺ & Cr closely (esp. with ACEi/ARB). Gynaecomastia.',
-    contra: 'K⁺ >$1$2, eGFR <30, pregnancy, Addison disease.',
+    contra: 'K⁺ >5 mmol/L, eGFR <30, pregnancy, Addison disease.',
   },
   {
     name: 'Alpha-Blocker (Add-on)',
