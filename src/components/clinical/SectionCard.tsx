@@ -40,13 +40,13 @@ export function SectionCard({
       className={`scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden ${className}`}
     >
       <div className="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
-        <div className="flex items-center gap-2.5 min-w-0">
+        <div className="flex items-center gap-2.5 min-w-0 flex-1">
           <span
             className={`font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 rounded-xs shrink-0 ${TAG_STYLES[tagTone]}`}
           >
             {tag}
           </span>
-          <h2 className="text-sm font-bold text-ink-900 dark:text-white leading-snug">
+          <h2 className="text-sm font-bold min-w-0 text-ink-900 dark:text-white leading-snug">
             {title}
             {subtitle && (
               <span className="font-normal text-slate-500 dark:text-slate-400 text-xs ml-1.5">
@@ -55,7 +55,7 @@ export function SectionCard({
             )}
           </h2>
         </div>
-        {headerRight && <div className="shrink-0">{headerRight}</div>}
+        {headerRight && <div className="min-w-0 max-w-full">{headerRight}</div>}
       </div>
       <div className={bodyClassName}>{children}</div>
     </section>

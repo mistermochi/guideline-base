@@ -6,6 +6,7 @@ import {
   ChevronDown,
   GitCompare,
   Home,
+  KeyRound,
   Layers,
   Menu,
   Moon,
@@ -512,7 +513,7 @@ export function LayoutShell({
               ref={menuBtnRef}
               type="button"
               onClick={() => setMobileNavOpen((v) => !v)}
-              className="lg:hidden p-1.5 -ml-1.5 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+              className="lg:hidden p-2.5 -ml-2.5 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
               aria-label="Open navigation"
               aria-expanded={mobileNavOpen}
               aria-controls="suite-sidebar-nav"
@@ -599,7 +600,7 @@ export function LayoutShell({
                 setMobileSearchOpen((v) => !v);
                 window.setTimeout(() => mobileInputRef.current?.focus(), 40);
               }}
-              className="md:hidden p-1.5 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer"
+              className="md:hidden p-2.5 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer"
               aria-label="Toggle search"
               aria-expanded={mobileSearchOpen}
             >
@@ -609,7 +610,7 @@ export function LayoutShell({
             <button
               type="button"
               onClick={() => setGlossaryOpen(true)}
-              className="inline-flex items-center gap-1 px-1.5 sm:px-2 py-1 text-[11px] sm:text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded transition cursor-pointer"
+              className="inline-flex items-center gap-1 px-2.5 py-2.5 sm:px-2 sm:py-1 text-[11px] sm:text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded transition cursor-pointer"
               title="Abbreviations, HK SI Reference Ranges & Conversions"
               aria-label="Open glossary"
             >
@@ -621,9 +622,12 @@ export function LayoutShell({
               <button
                 type="button"
                 onClick={() => setEvidenceOpen(true)}
-                className="px-2 py-1 sm:px-2.5 text-[11px] sm:text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded transition cursor-pointer"
+                className="inline-flex items-center gap-1 px-2.5 py-2.5 sm:px-2.5 sm:py-1 text-[11px] sm:text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded transition cursor-pointer"
+                aria-label={activeGuideline.evidenceButtonLabel}
+                title={activeGuideline.evidenceButtonLabel}
               >
-                {activeGuideline.evidenceButtonLabel}
+                <KeyRound className="w-4 h-4 sm:hidden" />
+                <span className="hidden sm:inline">{activeGuideline.evidenceButtonLabel}</span>
               </button>
             )}
 
@@ -640,7 +644,7 @@ export function LayoutShell({
             <button
               type="button"
               onClick={onToggleTheme}
-              className="p-1.5 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer"
+              className="p-2.5 sm:p-1.5 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer"
               title={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
               aria-label="Toggle dark mode"
             >

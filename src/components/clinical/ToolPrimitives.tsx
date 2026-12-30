@@ -24,7 +24,7 @@ export function ToolCard({
   return (
     <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden flex flex-col">
       <div className="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2">
-        <div className="flex items-center gap-2 min-w-0">
+        <div className="flex items-center gap-2 min-w-0 flex-1">
           <span
             className={`font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 rounded-xs shrink-0 ${
               tagTone === 'red' ? 'bg-red-700 text-white' : 'bg-ink-900 text-white'
@@ -32,7 +32,7 @@ export function ToolCard({
           >
             {tag}
           </span>
-          <h2 className="text-sm font-bold text-ink-900 dark:text-white truncate">
+          <h2 className="text-sm font-bold text-ink-900 dark:text-white truncate min-w-0">
             {title}
             {subtitle && (
               <span className="text-xs font-normal text-slate-500 dark:text-slate-400 ml-1">
