@@ -93,6 +93,17 @@ export function LayoutShell({
   const mobileInputRef = useRef<HTMLInputElement>(null);
   const menuBtnRef = useRef<HTMLButtonElement>(null);
   const closeDrawerBtnRef = useRef<HTMLButtonElement>(null);
+  const sectionChipBarRef = useRef<HTMLElement>(null);
+
+  // Keep the active section chip visible in the mobile chip bar
+  useEffect(() => {
+    const bar = sectionChipBarRef.current;
+    if (!bar || !activeSectionId) return;
+    const chip = bar.querySelector<HTMLElement>(`[data-section-chip="${activeSectionId}"]`);
+    if (chip) {
+      bar.scrollTo({ left: chip.offsetLeft - (bar.clientWidth - chip.offsetWidth) / 2, behavior: 'smooth' });
+    }
+  }, [activeSectionId]);
 
   // Sync drawer/search/overlays and auto-expand the active guideline's specialty
   useEffect(() => {
@@ -176,10 +187,6 @@ export function LayoutShell({
   useEffect(() => {
     if (!activeGuideline || activeGuideline.toc.length === 0) return;
     const ids = activeGuideline.toc.map((t) => t.id);
-    const els = ids
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => Boolean(el));
-    if (els.length === 0) return;
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -193,8 +200,26 @@ export function LayoutShell({
       { rootMargin: '-12% 0px -70% 0px', threshold: [0, 0.25] }
     );
 
-    els.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    // Guideline pages are lazy-loaded, so sections may not exist yet on first
+    // run; poll briefly until they mount, then observe.
+    let timer = 0;
+    let attempts = 0;
+    const attach = () => {
+      const els = ids
+        .map((id) => document.getElementById(id))
+        .filter((el): el is HTMLElement => Boolean(el));
+      if (els.length === 0 && attempts < 20) {
+        attempts += 1;
+        timer = window.setTimeout(attach, 150);
+        return;
+      }
+      els.forEach((el) => observer.observe(el));
+    };
+    attach();
+    return () => {
+      window.clearTimeout(timer);
+      observer.disconnect();
+    };
   }, [activeGuideline]);
 
   // Tokenized multi-word search across curated entries + derived provenance metadata
@@ -692,6 +717,35 @@ export function LayoutShell({
             </div>
             <div className="relative">{renderSearchDropdown()}</div>
           </div>
+        )}
+
+        {/* Mobile Section Chip Bar (guideline pages) */}
+        {activeGuideline && activeGuideline.toc.length > 0 && (
+          <nav
+            ref={sectionChipBarRef}
+            aria-label="On this page"
+            className="lg:hidden flex items-center gap-1.5 overflow-x-auto px-3 py-1.5 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900"
+          >
+            {activeGuideline.toc.map((item) => {
+              const isActive = activeSectionId === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  data-section-chip={item.id}
+                  aria-current={isActive ? 'true' : undefined}
+                  onClick={() => handleJump(activeGuideline.slug, item.id)}
+                  className={`shrink-0 whitespace-nowrap px-2.5 py-1.5 text-[11px] font-semibold rounded-xs border transition cursor-pointer ${
+                    isActive
+                      ? 'bg-ink-900 text-white border-ink-900 dark:bg-sky-600 dark:border-sky-600'
+                      : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'
+                  }`}
+                >
+                  {item.label}
+                </button>
+              );
+            })}
+          </nav>
         )}
       </header>
 

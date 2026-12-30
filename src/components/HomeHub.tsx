@@ -165,10 +165,10 @@ export function HomeHub({ guidelines, recentSlugs, onNavigate }: HomeHubProps) {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 sm:space-y-6">
       {/* Editorial Library Masthead */}
       <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
-        <div className="px-5 py-5 sm:px-6 sm:py-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div className="px-4 py-3.5 sm:px-6 sm:py-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="space-y-1.5 max-w-2xl">
             <div className="flex items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">
               <span className="inline-block w-2 h-2 bg-ink-900 dark:bg-sky-400 rounded-xs" />
@@ -177,7 +177,7 @@ export function HomeHub({ guidelines, recentSlugs, onNavigate }: HomeHubProps) {
             <h1 className="text-2xl sm:text-[26px] font-bold tracking-tight text-ink-900 dark:text-white leading-tight">
               Clinical Reference Suite
             </h1>
-            <p className="text-xs sm:text-[13px] text-slate-600 dark:text-slate-300 leading-relaxed">
+            <p className="hidden sm:block text-xs sm:text-[13px] text-slate-600 dark:text-slate-300 leading-relaxed">
               {guidelines.length} condensed international and Hong Kong clinical guidelines organized into {SPECIALTY_ORDER.length} focused specialties with versioned provenance, change logs, and cross-guideline comparisons.
               <span className="hidden sm:inline">
                 {' '}Press{' '}
@@ -188,7 +188,7 @@ export function HomeHub({ guidelines, recentSlugs, onNavigate }: HomeHubProps) {
               </span>
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <div className="hidden md:flex flex-wrap items-center gap-2 shrink-0">
             <button
               type="button"
               onClick={() => onNavigate('updates')}
@@ -209,7 +209,7 @@ export function HomeHub({ guidelines, recentSlugs, onNavigate }: HomeHubProps) {
         </div>
 
         {/* Summary Strip */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 border-t border-slate-200 dark:border-slate-800 divide-x divide-y sm:divide-y-0 divide-slate-200 dark:divide-slate-800 bg-slate-50/70 dark:bg-slate-800/40 num">
+        <div className="hidden sm:grid sm:grid-cols-4 border-t border-slate-200 dark:border-slate-800 divide-x divide-y sm:divide-y-0 divide-slate-200 dark:divide-slate-800 bg-slate-50/70 dark:bg-slate-800/40 num">
           <div className="px-4 py-2.5">
             <div className="text-[10px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">
               Guidelines
@@ -322,12 +322,12 @@ export function HomeHub({ guidelines, recentSlugs, onNavigate }: HomeHubProps) {
       {/* Multi-Facet Filter Bar */}
       <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md p-3.5 space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-          <div className="flex flex-wrap items-center gap-1.5">
+          <div className="flex flex-nowrap overflow-x-auto sm:flex-wrap items-center gap-1.5 -mx-3.5 px-3.5 sm:mx-0 sm:px-0 pb-0.5">
             <button
               type="button"
               aria-pressed={selectedCategory === 'All'}
               onClick={() => setSelectedCategory('All')}
-              className={`px-2.5 py-1 text-[11px] font-semibold rounded-xs border transition cursor-pointer ${
+              className={`shrink-0 whitespace-nowrap px-2.5 py-1 text-[11px] font-semibold rounded-xs border transition cursor-pointer ${
                 selectedCategory === 'All'
                   ? 'bg-ink-900 text-white border-ink-900 dark:bg-sky-600 dark:border-sky-600'
                   : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700'
@@ -344,7 +344,7 @@ export function HomeHub({ guidelines, recentSlugs, onNavigate }: HomeHubProps) {
                   type="button"
                   aria-pressed={active}
                   onClick={() => setSelectedCategory(cat)}
-                  className={`px-2 py-1 text-[11px] font-semibold rounded-xs border transition cursor-pointer ${
+                  className={`shrink-0 whitespace-nowrap px-2 py-1 text-[11px] font-semibold rounded-xs border transition cursor-pointer ${
                     active
                       ? 'bg-ink-900 text-white border-ink-900 dark:bg-sky-600 dark:border-sky-600'
                       : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700'
