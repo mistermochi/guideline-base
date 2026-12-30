@@ -85,7 +85,7 @@ export function ProvenanceBar({
           )}
 
           <a
-            href={prov.sourceAttachment}
+            href={`${import.meta.env.BASE_URL}${prov.sourceAttachment.replace(/^\//, '')}`}
             download
             className="inline-flex items-center gap-1 px-2 py-1 rounded-xs border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium transition"
             title="Download preserved original source HTML attachment"
