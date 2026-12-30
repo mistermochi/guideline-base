@@ -6,6 +6,9 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
+    // GitHub Pages serves the project site under /<repo>/; the deploy
+    // workflow sets VITE_BASE_PATH accordingly. Local dev stays at /.
+    base: process.env.VITE_BASE_PATH ?? '/',
     plugins: [
       react(),
       tailwindcss(),
